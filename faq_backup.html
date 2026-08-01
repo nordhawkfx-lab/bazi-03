@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ &amp; Real Talk | Bazi Life Path by DJ Nordhawk</title>
+  <meta name="description" content="Jawaban atas pertanyaan paling umum mengenai Wealth Path Bazi Session: cara kerja, harga, proses, kerahasiaan, dan batasan metode." />
+  <link rel="stylesheet" href="bazi.css" />
+
+  <style>
+    /* ── PAGE-SPECIFIC: FAQ ── */
+
+    /* === HERO === */
+    .hero--faq .hero-bg {
+      filter: brightness(0.62) saturate(1.0);
+    }
+    .hero--faq .hero-glow {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle, rgba(12, 60, 45, 0.3) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: var(--z-index-base);
+    }
+    .hero--faq .hero-zh {
+      color: var(--gold-warm);
+      opacity: 0.08;
+      z-index: var(--z-index-base);
+    }
+
+    /* === QUICK NAV PILLS === */
+    .quicknav-wrap {
+      padding: var(--sp-5) var(--sp-gutter) var(--sp-6);
+      background-color: var(--charcoal-d);
+      border-bottom: 1px solid var(--border-dk);
+    }
+    .quicknav-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2);
+    }
+    .qp-link {
+      display: inline-flex; align-items: center;
+      padding: var(--sp-2) var(--sp-4); font-size: var(--font-micro);
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-dk-secondary);
+      border: 1px solid var(--border-dk);
+      background-color: transparent;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      cursor: pointer; text-decoration: none;
+      font-weight: 500;
+    }
+    .qp-link:hover, .qp-link.active {
+      border-color: var(--gold-warm);
+      color: var(--gold-warm);
+      background: rgba(184, 134, 11, 0.08);
+    }
+
+    /* === SECTION DIVIDER LABEL === */
+    .faq-section { padding: var(--sp-6) 0 var(--sp-7); }
+    .faq-section + .faq-section { padding-top: var(--sp-6); }
+
+    /* Alternating Section Backgrounds */
+    #realtalk, #hasil {
+      background-color: var(--charcoal);
+    }
+    #proses {
+      background-color: var(--charcoal-d);
+      border-top: 1px solid var(--border-dk);
+      border-bottom: 1px solid var(--border-dk);
+    }
+
+    .section-label-bar {
+      display: flex; align-items: center; gap: var(--sp-4);
+      margin-bottom: var(--sp-5);
+    }
+    .section-label-bar .slb-text {
+      font-family: var(--ff-body); font-size: var(--font-micro);
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--text-dk-meta); white-space: nowrap;
+    }
+    .section-label-bar .slb-line {
+      flex: 1; height: 1px; background: var(--border-dk);
+    }
+
+    /* === UNIFIED FAQ CARD === */
+    .fq-card {
+      border: none;
+      border-bottom: 1px solid var(--border-dk);
+      margin-bottom: 0;
+      background: transparent;
+      transition: border-color 0.25s ease;
+      position: relative;
+    }
+    .fq-card:hover, .fq-card[open] {
+      border-color: var(--gold-warm);
+    }
+
+    /* Card header */
+    .fq-header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: var(--sp-4); padding: var(--sp-4) 0; cursor: pointer;
+      list-style: none;
+    }
+    .fq-header::-webkit-details-marker { display: none; }
+    .fq-header-text { flex: 1; }
+
+    /* SVG arrow icon */
+    .fq-icon {
+      flex-shrink: 0; width: var(--sp-5); height: var(--sp-5);
+      color: var(--text-dk-meta); transition: transform 0.28s ease, color 0.2s;
+    }
+    details.fq-card[open] .fq-icon { transform: rotate(180deg); color: var(--gold-warm); }
+
+    .fq-question {
+      font-family: var(--ff-display); font-size: var(--font-h4);
+      color: var(--text-dk-primary); font-weight: 400; line-height: var(--line-base);
+      flex: 1; margin: 0;
+    }
+
+    .fq-badge {
+      font-size: var(--font-micro); letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold-warm); font-weight: 600; font-family: var(--ff-body);
+      margin-bottom: var(--sp-1); display: block;
+    }
+
+    /* Card body */
+    .fq-body {
+      padding: 0 0 var(--sp-4);
+      font-size: var(--font-prose);
+      line-height: var(--line-prose);
+      color: var(--text-dk-secondary);
+    }
+    .fq-body p { color: var(--text-dk-secondary); margin-bottom: var(--sp-2); }
+    .fq-body p:last-child { margin-bottom: 0; }
+    .fq-body a {
+      color: var(--text-dk-primary);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .fq-body a:hover { color: var(--gold-warm); }
+
+    details.fq-card[open] .fq-header {
+      border-bottom: none;
+      padding-bottom: var(--sp-2);
+    }
+
+    .faq-layout {
+      width: 100%;
+      margin: 0;
+      padding: var(--sp-7) 0 0;
+    }
+
+    @media (max-width: 768px) {
+      .quicknav-wrap { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+    }
+  </style>
+  <script src="js/includes.js"></script>
+</head>
+<body class="faq-page">
+
+<svg style="display:none">
+  <symbol id="wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </symbol>
+  <!-- Chevron SVG for accordion -->
+  <symbol id="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 9l-7 7-7-7"/>
+  </symbol>
+</svg>
+
+<div data-include="header"></div>
+
+<!-- HERO -->
+<section class="hero hero--short hero--faq">
+  <div class="hero-bg" style="background-image:url('image/faq.jpg');"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-glow"></div>
+  <span class="hero-zh hero-zh--left">問</span>
+  <div class="hero-content hero-content-center">
+    <p class="hero-eyebrow anim-fade-up anim-delay-1">Real Talk &amp; Pertanyaan Umum</p>
+    <h1 class="hero-h1 anim-fade-up anim-delay-2">Ada yang mengganjal? <em>Mari kita bahas terbuka.</em></h1>
+    <div class="hero-hr hero-hr--center anim-fade-up anim-delay-3"></div>
+    <p class="hero-body anim-fade-up anim-delay-3">
+      Skeptis itu wajar. Dimulai dari keraguan yang paling besar, kemudian ke pertanyaan teknis seputar proses dan harga.
+    </p>
+    <div class="ds-cta--faq">
+      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+punya+pertanyaan+lebih+lanjut." class="btn-wa">
+        <svg><use href="#wa"/></svg> Hubungi via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK NAV PILLS -->
+<div class="quicknav-wrap">
+  <div class="quicknav-pills">
+    <a href="#realtalk" class="qp-link active" id="pill-realtalk">Real Talk (Wajib Baca)</a>
+    <a href="#proses"   class="qp-link" id="pill-proses">Proses &amp; Harga</a>
+    <a href="#hasil"    class="qp-link" id="pill-hasil">Hasil &amp; Kerahasiaan</a>
+  </div>
+</div>
+
+<div class="faq-layout">
+  <!-- FAQ MAIN CONTENT -->
+  <section class="faq-body">
+
+<!-- ── SECTION 1: REAL TALK ── -->
+<section class="faq-section" id="realtalk">
+  <div class="container-prose">
+    <div class="section-label-bar">
+      <span class="slb-text">Real Talk — Pertanyaan Berat</span>
+      <span class="slb-line"></span>
+    </div>
+
+    <!-- Card 1 -->
+    <details class="fq-card anim-card fq-card--realtalk">
+      <summary class="fq-header">
+        <div class="fq-header-text">
+          <span class="fq-badge">Mitos vs Realita</span>
+          <p class="fq-question">Bukannya ini sama aja kayak ramalan nasib?</p>
+        </div>
+        <svg class="fq-icon"><use href="#chevron"/></svg>
+      </summary>
+      <div class="fq-body">
+        <p>Banyak yang datang dengan asumsi ini. Perbedaannya: ramalan nasib (fortune-telling) berasumsi masa depan Anda sudah tertulis, kaku, dan tidak bisa diubah. Anda hanya bisa pasrah menerima hasil akhir. Itu konsep ramalan nasib.</p>
+        <p>Saya tidak menggunakan cara itu. Yang saya baca di sini adalah pola perilaku, sama seperti membaca laporan keuangan atau peta cuaca. Pola ini menunjukkan kecenderungan Anda dalam mengambil keputusan, serta siklus eksternal yang sedang berjalan. Setelah mengetahui polanya, Anda bisa memilih langkah tindakan yang tepat. Prediksi yang baik seharusnya memberi Anda kendali tindakan, bukan malah merampasnya.</p>
+      </div>
+    </details>
+
+    <!-- Card 2 -->
+    <details class="fq-card anim-card fq-card--realtalk">
+      <summary class="fq-header">
+        <div class="fq-header-text">
+          <span class="fq-badge">Skeptisisme Rasional</span>
+          <p class="fq-question">Gimana saya tahu ini bukan Barnum Effect — cuma cocok-cocokan kalimat umum?</p>
+        </div>
+        <svg class="fq-icon"><use href="#chevron"/></svg>
+      </summary>
+      <div class="fq-body">
+        <p>Barnum effect sering terjadi pada ramalan zodiak umum yang menggunakan kalimat luas agar cocok untuk semua orang. Misalnya: "Anda orangnya penyayang tetapi kadang keras kepala."</p>
+        <p>Cara saya menghindari hal ini: Pola yang saya baca lahir dari kombinasi spesifik antara tanggal, jam, dan kota lahir Anda, bukan kalimat generik. Sebelum memberikan saran, saya memetakan pola kejadian masa lalu Anda. Kami mencocokkan pola chart dengan riwayat keputusan hidup Anda. Jika ada pola energi 5 elemen di chart yang ternyata tidak mewujud ke dunia nyata, sesi tetap dilanjutkan—karena banyak faktor eksternal atau internal yang bisa meredam energi tersebut. Justru di situlah kita membedah titik butanya dan menyusun strategi adaptasinya.</p>
+      </div>
+    </details>
+
+    <!-- Card 3 -->
+    <details class="fq-card anim-card fq-card--realtalk">
+      <summary class="fq-header">
+        <div class="fq-header-text">
+          <span class="fq-badge">Untuk Orang Skeptis</span>
+          <p class="fq-question">Saya sangat skeptis sama hal-hal kayak gini. Apakah ini cocok buat saya?</p>
+        </div>
+        <svg class="fq-icon"><use href="#chevron"/></svg>
+      </summary>
+      <div class="fq-body">
+        <p>Skeptis adalah sikap yang sehat. Banyak klien saya datang dari latar belakang rasional seperti analis keuangan, dokter, dan founder teknologi. Awalnya mereka juga ragu data kelahiran bisa memengaruhi keputusan bisnis.</p>
+        <p>Saya tidak meminta Anda percaya tanpa bukti. Saya mengundang Anda untuk menguji datanya langsung. Ceritakan situasi bisnis Anda, lalu kita baca polanya bersama. Jika rekomendasinya logis dan bermanfaat bagi bisnis Anda, silakan digunakan. Jika tidak cocok, anggap saja obrolan ini sebagai opini kedua yang bebas hambatan. Tugas saya hanya menunjukkan petanya, keputusan melangkah tetap ada pada Anda.</p>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ── SECTION 2: PROSES & HARGA ── -->
+<section class="faq-section" id="proses">
+  <div class="container-prose">
+    <div class="section-label-bar">
+      <span class="slb-text">Proses &amp; Harga</span>
+      <span class="slb-line"></span>
+    </div>
+
+    <details class="fq-card anim-card">
+      <summary class="fq-header">
+        <p class="fq-question">Gimana alur dari ngobrol awal sampai sesi selesai?</p>
+        <svg class="fq-icon"><use href="#chevron"/></svg>
+      </summary>
+      <div class="fq-body">
+        <p>Alurnya sederhana. Anda menghubungi saya via WhatsApp untuk menceritakan situasi yang dihadapi. Jika saya merasa bisa membantu, Anda dapat mengisi formulir data kelahiran. Setelah itu, kita jadwalkan sesi tatap muka langsung selama 90 menit. Selesai sesi, ringkasan rekomendasi tertulis akan dikirimkan dalam 3 sampai 5 hari kerja agar Anda dapat meninjau langkah tindakan dengan mudah.</p>
+      </div>
+    </details>
+
+    <details class="fq-card anim-card">
+      <summary class="fq-header">
+        <p class="fq-question">Berapa biayanya?</p>
+        <svg class="fq-icon"><use href="#chevron"/></svg>
+      </summary>
+      <div class="fq-body">
+        <p>Biaya konsultasi akan disesuaikan dengan skala situasi bisnis Anda. Hubungi via WhatsApp untuk mendapatkan informasi biaya secara transparan sebelum sesi dimulai. Tidak ada komitmen atau biaya tersembunyi pada percakapan pertama.</p>
+      </div>
+    </details>
+
+    <details class="fq-card anim-card">
+      <summary class="fq-header">
+        <p class="fq-question">Apa aja yang harus saya siapkan sebelum sesi Zoom?</p>
+        <svg class="fq-icon"><use href="#chevron"/></svg>
+      </summary>
+      <div class="fq-body">
+        <p>Siapkan data lahir berupa tanggal lahir, jam lahir secara akurat, dan kota tempat lahir Anda. Selain itu, siapkan satu atau dua tantangan spesifik yang sedang dihadapi hari ini (baik terkait kebuntuan finansial/karier, dinamika hubungan pasangan, masalah keluarga, atau keputusan besar lainnya) agar diskusi kita langsung berfokus pada solusi nyatanya.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ── SECTION 3: HASIL & KERAHASIAAN ── -->
+<section class="faq-section" id="hasil">
+  <div class="container-prose">
+    <div class="section-label-bar">
+      <span class="slb-text">Hasil &amp; Kerahasiaan</span>
+      <span class="slb-line"></span>
+    </div>
+
+    <details class="fq-card anim-card">
+      <summary class="fq-header">
+        <p class="fq-question">Apakah rahasia bisnis saya terjamin aman?</p>
+        <svg class="fq-icon"><use href="#chevron"/></svg>
+      </summary>
+      <div class="fq-body">
+        <p>Kerahasiaan data Anda dijamin sepenuhnya. Informasi kelahiran, kondisi finansial, dan seluruh isi obrolan tidak akan pernah dibagikan atau dijadikan bahan studi kasus tanpa persetujuan tertulis dari Anda. File laporan dan rekaman sesi langsung dikirimkan kepada Anda secara privat.</p>
+      </div>
+    </details>
+
+    <details class="fq-card anim-card">
+      <summary class="fq-header">
+        <p class="fq-question">Apakah saya wajib menjalankan semua Remedy yang disarankan?</p>
+        <svg class="fq-icon"><use href="#chevron"/></svg>
+      </summary>
+      <div class="fq-body">
+        <p>Tidak wajib. Kerangka solusi ini sepenuhnya bersifat opsional. Saya memberikan rekomendasi langkah mitigasi risiko, namun keputusan akhir untuk melangkah tetap berada di tangan Anda. Banyak klien yang menggunakan diagnosis ini sekadar untuk mendapatkan ketenangan pikiran dalam memimpin perusahaan.</p>
+      </div>
+    </details>
+  </div>
+</section>
+  </section>
+</div> <!-- /faq-layout -->
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg" style="background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1400&auto=format&q=75');"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-inner">
+    <span class="cta-zh">問</span>
+    <p class="cta-eyebrow">Ada pertanyaan lain?</p>
+    <h2 class="cta-h2">Masih ada yang <em>mengganjal?</em></h2>
+    <div class="cta-hr"></div>
+    <p class="cta-body">Tanya langsung. Nggak usah ragu — ceritakan situasinya, kita mulai dari sananya.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+punya+pertanyaan+tentang+Wealth+Path+Bazi+Session." class="btn-wa">
+        <svg><use href="#wa"/></svg> Hubungi via WhatsApp
+      </a>
+      <a href="yang-anda-dapatkan.html" class="btn-ghost">Lihat Detail Layanan</a>
+    </div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script>
+  // Quick nav active pill on scroll
+  const sections = [
+    { id: 'realtalk', pill: 'pill-realtalk' },
+    { id: 'proses',   pill: 'pill-proses' },
+    { id: 'hasil',    pill: 'pill-hasil' },
+  ];
+  const pillObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        sections.forEach(s => document.getElementById(s.pill)?.classList.remove('active'));
+        const match = sections.find(s => s.id === e.target.id);
+        if (match) document.getElementById(match.pill)?.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => {
+    const el = document.getElementById(s.id);
+    if (el) pillObs.observe(el);
+  });
+</script>
+</body>
+</html>

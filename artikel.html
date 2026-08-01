@@ -177,6 +177,25 @@
       color: var(--gold-warm);
     }
 
+    /* Article Card Image Wrapper */
+    .ac-img-wrap {
+      width: calc(100% + (var(--sp-5) * 2));
+      margin: calc(var(--sp-5) * -1) calc(var(--sp-5) * -1) var(--sp-5) calc(var(--sp-5) * -1);
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-lt);
+    }
+    .ac-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8);
+      transition: transform 0.5s ease;
+    }
+    .article-card:hover .ac-img-wrap img {
+      transform: scale(1.05);
+    }
+
     /* Article Grid & Card */
     .article-grid {
       display: grid;
@@ -360,7 +379,7 @@
 
 <!-- SECTION 1: HERO -->
 <section class="hero hero--short hero--artikel">
-  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=1600&auto=format&q=80');"></div>
+  <div class="hero-bg" style="background-image:url('image/artikel.png');"></div>
   <div class="hero-overlay"></div>
   <span class="hero-zh hero-zh--center hero-zh--artikel">書</span>
   
@@ -382,12 +401,12 @@
   <!-- SECTION 2: FILTER KATEGORI -->
   <div class="filter-wrap">
     <div class="filter-pills anim-fade-up">
-      <a href="/artikel/" class="filter-pill active" data-filter="all">Semua</a>
-      <a href="/artikel/bazi-101/" class="filter-pill" data-filter="bazi-101" title="Mekanisme & cara kerja sistem">BaZi 101</a>
-      <a href="/artikel/bisnis-usaha/" class="filter-pill" data-filter="bisnis-usaha" title="Keputusan, ekspansi, dan dinamika entrepreneur">Bisnis &amp; Usaha</a>
-      <a href="/artikel/dinamika-karir/" class="filter-pill" data-filter="dinamika-karir" title="Karir, jadwal, dan rezeki non-entrepreneur">Dinamika Karir</a>
-      <a href="/artikel/psikologi-keputusan/" class="filter-pill" data-filter="psikologi" title="Titik buta & pola berulang">Psikologi Keputusan</a>
-      <a href="/artikel/love-path/" class="filter-pill" data-filter="love-path" title="Relasi, jodoh, dan pola pasangan">Love Path</a>
+      <a href="artikel.html" class="filter-pill active" data-filter="all">Semua</a>
+      <a href="artikel/bazi-101/" class="filter-pill" data-filter="bazi-101" title="Mekanisme & cara kerja sistem">BaZi 101</a>
+      <a href="artikel/bisnis-usaha/" class="filter-pill" data-filter="bisnis-usaha" title="Keputusan, ekspansi, dan dinamika entrepreneur">Bisnis &amp; Usaha</a>
+      <a href="artikel/dinamika-karir/" class="filter-pill" data-filter="dinamika-karir" title="Karir, jadwal, dan rezeki non-entrepreneur">Dinamika Karir</a>
+      <a href="artikel/psikologi-keputusan/" class="filter-pill" data-filter="psikologi" title="Titik buta & pola berulang">Psikologi Keputusan</a>
+      <a href="artikel/love-path/" class="filter-pill" data-filter="love-path" title="Relasi, jodoh, dan pola pasangan">Love Path</a>
       <a href="faq.html" class="filter-pill" data-filter="pertanyaan-kritis" title="Objection & pertanyaan skeptis">Pertanyaan Kritis</a>
     </div>
   </div>
@@ -396,9 +415,9 @@
     <div class="container-global">
 
       <!-- SECTION 3: FEATURED ARTICLE -->
-      <a href="/artikel/bazi-101/wealth-path-framework-bazi.html" class="featured-article anim-fade-up" data-category="bazi-101">
+      <a href="artikel/bazi-101/wealth-path-framework-bazi.html" class="featured-article anim-fade-up" data-category="bazi-101">
         <div class="fa-img-wrap">
-          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&q=80" alt="Wealth Path Framework" loading="eager" />
+          <img src="image/wealth-path-framework-bazi.png" alt="Wealth Path Framework" loading="eager" />
         </div>
         <div class="fa-content">
           <span class="fa-label">ARTIKEL PILIHAN <span class="status-badge">LIVE</span></span>
@@ -416,7 +435,10 @@
       <div class="article-grid">
 
         <!-- LIVE: Bisnis & Usaha -->
-        <a href="/artikel/bisnis-usaha/opm-pian-cai-uang-orang-lain-bazi.html" class="article-card anim-fade-up" data-category="bisnis-usaha">
+        <a href="artikel/bisnis-usaha/opm-pian-cai-uang-orang-lain-bazi.html" class="article-card anim-fade-up" data-category="bisnis-usaha">
+          <div class="ac-img-wrap">
+            <img src="image/opm-pian-cai-uang-orang-lain-bazi.png" alt="OPM & Pian Cai" loading="lazy" />
+          </div>
           <div class="ac-content">
             <span class="ac-badge badge-bisnisusaha">Bisnis &amp; Usaha <span class="status-badge">LIVE</span></span>
             <h3 class="ac-title">OPM &amp; Pian Cai: Tanda Chart yang Cocok Pegang Uang Orang Lain</h3>
@@ -427,7 +449,10 @@
         </a>
 
         <!-- LIVE: Bisnis & Usaha -->
-        <a href="/artikel/bisnis-usaha/trader-atau-investor-bazi.html" class="article-card anim-fade-up" data-category="bisnis-usaha">
+        <a href="artikel/bisnis-usaha/trader-atau-investor-bazi.html" class="article-card anim-fade-up" data-category="bisnis-usaha">
+          <div class="ac-img-wrap">
+            <img src="image/trader-atau-investor-bazi.png" alt="Trader atau Investor" loading="lazy" />
+          </div>
           <div class="ac-content">
             <span class="ac-badge badge-bisnisusaha">Bisnis &amp; Usaha <span class="status-badge">LIVE</span></span>
             <h3 class="ac-title">Trader atau Investor? Cara BaZi Membaca Kecenderungan Finansial Kamu</h3>
@@ -438,7 +463,10 @@
         </a>
 
         <!-- LIVE: Bisnis & Usaha -->
-        <a href="/artikel/bisnis-usaha/ope-other-peoples-effort-bazi.html" class="article-card anim-fade-up" data-category="bisnis-usaha">
+        <a href="artikel/bisnis-usaha/ope-other-peoples-effort-bazi.html" class="article-card anim-fade-up" data-category="bisnis-usaha">
+          <div class="ac-img-wrap">
+            <img src="image/ope-other-peoples-effort-bazi.png" alt="OPE & BaZi" loading="lazy" />
+          </div>
           <div class="ac-content">
             <span class="ac-badge badge-bisnisusaha">Bisnis &amp; Usaha <span class="status-badge">LIVE</span></span>
             <h3 class="ac-title">OPE &amp; BaZi: Tanda Chart yang Energinya Naik Saat Pegang Tim</h3>
@@ -449,7 +477,10 @@
         </a>
 
         <!-- LIVE: Bisnis & Usaha -->
-        <a href="/artikel/bisnis-usaha/knowledge-worker-bazi.html" class="article-card anim-fade-up" data-category="bisnis-usaha">
+        <a href="artikel/bisnis-usaha/knowledge-worker-bazi.html" class="article-card anim-fade-up" data-category="bisnis-usaha">
+          <div class="ac-img-wrap">
+            <img src="image/knowledge-worker-bazi.png" alt="Knowledge Worker" loading="lazy" />
+          </div>
           <div class="ac-content">
             <span class="ac-badge badge-bisnisusaha">Bisnis &amp; Usaha <span class="status-badge">LIVE</span></span>
             <h3 class="ac-title">Knowledge Worker Menurut BaZi: Chart yang Dibuat Untuk Menjual Skill &amp; Knowledge</h3>

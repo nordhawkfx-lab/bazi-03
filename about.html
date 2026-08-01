@@ -41,7 +41,7 @@
 
 <!-- ── HERO SECTION ── -->
 <section id="about-hero" class="hero hero--tall">
-  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&auto=format&q=80'); filter: grayscale(100%) opacity(0.2);"></div>
+  <div class="hero-bg" style="background-image:url('image/about.png'); filter: grayscale(100%) opacity(0.2);"></div>
   <div class="hero-overlay" style="background: linear-gradient(to bottom, var(--charcoal-d), var(--charcoal));"></div>
   <div class="hero-content" style="text-align: center; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center;">
     <p class="hero-eyebrow" style="justify-content: center;">FILOSOFI & PENDEKATAN</p>
@@ -64,15 +64,17 @@
 </section>
 
 <!-- ── WHY IT EXISTS SECTION ── -->
-<section class="section" style="background-color: #ffffff;">
-  <div class="grid-2 container-global">
+<section class="section" style="background-color: #ffffff; position: relative; overflow: hidden;">
+  <!-- Background Character -->
+  <div class="hero-zh hero-zh--center" style="opacity: 0.02; font-size: 30rem; top: 50%; color: var(--gold-warm); user-select: none;">策</div>
+  <div class="grid-2 container-global" style="position: relative; z-index: 1;">
     <div class="editorial-col">
       <h2 class="editorial-headline" style="font-size: var(--font-h2); margin-bottom: var(--sp-4);">Why this<br>project exists.</h2>
     </div>
     <div class="editorial-col" style="font-size: var(--font-prose); line-height: var(--line-prose); color: var(--page-text);">
-      <p style="margin-bottom: var(--sp-3);">Banyak pembacaan BaZi maupun Vedic berhenti pada tahap diagnosis.</p>
-      <p style="margin-bottom: var(--sp-3);">Klien mengetahui potensi, pola perilaku, atau tantangan hidupnya, tetapi sering kali pulang tanpa peta yang jelas mengenai langkah berikutnya. Diagnosis menjadi akhir proses, bukan awal perubahan.</p>
-      <p>Saya membangun project ini karena saya percaya bahwa sebuah pembacaan seharusnya menghasilkan arah, bukan sekadar cerita. Tujuannya bukan hanya membantu seseorang memahami dirinya, tetapi juga membantu menyusun strategi yang lebih baik untuk mengambil keputusan dalam kehidupan nyata.</p>
+      <p style="margin-bottom: var(--sp-3);">Banyak pembacaan BaZi maupun Vedic <span class="text-highlight-gold">berhenti pada tahap diagnosis.</span></p>
+      <p style="margin-bottom: var(--sp-3);">Klien mengetahui potensi, pola perilaku, atau tantangan hidupnya, tetapi sering kali pulang tanpa peta yang jelas mengenai langkah berikutnya. <span class="text-highlight-gold">Diagnosis menjadi akhir proses, bukan awal perubahan.</span></p>
+      <p>Saya membangun project ini karena saya percaya bahwa sebuah pembacaan seharusnya <span class="text-highlight-gold">menghasilkan arah, bukan sekadar cerita.</span> Tujuannya bukan hanya membantu seseorang memahami dirinya, tetapi juga membantu <span class="text-highlight-gold">menyusun strategi yang lebih baik</span> untuk mengambil keputusan dalam kehidupan nyata.</p>
     </div>
   </div>
 </section>
@@ -139,9 +141,41 @@
   </div>
 </section>
 
+<!-- ── CREDENTIALS SECTION ── -->
+<section id="about-credentials" class="section" style="background-color: #ffffff;">
+  <div class="container-global">
+    <div class="timeline-header" style="margin-bottom: var(--sp-6);">
+      <span class="section-eyebrow">FONDASI</span>
+      <h2>Divalidasi oleh Waktu dan Studi.</h2>
+      <p class="timeline-subtitle" style="text-align:center; color:var(--text-dk-secondary); margin-top:var(--sp-2);">Dibangun dari jam terbang dan kedalaman studi, bukan sekadar persona.</p>
+      <div class="timeline-header-hr"></div>
+    </div>
+    <div class="grid-3 credential-cards">
+      <div class="credential-card anim-card" data-zh="學">
+        <div class="credential-card-inner">
+          <span class="credential-label">Studi Keilmuan</span>
+          <p class="credential-desc">4+ tahun studi intensif BaZi dan Vedic</p>
+        </div>
+      </div>
+      <div class="credential-card anim-card" data-zh="驗">
+        <div class="credential-card-inner">
+          <span class="credential-label">Jam Terbang</span>
+          <p class="credential-desc">100+ jam pembacaan bagan</p>
+        </div>
+      </div>
+      <div class="credential-card anim-card" data-zh="究">
+        <div class="credential-card-inner">
+          <span class="credential-label">Riset &amp; Praktek</span>
+          <p class="credential-desc">Riset dan praktek lintas tradisi BaZi &amp; Vedic</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <!-- ── FRAMEWORK SECTION ── -->
-<section id="about-framework" class="section" style="background-color: #ffffff;">
+<section id="about-framework" class="section">
   <div class="container-global">
     <div class="timeline-header" style="margin-bottom: var(--sp-6);">
       <span class="section-eyebrow">METODOLOGI</span>
