@@ -16,7 +16,7 @@
     }
     .hero--faq .hero-glow {
       position: absolute; inset: 0;
-      background: radial-gradient(circle, rgba(12, 60, 45, 0.3) 0%, transparent 70%);
+      background: radial-gradient(circle, var(--bg-emerald-tint) 0%, transparent 70%);
       pointer-events: none;
       z-index: var(--z-index-base);
     }
@@ -39,7 +39,7 @@
       display: inline-flex; align-items: center;
       padding: var(--sp-2) var(--sp-4); font-size: var(--font-micro);
       letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--text-dk-secondary);
+      color: var(--text-lt-secondary);
       border: 1px solid var(--border-dk);
       background-color: transparent;
       transition: border-color 0.2s, color 0.2s, background 0.2s;
@@ -49,7 +49,7 @@
     .qp-link:hover, .qp-link.active {
       border-color: var(--gold-warm);
       color: var(--gold-warm);
-      background: rgba(184, 134, 11, 0.08);
+      background: var(--bg-gold-tint);
     }
 
     /* === SECTION DIVIDER LABEL === */
@@ -73,80 +73,48 @@
     .section-label-bar .slb-text {
       font-family: var(--ff-body); font-size: var(--font-micro);
       letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--text-dk-meta); white-space: nowrap;
+      color: var(--text-lt-meta); white-space: nowrap;
     }
     .section-label-bar .slb-line {
       flex: 1; height: 1px; background: var(--border-dk);
     }
 
-    /* === UNIFIED FAQ CARD === */
-    .fq-card {
-      border: none;
-      border-bottom: 1px solid var(--border-dk);
-      margin-bottom: 0;
-      background: transparent;
-      transition: border-color 0.25s ease;
-      position: relative;
+    /* FAQ Item Setup for Dark Background */
+    .faq-item {
+      padding: var(--sp-5);
+      background-color: transparent;
+      border: 1px solid var(--border-dk);
+      margin-bottom: var(--sp-4);
+      transition: border-color 0.3s;
     }
-    .fq-card:hover, .fq-card[open] {
-      border-color: var(--gold-warm);
+    .faq-item:hover {
+      border-color: var(--border-gold);
     }
-
-    /* Card header */
-    .fq-header {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: var(--sp-4); padding: var(--sp-4) 0; cursor: pointer;
-      list-style: none;
-    }
-    .fq-header::-webkit-details-marker { display: none; }
-    .fq-header-text { flex: 1; }
-
-    /* SVG arrow icon */
-    .fq-icon {
-      flex-shrink: 0; width: var(--sp-5); height: var(--sp-5);
-      color: var(--text-dk-meta); transition: transform 0.28s ease, color 0.2s;
-    }
-    details.fq-card[open] .fq-icon { transform: rotate(180deg); color: var(--gold-warm); }
-
-    .fq-question {
-      font-family: var(--ff-display); font-size: var(--font-h4);
-      color: var(--text-dk-primary); font-weight: 400; line-height: var(--line-base);
-      flex: 1; margin: 0;
-    }
-
-    .fq-badge {
-      font-size: var(--font-micro); letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--gold-warm); font-weight: 600; font-family: var(--ff-body);
-      margin-bottom: var(--sp-1); display: block;
-    }
-
-    /* Card body */
-    .fq-body {
-      padding: 0 0 var(--sp-4);
-      font-size: var(--font-prose);
-      line-height: var(--line-prose);
-      color: var(--text-dk-secondary);
-    }
-    .fq-body p { color: var(--text-dk-secondary); margin-bottom: var(--sp-2); }
-    .fq-body p:last-child { margin-bottom: 0; }
-    .fq-body a {
+    .faq-item h3 {
+      font-family: var(--ff-display);
+      font-size: var(--font-h4);
       color: var(--text-dk-primary);
-      font-weight: 500;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: color 0.2s;
+      margin-bottom: var(--sp-3);
+      line-height: var(--line-tight);
     }
-    .fq-body a:hover { color: var(--gold-warm); }
-
-    details.fq-card[open] .fq-header {
-      border-bottom: none;
-      padding-bottom: var(--sp-2);
+    .faq-item p {
+      font-size: var(--font-prose);
+      color: var(--text-dk-secondary);
+      line-height: var(--line-prose);
+      margin-bottom: var(--sp-3);
+    }
+    .faq-item p:last-child {
+      margin-bottom: 0;
+    }
+    .faq-item strong {
+      color: var(--gold-warm);
+      font-weight: 500;
     }
 
     .faq-layout {
       width: 100%;
       margin: 0;
-      padding: var(--sp-7) 0 0;
+      background-color: var(--charcoal); /* fallback */
     }
 
     @media (max-width: 768px) {
@@ -365,9 +333,9 @@
 
 <!-- CTA -->
 <section class="cta-section">
-  <div class="cta-bg" style="background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1400&auto=format&q=75');"></div>
+  <div class="cta-bg" style="background-image:url('image/faq.jpg');"></div>
   <div class="cta-overlay"></div>
-  <div class="cta-inner">
+  <div class="container-prose cta-inner text-center">
     <span class="cta-zh">問</span>
     <p class="cta-eyebrow">Ada pertanyaan lain?</p>
     <h2 class="cta-h2">Masih ada yang <em>mengganjal?</em></h2>
