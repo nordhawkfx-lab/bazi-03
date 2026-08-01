@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Path — Memahami Pola Relasi dari Chart | Life Path by DJ Nordhawk</title>
+  <meta name="description" content="Bagaimana BaZi membaca struktur absolut di balik pola hubungan. Untuk Anda yang ingin benar-benar memahami mengapa pola yang sama terus berulang dalam relasi." />
+  <link rel="stylesheet" href="bazi.css" />
+
+  <style>
+    /* ── Love Path — page-specific ── */
+
+    /* Confidentiality strip */
+    .lp-conf-strip {
+      background: var(--charcoal);
+      padding: var(--sp-4) var(--sp-gutter);
+      border-bottom: 1px solid var(--border-dk);
+      display: flex; align-items: center; gap: var(--sp-4);
+      font-size: var(--font-micro); color: var(--text-dk-meta);
+    }
+    .lp-conf-strip-icon { color: var(--gold-warm); font-size: var(--font-base); flex-shrink: 0; }
+    .lp-conf-strip strong { color: var(--text-dk-secondary); }
+
+    /* ── Pain Points Section ── */
+    #lp-painpoints { background: var(--charcoal); }
+    .lp-painpoints-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-5); }
+    .lp-painpoints-h3 { font-family: var(--ff-display); font-size: var(--font-h5); color: var(--gold-warm); margin-bottom: var(--sp-4); }
+    .lp-painpoints-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--sp-3); color: var(--text-dk-secondary); font-size: var(--font-prose); line-height: var(--line-prose); }
+    .lp-painpoints-list li { display: flex; gap: var(--sp-3); }
+    .lp-painpoints-list span:first-child { color: var(--gold-warm); flex-shrink: 0; }
+
+    /* ── Foundation Section ── */
+    #lp-foundation {
+      background: var(--charcoal-d);
+      border-top: 1px solid var(--border-dk);
+    }
+    .lp-intro-lead {
+      font-family: var(--ff-display);
+      font-size: var(--font-h3);
+      color: var(--text-dk-primary);
+      line-height: var(--line-base);
+      margin-bottom: var(--sp-6);
+    }
+    .lp-intro-lead em { color: var(--gold-warm); }
+    .lp-intro-body {
+      color: var(--text-dk-secondary);
+      font-size: var(--font-prose);
+      line-height: var(--line-prose);
+      display: flex; flex-direction: column; gap: var(--sp-5);
+    }
+    .lp-intro-divider {
+      width: var(--sp-8); height: 1px;
+      background: var(--border-gold);
+      margin: var(--sp-6) 0;
+    }
+
+    /* ── Why Pattern Section ── */
+    #lp-why-pattern { background: var(--charcoal); }
+    .lp-why-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: var(--sp-7); margin-top: var(--sp-7); align-items: start;
+    }
+    .lp-why-text { display: flex; flex-direction: column; gap: var(--sp-5); }
+    .lp-why-text p {
+      font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose);
+    }
+    .lp-concept-box {
+      border: 1px solid var(--border-gold);
+      padding: var(--sp-6);
+      background: var(--gold-alpha-03);
+    }
+    .lp-concept-label {
+      font-size: var(--font-micro); letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold-warm); margin-bottom: var(--sp-3);
+    }
+    .lp-concept-title {
+      font-family: var(--ff-display);
+      font-size: var(--font-h5);
+      color: var(--text-dk-primary);
+      line-height: var(--line-tight); margin-bottom: var(--sp-4);
+    }
+    .lp-concept-body {
+      font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose);
+      display: flex; flex-direction: column; gap: var(--sp-4);
+    }
+    .lp-concept-highlight {
+      padding: var(--sp-5);
+      border-left: 2px solid var(--border-gold);
+      font-size: var(--font-base);
+      color: var(--text-dk-primary);
+      line-height: var(--line-base);
+      margin-top: var(--sp-2);
+    }
+
+    /* ── CTA Family ── */
+    #lp-cta-family {
+      border-top: 1px solid var(--border-dk);
+      border-bottom: 1px solid var(--border-dk);
+    }
+    #lp-cta-family .cta-overlay {
+      background: linear-gradient(to top, var(--charcoal) 0%, rgba(12, 60, 45, 0.9) 100%);
+    }
+    .cta-family-h2 {
+      font-family: var(--ff-display); font-size: var(--font-h2); color: var(--text-dk-primary); line-height: var(--line-tight); margin-bottom: var(--sp-2);
+    }
+    .cta-family-h3 {
+      font-family: var(--ff-display); font-size: var(--font-h3); color: var(--gold-warm); font-style: italic; line-height: var(--line-tight); margin-bottom: var(--sp-4);
+    }
+
+    /* ── Dimensions Section ── */
+    #lp-dimensions {
+      background: var(--charcoal);
+      position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--border-dk);
+    }
+    .lp-dim-bg-char {
+      position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+      font-family: var(--ff-display); font-size: var(--font-hero); color: var(--gold-alpha-03);
+      line-height: 1; pointer-events: none; user-select: none;
+    }
+    .lp-dim-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: var(--sp-5); margin-top: var(--sp-7);
+    }
+    .lp-dim-title {
+      font-family: var(--ff-display); font-size: var(--font-h4); color: var(--gold-warm); margin-bottom: var(--sp-2);
+    }
+    .lp-dim-q {
+      font-size: var(--font-micro); letter-spacing: .05em; text-transform: uppercase;
+      color: var(--text-dk-meta); margin-bottom: var(--sp-4);
+    }
+    .lp-dim-desc {
+      font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose);
+    }
+    .lp-dim-intro {
+      color: var(--text-dk-secondary); font-size: var(--font-prose); line-height: var(--line-prose);
+      max-width: 800px; margin-inline: auto; margin-bottom: var(--sp-4);
+    }
+    .lp-dim-example {
+      margin-top: var(--sp-4);
+      padding: var(--sp-2) var(--sp-3);
+      background: var(--gold-alpha-03);
+      border-left: 2px solid var(--border-gold);
+      font-size: var(--font-micro); color: var(--text-dk-meta);
+      line-height: var(--line-base);
+    }
+    .lp-dim-more {
+      margin-top: var(--sp-6);
+      padding: var(--sp-5) var(--sp-4);
+      border: 1px dashed var(--border-dk);
+      font-size: var(--font-micro); color: var(--text-dk-meta);
+      line-height: var(--line-base);
+    }
+
+    /* ── Mechanism Section ── */
+    #lp-mechanism { background: var(--charcoal-d); }
+    .lp-mech-intro {
+      font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose);
+      margin-bottom: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-3);
+    }
+    .lp-case-edu {
+      border: 1px solid var(--border-dk);
+      padding: var(--sp-6);
+      margin: var(--sp-6) 0;
+      background: var(--gold-alpha-03);
+    }
+    .lp-case-edu-label {
+      font-size: var(--font-micro); letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold-warm); margin-bottom: var(--sp-4);
+    }
+    .lp-case-edu-title {
+      font-family: var(--ff-display);
+      font-size: var(--font-h4);
+      color: var(--text-dk-primary);
+      line-height: var(--line-tight); margin-bottom: var(--sp-6);
+    }
+    .lp-case-edu-title em { color: var(--gold-warm); }
+    .lp-case-edu-meta {
+      font-size: var(--font-micro); color: var(--text-dk-meta);
+      padding-bottom: var(--sp-5); margin-bottom: var(--sp-6);
+      border-bottom: 1px solid var(--border-dk);
+    }
+    .lp-case-edu-body {
+      color: var(--text-dk-secondary); font-size: var(--font-prose);
+      line-height: var(--line-prose); display: flex; flex-direction: column; gap: var(--sp-5);
+    }
+    .lp-concept-pull {
+      padding: var(--sp-5);
+      border-left: 2px solid var(--border-gold);
+      background: var(--gold-alpha-03);
+      color: var(--text-dk-primary);
+      font-size: var(--font-base); line-height: var(--line-base);
+    }
+    .lp-case-edu-footer {
+      margin-top: var(--sp-5);
+      font-size: var(--font-micro); color: var(--text-dk-meta);
+    }
+
+    /* ── Session Section ── */
+    #lp-what-a-session-is { background: var(--charcoal); }
+    .lp-session-body {
+      color: var(--text-dk-secondary); font-size: var(--font-prose);
+      line-height: var(--line-prose); display: flex; flex-direction: column; gap: var(--sp-5);
+      margin-top: var(--sp-6);
+    }
+    .lp-session-steps {
+      display: flex; flex-direction: column; gap: 0; margin: var(--sp-6) 0;
+    }
+    .lp-session-step {
+      display: grid; grid-template-columns: var(--sp-8) 1fr;
+      gap: var(--sp-5); padding: var(--sp-5) 0;
+      border-bottom: 1px solid var(--border-dk);
+      align-items: start;
+    }
+    .lp-session-step:last-child { border-bottom: none; }
+    .lp-step-num {
+      font-family: var(--ff-display); font-size: var(--font-h2);
+      color: var(--gold-warm); opacity: .3; line-height: 1;
+    }
+    .lp-step-title {
+      font-size: var(--font-base); color: var(--text-dk-primary);
+      margin-bottom: var(--sp-2);
+    }
+    .lp-step-desc {
+      font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose);
+    }
+
+    /* ── Testimonial ── */
+    #lp-testimonial { background: var(--charcoal-d); }
+    .lp-testi-block {
+      border: 1px solid var(--border-gold); padding: var(--sp-6);
+      background: var(--gold-alpha-03); margin: var(--sp-6) 0;
+      position: relative;
+    }
+    .lp-testi-openquote {
+      font-family: var(--ff-display); font-size: var(--font-hero); color: var(--gold-warm);
+      opacity: .25; line-height: var(--line-tight); display: block; margin-bottom: var(--sp-2);
+    }
+    .lp-testi-text {
+      font-size: var(--font-prose); color: var(--text-dk-primary);
+      line-height: var(--line-prose);
+    }
+    .lp-testi-attr {
+      font-size: var(--font-micro); color: var(--text-dk-meta); font-style: normal;
+      display: block; margin-top: var(--sp-5);
+    }
+    .lp-testi-context {
+      margin-top: var(--sp-6);
+      color: var(--text-dk-secondary); font-size: var(--font-prose);
+      line-height: var(--line-prose); display: flex; flex-direction: column; gap: var(--sp-5);
+    }
+
+    /* ── Deliverable ── */
+    #lp-deliverable { background: var(--charcoal-d); text-align: center; }
+    .lp-deliv-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--sp-4); margin-top: var(--sp-7); text-align: left;
+    }
+    .lp-deliv-card-title {
+      font-family: var(--ff-display); font-size: var(--font-h4); color: var(--gold-warm); margin-bottom: var(--sp-2);
+    }
+    .lp-deliv-card-desc {
+      font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose);
+    }
+    .lp-deliv-footer { margin-top: var(--sp-7); }
+
+    /* Family note */
+    .lp-family-note {
+      margin-top: var(--sp-5); padding: var(--sp-4) var(--sp-3);
+      border: 1px solid var(--border-dk); font-size: var(--font-micro);
+      color: var(--text-dk-meta); line-height: var(--line-base);
+    }
+    .lp-family-note strong { color: var(--text-dk-secondary); }
+
+    /* ── Closing ── */
+    #lp-closing { background: var(--charcoal); }
+    .lp-closing-quote {
+      font-family: var(--ff-display);
+      font-size: var(--font-h3);
+      color: var(--text-dk-primary);
+      line-height: var(--line-base);
+      margin-bottom: var(--sp-6);
+    }
+    .lp-closing-quote em { color: var(--gold-warm); }
+    .lp-closing-body {
+      color: var(--text-dk-secondary); font-size: var(--font-prose);
+      line-height: var(--line-prose); display: flex; flex-direction: column; gap: var(--sp-3);
+    }
+
+    /* Hero CTA centering — functional only */
+    .hero-ctas-center { justify-content: center; }
+    .hero-content-center { text-align: center; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .lp-why-grid,
+      .lp-dim-grid,
+      .lp-deliv-grid { grid-template-columns: 1fr; }
+      .lp-conf-strip { flex-direction: column; align-items: flex-start; gap: var(--sp-3); }
+    }
+  </style>
+  <script src="js/includes.js"></script>
+</head>
+<body>
+
+<!-- WA Icon Sprite -->
+<svg style="display:none">
+  <symbol id="wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </symbol>
+</svg>
+
+<div data-include="header"></div>
+
+
+<!-- ── HERO ── -->
+<section class="hero hero--tall">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1600&auto=format&q=60'); filter: grayscale(30%) brightness(0.12);"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content hero-content-center">
+    <p class="hero-eyebrow anim-fade-up anim-delay-1">Love Path · Memahami Pola Relasi dari Chart</p>
+    <h1 class="hero-h1 anim-fade-up anim-delay-2">
+      Mengapa pola yang sama<br>
+      <em>terus terulang dalam hubungan?</em>
+    </h1>
+    <div class="hero-hr hero-hr--center anim-fade-up anim-delay-2"></div>
+    <p class="hero-body anim-fade-up anim-delay-3">
+      Setiap orang datang ke relasi dengan sesuatu yang sudah tertulis — kapasitas, kecenderungan, dan titik rawan yang terbentuk jauh sebelum pertemuan pertama terjadi. BaZi membaca struktur itu. Tujuannya adalah memberi peta yang jauh lebih jelas dari yang bisa diraba oleh asumsi.
+    </p>
+    <div class="conf-badge anim-fade-up anim-delay-3">
+      🔒 Semua yang dibahas dalam sesi dijaga kerahasiaannya sepenuhnya.
+    </div>
+      <div class="ds-cta--lovepath">
+        <a href="https://wa.me/6282117175544?text=Halo%2C+saya+mau+diskusi+soal+situasi+relasi+saya." class="btn-wa">
+          <svg><use href="#wa"/></svg> Hubungi via WhatsApp
+        </a>
+        <a href="yang-anda-dapatkan.html" class="btn-ghost">Lihat Detail Layanan</a>
+      </div>
+  </div>
+</section>
+
+<!-- ── PAIN POINTS: 13 PERTANYAAN ── -->
+<section id="lp-painpoints" class="section">
+  <div class="container-global">
+    <p class="section-eyebrow text-center">Apakah Ini yang Sedang Anda Cari?</p>
+    <h2 class="section-h2 text-center">13 Pertanyaan yang Paling Sering<br><em>Terjawab di Sesi Love Path</em></h2>
+
+    <div class="lp-painpoints-grid">
+      <!-- Kartu 1: Diri -->
+      <div class="premium-card anim-card" data-zh="己">
+        <div class="premium-card-content">
+          <h3 class="lp-painpoints-h3">Pola Diri &amp; Daya Tarik</h3>
+          <ul class="lp-painpoints-list">
+            <li><span>✦</span> <span>Kenapa aku selalu dideketin cowok toxic? &amp; Gimana cara memutus polanya?</span></li>
+            <li><span>✦</span> <span>Kenapa caraku mencintai seperti ini?</span></li>
+            <li><span>✦</span> <span>Apakah aku punya "Peach Blossom" (bintang daya tarik) &amp; bagaimana cara pakainya?</span></li>
+            <li><span>✦</span> <span>Apa yang harus dilakukan untuk menyeimbangkan ambisi/karir tinggi dengan relasi?</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Kartu 2: Pasangan -->
+      <div class="premium-card anim-card" data-zh="伴" style="transition-delay: 0.15s;">
+        <div class="premium-card-content">
+          <h3 class="lp-painpoints-h3">Dinamika Pasangan Saat Ini</h3>
+          <ul class="lp-painpoints-list">
+            <li><span>✦</span> <span>Bagaimana pola hubunganku dengan pasangan yang sekarang? Apakah ada benturan (clash)?</span></li>
+            <li><span>✦</span> <span>Apakah pasanganku yang sekarang membawa Bintang Penolong (Noble Star)?</span></li>
+            <li><span>✦</span> <span>Seperti apa struktur pasangan yang bawa rezeki vs bawa sial/menguras?</span></li>
+            <li><span>✦</span> <span>Apakah secara chart aku cocok untuk hubungan LDR?</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Kartu 3: Pernikahan -->
+      <div class="premium-card anim-card" data-zh="婚" style="transition-delay: 0.3s;">
+        <div class="premium-card-content">
+          <h3 class="lp-painpoints-h3">Pernikahan &amp; Potensi Bahaya</h3>
+          <ul class="lp-painpoints-list">
+            <li><span>✦</span> <span>Gimana caranya supaya nggak telat nikah secara timing energi?</span></li>
+            <li><span>✦</span> <span>Bagaimana cara menghitung hari baik pernikahan yang benar?</span></li>
+            <li><span>✦</span> <span>Apakah ada pola maskulinitas terluka (wounded masculinity) di diriku/pasanganku?</span></li>
+            <li><span>✦</span> <span>Apakah ada bahaya krisis di kehidupan pernikahan ke depan?</span></li>
+            <li><span>✦</span> <span>Apakah chart menunjukkan risiko kehadiran orang ketiga?</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOUNDATION: CARA BAZI MEMBACA RELASI ── -->
+<section id="lp-foundation" class="section">
+  <div class="container-prose">
+    <p class="section-eyebrow">Dasar · Cara BaZi Membaca Relasi</p>
+    <p class="lp-intro-lead">
+      BaZi membedah di level struktur murni.<br>
+      <em>Dan struktur tidak pernah berbohong.</em>
+    </p>
+    <div class="lp-intro-divider"></div>
+    <div class="lp-intro-body">
+      <p>
+        Dalam sistem BaZi, setiap orang lahir dengan kombinasi elemen tertentu — kayu, api, tanah, logam, dan air — dalam proporsi yang unik. Kombinasi ini tidak hanya membentuk temperamen dan cara berpikir. Ia juga membentuk pola relasional: bagaimana Anda menarik pasangan, bagaimana Anda mempertahankan kedekatan, di mana titik rawan Anda dalam konflik, dan elemen apa dalam pasangan yang secara struktural menguras atau memperkuat Anda.
+      </p>
+      <p>
+        Ketika seseorang berkata "hubungan saya selalu berakhir dengan pola yang sama" — itu murni persoalan mekanika energi. Ada pola elemen di chart yang secara pasif terus-menerus menarik situasi sejenis, atau ada komponen yang hilang yang membuat jenis kedekatan tertentu terasa selalu sulit dijangkau.
+      </p>
+      <p>
+        Inilah yang ditunjukkan secara presisi oleh chart: lapisan <em>mengapa</em> di balik setiap repetisi pola.
+      </p>
+    </div>
+  </div>
+  <div class="section-bridge"></div>
+  <div class="container-global">
+    <p class="section-eyebrow">Konsep Kunci · Partnership Star &amp; Spouse Pillar</p>
+    <h2 class="section-h2">Dua hal yang selalu dibaca<br><em>sebelum apapun yang lain.</em></h2>
+    <div class="section-hr"></div>
+    <div class="lp-why-grid">
+      <div class="lp-why-text">
+        <p>
+          Dalam analisis Love Path, ada dua struktur yang paling menentukan pola relasional seseorang: <strong>Partnership Star</strong> dan <strong>Spouse Pillar</strong>.
+        </p>
+        <p>
+          Partnership Star adalah "bintang" yang menunjukkan kapasitas alami seseorang untuk terhubung dengan orang lain secara dalam. Ini murni tentang ada atau tidaknya ruang energetik (kapasitas) secara struktural untuk jenis kedekatan emosional tertentu.
+        </p>
+        <p>
+          Spouse Pillar adalah pilar di chart yang menggambarkan profil dan dinamika pasangan. Bila pilar ini "bersih" (clean), perjalanan relasional cenderung lebih mulus. Bila terdapat clash atau punishment, itu menandakan ada area friksi spesifik yang harus dinavigasi. Navigasi ini memiliki metode dan taktiknya tersendiri.
+        </p>
+        <p>
+          Satu prinsip mutlak: <em>chart yang penuh clash adalah chart yang menuntut presisi strategi</em>. Ia membutuhkan pemahaman ekstrem agar bisa dijalani tanpa kerugian.
+        </p>
+      </div>
+      <div class="lp-concept-box">
+        <div class="lp-concept-label">Analogi · Memahami Partnership Star</div>
+        <div class="lp-concept-title">Bayangkan radio yang mencari frekuensi</div>
+        <div class="lp-concept-body">
+          <p>
+            Setiap orang memiliki "frekuensi" elemental tertentu. Partnership Star adalah antena yang menentukan frekuensi orang seperti apa yang bisa "ditangkap" dan dihubungkan secara alami.
+          </p>
+          <p>
+            Seseorang dengan Partnership Star yang kuat akan dengan mudah menarik orang — tapi belum tentu mempertahankan kedekatan. Seseorang tanpa Partnership Star yang dominan mungkin lebih selektif dalam menarik, tapi koneksi yang terbentuk cenderung lebih dalam dan tahan lama.
+          </p>
+          <p>
+            Keduanya hanyalah kondisi struktural absolut. Yang membedakan hasil akhir adalah strategi yang dieksekusi untuk masing-masing pola.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CALL TO ACTION: DINAMIKA KELUARGA ── -->
+<section id="lp-cta-family" class="cta-section anim-card">
+  <div class="cta-bg" style="background-image:url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1600&auto=format&q=80'); filter:brightness(0.15) saturate(0.2);"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-inner">
+    <span class="cta-zh anim-fade-up">家</span>
+    <p class="cta-eyebrow anim-fade-up anim-delay-1">Dinamika Keluarga</p>
+    <h2 class="cta-family-h2 anim-fade-up anim-delay-2">Love Path bukan hanya soal Asmara.</h2>
+    <h3 class="cta-family-h3 anim-fade-up anim-delay-2">Pola keluarga juga sering kali terbaca dari chart lahir Anda.</h3>
+    <div class="cta-hr anim-fade-up anim-delay-3"></div>
+    <p class="cta-body anim-fade-up anim-delay-3">
+      Kecocokan anak &amp; ayah — anak susah diatur — bakat anak bahkan Karma Leluhur.<br><br>
+      Kalau concern utama Anda adalah dinamika keluarga, cerita dulu via WA dan kita lihat apakah kami punya solusi yang tepat.
+    </p>
+    <div class="cta-actions anim-fade-up anim-delay-4">
+      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+mau+diskusi+situasi+keluarga+saya." class="btn-wa">
+        <svg><use href="#wa"/></svg> Hubungi via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── 4 DIMENSI YANG DIBACA CHART ── -->
+<section id="lp-dimensions" class="section">
+  <div class="lp-dim-bg-char">緣</div>
+  <div class="container-global" style="position:relative; z-index: var(--z-index-base);">
+    <p class="section-eyebrow">Kerangka · 12 Komponen Love Path</p>
+    <h2 class="section-h2">Chart tidak membaca perasaan.<br><em>Chart membaca struktur di balik perasaan itu.</em></h2>
+    <div class="section-hr"></div>
+    <p class="lp-dim-intro">
+      Analisis Love Path menjawab 12 pertanyaan spesifik tentang pola relasional seseorang — dari kapasitas menarik pasangan hingga risiko kekosongan emosional di usia matang. Empat di antaranya paling sering membuka pemahaman baru:
+    </p>
+    <div class="lp-dim-grid">
+      <div class="premium-card anim-card" data-zh="一">
+        <div class="premium-card-content">
+          <div class="lp-dim-title">Kapasitas Menarik &amp; Mempertahankan</div>
+          <div class="lp-dim-q">Apakah chart saya memiliki kapasitas struktural untuk ini?</div>
+          <p class="lp-dim-desc">
+            Partnership Star, Spouse Pillar, dan Charisma Star dibaca bersamaan untuk menjawab dua pertanyaan yang berbeda: kemampuan menarik pasangan, dan kemampuan mempertahankan kedekatan. Keduanya tidak selalu berjalan seiring — dan memahami di mana Anda kuat dan di mana Anda butuh strategi berbeda adalah langkah pertama yang konkret.
+          </p>
+          <div class="lp-dim-example">
+            Seseorang dengan Charisma Star kuat tapi Spouse Pillar yang clash mungkin mudah menarik orang — tapi hubungan sering terganggu di titik yang sama berulang kali.
+          </div>
+        </div>
+      </div>
+      <div class="premium-card anim-card" data-zh="二" style="transition-delay: 0.15s;">
+        <div class="premium-card-content">
+          <div class="lp-dim-title">Profil Pasangan — Ideal &amp; Berisiko</div>
+          <div class="lp-dim-q">Siapa yang secara chart cocok, dan siapa yang perlu diwaspadai?</div>
+          <p class="lp-dim-desc">
+            Chart bisa membaca elemen, temperamen, dan pola energi yang secara struktural kompatibel — dan yang secara struktural membawa gesekan tinggi. Ini adalah peta navigasi murni. Anda menggunakannya untuk membaca dinamika orang-orang di sekeliling Anda secara lebih tajam dan taktis.
+          </p>
+          <div class="lp-dim-example">
+            Klien startup founder (PA-02): setelah birth hour dikonfirmasi lewat 8 titik verifikasi, analisis profil pasangan dilakukan — dan pola attraction vs. retention dalam chart-nya menjadi jauh lebih jelas.
+          </div>
+        </div>
+      </div>
+      <div class="premium-card anim-card" data-zh="三">
+        <div class="premium-card-content">
+          <div class="lp-dim-title">Ancestral Mandate — Relasi &amp; Rezeki</div>
+          <div class="lp-dim-q">Adakah pola dari sisi leluhur yang mempengaruhi hubungan saya?</div>
+          <p class="lp-dim-desc">
+            Dalam beberapa chart, ada "mandat" yang tertulis tentang interseksi antara relasi dan rezeki — terutama untuk perempuan yang memiliki pencapaian finansial tinggi dan khawatir hal itu menjadi faktor risiko dalam hubungan. Ini komponen yang paling relevan untuk dibaca dalam situasi seperti itu, dan yang paling jarang dianalisis di pembacaan BaZi konvensional.
+          </p>
+        </div>
+      </div>
+      <div class="premium-card anim-card" data-zh="四" style="transition-delay: 0.15s;">
+        <div class="premium-card-content">
+          <div class="lp-dim-title">Late-Life Relationship Void</div>
+          <div class="lp-dim-q">Apakah ada risiko kekosongan emosional di usia matang?</div>
+          <p class="lp-dim-desc">
+            Ini adalah salah satu komponen yang paling sering tidak terdeteksi di pembacaan awal — risiko kekosongan emosional dalam pernikahan di usia 30-an akhir hingga 50-an. Mendeteksi pola ini lebih awal memungkinkan Anda merancang strategi penangkal jauh sebelum percikan kecil berevolusi menjadi krisis yang mengakar.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="lp-dim-more">
+      + 8 komponen lainnya dianalisis dalam sesi lengkap, termasuk analisis chart pasangan (bila tersedia) — tanpa biaya tambahan.
+    </div>
+  </div>
+</section>
+
+
+<!-- ── TESTIMONIAL ── -->
+<section id="lp-testimonial" class="section">
+  <div class="container-prose">
+    <p class="section-eyebrow">Kasus Nyata · Love Path</p>
+    <h2 class="section-h2">Dari chart yang terasa <em>hopeless</em><br>ke langkah yang bisa dijalankan.</h2>
+    <div class="section-hr"></div>
+    <div class="lp-testi-block">
+      <span class="lp-testi-openquote">"</span>
+      <p class="lp-testi-text">
+        Awalnya hopeless karena aku pernah baca tentang clashes dan punishment yang ternyata ada di chartku. Sebelumnya bertanya-tanya apakah ada hal baik yang bisa dilakukan untuk improve chart ini dengan konkret. Dan ternyata kakak kasih solusinya. Solusi-solusinya untuk aku sangat doable. Terharu.
+      </p>
+      <span class="lp-testi-attr">— Klien perempuan · Chart dengan konflik berat · Partner concern diselesaikan dalam sesi yang sama · Identitas dianonimkan</span>
+    </div>
+    <div class="lp-testi-context">
+      <p>
+        Clash dan punishment dalam chart BaZi sering kali terdengar sebagai vonis — apalagi bila dibaca sendiri tanpa konteks yang cukup. Yang tidak tersampaikan di sebagian besar pembacaan adalah bahwa setiap konfigurasi, termasuk yang sulit, memiliki cara navigasinya sendiri.
+      </p>
+      <p>
+        Sebuah chart yang penuh friksi menuntut eksekusi taktis yang sangat presisi. Solusi nyata hanya ditemukan oleh mereka yang bersedia menguliti masalah sampai ke akar strukturalnya, membedah lapisan tanpa kompromi.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── DELIVERABLE — EDUKATIF ── -->
+<section id="lp-deliverable" class="section">
+  <div class="container-global">
+    <p class="section-eyebrow text-center">Deliverables</p>
+    <h2 class="section-h2 text-center">Tiga hal yang Anda bawa pulang dari sesi ini:</h2>
+
+    <div class="lp-deliv-grid">
+      <div class="premium-card anim-card" data-zh="聽">
+        <div class="premium-card-content">
+          <div class="lp-deliv-card-title">90 Menit Sesi Live</div>
+          <div class="lp-deliv-card-desc">Tatap muka online (GMeet). Bebas bertanya dan eksplorasi solusi.</div>
+        </div>
+      </div>
+      <div class="premium-card anim-card" data-zh="策" style="transition-delay: 0.15s;">
+        <div class="premium-card-content">
+          <div class="lp-deliv-card-title">PDF Analisis</div>
+          <div class="lp-deliv-card-desc">Dokumen ringkasan lengkap yang berisi temuan &amp; rekomendasi Remedy.</div>
+        </div>
+      </div>
+      <div class="premium-card anim-card" data-zh="錄" style="transition-delay: 0.3s;">
+        <div class="premium-card-content">
+          <div class="lp-deliv-card-title">Rekaman Sesi</div>
+          <div class="lp-deliv-card-desc">Akses seumur hidup untuk mendengarkan ulang pembacaan Anda.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-deliv-footer">
+      <a href="yang-anda-dapatkan.html" class="btn-ghost">Lihat Detail Output &amp; Contoh Formatnya</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── CLOSING REFLECTION ── -->
+<section id="lp-closing" class="section">
+  <div class="container-prose">
+    <p class="section-eyebrow">Catatan Penutup · Sebelum Anda Memutuskan</p>
+    <div class="section-hr"></div>
+    <p class="lp-closing-quote">
+      "I show them the path. <em>Let them walk the path."</em>
+    </p>
+    <div class="lp-closing-body">
+      <p>
+        Forecast baik hanya akan terwujud jika Anda memiliki kesiapan kapasitas untuk menyambutnya. Membedah chart Love Path berarti menelanjangi pola-pola mekanik yang beroperasi secara default dalam relasi Anda.
+      </p>
+      <p>
+        Tujuannya tunggal: mendapatkan kejelasan absolut tentang titik kuat dan kelemahan relasional Anda, serta memegang kendali atas langkah-langkah konkret yang bisa langsung dieksekusi.
+      </p>
+      <p>
+        Sesi ini adalah titik awal dari kejernihan itu. Apa yang Anda lakukan setelahnya sepenuhnya ada di tangan Anda.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CALL TO ACTION ── -->
+<section id="cta" class="cta-section anim-card">
+  <div class="cta-bg" style="background-image:url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1600&auto=format&q=80'); filter:brightness(0.15) saturate(0.2);"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-inner">
+    <span class="cta-zh anim-fade-up">缘</span>
+    <p class="cta-eyebrow anim-fade-up anim-delay-1">Mulai dari sini</p>
+    <h2 class="cta-h2 anim-fade-up anim-delay-2">Tidak perlu tahu dulu mau cerita apa.<br><em>Ceritakan situasinya — biarkan chart yang membaca strukturnya.</em></h2>
+    <div class="cta-hr anim-fade-up anim-delay-3"></div>
+    <p class="cta-body anim-fade-up anim-delay-3">
+      Tidak ada formulir panjang. Tidak ada komitmen di percakapan pertama. Semua yang Anda sampaikan dijaga kerahasiaannya.
+    </p>
+    <div class="cta-actions anim-fade-up anim-delay-4">
+      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+mau+diskusi+soal+situasi+relasi+saya." class="btn-wa">
+        <svg><use href="#wa"/></svg> Hubungi via WhatsApp
+      </a>
+      <a href="yang-anda-dapatkan.html" class="btn-ghost">Lihat Detail Layanan</a>
+    </div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+</body>
+</html>

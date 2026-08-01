@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remedy BaZi x Vedic — Langkah Nyata Setelah Diagnosis | Bazi Life Path by DJ Nordhawk</title>
+  <meta name="description" content="Apa itu remedy, mengapa diagnosis saja tidak cukup, contoh remedy konkret BaZi dan Vedic, kapan efeknya dirasakan, dan jawaban atas pertanyaan umum tentang remedy." />
+  <link rel="stylesheet" href="bazi.css" />
+  <style>
+    /* ── PAGE-SPECIFIC: REMEDY ── */
+
+    /* Editorial story layout */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr clamp(280px, 28vw, 380px);
+      gap: var(--sp-9);
+      align-items: start;
+    }
+    .story-text p {
+      color: var(--text-dk-secondary); font-size: var(--font-prose); line-height: var(--line-prose);
+      margin-bottom: var(--sp-4); max-width: 68ch;
+    }
+    .story-text p strong { color: var(--champagne); font-weight: 500; }
+    .story-text p em { color: var(--gold-warm); font-style: italic; }
+
+    .drop-cap::first-letter {
+      font-family: var(--ff-display); font-size: var(--font-hero); float: left;
+      line-height: .82; padding-right: var(--sp-2); padding-top: var(--sp-1);
+      color: var(--gold-warm);
+    }
+
+    .story-image { position: sticky; top: var(--sp-7); }
+    .story-img-frame { position: relative; overflow: hidden; border: 1px solid var(--border-dk); }
+    .story-img-frame img { width: 100%; aspect-ratio: 3/4; object-fit: cover; filter: brightness(.7) saturate(.8); }
+
+    .float-quote {
+      margin: var(--sp-5) 0; border-left: 2px solid var(--emerald-light);
+      padding: var(--sp-3) var(--sp-4); background: color-mix(in srgb, var(--emerald-light) 6%, transparent);
+    }
+    .float-quote p {
+      font-family: var(--ff-display); font-size: var(--font-h4); color: var(--champagne);
+      line-height: var(--line-base); font-style: italic; margin: 0;
+    }
+
+    /* Hero */
+    .hero--remedy { display: flex; align-items: flex-end; padding-bottom: var(--sp-5); }
+    .hero--remedy .hero-bg { filter: brightness(.68) saturate(.95); animation: heroScale 12s ease-out forwards; }
+    @keyframes heroScale { from { transform: scale(1.0); } to { transform: scale(1.04); } }
+
+    /* Editorial section */
+    #remedy-editorial { background: var(--charcoal-d); }
+
+    /* Remedy Types */
+    #remedy-types {
+      background: var(--charcoal);
+      border-top: 1px solid var(--border-dk);
+    }
+    .remedy-types-intro {
+      color: var(--text-dk-secondary); font-size: var(--font-prose);
+      margin: var(--sp-4) auto var(--sp-7); max-width: var(--container-narrow, 800px);
+      text-align: center; line-height: var(--line-prose);
+    }
+    .remedy-card {
+      padding: var(--sp-6);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-dk);
+      display: flex; flex-direction: column; height: 100%;
+    }
+    .remedy-card.external {
+      background-image: linear-gradient(135deg, color-mix(in srgb, var(--emerald) 2%, transparent) 0%, color-mix(in srgb, var(--emerald) 8%, transparent) 50%, color-mix(in srgb, var(--emerald) 2%, transparent) 100%);
+      background-size: 200% 200%;
+      border-color: color-mix(in srgb, var(--emerald) 20%, var(--border-dk));
+      animation: ambientPan 15s ease infinite alternate;
+    }
+    .remedy-card.internal {
+      background-image: linear-gradient(135deg, color-mix(in srgb, var(--gold-warm) 2%, transparent) 0%, color-mix(in srgb, var(--gold-warm) 8%, transparent) 50%, color-mix(in srgb, var(--gold-warm) 2%, transparent) 100%);
+      background-size: 200% 200%;
+      border-color: color-mix(in srgb, var(--gold-warm) 20%, var(--border-dk));
+      animation: ambientPan 15s ease infinite alternate-reverse;
+    }
+    @keyframes ambientPan {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+    .remedy-col-head {
+      font-size: var(--font-micro); letter-spacing: .18em; text-transform: uppercase;
+      color: var(--text-dk-meta); padding-bottom: var(--sp-2);
+      border-bottom: 1px solid var(--border-dk); margin-bottom: var(--sp-3);
+    }
+    .remedy-card.external .remedy-col-head { color: var(--emerald-light); border-color: var(--emerald-light); opacity: 0.9; }
+    .remedy-card.internal .remedy-col-head { color: var(--gold-warm); border-color: var(--gold-warm); opacity: 0.9; }
+    .remedy-col-desc {
+      font-size: var(--font-prose); color: var(--text-dk-secondary); margin-bottom: var(--sp-3); line-height: var(--line-base);
+    }
+    .remedy-card .remedy-item { border-bottom: none; padding-bottom: 0; margin-bottom: var(--sp-4); }
+    .remedy-item {
+      display: flex; gap: var(--sp-3); align-items: flex-start;
+      padding: var(--sp-3) 0; border-bottom: 1px solid var(--border-dk);
+    }
+    .remedy-item:last-child { border-bottom: none; }
+    .remedy-dot {
+      width: var(--sp-2); height: var(--sp-2); border-radius: var(--radius-full);
+      flex-shrink: 0; margin-top: var(--sp-2);
+    }
+
+    /* Dot pulse animations */
+    @keyframes pulseDotExt {
+      0%   { box-shadow: 0 0 0 0 rgba(76, 175, 120, 0.5); }
+      70%  { box-shadow: 0 0 0 var(--sp-2) rgba(76, 175, 120, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(76, 175, 120, 0); }
+    }
+    @keyframes pulseDotInt {
+      0%   { box-shadow: 0 0 0 0 rgba(184, 134, 11, 0.5); }
+      70%  { box-shadow: 0 0 0 var(--sp-2) rgba(184, 134, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(184, 134, 11, 0); }
+    }
+    .remedy-dot.ext { background: var(--emerald-light); animation: pulseDotExt 2s infinite; }
+    .remedy-dot.int { background: var(--gold-warm); animation: pulseDotInt 2s infinite; }
+    .remedy-text { font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose); }
+    .remedy-text strong { color: var(--champagne); font-weight: 500; }
+
+    /* Timing Section */
+    #remedy-timing {
+      background: var(--charcoal-d);
+      border-top: 1px solid var(--border-dk); border-bottom: 1px solid var(--border-dk);
+    }
+    .timing-card {
+      padding: var(--sp-5) var(--sp-4);
+      border: 1px solid var(--border-dk);
+      text-align: center; transition: border-color .3s;
+    }
+    .timing-card:hover { border-color: var(--border-gold); }
+    .timing-range {
+      font-family: var(--ff-display); font-size: var(--font-h2); color: var(--gold-warm);
+      line-height: 1; margin-bottom: var(--sp-2);
+    }
+    .timing-label {
+      font-size: var(--font-micro); letter-spacing: .15em; text-transform: uppercase;
+      color: var(--text-dk-meta);
+    }
+    .timing-desc {
+      font-size: var(--font-prose); color: var(--text-dk-secondary);
+      line-height: var(--line-base); margin-top: var(--sp-2);
+    }
+    .timing-intro {
+      color: var(--text-dk-secondary); font-size: var(--font-prose);
+      margin-top: var(--sp-4); text-align: center;
+    }
+    .timing-disclaimer {
+      color: var(--text-dk-meta); font-size: var(--font-micro);
+      margin-top: var(--sp-4); text-align: center; letter-spacing: .05em;
+    }
+
+    /* FAQ Section */
+    #remedy-faq { background: var(--charcoal); }
+    .remedy-faq-q {
+      font-family: var(--ff-display);
+      font-size: var(--font-h4);
+      color: var(--text-dk-primary);
+      margin-bottom: var(--sp-3);
+      position: relative; z-index: 1;
+    }
+    .remedy-faq-a {
+      font-size: var(--font-prose);
+      color: var(--text-dk-secondary);
+      line-height: var(--line-prose);
+      position: relative; z-index: 1;
+    }
+    .remedy-faq-a strong { color: var(--champagne); font-weight: 500; }
+
+    /* Grid top-spacing utility */
+    .grid--mt { margin-top: var(--sp-6); }
+
+    /* Full-width FAQ card */
+    .remedy-faq-full {
+      grid-column: 1 / -1;
+      max-width: var(--container-narrow, 800px);
+      margin-inline: auto;
+    }
+
+    /* Transition delay utility */
+    .delay-2 { transition-delay: 0.2s; }
+
+    @media (max-width: 900px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .story-image { position: static; display: none; }
+    }
+  </style>
+  <script src="js/includes.js"></script>
+</head>
+<body class="remedy-page">
+
+<svg style="display:none">
+  <symbol id="wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </symbol>
+</svg>
+
+<div data-include="header"></div>
+
+<!-- HERO -->
+<section class="hero hero--tall hero--remedy">
+  <div class="hero-bg" style="background-image:url('image/remedy.jpg');"></div>
+  <div class="hero-overlay"></div>
+  <span class="hero-zh">策</span>
+  <div class="hero-content hero-content-center">
+    <p class="hero-eyebrow anim-fade-up anim-delay-1">Kenapa Harus Ada Remedy?</p>
+    <h1 class="hero-h1 anim-fade-up anim-delay-2">Peta cuaca nggak akan bikin Anda kering kalau <em>tidak bawa payung.</em></h1>
+    <div class="hero-hr hero-hr--center anim-fade-up anim-delay-3"></div>
+    <p class="hero-body anim-fade-up anim-delay-3">Tahu besok bakal ada badai itu bagus. Tapi yang menyelamatkan bisnis dan arah hidup Anda adalah langkah konkrit yang diambil hari ini.</p>
+    
+    <div class="ds-cta--remedy">
+      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+butuh+remedy+untuk+situasi+saya." class="btn-wa">
+        <svg><use href="#wa"/></svg> Eksplorasi Solusi Bazi
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Editorial: WHY remedy matters -->
+<section id="remedy-editorial" class="section">
+  <div class="story-grid container-global">
+    <div class="story-text">
+      <p class="drop-cap">Banyak orang datang ke pembaca chart hanya untuk mendengar "wah tahun depan usahamu bagus" atau "hati-hati bulan ini ciong". Setelah itu apa? Mereka pulang dengan rasa puas sesaat atau malah cemas, tapi tidak melakukan apa-apa yang berbeda.</p>
+
+      <p>Bayangkan Anda ke dokter dan di-rontgen. Dokternya bilang, <strong>"Oh iya, tulang kakimu retak nih."</strong> Terus dokternya diam saja dan menyuruh Anda pulang. Aneh kan? Hasil rontgen itu namanya <em>diagnosis</em>. Yang membuat kaki Anda sembuh adalah gips, jadwal istirahat, dan fisioterapi. Itu namanya <strong>remedy</strong>.</p>
+
+      <p>Dalam mengambil keputusan besar, membaca chart adalah rontgen. Informasi tentang "pola rawan keputusan impulsif di Q3" itu tidak ada gunanya jika Anda tidak memiliki langkah konkret sebelum Q3 tiba. Karena di tengah badai, tidak ada orang yang sempat berpikir jernih.</p>
+
+      <div class="float-quote">
+        <p>"Membaca chart tanpa kasih solusi langkah nyata itu sama aja kayak ngasih tahu kapal bakal nabrak karang, tapi nggak bantuin muter kemudinya."</p>
+      </div>
+
+      <p>Remedy adalah tindakan sadar yang dieksekusi baik <em>sebelum</em> maupun <em>sesudah</em> masalah terjadi. Tujuannya mencakup 5 hal: <strong>memitigasi</strong> (mencegah potensi bencana), <strong>mengalihkan</strong> (memecah rintangan besar), <strong>meringankan</strong> (mengurangi beban yang sudah hadir), <strong>menyelesaikan</strong> (menuntaskan masalah utama), hingga <strong>memperkuat</strong> (misalnya: memperkuat energi Surya melalui puasa di hari tertentu &amp; menggunakan liontin batu spesifik bagi yang ingin naik pangkat).</p>
+      
+      <p>Tindakan ini dilakukan melalui berbagai medium dalam dua jalur utama: <strong>Remedy Eksternal (BaZi)</strong> berupa eksekusi strategi operasional di alam nyata, dan <strong>Remedy Internal (Vedic &amp; Javanese Esoteric)</strong> berupa kalibrasi energetik—seperti puasa terarah atau <em>fangshen</em>—agar keputusan Anda tidak dihancurkan oleh sabotase diri sendiri.</p>
+    </div>
+
+    <div class="story-image">
+      <div class="story-img-frame">
+        <img src="image/remedy_2.jpg" alt="Remedy Execution" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REMEDY TYPES: External vs Internal -->
+<section id="remedy-types" class="section">
+  <div class="container-global">
+    <p class="section-eyebrow text-center">Dua Sisi Mata Uang</p>
+    <h2 class="section-h2 text-center">External &amp; Internal Remedy</h2>
+
+    <p class="remedy-types-intro">Remedy bukan ritual dan bukan jimat. Setiap langkah yang kami rekomendasikan bisa Anda tanyakan logikanya. Kami menggunakan dua jalur yang bekerja secara komplementer.</p>
+    <div class="grid-2">
+      <div class="remedy-card external anim-card">
+        <div class="remedy-col-head">External Remedy — via BaZi</div>
+        <p class="remedy-col-desc">Tindakan operasional nyata di dunia fisik. Mengubah posisi karier, struktur tim, atau keputusan besar agar selaras dengan siklus energi yang sedang berjalan.</p>
+        <div class="remedy-item">
+          <div class="remedy-dot ext"></div>
+          <div class="remedy-text"><strong>Penguncian Aset Kas</strong> — Sebelum periode rawan impuls, aset likuid dipindahkan ke instrumen tidak likuid agar tidak gampang dicairkan saat emosi tinggi.</div>
+        </div>
+        <div class="remedy-item">
+          <div class="remedy-dot ext"></div>
+          <div class="remedy-text"><strong>Partnership Hedging</strong> — Posisi kepemimpinan proyek digeser ke co-founder atau tim yang sedang dalam siklus stabil, bukan siklus clash.</div>
+        </div>
+        <div class="remedy-item">
+          <div class="remedy-dot ext"></div>
+          <div class="remedy-text"><strong>Sertifikasi &amp; Edukasi</strong> — Memperkuat elemen Direct Resource (DR) dengan menambah kualifikasi formal, memasang title, atau mengupgrade skill teknis.</div>
+        </div>
+        <div class="remedy-item">
+          <div class="remedy-dot ext"></div>
+          <div class="remedy-text"><strong>Ekspansi Bertahap</strong> — Menunda buka cabang atau launching produk ke tahun berikutnya yang siklus energinya mendukung ekspansi.</div>
+        </div>
+      </div>
+      <div class="remedy-card internal anim-card delay-2">
+        <div class="remedy-col-head">Internal Remedy — via Vedic &amp; Javanese Esoteric</div>
+        <p class="remedy-col-desc">Kalibrasi energi planet. Strategi eksternal sehebat apapun akan gagal jika eksekutornya dihantui bloking energi, ego luka, atau pola sabotase diri sendiri.</p>
+        <div class="remedy-item">
+          <div class="remedy-dot int"></div>
+          <div class="remedy-text"><strong>Donasi Terarah (Vedic)</strong> — Berdasarkan posisi planet yang sedang menghambat, donasi diarahkan ke kategori dan objek spesifik untuk melarutkan bloking energi tersebut.</div>
+        </div>
+        <div class="remedy-item">
+          <div class="remedy-dot int"></div>
+          <div class="remedy-text"><strong>Puasa Struktural (Vedic)</strong> — Puasa dengan niat dan pola spesifik sesuai diagnosis planet, bukan puasa generik. Terbukti di kasus PA-03 dengan pergeseran jadwal kerja dalam ±1 bulan.</div>
+        </div>
+        <div class="remedy-item">
+          <div class="remedy-dot int"></div>
+          <div class="remedy-text"><strong>Javanese Esoteric (Kasus Ekstrem)</strong> — Untuk kondisi berat yang tidak merespons remedy standar. Ini adalah transmisi lisan — bukan ritual umum, dipanggil hanya saat benar-benar diperlukan.</div>
+        </div>
+        <div class="remedy-item">
+          <div class="remedy-dot int"></div>
+          <div class="remedy-text"><strong>Pelepasan Objek Energetik (Vedic)</strong> — Membuang atau mengakhiri hubungan dengan benda-benda yang secara energetik memperparah kondisi planet klien pada periode tertentu.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMING: Kapan Remedy Dirasakan -->
+<section id="remedy-timing" class="section">
+  <div class="container-global">
+    <p class="section-eyebrow text-center">Realitas Ekspektasi</p>
+    <h2 class="section-h2 text-center">Kapan efeknya terasa?</h2>
+
+    <p class="timing-intro">Tidak ada jaminan waktu pasti. Kapasitas dan resistensi energi setiap orang berbeda.</p>
+    <div class="grid-2 grid--mt" style="max-width: 900px; margin-inline: auto;">
+      <div class="timing-card" style="padding: var(--sp-5);">
+        <div class="timing-range" style="font-size: var(--font-h3);">Minimal 90 Hari</div>
+        <div class="timing-label">Waktu Eksekusi Remedy</div>
+        <div class="timing-desc">Mengeksekusi remedy itu sendiri butuh waktu dan konsistensi. Untuk remedy internal seperti puasa Vedic atau Fangshen, Anda harus menjalankannya minimal 90 hari berturut-turut untuk membangun momentum energi, belum termasuk menunggu kapan efeknya akan turun.</div>
+      </div>
+      <div class="timing-card" style="padding: var(--sp-5);">
+        <div class="timing-range" style="font-size: var(--font-h3); color: var(--emerald-light);">Fase Kalibrasi</div>
+        <div class="timing-label">Kapan Efeknya Terasa?</div>
+        <div class="timing-desc">Jawabannya: <strong>tidak ada yang tahu.</strong> Jika setelah 90 hari eksekusi remedy Anda belum merasakan pergeseran, itu artinya beban hambatannya berat. Di titik itulah kita harus bertemu kembali untuk mengecek ulang titik butanya dan mengkalibrasi arah remedynya.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ REMEDY -->
+<section id="remedy-faq" class="section">
+  <div class="container-global">
+    <span class="section-eyebrow">Pertanyaan Tentang Remedy</span>
+    <h2 class="section-h2">Yang sering <em>ditanyakan.</em></h2>
+    <div class="section-hr"></div>
+
+    <div class="grid-2 grid--mt">
+
+      <div class="premium-card anim-card" data-zh="物">
+        <div class="premium-card-content">
+          <div class="remedy-faq-q">Apakah remedy ini mengharuskan saya beli jimat atau benda fengshui mahal?</div>
+          <div class="remedy-faq-a">Tidak. Remedy kami adalah pergeseran strategi dan tindakan hidup, bukan jual beli objek. Remedy eksternal adalah keputusan strategis di alam nyata. Remedy internal adalah perubahan pola kebiasaan harian. Tidak ada produk yang dijual.</div>
+        </div>
+      </div>
+
+      <div class="premium-card anim-card delay-2" data-zh="信">
+        <div class="premium-card-content">
+          <div class="remedy-faq-q">Apakah remedy ini bertentangan dengan agama saya?</div>
+          <div class="remedy-faq-a">BaZi adalah keilmuan — seperti kalkulus atau mekanika fluida, tidak disebut di ajaran agama mana pun, tapi tidak berarti bertentangan. Remedy eksternal murni keputusan strategis. Untuk remedy internal, Anda bisa pilih jalur yang sesuai keyakinan. Kami tidak memaksa praktik tertentu.</div>
+        </div>
+      </div>
+
+      <div class="premium-card anim-card" data-zh="秘">
+        <div class="premium-card-content">
+          <div class="remedy-faq-q">Apa itu Javanese Esoteric dan kapan dipakai?</div>
+          <div class="remedy-faq-a">Ini adalah tradisi transmisi lisan dari kearifan Jawa — dibingkai sebagai pendekatan filosofis dan kultural, bukan dogma religius. Kami hanya memanggil pendekatan ini untuk kasus-kasus berat yang tidak merespons standar Vedic. Ini pengecualian, bukan standar.</div>
+        </div>
+      </div>
+
+      <div class="premium-card anim-card delay-2" data-zh="行">
+        <div class="premium-card-content">
+          <div class="remedy-faq-q">Bagaimana kalau saya tidak mengeksekusi remedynya?</div>
+          <div class="remedy-faq-a"><strong>Tidak akan ada perubahan.</strong> Ini bukan layanan pasif. Kami menunjukkan jalan, tapi yang berjalan adalah Anda. Diagnosis tanpa eksekusi adalah informasi yang terbuang percuma.</div>
+        </div>
+      </div>
+
+      <div class="premium-card anim-card remedy-faq-full" data-zh="果">
+        <div class="premium-card-content">
+          <div class="remedy-faq-q">Apakah ada garansi bahwa remedy akan berhasil?</div>
+          <div class="remedy-faq-a">Tidak ada. Kami tidak menjanjikan kepastian hasil karena itu tidak jujur dan tidak bisa diukur. Yang kami berikan adalah kerangka tindakan yang paling logis berdasarkan data chart Anda, dan peta risiko yang paling akurat yang bisa kami susun.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&auto=format&q=75');"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-inner">
+    <span class="cta-zh">策</span>
+    <p class="cta-eyebrow">Mari kita cek petanya</p>
+    <h2 class="cta-h2">Mau tahu remedy apa yang <em>paling relevan untuk situasi Anda?</em></h2>
+    <div class="cta-hr"></div>
+    <p class="cta-body">Tidak ada komitmen di percakapan awal. Ceritakan situasinya, dan kita lihat apakah ada pola yang bisa kita beri langkah konkretnya.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+baru+baca+halaman+Remedy+dan+mau+cerita+situasi+saya." class="btn-wa">
+        <svg><use href="#wa"/></svg> Hubungi via WhatsApp
+      </a>
+      <a href="pendekatan.html" class="btn-ghost">Lihat Pendekatan &amp; Tools</a>
+    </div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+</body>
+</html>

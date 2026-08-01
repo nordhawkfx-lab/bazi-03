@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Path by DJ Nordhawk — Forecast & Remedy untuk Wealth dan Love</title>
+  <meta name="description" content="Ada pola di balik mengapa usahamu mentok. Life Path membantu membaca timing & rencana remedy konkret untuk keuangan dan hubungan Anda. Guide, not guru." />
+  <meta property="og:title" content="Life Path by DJ Nordhawk — Forecast & Remedy untuk Wealth dan Love" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="bazi.css" />
+
+  <style>
+    /* ── PAGE-SPECIFIC: Index ── */
+
+    /* About section background image */
+    #about {
+      position: relative; overflow: hidden;
+    }
+    .about-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1536163713675-42cf53cbd4f5?w=1600&auto=format&q=75') center / cover no-repeat;
+      filter: grayscale(30%) brightness(0.35);
+    }
+    .about-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(10,30,28,.96) 0%, rgba(10,30,28,.80) 55%, rgba(10,30,28,.60) 100%);
+    }
+
+    /* Approach section */
+    #approach {
+      position: relative; overflow: hidden;
+      background: var(--charcoal);
+    }
+    .approach-bg-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=1400&auto=format&q=75') center / cover no-repeat;
+      opacity: .05;
+    }
+    .approach-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-7); margin-bottom: var(--sp-7); }
+    .approach-do, .approach-dont { padding: var(--sp-6); border: 1px solid var(--border-dk); }
+    .approach-do-label   { font-family: var(--ff-display); font-size: var(--font-h3);  color: var(--text-dk-primary); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+    .approach-do-label span { color: var(--emerald-light); }
+    .approach-dont-label { font-family: var(--ff-display); font-size: var(--font-h3);  color: var(--text-dk-primary); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+    .approach-dont-label span { color: #d9534f; }
+    .approach-do p, .approach-dont p { color: var(--text-dk-secondary); font-size: var(--font-prose); line-height: var(--line-prose); }
+
+    /* Compact layer rows for index (different from pendekatan full rows) */
+    .layers { display: flex; flex-direction: column; gap: 1px; margin-bottom: var(--sp-6); }
+    .layer {
+      display: grid; grid-template-columns: 80px 1fr;
+      border: 1px solid var(--border-dk);
+      transition: border-color 0.25s;
+    }
+    .layer:hover { border-color: var(--border-gold); }
+    .layer-num {
+      background: rgba(184,134,11,.04); display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start; padding: var(--sp-5) var(--sp-1);
+      border-right: 1px solid var(--border-dk);
+    }
+    .layer-num-zh { font-family: var(--ff-display); font-size: var(--font-h3); color: var(--gold-warm); opacity: .5; }
+    .layer-num-en { font-size: var(--font-micro); letter-spacing: .12em; text-transform: uppercase; color: var(--text-dk-meta); margin-top: .3rem; }
+    .layer-body   { padding: var(--sp-5) var(--sp-3); }
+    .layer-body .layer-title { font-size: var(--font-h4);  color: var(--text-dk-primary); margin-bottom: .4rem; }
+    .layer-body .layer-desc  { font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose); }
+    .layer.star  { border-color: var(--border-gold); }
+    .layer.star .layer-num { background: rgba(184,134,11,.08); }
+    .layer.star .layer-num-zh { opacity: 1; }
+    .layer-star-badge { font-size: var(--font-micro); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-warm); margin-bottom: .3rem; }
+
+    /* Premium Insights Card */
+    .premium-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+    .premium-card { text-decoration: none; color: inherit; display: block; border: 1px solid transparent; transition: border-color 0.25s; }
+    .premium-card:hover { border-color: var(--border-dk); }
+    .premium-card-tag { font-size: var(--font-micro); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-warm); display: block; margin-bottom: var(--sp-2); }
+    .premium-card-title { font-family: var(--ff-display); font-size: var(--font-h4); color: var(--text-dk-primary); margin-bottom: var(--sp-2); line-height: var(--line-base); }
+    .premium-card-desc { font-size: var(--font-micro); color: var(--text-dk-secondary); line-height: var(--line-base); margin: 0; }
+    .premium-card-content { display: flex; gap: var(--sp-5); align-items: flex-start; }
+    .premium-card-img { width: 120px; aspect-ratio: 1; background: var(--charcoal); overflow: hidden; flex-shrink: 0; }
+    .premium-card-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); }
+
+    /* CTA */
+    #cta { text-align: center; position: relative; overflow: hidden; background: var(--charcoal-d); }
+    #cta .cta-bg { background-image: url('https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=1600&auto=format&q=80'); }
+
+    /* Purged Inline Styles */
+    .hero-trust { gap: var(--sp-2); font-size: var(--font-micro); color: var(--text-dk-meta); margin-top: var(--sp-3); flex-wrap: wrap; }
+    .text-center { text-align: center; }
+    .mb-6 { margin-bottom: var(--sp-6); }
+    .mb-7 { margin-bottom: var(--sp-7); }
+    .mt-6 { margin-top: var(--sp-6); }
+    .door-note { font-size: var(--font-base); color: var(--text-dk-primary); letter-spacing: 0.02em; }
+    .relative-z { position: relative; z-index: var(--z-index-base); }
+    .flex-col-end { flex-direction: column; gap: var(--sp-5); }
+    .insights-preview-sec { background: var(--charcoal); border-top: 1px solid var(--border-dk); }
+    .insights-header { margin-bottom: var(--sp-5); border-bottom: 1px solid var(--border-dk); padding-bottom: var(--sp-3); }
+    .link-no-margin { margin: 0; white-space: nowrap; }
+
+    @media (max-width: 900px) {
+      .approach-cols { grid-template-columns: 1fr; }
+    }
+    /* Proof strip — stat grid */
+    #proof-strip { padding: 0; background: var(--charcoal-d); border-top: 1px solid var(--border-dk); border-bottom: 1px solid var(--border-dk); }
+    .proof-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .proof-item { padding: 2.2rem 1.5rem; text-align: center; border-right: 1px solid var(--border-dk); display: flex; flex-direction: column; align-items: center; gap: .7rem; }
+    .proof-item:last-child { border-right: none; }
+    .proof-num { font-family: var(--ff-display); font-size: var(--font-h2); color: var(--gold-warm);  line-height: 1; letter-spacing: -.01em; }
+    .proof-label { font-size: var(--font-micro); color: var(--text-dk-secondary); line-height: var(--line-base); max-width: 20ch; }
+
+    /* Recognition strip (T3 quote) */
+    .recognition-strip {
+      background: color-mix(in srgb, var(--emerald) 8%, var(--charcoal-d));
+      border-bottom: 1px solid color-mix(in srgb, var(--emerald) 25%, transparent);
+      padding: var(--sp-2) var(--sp-gutter);
+      text-align: center;
+    }
+    .recognition-quote {
+      font-family: var(--ff-body); font-size: var(--font-micro);
+      color: var(--text-dk-secondary); margin: 0;
+      display: flex; align-items: center; justify-content: center; gap: var(--sp-4); flex-wrap: wrap;
+    }
+    .recognition-quote::before { content: '\201C'; color: var(--emerald-light); font-size: 1.2rem; font-family: var(--ff-display); }
+    .recognition-quote::after  { content: '\201D'; color: var(--emerald-light); font-size: 1.2rem; font-family: var(--ff-display); }
+    .recognition-cite { font-size: var(--font-micro); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dk-meta); white-space: nowrap; }
+
+    @media (max-width: 760px) {
+      .proof-container { grid-template-columns: repeat(2, 1fr); }
+      .proof-item:nth-child(2) { border-right: none; }
+      .proof-item:nth-child(3), .proof-item:nth-child(4) { border-top: 1px solid var(--border-dk); }
+      .recognition-strip { padding: .8rem 1.5rem; }
+    }
+
+    /* ── MOBILE FIX: iPhone viewport improvements ── */
+    @media (max-width: 480px) {
+
+      /* Approach Do/Don't cards — reduce padding for more text room */
+      .approach-do, .approach-dont {
+        padding: var(--sp-4) var(--sp-4);
+      }
+      .approach-do-label, .approach-dont-label {
+        font-size: var(--font-h4);
+      }
+
+      /* Layer rows — compact icon column & reduce padding */
+      .layer {
+        grid-template-columns: 60px 1fr;
+      }
+      .layer-num {
+        padding: var(--sp-4) var(--sp-1);
+      }
+      .layer-num-zh {
+        font-size: var(--font-h4);
+      }
+      .layer-body {
+        padding: var(--sp-4) var(--sp-3);
+      }
+
+      /* Insights header — stack title & link vertically */
+      .insights-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: var(--sp-3);
+      }
+
+      /* Premium card grid — single column */
+      .premium-card-grid {
+        grid-template-columns: 1fr;
+      }
+      .premium-card-content {
+        gap: var(--sp-4);
+      }
+      .premium-card-img {
+        display: none;
+      }
+
+      /* Proof strip — compact text */
+      .proof-item {
+        padding: var(--sp-4) var(--sp-2);
+      }
+    }
+  </style>
+  <script src="js/includes.js"></script>
+</head>
+<body>
+
+<!-- Hidden WA SVG sprite -->
+<svg style="display:none">
+  <symbol id="wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </symbol>
+</svg>
+
+<div data-include="header"></div>
+
+<!-- Recognition Strip (T3) -->
+<div class="recognition-strip">
+  <p class="recognition-quote">Sy puas kak, krn apa yg saya rasakan selama ini ternyata sesuai dan sudah dr bawaan lahir memang seperti itu.<span class="recognition-cite">&nbsp;&mdash;&nbsp;T3 &middot; Klien Life Path</span></p>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero hero--full">
+  <div class="hero-bg" style="background-image:url('batik.jpg')"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-grid">
+
+      <!-- Left: text -->
+      <div>
+        <p class="hero-eyebrow">Life Path · DJ Nordhawk (北鷹)</p>
+        <h1 class="hero-h1">
+          Forecast baik hanya terwujud<br>
+          <em>kalau kamu siap menyambutnya.</em>
+        </h1>
+        <div class="hero-hr"></div>
+          <p class="ds-hero-text">
+            Saya tidak cuma membaca apa yang akan datang &mdash; mari kita siapkan bersama kemampuan &amp; wadahmu agar bisa memanfaatkan peluang itu saat momennya tiba.
+          </p>
+          <div class="ds-cta-wrapper">
+            <a href="https://wa.me/6282117175544?text=Halo%2C+saya+ingin+ngobrol+santai+dulu+soal+situasi+saya.+%28Dari+Halaman+Utama%29" class="btn-wa">
+              <svg><use href="#wa"/></svg> Hubungi via WhatsApp
+            </a>
+            <a href="pendekatan.html" class="btn-ghost">Gimana Cara Kerjanya?</a>
+          </div>
+        <div class="hero-trust flex items-center">
+          <span><strong style="color:var(--emerald);">✓</strong> Fokus 100% pada Remedy</span>
+          <span><strong style="color:var(--emerald);">✓</strong> Langkah Taktis &amp; Logis</span>
+          <span><strong style="color:var(--emerald);">✓</strong> Privasi Sangat Dijaga</span>
+        </div>
+      </div>
+
+      <!-- Right: BaZi visual -->
+      <div class="hero-visual">
+        <div class="hawk-char">北鷹</div>
+        <div class="bazi-card">
+          <div class="bazi-pillar">
+            <div class="bazi-stem">甲</div>
+            <div class="bazi-branch">子</div>
+            <div class="bazi-label">Hour</div>
+          </div>
+          <div class="bazi-pillar">
+            <div class="bazi-stem">庚</div>
+            <div class="bazi-branch">午</div>
+            <div class="bazi-label">Day</div>
+          </div>
+          <div class="bazi-pillar">
+            <div class="bazi-stem">丙</div>
+            <div class="bazi-branch">寅</div>
+            <div class="bazi-label">Month</div>
+          </div>
+          <div class="bazi-pillar">
+            <div class="bazi-stem">壬</div>
+            <div class="bazi-branch">戌</div>
+            <div class="bazi-label">Year</div>
+          </div>
+        </div>
+        <div class="quote-rotator">
+          <div class="quote-zh" id="quoteEl"></div>
+        </div>
+      </div>
+
+    </div><!-- /hero-grid -->
+  </div><!-- /hero-content -->
+</section>
+
+<!-- ── DOOR SELECTOR ── -->
+<section id="door-selector" class="section" style="background:var(--charcoal-d);">
+  <div class="container-global">
+    <p class="prose container-prose text-center mb-6">
+      Dua domain utama kehidupan. Pilih mana yang sedang terasa paling mendesak, sisanya bisa kita eksplorasi sambil ngobrol santai.
+    </p>
+    <div class="door-selector-grid">
+      <!-- Door: Wealth Path -->
+      <a href="wealth-path.html" class="door-card anim-card" id="door-wealth">
+        <div class="door-card-bg-zh">財</div>
+        <div class="door-card-inner">
+          <div class="door-card-tag">Wealth Path</div>
+          <h3 class="door-card-h3">Kerja keras sudah maksimal, tapi hasil tetap mentok?</h3>
+          <p class="door-card-body">Mari baca pola rezeki, arah karir, dan kesalahan keputusan finansial yang terus berulang di chart Anda.</p>
+          <div class="btn-action">Pelajari Wealth Path <span>→</span></div>
+        </div>
+      </a>
+      <!-- Door: Love Path -->
+      <a href="love-path.html" class="door-card anim-card" id="door-love">
+        <div class="door-card-bg-zh">緣</div>
+        <div class="door-card-inner">
+          <div class="door-card-tag">Love Path</div>
+          <h3 class="door-card-h3">Merasa ada yang salah dalam hubungan tapi tidak punya bukti?</h3>
+          <p class="door-card-body">Pahami pola relasi berulang, spouse clashing, hingga mitigasi risiko hubungan di sini.</p>
+          <div class="btn-action">Pelajari Love Path <span>→</span></div>
+        </div>
+      </a>
+    </div>
+    <p class="text-center mt-6 door-note">Setiap sesi: 90 Menit Live · PDF Analisis + Remedy · Rekaman Penuh</p>
+  </div>
+</section>
+
+<!-- ── APPROACH ── -->
+<section id="approach" class="section">
+  <div class="approach-bg-img"></div>
+  <div class="container-global relative-z">
+    <p class="section-eyebrow">Filosofi Inti · The Approach</p>
+    <h2 class="section-h2">Setiap forecast datang <em>dengan window untuk bertindak.</em></h2>
+    <div class="section-hr"></div>
+
+    <p class="prose container-prose mb-7">
+      Diagnosis tanpa saran tindakan adalah vonis. Di setiap sesi, kami tidak hanya membaca apa pola energi yang akan muncul — kami menyusun langkah konkret untuk antisipasi dan mitigasi. Dua jalur remedy: <strong class="text-accent">BaZi untuk menata di level tindakan nyata</strong> dan <strong class="text-accent">Vedic untuk kalibrasi energi</strong>. Keduanya dilakukan selaras.
+    </p>
+
+    <div class="approach-cols">
+      <div class="approach-do">
+        <h3 class="approach-do-label"><span>✓</span> Yang Selalu Ada</h3>
+        <p>Diagnosis pola dari chart — mengapa situasi ini berulang, lebih dari sekadar apa yang sedang terjadi. Plus dual-remedy konkret: langkah BaZi taktis dan kalibrasi Vedic, disesuaikan dengan situasi nyata Anda.</p>
+      </div>
+      <div class="approach-dont">
+        <h3 class="approach-dont-label"><span>✕</span> Yang Tidak Ada</h3>
+        <p>Tidak ada jaminan outcome — "manusia berusaha, Tuhan menentukan." Dan tidak ada tebak-tebakan buta yang membiarkan Anda pulang kebingungan mencari jalan sendiri.</p>
+      </div>
+    </div>
+
+    <div class="layers">
+      <div class="layer">
+        <div class="layer-num"><span class="layer-num-zh">命</span><span class="layer-num-en">01</span></div>
+        <div class="layer-body"><div class="layer-title">BaZi x Vedic Assessment</div><div class="layer-desc">Kajian siklus 5 elemen &amp; posisi planet yang tercetak di birth chart saat klien lahir</div></div>
+      </div>
+      <div class="layer">
+        <div class="layer-num"><span class="layer-num-zh">運</span><span class="layer-num-en">02</span></div>
+        <div class="layer-body"><div class="layer-title">BaZi Timing</div><div class="layer-desc">Pengkajian siklus dekade (Da Yun) &amp; siklus tahunan (Liu Nian)</div></div>
+      </div>
+      <div class="layer">
+        <div class="layer-num"><span class="layer-num-zh">斷</span><span class="layer-num-en">03</span></div>
+        <div class="layer-body"><div class="layer-title">Diagnosis &amp; Labeling</div><div class="layer-desc">Pencarian strength &amp; weakness di chart untuk menyikapi threat &amp; opportunity</div></div>
+      </div>
+      <div class="layer">
+        <div class="layer-num"><span class="layer-num-zh">策</span><span class="layer-num-en">04</span></div>
+        <div class="layer-body"><div class="layer-title">External Remedy (BaZi)</div><div class="layer-desc">Langkah nyata, perubahan pola pikir, pemilihan partner &amp; pemilihan lingkungan</div></div>
+      </div>
+      <div class="layer star">
+        <div class="layer-num"><span class="layer-num-zh">心</span><span class="layer-num-en">05</span></div>
+        <div class="layer-body">
+          <div class="layer-star-badge">⭐ Pembeda Utama</div>
+          <div class="layer-title">Internal Remedy (Vedic &amp; Javanese)</div>
+          <div class="layer-desc">Untuk kasus berat, perubahan di alam nyata harus disertai transformasi energi agar perubahan memiliki akar</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="pendekatan.html" class="approach-link">Baca Metodologi Lengkap →</a>
+  </div>
+</section>
+
+
+
+<!-- ── PROOF STRIP ── -->
+<section id="proof-strip">
+  <div class="proof-container">
+    <div class="proof-item">
+      <span class="proof-num">90'</span>
+      <span class="proof-label">sesi live 1-on-1 via Google Meet, interaktif</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">3</span>
+      <span class="proof-label">tradisi keilmuan: BaZi &middot; Vedic &middot; Javanese Esoteric</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">5</span>
+      <span class="proof-label">kursus formal Vedic di astrometa.id</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">100%</span>
+      <span class="proof-label">kerahasiaan &mdash; semua yang dibicarakan dijaga sepenuhnya</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT / FOUNDER ── -->
+<section id="about" class="section">
+  <div class="about-bg"></div>
+  <div class="about-overlay"></div>
+  <div class="about-inner relative-z">
+
+    <div>
+      <p class="section-eyebrow">Founder · DJ Nordhawk</p>
+      <h2 class="section-h2">"I show them the path. <em>Let them walk the path."</em></h2>
+
+      <blockquote class="about-quote">
+        BaZi membaca struktur waktu dan pola tindakan. Tapi seringkali usaha nyata wajib disertai perubahan internal agar long lasting. Di situlah Vedic masuk untuk melakukan kalibrasi energi alam dan energi manusia. Itulah kenapa saya pakai keduanya sekaligus.
+      </blockquote>
+
+      <p class="about-body">
+        Saya belajar Vedic Astrology secara formal di astrometa.id — melalui lima kursus terstruktur. BaZi saya pelajari lewat apprenticeship dengan dua guru dan ratusan sesi klien nyata. Javanese Esoteric saya terima lewat transmisi lisan selama enam tahun dari seorang guru kehidupan.
+        <br><br>
+        Tiga sistem, satu tujuan — membaca pola dengan jujur, lalu memberi Anda pilihan tindakan yang paling masuk akal.
+        <br><br>
+        <strong>— DJ Nordhawk (北鷹)</strong>
+      </p>
+
+      <div class="about-stats">
+        <div>
+          <div class="stat-num proof-num">3</div>
+          <div class="stat-label">Tradisi Keilmuan</div>
+        </div>
+        <div>
+          <div class="stat-num proof-num">90'</div>
+          <div class="stat-label">Sesi Live Interaktif</div>
+        </div>
+        <div>
+          <div class="stat-num proof-num">1</div>
+          <div class="stat-label">Fokus: Remedy</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-end flex-col-end">
+      <div class="sgp-frame">
+        <img
+          src="image/joglo.jpg"
+          alt="Ancient Tradition - Bazi, Vedic, Javanese Esoteric"
+          loading="lazy"
+        />
+        <div class="sgp-caption">
+          <span class="sgp-caption-zh">Ancient Tradition</span>
+          <span class="sgp-caption-en">Bazi · Vedic · Javanese Esoteric</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section id="process" class="section">
+  <div class="container-global">
+    <p class="section-eyebrow">Cara Kerja · Tiga Langkah</p>
+    <h2 class="section-h2">Dari data kelahiran <em>menuju langkah konkret yang bisa langsung dijalankan.</em></h2>
+
+    <div class="process-steps process-steps--index">
+      <div class="process-step">
+        <div class="process-step-num">01</div>
+        <div class="process-step-title">Chat dulu via WhatsApp</div>
+        <div class="process-step-body">Ceritakan situasinya via chat — santai saja. Dari obrolan awal ini saya bisa langsung menilai apakah pendekatan saya cocok untuk kondisi Anda saat ini.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">02</div>
+        <div class="process-step-title">Sesi 90 Menit — Live & Interaktif</div>
+        <div class="process-step-body">Google Meet, 1-on-1. Saya baca pola dari chart kelahiran Anda, Anda bisa tanya langsung saat sesi. Tidak ada template — sesi mengikuti situasi nyata yang Anda bawa.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">03</div>
+        <div class="process-step-title">Terima PDF + Rekaman Penuh</div>
+        <div class="process-step-body">Seluruh analisis dan rencana remedy dalam PDF yang bisa Anda baca ulang kapan saja. Plus rekaman sesi lengkap — tidak ada yang perlu dicatat ulang.</div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ── THOUGHT LEADERSHIP (Dayos Principle) ── -->
+<section id="insights-preview" class="section insights-preview-sec">
+  <div class="container-global">
+    <div class="flex justify-between items-end insights-header">
+      <div>
+        <p class="section-eyebrow" style="margin-bottom: var(--sp-2);">Thought Leadership &middot; Insights</p>
+        <h2 class="section-h2" style="margin:0; text-align:left;">Catatan Praktik Dari Meja Konsultasi</h2>
+      </div>
+      <a href="artikel.html" class="approach-link link-no-margin">Semua Catatan →</a>
+    </div>
+    <div class="premium-card-grid">
+      <!-- Card 1 -->
+      <a href="artikel-detail.html" class="premium-card anim-card">
+        <div class="premium-card-content">
+          <div class="premium-card-img">
+            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=300&auto=format&q=80" alt="Entrepreneur Stagnan" />
+          </div>
+          <div>
+            <span class="premium-card-tag">Studi Kasus</span>
+            <h3 class="premium-card-title">Kenapa Kerja Keras Saja Kadang Mentok?</h3>
+            <p class="premium-card-desc">Mitos entrepreneur stagnan: ketika energi benturan (clash) waktu membuat kerja keras membawa Anda berlari di atas treadmill.</p>
+          </div>
+        </div>
+      </a>
+      <!-- Card 2 -->
+      <a href="artikel.html" class="premium-card anim-card" style="transition-delay: 0.15s;">
+        <div class="premium-card-content">
+          <div class="premium-card-img">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=300&auto=format&q=80" alt="Co-Founder" />
+          </div>
+          <div>
+            <span class="premium-card-tag">Operasional</span>
+            <h3 class="premium-card-title">Seni Mendelegasikan Hak Veto ke Co-Founder</h3>
+            <p class="premium-card-desc">Mengapa ego CEO sering menjadi ancaman terbesar, dan bagaimana mendelegasikan hak keputusan penting menyelamatkan bisnis Anda.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ── CTA FINAL ── -->
+<section id="cta" class="cta-section">
+  <div class="cta-bg" style="background-image:url('https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=1600&auto=format&q=80');filter:brightness(.18) saturate(.5)"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-inner">
+    <span class="cta-zh">命</span>
+    <p class="cta-eyebrow">Mulai dari sini</p>
+    <h2 class="cta-h2">Kamu tidak harus tahu dari mana harus mulai. <em>Ceritakan saja apa yang sedang terasa berat saat ini.</em></h2>
+    <div class="cta-hr"></div>
+    <p class="cta-body">Langsung sampaikan apa yang sedang terasa berat saat ini. Pilih pintu yang paling dekat dengan situasi Anda — atau sekadar cerita dulu via WhatsApp. Privasi 100% aman.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+ingin+ngobrol+santai+dulu+soal+situasi+saya.+%28Dari+CTA+Bawah%29" class="btn-wa">
+        <svg><use href="#wa"/></svg> Hubungi via WhatsApp
+      </a>
+      <a href="pendekatan.html" class="btn-ghost">Gimana Cara Kerjanya?</a>
+    </div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script>
+  // Rotating BaZi quotes
+  const quotes = [
+    { zh: '命由天定，運由己造', id: 'Nasib ditentukan langit — perjalanan dibentuk dirimu' },
+    { zh: '知命者不怨天',       id: 'Yang memahami nasibnya tidak menyalahkan langit' },
+    { zh: '財不可露白',         id: 'Kekayaan tidak boleh diperlihatkan sembarangan' },
+    { zh: '時來天地皆同力',     id: 'Saat waktunya tiba, langit dan bumi ikut membantu' },
+    { zh: '謀事在人，成事在天', id: 'Manusia merencana — langit yang menentukan' },
+  ];
+
+  const quoteEl = document.getElementById('quoteEl');
+  let qi = 0;
+
+  function showQuote() {
+    quoteEl.classList.remove('visible');
+    setTimeout(() => {
+      quoteEl.innerHTML = `${quotes[qi].zh}<br><span style="font-size: var(--font-micro);letter-spacing:.08em;color:var(--text-dk-meta);font-family:var(--ff-body);font-style:normal;margin-top:var(--sp-2);display:inline-block">${quotes[qi].id}</span>`;
+      quoteEl.classList.add('visible');
+      qi = (qi + 1) % quotes.length;
+    }, 800);
+  }
+
+  setTimeout(() => { showQuote(); setInterval(showQuote, 4500); }, 2400);
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }, i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  
+  document.querySelectorAll('.layer').forEach(el => { 
+    el.style.opacity = '0'; 
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease'; 
+    obs.observe(el); 
+  });
+
+  // Odometer counting animation
+  document.addEventListener('DOMContentLoaded', function() {
+    const stats = document.querySelectorAll('.proof-num');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = entry.target;
+          const targetValue = parseInt(target.getAttribute('data-value'), 10);
+          const suffix = target.getAttribute('data-suffix') || '';
+          let start = 0;
+          const duration = 1200; // ms
+          const startTime = performance.now();
+
+          function update(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = progress * (2 - progress); // easeOutQuad
+            const currentVal = Math.floor(ease * targetValue);
+            target.textContent = currentVal + suffix;
+            if (progress < 1) {
+              requestAnimationFrame(update);
+            } else {
+              target.textContent = targetValue + suffix;
+            }
+          }
+          requestAnimationFrame(update);
+          observer.unobserve(target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    stats.forEach(stat => {
+      const rawText = stat.textContent.trim();
+      let numVal = parseInt(rawText, 10);
+      let suffix = rawText.replace(/[0-9]/g, '');
+      stat.setAttribute('data-value', numVal);
+      stat.setAttribute('data-suffix', suffix);
+      stat.textContent = '0' + suffix;
+      observer.observe(stat);
+    });
+  });
+</script>
+
+</body>
+</html>
+

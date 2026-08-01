@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System - Bazi Life Path</title>
+  <link rel="stylesheet" href="bazi.css">
+  <style>
+    :root {
+      --ds-bg: #FAF8F4;
+      --ds-text: #1A1209;
+      --ds-text-sub: #5C4A2A;
+      --ds-border: rgba(184, 134, 11, 0.2);
+    }
+    body { 
+      background-color: var(--ds-bg); 
+      color: var(--ds-text); 
+      padding: 60px 20px; 
+      font-family: var(--ff-body);
+    }
+    .ds-container { max-width: 1000px; margin: 0 auto; }
+    
+    .ds-header { margin-bottom: 80px; }
+    .ds-header h1 { color: var(--ds-text); margin-bottom: 10px; }
+    .ds-header p { color: var(--ds-text-sub); font-size: var(--font-prose); }
+    
+    .ds-section { margin-bottom: 80px; padding-bottom: 60px; border-bottom: 1px solid var(--ds-border); }
+    .ds-title { font-size: var(--font-micro); text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold-warm); margin-bottom: 40px; font-weight: 600; }
+    
+    /* Typography Preview */
+    .type-row { display: grid; grid-template-columns: 120px 1fr; align-items: baseline; border-bottom: 1px dashed rgba(0,0,0,0.05); padding: 20px 0; gap: 20px;}
+    .type-label { font-size: 0.8rem; color: #888; font-family: monospace; }
+    .type-preview { color: var(--ds-text); margin: 0; padding: 0; }
+    
+    /* Colors */
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 24px; }
+    .color-card { font-size: 0.85rem; font-family: monospace; color: var(--ds-text-sub); }
+    .color-swatch { height: 100px; border-radius: var(--radius-sm); border: 1px solid rgba(0,0,0,0.1); margin-bottom: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+    
+    /* Components */
+    .component-box { background: #fff; padding: 40px; border: 1px solid var(--ds-border); border-radius: var(--radius-sm); margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+<div class="ds-container">
+  
+  <div class="ds-header">
+    <h1 class="hero-h1" style="color:var(--ds-text);">Design System</h1>
+    <p>The single source of truth for Typography, Colors, and Components.</p>
+  </div>
+
+  <section class="ds-section">
+    <div class="ds-title">1. Typography Scale</div>
+    
+    <div class="type-row">
+      <div class="type-label">var(--font-hero)</div>
+      <div class="type-preview hero-h1" style="color:var(--ds-text); margin:0;">Hero Heading</div>
+    </div>
+    
+    <div class="type-row">
+      <div class="type-label">var(--font-h1)</div>
+      <h1 class="type-preview" style="color:var(--ds-text);">Heading Level 1</h1>
+    </div>
+    
+    <div class="type-row">
+      <div class="type-label">var(--font-h2)</div>
+      <h2 class="type-preview" style="color:var(--ds-text);">Heading Level 2</h2>
+    </div>
+    
+    <div class="type-row">
+      <div class="type-label">var(--font-h3)</div>
+      <h3 class="type-preview" style="color:var(--ds-text);">Heading Level 3</h3>
+    </div>
+    
+    <div class="type-row">
+      <div class="type-label">var(--font-h4)</div>
+      <h4 class="type-preview" style="color:var(--ds-text);">Heading Level 4</h4>
+    </div>
+    
+    <div class="type-row">
+      <div class="type-label">var(--font-prose)</div>
+      <p class="type-preview" style="font-size:var(--font-prose); line-height:var(--line-prose);">
+        <strong>Prose Paragraph:</strong> Ini adalah contoh paragraf konten artikel atau penjelas yang cukup panjang. Dirancang dengan ukuran font yang dinamis dan line-height yang sangat lega (var(--line-prose)) agar mata tidak lelah saat membaca artikel panjang.
+      </p>
+    </div>
+    
+    <div class="type-row">
+      <div class="type-label">var(--font-base)</div>
+      <p class="type-preview" style="font-size:var(--font-base); line-height:var(--line-base);">
+        <strong>Base Paragraph:</strong> Paragraf standar untuk komponen antarmuka, deskripsi kartu, atau teks fungsional. Ukuran font tetap (1rem) dan line-height standar (var(--line-base)).
+      </p>
+    </div>
+    
+    <div class="type-row">
+      <div class="type-label">var(--font-micro)</div>
+      <p class="type-preview" style="font-size:var(--font-micro); text-transform:uppercase; letter-spacing:0.15em;">
+        Micro Label
+      </p>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <div class="ds-title">2. Color Palette</div>
+    
+    <h3 style="color:var(--ds-text); margin-bottom: 20px; font-size:var(--font-h4);">Primary Brand</h3>
+    <div class="color-grid" style="margin-bottom:40px;">
+      <div class="color-card">
+        <div class="color-swatch" style="background-color: var(--charcoal);"></div>
+        var(--charcoal)
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background-color: var(--emerald);"></div>
+        var(--emerald)
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background-color: var(--gold-warm);"></div>
+        var(--gold-warm)
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background-color: var(--champagne);"></div>
+        var(--champagne)
+      </div>
+    </div>
+
+    <h3 style="color:var(--ds-text); margin-bottom: 20px; font-size:var(--font-h4);">Accents & Signals</h3>
+    <div class="color-grid" style="margin-bottom:40px;">
+      <div class="color-card">
+        <div class="color-swatch" style="background-color: var(--emerald-light);"></div>
+        var(--emerald-light)
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background-color: var(--warning-red);"></div>
+        var(--warning-red)
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background-color: var(--border-dk);"></div>
+        var(--border-dk)
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background-color: var(--text-dk-meta);"></div>
+        var(--text-dk-meta)
+      </div>
+    </div>
+    
+    <h3 style="color:var(--ds-text); margin-bottom: 20px; font-size:var(--font-h4);">Light Themes (Articles/FAQ)</h3>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background-color: #FAF8F4;"></div>
+        Warm Ivory<br>#FAF8F4
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background-color: #1A1209;"></div>
+        Text Dark<br>#1A1209
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background-color: #5C4A2A;"></div>
+        Text Sub<br>#5C4A2A
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background-color: #ffffff;"></div>
+        Card BG<br>#FFFFFF
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <div class="ds-title">3. Layout Containers</div>
+    
+    <div class="component-box" style="background:var(--charcoal-d); border:1px solid var(--border-dk);">
+      <h4 style="color:#fff; font-size:var(--font-h4); margin-bottom: 20px;">1. Global Container Standards</h4>
+      <p style="color:var(--text-dk-secondary); font-size:var(--font-prose); margin-bottom: 20px; line-height: 1.6;">
+        Berdasarkan panduan UX dari Nielsen Norman Group, lebar pembungkus wajib dibatasi agar mudah dibaca di layar lebar (tidak <i>stretching</i> berlebihan).
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <!-- Container Prose (800px) -->
+        <div style="border: 1px dashed var(--border-gold); padding: 20px; text-align: center;">
+          <div style="font-family: var(--ff-display); color: var(--gold-warm); font-size: 1.2rem; margin-bottom: 10px;">.container-prose (Max 800px)</div>
+          <div style="color: var(--text-dk-meta); font-size: 0.9rem;">
+            Gunakan class ini untuk teks bacaan panjang murni 1 Kolom (seperti Intro, Paragraf, atau Catatan Penutup).<br>Setara dengan ~60-70 karakter per baris (Readability Emas).
+          </div>
+        </div>
+
+        <!-- Container Prose Wide (900px) -->
+        <div style="border: 1px dashed var(--border-gold-lt); padding: 20px; text-align: center;">
+          <div style="font-family: var(--ff-display); color: var(--gold-warm); font-size: 1.2rem; margin-bottom: 10px;">.container-prose-wide (Max 900px)</div>
+          <div style="color: var(--text-dk-meta); font-size: 0.9rem;">
+            Gunakan class ini untuk teks artikel tanpa sidebar jika 800px dirasa terlalu sempit. Menjaga keterbacaan dengan memberikan sedikit ruang ekstra.
+          </div>
+        </div>
+
+        <!-- Container Article (1100px) -->
+        <div style="border: 1px dashed var(--border-emerald-subtle); padding: 20px; text-align: center;">
+          <div style="font-family: var(--ff-display); color: var(--gold-warm); font-size: 1.2rem; margin-bottom: 10px;">.container-article (Max 1100px)</div>
+          <div style="color: var(--text-dk-meta); font-size: 0.9rem;">
+            Gunakan class ini untuk Layout Artikel (misal: <code>artikel-detail.html</code>) yang menggunakan format Teks Bacaan (1fr) + Sidebar Kanan (320px).<br>Ini memastikan area bacaan tetap terjaga di ~700-800px.
+          </div>
+        </div>
+
+        <!-- Container Global (1200px) -->
+        <div style="border: 1px dashed var(--border-dk); padding: 20px; text-align: center;">
+          <div style="font-family: var(--ff-display); color: var(--gold-warm); font-size: 1.2rem; margin-bottom: 10px;">.container-global (Max 1200px)</div>
+          <div style="color: var(--text-dk-meta); font-size: 0.9rem;">
+            Gunakan class ini untuk membungkus layout 2 Kolom atau 3 Kolom (misal: Tipe Remedy, 12 Komponen Love Path, Deliverables).
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="component-box" style="background:var(--charcoal-d); border:1px solid var(--border-dk); margin-top:20px;">
+      <h4 style="color:#fff; font-size:var(--font-h4); margin-bottom: 20px;">2. Standard Grid Utilities</h4>
+      <p style="color:var(--text-dk-secondary); font-size:var(--font-prose); margin-bottom: 20px; line-height: 1.6;">
+        Untuk membuat kolom dalam container-global, gunakan class grid utilitas berikut yang sudah responsif secara otomatis (Mobile = 1 Kolom, Desktop = Multi Kolom):
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="border: 1px dashed var(--border-dk); padding: 20px;">
+          <div style="font-family: var(--ff-display); color: var(--gold-warm); font-size: 1.2rem; margin-bottom: 10px;">.grid-2</div>
+          <div style="color: var(--text-dk-meta); font-size: 0.9rem; margin-bottom: 15px;">Membagi konten menjadi 2 kolom rata (1fr 1fr) dengan jarak var(--sp-5).</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div style="background:var(--charcoal); padding:10px; text-align:center; color:var(--text-dk-secondary); font-size:0.8rem;">Kolom 1</div>
+            <div style="background:var(--charcoal); padding:10px; text-align:center; color:var(--text-dk-secondary); font-size:0.8rem;">Kolom 2</div>
+          </div>
+        </div>
+
+        <div style="border: 1px dashed var(--border-dk); padding: 20px;">
+          <div style="font-family: var(--ff-display); color: var(--gold-warm); font-size: 1.2rem; margin-bottom: 10px;">.grid-3</div>
+          <div style="color: var(--text-dk-meta); font-size: 0.9rem; margin-bottom: 15px;">Membagi konten menjadi 3 kolom rata (1fr 1fr 1fr).</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px;">
+            <div style="background:var(--charcoal); padding:10px; text-align:center; color:var(--text-dk-secondary); font-size:0.8rem;">Kolom 1</div>
+            <div style="background:var(--charcoal); padding:10px; text-align:center; color:var(--text-dk-secondary); font-size:0.8rem;">Kolom 2</div>
+            <div style="background:var(--charcoal); padding:10px; text-align:center; color:var(--text-dk-secondary); font-size:0.8rem;">Kolom 3</div>
+          </div>
+        </div>
+        
+        <div style="border: 1px dashed var(--border-dk); padding: 20px;">
+          <div style="font-family: var(--ff-display); color: var(--gold-warm); font-size: 1.2rem; margin-bottom: 10px;">.grid-4</div>
+          <div style="color: var(--text-dk-meta); font-size: 0.9rem; margin-bottom: 15px;">Membagi konten menjadi 4 kolom rata. Cocok untuk statistik (Proof Strip) atau logo.</div>
+        </div>
+
+        <div style="border: 1px dashed var(--border-gold-subtle); padding: 20px;">
+          <div style="font-family: var(--ff-display); color: var(--gold-warm); font-size: 1.2rem; margin-bottom: 10px;">.grid-bento</div>
+          <div style="color: var(--text-dk-meta); font-size: 0.9rem; margin-bottom: 15px;">Grid 12-kolom tingkat lanjut. Gunakan class utilitas pendamping seperti <code>.bento-full</code> (12 col), <code>.bento-half</code> (6 col), atau <code>.bento-4</code> (4 col) untuk kartu dinamis.</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="component-box" style="background:var(--charcoal-d); border:1px solid var(--border-dk); margin-top:20px;">
+      <h4 style="color:#fff; font-size:var(--font-h4); margin-bottom: 20px;">3. CTA & Hero Standards</h4>
+      <p style="color:var(--text-dk-secondary); font-size:var(--font-prose); margin-bottom: 20px; line-height: 1.6;">
+        Standardisasi ukuran kontainer untuk seksi Hero dan Call-to-Action (CTA):
+      </p>
+      <ul style="color:var(--text-dk-meta); font-size:0.95rem; margin-left: 20px; line-height: 1.6;">
+        <li style="margin-bottom:10px;"><strong style="color:var(--gold-warm);">Hero Section:</strong> Pembungkus utama (wrapper) harus menggunakan <code style="color:#fff">.container-global</code> (Max 1200px) agar hero bisa bernapas lebar dan seimbang dengan grid konten di bawahnya. Namun, blok teks paragraf hero sebaiknya tetap dikontrol dengan <code style="color:#fff">.container-prose</code>.</li>
+        <li style="margin-bottom:10px;"><strong style="color:var(--gold-warm);">CTA Section:</strong> Blok teks utama dalam CTA (headline, paragraf, tombol) harus dibungkus dengan <code style="color:#fff">.container-prose</code> (Max 800px) dan teksnya di-center. Teks yang terlalu lebar pada CTA akan merusak fokus tombol aksi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <div class="ds-title">4. Components</div>
+    
+    <div class="component-box" style="background:var(--charcoal); border:none;">
+      <h4 style="color:#fff; font-size:var(--font-h4); margin-bottom: 20px;">Buttons & CTA (Dark Mode)</h4>
+      <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:center;">
+        
+        <a href="#" class="btn-wa">
+          <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.489-1.761-1.663-2.06-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Hubungi via WhatsApp
+        </a>
+
+        <a href="#" class="btn-action">
+          Pelajari Wealth Path &nbsp;→
+        </a>
+
+        <a href="#" class="btn-ghost" style="color:#fff; border-color:var(--text-dk-secondary);">
+          Lihat Detail Layanan
+        </a>
+        
+
+      </div>
+    </div>
+    
+    <div class="component-box" style="background:var(--charcoal); border:none;">
+      <h4 style="color:#fff; font-size:var(--font-h4); margin-bottom: 20px;">Forms & Inputs</h4>
+      <div class="fn-form" style="max-width: 400px; display:flex; flex-direction:column; gap: var(--sp-4);">
+        <input type="email" class="fn-input" placeholder="Masukkan alamat email Anda" style="background:transparent; border:1px solid var(--border-dk); padding:1rem 1.5rem; color:#fff; font-size:1rem; text-align:center; font-family:var(--ff-body);">
+      </div>
+    </div>
+
+    <div class="component-box" style="background:var(--charcoal); border:none;">
+      <h4 style="color:#fff; font-size:var(--font-h4); margin-bottom: 20px;">Footer Typography</h4>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+        
+        <div>
+          <div class="footer-label">Halaman</div>
+          <ul class="footer-links" style="padding:0; list-style:none;">
+            <li style="margin-bottom:0.6rem;"><a href="#" style="color:var(--text-dk-secondary); text-decoration:none; font-size:0.87rem;">Pendekatan</a></li>
+            <li style="margin-bottom:0.6rem;"><a href="#" style="color:var(--text-dk-secondary); text-decoration:none; font-size:0.87rem;">Remedy</a></li>
+            <li style="margin-bottom:0.6rem;"><a href="#" style="color:var(--text-dk-secondary); text-decoration:none; font-size:0.87rem;">Layanan</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <div class="footer-label">Masuk Via</div>
+          <ul class="footer-links" style="padding:0; list-style:none;">
+            <li style="margin-bottom:0.6rem;"><a href="#" style="color:var(--text-dk-secondary); text-decoration:none; font-size:0.87rem;">Wealth Path</a></li>
+            <li style="margin-bottom:0.6rem;"><a href="#" style="color:var(--text-dk-secondary); text-decoration:none; font-size:0.87rem;">Love Path</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <div style="font-size:0.87rem; color:var(--text-dk-secondary); margin-bottom:1rem;">Life Path by DJ Nordhawk</div>
+          <div class="footer-guide" style="color:var(--text-dk-secondary);">Guide, Not Guru.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="component-box" style="background:var(--charcoal); border:none;">
+      <h4 style="color:#fff; font-size:var(--font-h4); margin-bottom: 20px;">Dark Mode Bazi Card</h4>
+      <div class="bazi-card" style="max-width:400px; padding:20px; border:1px solid var(--border-dk); border-radius: var(--radius-sm); text-align:center;">
+        <div class="bazi-stem" style="font-size:2rem; font-family:var(--ff-display); color:var(--gold-warm);">壬</div>
+        <div class="bazi-branch" style="font-size:3rem; font-family:var(--ff-display); color:#fff;">戌</div>
+        <div class="bazi-label" style="font-size:0.75rem; letter-spacing:0.1em; color:var(--text-dk-meta); text-transform:uppercase; margin-top:0.5rem;">Contoh Pilar</div>
+      </div>
+    </div>
+
+    <div class="component-box" style="background:var(--charcoal); border:none;">
+      <h4 style="color:#fff; font-size:var(--font-h4); margin-bottom: 20px;">Editorial Modules (Articles)</h4>
+      
+      <div class="pull-quote" style="margin-bottom:30px;">
+        <p>"Berlari lebih cepat di atas treadmill tidak akan membawa Anda ke tempat yang baru. Anda hanya akan kehabisan napas lebih cepat."</p>
+      </div>
+      
+      <div class="reflection-box">
+        <div class="ref-title">Reflection Prompt</div>
+        <p class="ref-body">Coba ingat kembali keputusan terbesar Anda dalam 3 bulan terakhir. Apakah keputusan itu lahir dari ketenangan dan perhitungan, atau dari rasa panik karena keadaan tidak berubah?</p>
+      </div>
+
+      <!-- Question List -->
+      <div style="margin-top: 30px;">
+        <div style="font-size: var(--font-micro); text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-warm); margin-bottom: 16px; font-weight: 600;">Question List <span style="color: var(--text-dk-meta); font-weight: 400; text-transform: none; letter-spacing: 0;">&nbsp;— class: <code style="color:#fff;">.question-list</code></span></div>
+        <p style="color: var(--text-dk-secondary); font-size: var(--font-prose); margin-bottom: 20px; line-height: 1.6;">Digunakan untuk daftar pertanyaan retorik di pembuka artikel. Menggantikan deretan <code>&lt;p&gt;&lt;em&gt;</code> yang monoton. Setiap item dapat hover effect. Gunakan dalam konteks <code>.article-content</code>.</p>
+        <ul class="question-list">
+          <li>Jalur apa yang cocok untuk saya?</li>
+          <li>Kenapa ada titik tertentu di mana uang datang meningkat selalu disertai dengan stress level yang naik?</li>
+          <li>Kenapa saya bisa generate income, tapi asetnya tidak pernah terkumpul?</li>
+        </ul>
+        <p style="color: var(--text-dk-meta); font-size: var(--font-micro); margin-top: 12px;">HTML: <code style="color:#fff;">&lt;ul class="question-list"&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;</code></p>
+      </div>
+
+    </div>
+
+
+    <div class="component-box" style="background:var(--charcoal); border:none;">
+      <h4 style="color:#fff; font-size:var(--font-h4); margin-bottom: 20px;">Door Selector Card (Wealth Path / Love Path)</h4>
+      <div style="max-width: 450px;">
+        <a href="#" class="door-card" style="display:block; text-decoration:none;">
+          <div class="door-card-bg-zh" style="font-size:120px;">財</div>
+          <div class="door-card-inner">
+            <div class="door-card-tag">Wealth Path</div>
+            <h3 class="door-card-h3" style="color:#fff;">Kerja keras sudah maksimal, tapi hasil tetap mentok?</h3>
+            <p class="door-card-body">Mari baca pola rezeki, arah karir, dan kesalahan keputusan finansial yang terus berulang di chart Anda.</p>
+            <div class="btn-action">Klik di sini untuk pelajari Wealth Path <span>→</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="component-box" style="background:var(--charcoal); border:none;">
+      <h4 style="color:#fff; font-size:var(--font-h4); margin-bottom: 20px;">Process Badges (Deliverables)</h4>
+      <div class="process-badges" style="display:grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4);">
+        <div class="process-badge">
+          <div class="process-badge-title">Rekaman Lengkap</div>
+          <div class="process-badge-body">Dikirim setelah sesi. Putar ulang kapanpun Anda butuhkan.</div>
+        </div>
+        <div class="process-badge">
+          <div class="process-badge-title">PDF Analisis + Remedy</div>
+          <div class="process-badge-body">Format langsung ke sasaran. Temuan dan langkah konkret dirangkum dalam satu dokumen.</div>
+        </div>
+        <div class="process-badge">
+          <div class="process-badge-title">Kerahasiaan Penuh</div>
+          <div class="process-badge-body">Semua yang dibicarakan dalam sesi dijaga kerahasiaannya sepenuhnya.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="component-box" style="background:var(--charcoal); border:none;">
+      <h4 style="color:#fff; font-size:var(--font-h4); margin-bottom: 20px;">Confidentiality Badge</h4>
+      <div class="conf-badge">
+        🔒 Semua yang dibahas dalam sesi dijaga kerahasiaannya sepenuhnya.
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     HERO SECTION — MANDATORY RULES (ENFORCED, NOT OPTIONAL)
+     ══════════════════════════════════════════════════════════════════ -->
+
+<style>
+  .rule-section {
+    margin: 80px 0;
+    padding-bottom: 60px;
+    border-bottom: 1px solid var(--ds-border);
+  }
+  .rule-section-title {
+    font-size: var(--font-micro); text-transform: uppercase;
+    letter-spacing: 0.15em; color: var(--gold-warm); margin-bottom: 40px; font-weight: 600;
+  }
+  .rule-block {
+    border-left: 3px solid #c0392b;
+    padding: 24px 28px;
+    background: rgba(192,57,43,0.04);
+    margin-bottom: 20px;
+  }
+  .rule-block.ok {
+    border-color: #27ae60;
+    background: rgba(39,174,96,0.04);
+  }
+  .rule-num {
+    font-size: var(--font-micro); letter-spacing: 0.15em; text-transform: uppercase;
+    color: #c0392b; font-weight: 700; margin-bottom: 10px;
+  }
+  .rule-num.ok { color: #27ae60; }
+  .rule-text {
+    font-size: var(--font-prose); color: var(--ds-text); line-height: 1.7;
+  }
+  .rule-text code {
+    font-family: monospace; font-size: 0.85em;
+    background: rgba(0,0,0,0.07); padding: 1px 6px; border-radius: 3px;
+  }
+  .rule-why {
+    margin-top: 10px; font-size: var(--font-micro);
+    color: var(--ds-text-sub); line-height: 1.6;
+  }
+  .rule-table {
+    width: 100%; border-collapse: collapse;
+    font-size: var(--font-prose); margin-top: 20px;
+  }
+  .rule-table th {
+    text-align: left; font-size: var(--font-micro);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold-warm); padding: 10px 16px;
+    border-bottom: 2px solid var(--ds-border);
+  }
+  .rule-table td {
+    padding: 12px 16px; border-bottom: 1px solid var(--ds-border);
+    color: var(--ds-text); vertical-align: top;
+  }
+  .rule-table td code { font-family: monospace; font-size: 0.85em; }
+  .rule-table tr:last-child td { border-bottom: none; }
+  .rule-tag-forbidden {
+    display: inline-block; padding: 2px 8px; border-radius: 3px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+    background: rgba(192,57,43,0.1); color: #c0392b; margin-left: 6px;
+  }
+  .rule-tag-required {
+    display: inline-block; padding: 2px 8px; border-radius: 3px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+    background: rgba(39,174,96,0.1); color: #27ae60; margin-left: 6px;
+  }
+</style>
+
+<div class="ds-container" style="margin-top: 80px;">
+  <div class="rule-section">
+    <div class="rule-section-title">Hero Section — Aturan Wajib (Tidak Boleh Dilanggar)</div>
+
+    <p style="font-size:var(--font-prose); color:var(--ds-text-sub); line-height:1.7; margin-bottom: 40px; max-width:800px;">
+      Aturan berikut bukan saran — ini adalah <strong>law</strong>. Setiap hero baru yang dibuat wajib mematuhi semua aturan di bawah ini. Jika ada aturan yang terasa tidak cocok, ubah aturannya di sini dulu melalui diskusi, <em>bukan langsung dilanggar di file halaman</em>.
+    </p>
+
+    <!-- RULE 1 — Arsitektur Wajib -->
+    <div class="rule-block">
+      <div class="rule-num">RULE H-1 — Arsitektur CSS Wajib</div>
+      <p class="rule-text">
+        Semua hero page <strong>wajib menggunakan</strong> base class <code>.hero</code> dari <code>bazi.css</code> sebagai fondasi. Page-specific class (seperti <code>.wp-hero</code>) hanya boleh menambahkan properti <em>yang belum ada</em> di base class — <strong>bukan menduplikasi</strong> properti yang sudah ada.
+        <br><br>
+        ✅ <strong>BENAR:</strong> <code>&lt;section class="hero hero--tall wp-hero"&gt;</code><br>
+        ❌ <strong>SALAH:</strong> <code>&lt;section class="wp-hero"&gt;</code> dengan CSS yang mendefinisikan ulang <code>position</code>, <code>overflow</code>, <code>display</code>, <code>align-items</code> dari nol.
+      </p>
+      <p class="rule-why">Kenapa: Menduplikasi base class menciptakan drift visual yang tidak terdeteksi. Kode sulit di-maintain karena perubahan di bazi.css tidak otomatis menyebar ke halaman.</p>
+    </div>
+
+    <!-- RULE 2 — Modifier min-height -->
+    <div class="rule-block">
+      <div class="rule-num">RULE H-2 — min-height Wajib Pakai Modifier</div>
+      <p class="rule-text">
+        <code>min-height</code> pada hero <strong>hanya boleh diatur</strong> melalui modifier class resmi berikut. Dilarang menulis <code>min-height</code> secara ad-hoc di page CSS.
+      </p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>Modifier Class</th>
+            <th>min-height</th>
+            <th>Kapan Digunakan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.hero--full</code></td>
+            <td><code>100vh</code></td>
+            <td>Halaman utama (index) saja. Fungsi: immersive full-screen entry.</td>
+          </tr>
+          <tr>
+            <td><code>.hero--tall</code></td>
+            <td><code>85vh</code></td>
+            <td>Semua halaman konten utama (Wealth Path, Love Path, Remedy, FAQ, dll).</td>
+          </tr>
+          <tr>
+            <td><code>.hero--short</code></td>
+            <td>Tidak ada (hanya padding)</td>
+            <td>Halaman pendukung (Artikel, About) yang tidak butuh kedalaman visual tinggi.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="rule-why">Kenapa: min-height yang berbeda-beda (72vh, 78vh, 80vh) membuat setiap halaman terasa "tinggi yang berbeda" saat diklik dari satu halaman ke halaman lain, merusak sense of continuity.</p>
+    </div>
+
+    <!-- RULE 3 — Padding Wajib -->
+    <div class="rule-block">
+      <div class="rule-num">RULE H-3 — Padding Hero Wajib Pakai Token</div>
+      <p class="rule-text">
+        Padding hero <strong>dilarang menggunakan nilai hardcoded</strong> seperti <code>2.5rem</code>, <code>40px</code>, dsb. Wajib menggunakan token spacing resmi.
+        <br><br>
+        ✅ <strong>BENAR:</strong> <code>padding: var(--sp-8) var(--sp-gutter) var(--sp-7)</code><br>
+        ❌ <strong>SALAH:</strong> <code>padding: var(--sp-8) 2.5rem var(--sp-7)</code>
+      </p>
+      <p class="rule-why">Kenapa: <code>var(--sp-gutter)</code> responsif dan bisa diubah dari satu tempat. <code>2.5rem</code> hardcoded tidak berubah di semua viewport dan menyebabkan layout shift yang tidak konsisten di mobile.</p>
+    </div>
+
+    <!-- RULE 4 — Inner Wrapper -->
+    <div class="rule-block">
+      <div class="rule-num">RULE H-4 — Inner Wrapper Standar</div>
+      <p class="rule-text">
+        Setiap hero <strong>wajib memiliki satu inner wrapper</strong> dengan standar berikut untuk menampung konten:
+        <br><br>
+        <code>max-width: 1200px; margin: 0 auto; width: 100%;</code>
+        <br><br>
+        Dilarang menggunakan nilai lain seperti <code>900px</code>, <code>760px</code>, <code>1100px</code>, dll. Jika sudah menggunakan class bawaan <code>.hero-content</code> dari bazi.css, tidak perlu mendefinisikan ulang — class tersebut sudah benar.
+      </p>
+      <p class="rule-why">Kenapa: Inner wrapper 1200px memastikan konten hero sejajar secara optis dengan semua section layout lainnya di halaman yang sama.</p>
+    </div>
+
+    <!-- RULE 5 — Typography -->
+    <div class="rule-block">
+      <div class="rule-num">RULE H-5 — Typography Wajib Pakai Token DS</div>
+      <p class="rule-text">
+        Seluruh elemen tipografi dalam hero <strong>wajib menggunakan token Design System</strong>. Tidak ada nilai piksel atau clamp() hardcoded.
+      </p>
+      <table class="rule-table">
+        <thead>
+          <tr><th>Elemen</th><th>Token Wajib</th><th>Dilarang</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Eyebrow Label</td>
+            <td><code>var(--font-micro)</code></td>
+            <td><code>0.75rem</code>, <code>0.8rem</code> <span class="rule-tag-forbidden">FORBIDDEN</span></td>
+          </tr>
+          <tr>
+            <td>Heading H1</td>
+            <td><code>var(--font-hero)</code></td>
+            <td><code>clamp(2rem,...)</code>, <code>4rem</code> <span class="rule-tag-forbidden">FORBIDDEN</span></td>
+          </tr>
+          <tr>
+            <td>Body / Sub Text</td>
+            <td><code>var(--font-prose)</code></td>
+            <td><code>clamp(1rem,1.2vw,...)</code>, <code>1.1rem</code> <span class="rule-tag-forbidden">FORBIDDEN</span></td>
+          </tr>
+          <tr>
+            <td>Line Height</td>
+            <td><code>var(--line-tight)</code> (H1), <code>var(--line-prose)</code> (body)</td>
+            <td>Nilai angka bebas seperti <code>1.4</code>, <code>2</code> <span class="rule-tag-forbidden">FORBIDDEN</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RULE 6 — max-width teks -->
+    <div class="rule-block">
+      <div class="rule-num">RULE H-6 — max-width Teks Dalam Hero</div>
+      <p class="rule-text">
+        Teks narasi (body / sub) dalam hero <strong>wajib dibatasi maksimum 800px</strong> dan <strong>wajib memiliki <code>margin-inline: auto</code></strong> atau <code>margin: 0 auto</code> jika posisinya terpusat.
+        <br><br>
+        ✅ <code>max-width: 800px; margin-inline: auto;</code><br>
+        ❌ <code>max-width: 65ch;</code> — dilarang, tidak konsisten antar halaman<br>
+        ❌ <code>max-width: 800px;</code> tanpa <code>margin-inline: auto</code> — teks akan keseleo ke kiri
+      </p>
+      <p class="rule-why">Kenapa: Batas 800px adalah standar keterbacaan (readability) NN/g. Tanpa margin auto, browser mendorong teks ke kiri meski secara desain ia harus terpusat.</p>
+    </div>
+
+    <!-- RULE 7 — Layout Variants -->
+    <div class="rule-block">
+      <div class="rule-num">RULE H-7 — Layout Hero: Hanya Dua Varian yang Diizinkan</div>
+      <p class="rule-text">
+        Hero hanya boleh menggunakan salah satu dari dua varian layout berikut. Dilarang membuat varian ketiga tanpa dokumentasi di sini terlebih dahulu.
+      </p>
+      <table class="rule-table">
+        <thead>
+          <tr><th>Varian</th><th>Kapan Digunakan</th><th>Class</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A — Centered Single Column</strong><br><small>Teks terpusat, tidak ada visual kanan</small></td>
+            <td>Semua halaman konten (Wealth Path, Love Path, Remedy, FAQ, About, dll)</td>
+            <td>Tidak ada class khusus — default hero inner</td>
+          </tr>
+          <tr>
+            <td><strong>B — Two Column Grid</strong><br><small>Teks kiri, visual (BaZi chart / gambar) kanan</small></td>
+            <td>Halaman utama (index) saja</td>
+            <td><code>.hero-grid</code> — sudah ada di bazi.css</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RULE 8 — Background -->
+    <div class="rule-block">
+      <div class="rule-num">RULE H-8 — Background & Overlay</div>
+      <p class="rule-text">
+        Hero <strong>wajib menggunakan</strong> layer <code>.hero-bg</code> untuk gambar latar dan <code>.hero-overlay</code> untuk gradien penutup — keduanya sudah didefinisikan di <code>bazi.css</code> dan siap pakai.
+        <br><br>
+        Jika halaman butuh overlay tambahan (misalnya gradien directional), boleh menambahkan satu layer ekstra <em>setelah</em> <code>.hero-overlay</code>, bukan menggantikannya.
+        <br><br>
+        ❌ <strong>Dilarang:</strong> Menghapus atau mengoverride <code>.hero-overlay</code> dengan nilai yang tidak terdokumentasi.
+      </p>
+    </div>
+
+    <!-- SUMMARY TABLE -->
+    <div class="rule-block ok" style="margin-top: 40px;">
+      <div class="rule-num ok">CHECKLIST — Verifikasi Sebelum Publish Hero Baru</div>
+      <p class="rule-text">
+        Sebelum hero section dianggap selesai, jawab semua pertanyaan berikut. Satu pun jawaban "Tidak" berarti hero belum selesai.
+      </p>
+      <table class="rule-table" style="margin-top: 16px;">
+        <thead>
+          <tr><th>#</th><th>Pertanyaan Verifikasi</th><th>Rule</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Apakah section pakai class <code>.hero</code> dari bazi.css sebagai fondasi?</td><td>H-1</td></tr>
+          <tr><td>2</td><td>Apakah min-height menggunakan modifier (<code>--full</code> / <code>--tall</code> / <code>--short</code>), bukan nilai ad-hoc?</td><td>H-2</td></tr>
+          <tr><td>3</td><td>Apakah semua padding menggunakan token spacing (<code>var(--sp-gutter)</code>, bukan <code>2.5rem</code>)?</td><td>H-3</td></tr>
+          <tr><td>4</td><td>Apakah inner wrapper dibatasi tepat <code>max-width: 1200px; margin: 0 auto</code>?</td><td>H-4</td></tr>
+          <tr><td>5</td><td>Apakah semua font-size menggunakan token DS (bukan clamp hardcoded)?</td><td>H-5</td></tr>
+          <tr><td>6</td><td>Apakah teks narasi dibatasi <code>max-width: 800px</code> dengan <code>margin-inline: auto</code>?</td><td>H-6</td></tr>
+          <tr><td>7</td><td>Apakah layout yang dipakai adalah Centered atau Two-Column (bukan varian ketiga)?</td><td>H-7</td></tr>
+          <tr><td>8</td><td>Apakah background menggunakan <code>.hero-bg</code> + <code>.hero-overlay</code> dari bazi.css?</td><td>H-8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <div class="rule-section">
+    <div class="rule-section-title">CTA Section (Non-Page Hero) — Aturan Wajib</div>
+
+    <p style="font-size:var(--font-prose); color:var(--ds-text-sub); line-height:1.7; margin-bottom: 40px; max-width:800px;">
+      Bagian CTA besar di tengah atau akhir halaman berfungsi seperti mini-hero. Aturannya mirip, tapi ada beberapa spesifikasi khusus yang dilarang dilanggar.
+    </p>
+
+    <!-- RULE CTA-1 — Arsitektur Wajib -->
+    <div class="rule-block">
+      <div class="rule-num">RULE CTA-1 — Arsitektur CSS Wajib</div>
+      <p class="rule-text">
+        Setiap full-bleed CTA <strong>wajib menggunakan</strong> base class <code>.cta-section</code> dari <code>bazi.css</code>. 
+        Jika butuh gaya unik (seperti tambahan glow-orb di wealth-path), gunakan ID (misal: <code>#wp-cta</code>) HANYA untuk memodifikasi elemen tambahan tersebut tanpa merusak gaya dasar.
+      </p>
+    </div>
+
+    <!-- RULE CTA-2 — Padding Wajib -->
+    <div class="rule-block">
+      <div class="rule-num">RULE CTA-2 — Padding Wajib Pakai Token</div>
+      <p class="rule-text">
+        Sama seperti Hero, padding CTA <strong>dilarang menggunakan nilai hardcoded</strong> seperti <code>120px 2.5rem</code>.
+        <br>Wajib menggunakan: <code>padding: var(--sp-8) var(--sp-gutter);</code>
+      </p>
+    </div>
+
+    <!-- RULE CTA-3 — max-width -->
+    <div class="rule-block">
+      <div class="rule-num">RULE CTA-3 — max-width Konten 800px</div>
+      <p class="rule-text">
+        Inner wrapper (<code>.cta-inner</code>) maupun teks body/quote di dalam CTA <strong>wajib dibatasi tepat 800px</strong> dengan <code>margin-inline: auto</code>.
+        <br><br>
+        ❌ <code>max-width: 640px</code>, <code>52ch</code> — DILARANG.
+      </p>
+    </div>
+
+    <!-- RULE CTA-4 — Typography -->
+    <div class="rule-block">
+      <div class="rule-num">RULE CTA-4 — Typography Wajib Pakai Token DS</div>
+      <p class="rule-text">
+        Dilarang keras memakai <code>clamp(...)</code> hardcoded di elemen teks CTA.
+        <br><br>
+        ✅ Heading CTA (<code>.cta-h2</code>): <code>var(--font-h2)</code><br>
+        ✅ Body CTA (<code>.cta-body</code>): <code>var(--font-prose)</code>
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
+

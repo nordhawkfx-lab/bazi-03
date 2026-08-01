@@ -1,0 +1,31 @@
+# Antigravity & Agent Files
+.agent/
+.agents/
+graphify-out/
+audit_prompt/
+prmpt/
+report/
+llms.txt
+*.md
+!README.md
+
+# Python Scripts (Automation & Tools)
+*.py
+__pycache__/
+
+# Drafts, Logs, and Text notes
+*.txt
+!robots.txt
+study-case/
+
+# Working Folders / Backups / Old Phases
+New folder/
+phase 2/
+phase 3/
+phase 04/
+user/
+bazi-design-original.css
+
+# Other unused components for static site
+framer-component.jsx
+index_new.html

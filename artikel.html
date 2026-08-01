@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catatan Teknik & Wawasan | Life Path by DJ Nordhawk</title>
+  <meta name="description" content="Mekanisme, pola, dan logika BaZi dan Vedic untuk pengambilan keputusan bisnis, karir, dan relasi. Konten dalam Bahasa Indonesia." />
+  <link rel="canonical" href="https://[domain]/artikel/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Catatan Teknik & Wawasan | Life Path by DJ Nordhawk" />
+  <meta property="og:description" content="Mekanisme, pola, dan logika BaZi dan Vedic untuk pengambilan keputusan bisnis, karir, dan relasi. Konten dalam Bahasa Indonesia." />
+  <meta property="og:image" content="https://[domain]/images/artikel-og.jpg" />
+  <meta property="og:url" content="https://[domain]/artikel/" />
+  <meta property="og:type" content="website" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="stylesheet" href="bazi.css" />
+
+  <style>
+    /* PAGE-SPECIFIC CSS */
+    :root {
+      --cat-bazi: #c8a96e;
+      --cat-bisnis: #4c6b4c;
+      --cat-karir: #456272;
+      --cat-psiko: #605370;
+      --cat-love: #6e5360;
+      --cat-kritis: #666666;
+    }
+
+    #artikel-main {
+      background-color: var(--cream);
+    }
+
+    .hero--artikel .hero-bg { filter: brightness(0.4); }
+    .hero--artikel .hero-zh { top: 20%; opacity: 0.1; }
+    .hero-zh--artikel { font-size: var(--font-hero); top: 10%; left: 10%; opacity: 0.15; color: var(--gold-warm); }
+    .svg-defs { display: none; }
+
+    /* Category Filter Pills */
+    .filter-wrap {
+      padding: var(--sp-5) var(--sp-gutter) var(--sp-6);
+      background-color: var(--charcoal-d);
+      border-bottom: 1px solid var(--border-dk);
+    }
+    @media (max-width: 768px) {
+      .filter-wrap { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--sp-2);
+    }
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--ff-body);
+      font-size: var(--font-micro);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-dk-secondary);
+      padding: var(--sp-2) var(--sp-4);
+      border: 1px solid var(--border-dk);
+      background-color: transparent;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .filter-pill:hover,
+    .filter-pill.active {
+      border-color: var(--gold-warm);
+      color: var(--gold-warm);
+      background: var(--bg-gold-tint);
+    }
+
+    /* Featured Article Card */
+    .featured-article {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-lt);
+      border-left: 4px solid var(--gold-warm);
+      background-color: transparent;
+      text-decoration: none;
+      transition: transform 0.3s, border-color 0.3s;
+      margin-bottom: var(--sp-7);
+    }
+    .featured-article:hover {
+      border-color: var(--gold-warm);
+      transform: translateY(-4px);
+    }
+    @media (min-width: 768px) {
+      .featured-article {
+        flex-direction: row;
+      }
+      .fa-img-wrap {
+        width: 50%;
+      }
+      .fa-content {
+        width: 50%;
+        padding: var(--sp-6);
+      }
+    }
+    .fa-img-wrap {
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+    .fa-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8);
+      transition: transform 0.5s ease;
+    }
+    .featured-article:hover .fa-img-wrap img {
+      transform: scale(1.05);
+    }
+    .fa-content {
+      padding: var(--sp-5);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .fa-label {
+      font-family: var(--ff-body);
+      font-size: var(--font-micro);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-warm);
+      margin-bottom: var(--sp-2);
+    }
+    .fa-badge {
+      display: inline-block;
+      font-family: var(--ff-body);
+      font-size: var(--font-micro);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cat-bisnis);
+      margin-bottom: var(--sp-3);
+    }
+    .fa-title {
+      font-family: var(--ff-display);
+      font-size: var(--font-h3);
+      color: var(--text-lt-primary);
+      line-height: var(--line-tight);
+      margin-bottom: var(--sp-3);
+    }
+    .fa-excerpt {
+      font-size: var(--font-prose);
+      color: var(--text-lt-secondary);
+      line-height: var(--line-prose);
+      margin-bottom: var(--sp-4);
+    }
+    .fa-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-4);
+      font-size: var(--font-micro);
+      color: var(--text-lt-meta);
+      margin-bottom: var(--sp-4);
+    }
+    .fa-link {
+      font-family: var(--ff-body);
+      font-size: var(--font-micro);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-1);
+      transition: color 0.2s;
+    }
+    .featured-article:hover .fa-link {
+      color: var(--gold-warm);
+    }
+
+    /* Article Grid & Card */
+    .article-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-5);
+    }
+    @media (min-width: 768px) {
+      .article-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border: 1px solid var(--border-lt);
+      padding: var(--sp-5);
+      text-decoration: none;
+      transition: border-color 0.3s, transform 0.3s;
+      background: transparent;
+    }
+    .article-card:hover {
+      border-color: var(--gold-warm);
+      transform: translateY(-4px);
+    }
+    
+    .ac-content { flex: 1; display: flex; flex-direction: column; }
+    
+    .ac-badge {
+      font-family: var(--ff-body);
+      font-size: var(--font-micro);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: var(--sp-3);
+    }
+    /* Kategori Colors */
+    .badge-bazi101 { color: var(--cat-bazi); }
+    .badge-bisnisusaha { color: var(--cat-bisnis); }
+    .badge-dinamikakarir { color: var(--cat-karir); }
+    .badge-psikologi { color: var(--cat-psiko); }
+    .badge-lovepath { color: var(--cat-love); }
+    .badge-kritis { color: var(--cat-kritis); }
+
+    .ac-title {
+      font-family: var(--ff-display);
+      font-size: var(--font-h4);
+      color: var(--text-lt-primary);
+      line-height: var(--line-tight);
+      margin-bottom: var(--sp-3);
+    }
+    .ac-excerpt {
+      font-size: var(--font-prose);
+      color: var(--text-lt-secondary);
+      line-height: var(--line-prose);
+      margin-bottom: var(--sp-4);
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ac-meta {
+      font-size: var(--font-micro);
+      color: var(--text-lt-meta);
+      margin-bottom: var(--sp-4);
+    }
+    .ac-link {
+      font-family: var(--ff-body);
+      font-size: var(--font-micro);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-1);
+      transition: color 0.2s;
+    }
+    .article-card:hover .ac-link {
+      color: var(--gold-warm);
+    }
+
+    /* Coming Soon State */
+    .card--coming-soon {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .card--coming-soon .ac-link {
+      cursor: default;
+      color: var(--text-lt-meta);
+    }
+    .card--coming-soon .ac-excerpt {
+      font-style: italic;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: var(--sp-1) var(--sp-2);
+      background: var(--bg-emerald-tint);
+      color: var(--text-lt-meta);
+      font-size: var(--font-micro);
+      border-radius: var(--radius-sm);
+      margin-left: var(--sp-1);
+      vertical-align: middle;
+    }
+
+    /* Callout Section */
+    .callout-box {
+      margin-top: var(--sp-8);
+      padding: var(--sp-6);
+      border-left: 4px solid var(--gold-warm);
+      background-color: var(--bg-gold-tint);
+    }
+    .callout-label {
+      font-size: var(--font-micro);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-warm);
+      margin-bottom: var(--sp-3);
+    }
+    .callout-title {
+      font-family: var(--ff-display);
+      font-size: var(--font-h3);
+      color: var(--text-lt-primary);
+      line-height: var(--line-tight);
+      margin-bottom: var(--sp-3);
+    }
+    .callout-body {
+      font-size: var(--font-prose);
+      color: var(--text-lt-secondary);
+      line-height: var(--line-prose);
+      margin-bottom: var(--sp-4);
+      max-width: 800px;
+    }
+    .callout-link {
+      display: inline-flex;
+      font-size: var(--font-base);
+      color: var(--emerald);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .callout-link:hover {
+      color: var(--gold-warm);
+      text-decoration: underline;
+    }
+  </style>
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Catatan Teknik & Wawasan | Life Path by DJ Nordhawk",
+    "description": "Mekanisme, pola, dan logika BaZi dan Vedic untuk pengambilan keputusan bisnis, karir, dan relasi. Konten dalam Bahasa Indonesia.",
+    "url": "https://[domain]/artikel/",
+    "inLanguage": "id-ID",
+    "author": {
+      "@type": "Person",
+      "name": "DJ Nordhawk",
+      "jobTitle": "BaZi & Vedic Astrology Practitioner",
+      "url": "https://[domain]/tentang"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Life Path",
+      "url": "https://[domain]"
+    }
+  }
+  </script>
+
+  <script src="js/includes.js"></script>
+</head>
+<body>
+
+<svg class="svg-defs">
+  <symbol id="wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </symbol>
+</svg>
+
+<div data-include="header"></div>
+
+<!-- SECTION 1: HERO -->
+<section class="hero hero--short hero--artikel">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1455390582262-044cdead27d8?w=1600&auto=format&q=80');"></div>
+  <div class="hero-overlay"></div>
+  <span class="hero-zh hero-zh--center hero-zh--artikel">書</span>
+  
+  <div class="container-global">
+    <div class="container-prose text-center">
+      <p class="hero-eyebrow anim-fade-up anim-delay-1">CATATAN TEKNIK & WAWASAN</p>
+      <h1 class="hero-h1 anim-fade-up anim-delay-2">
+        BaZi Bukan Tentang Nasib. Ini Tentang Membaca Struktur.
+      </h1>
+      <p class="hero-body anim-fade-up anim-delay-3">
+        Mekanisme, pola, dan logika di balik keputusan bisnis, karir, dan relasi — dari sudut pandang BaZi dan Vedic.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main>
+  <!-- SECTION 2: FILTER KATEGORI -->
+  <div class="filter-wrap">
+    <div class="filter-pills anim-fade-up">
+      <a href="/artikel/" class="filter-pill active" data-filter="all">Semua</a>
+      <a href="/artikel/bazi-101/" class="filter-pill" data-filter="bazi-101" title="Mekanisme & cara kerja sistem">BaZi 101</a>
+      <a href="/artikel/bisnis-usaha/" class="filter-pill" data-filter="bisnis-usaha" title="Keputusan, ekspansi, dan dinamika entrepreneur">Bisnis &amp; Usaha</a>
+      <a href="/artikel/dinamika-karir/" class="filter-pill" data-filter="dinamika-karir" title="Karir, jadwal, dan rezeki non-entrepreneur">Dinamika Karir</a>
+      <a href="/artikel/psikologi-keputusan/" class="filter-pill" data-filter="psikologi" title="Titik buta & pola berulang">Psikologi Keputusan</a>
+      <a href="/artikel/love-path/" class="filter-pill" data-filter="love-path" title="Relasi, jodoh, dan pola pasangan">Love Path</a>
+      <a href="/artikel/pertanyaan-kritis/" class="filter-pill" data-filter="pertanyaan-kritis" title="Objection & pertanyaan skeptis">Pertanyaan Kritis</a>
+    </div>
+  </div>
+
+  <section id="artikel-main" class="section">
+    <div class="container-global">
+
+      <!-- SECTION 3: FEATURED ARTICLE -->
+      <a href="/artikel/bazi-101/wealth-path-framework-bazi.html" class="featured-article anim-fade-up" data-category="bazi-101">
+        <div class="fa-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&q=80" alt="Wealth Path Framework" loading="eager" />
+        </div>
+        <div class="fa-content">
+          <span class="fa-label">ARTIKEL PILIHAN <span class="status-badge">LIVE</span></span>
+          <span class="fa-badge">BaZi 101</span>
+          <h2 class="fa-title">Wealth Path Framework: Cara Membaca Struktur Kekayaan di Balik Chart</h2>
+          <p class="fa-excerpt">Tujuh layer analisis BaZi yang membaca kekayaan sebagai sistem — dari kehadiran Wealth Star dan kapasitas menanggungnya, aliran Qi kekayaan, proteksi, akumulasi aset, sampai trajectory jangka panjang.</p>
+          <div class="fa-meta">
+            <span>⏱️ 14 Menit</span>
+          </div>
+          <span class="fa-link">Baca Artikel →</span>
+        </div>
+      </a>
+
+      <!-- SECTION 4: GRID ARTIKEL -->
+      <div class="article-grid">
+
+        <!-- LIVE: Bisnis & Usaha -->
+        <a href="/artikel/bisnis-usaha/opm-pian-cai-uang-orang-lain-bazi.html" class="article-card anim-fade-up" data-category="bisnis-usaha">
+          <div class="ac-content">
+            <span class="ac-badge badge-bisnisusaha">Bisnis &amp; Usaha <span class="status-badge">LIVE</span></span>
+            <h3 class="ac-title">OPM &amp; Pian Cai: Tanda Chart yang Cocok Pegang Uang Orang Lain</h3>
+            <p class="ac-excerpt">Ada chart yang memang dibuat pegang dana investor, bagi hasil, dan leverage — dan ada yang akan hancur di jalur yang sama. BaZi bisa membedakan keduanya.</p>
+            <div class="ac-meta">⏱️ 8 Menit</div>
+            <span class="ac-link">Baca Selengkapnya →</span>
+          </div>
+        </a>
+
+        <!-- LIVE: Bisnis & Usaha -->
+        <a href="/artikel/bisnis-usaha/trader-atau-investor-bazi.html" class="article-card anim-fade-up" data-category="bisnis-usaha">
+          <div class="ac-content">
+            <span class="ac-badge badge-bisnisusaha">Bisnis &amp; Usaha <span class="status-badge">LIVE</span></span>
+            <h3 class="ac-title">Trader atau Investor? Cara BaZi Membaca Kecenderungan Finansial Kamu</h3>
+            <p class="ac-excerpt">Cari tahu gaya finansialmu yang sebenarnya — sebelum market yang memberitahumu dengan cara yang menyakitkan.</p>
+            <div class="ac-meta">⏱️ 7 Menit</div>
+            <span class="ac-link">Baca Selengkapnya →</span>
+          </div>
+        </a>
+
+        <!-- LIVE: Bisnis & Usaha -->
+        <a href="/artikel/bisnis-usaha/ope-other-peoples-effort-bazi.html" class="article-card anim-fade-up" data-category="bisnis-usaha">
+          <div class="ac-content">
+            <span class="ac-badge badge-bisnisusaha">Bisnis &amp; Usaha <span class="status-badge">LIVE</span></span>
+            <h3 class="ac-title">OPE &amp; BaZi: Tanda Chart yang Energinya Naik Saat Pegang Tim</h3>
+            <p class="ac-excerpt">Ada orang yang makin banyak tanggung jawab, makin hidup — ada yang langsung kolaps dikepung tanggung jawab orang lain. Di BaZi, perbedaan ini ada tanda tangan chart yang menjelaskannya.</p>
+            <div class="ac-meta">⏱️ 7 Menit</div>
+            <span class="ac-link">Baca Selengkapnya →</span>
+          </div>
+        </a>
+
+        <!-- LIVE: Bisnis & Usaha -->
+        <a href="/artikel/bisnis-usaha/knowledge-worker-bazi.html" class="article-card anim-fade-up" data-category="bisnis-usaha">
+          <div class="ac-content">
+            <span class="ac-badge badge-bisnisusaha">Bisnis &amp; Usaha <span class="status-badge">LIVE</span></span>
+            <h3 class="ac-title">Knowledge Worker Menurut BaZi: Chart yang Dibuat Untuk Menjual Skill &amp; Knowledge</h3>
+            <p class="ac-excerpt">"Orang pintar tapi broke" ada penjelasannya di BaZi. Ini masalah antara Output dan Wealth star — dan kenapa skill serta karya yang dipuji banyak orang bisa tetap tidak jadi cuan.</p>
+            <div class="ac-meta">⏱️ 8 Menit</div>
+            <span class="ac-link">Baca Selengkapnya →</span>
+          </div>
+        </a>
+
+      </div>
+
+
+      <!-- SECTION 5: CALLOUT PERTANYAAN KRITIS -->
+      <div class="callout-box anim-fade-up">
+        <div class="callout-label">UNTUK YANG MASIH RAGU</div>
+        <h2 class="callout-title">"Skeptis dengan BaZi? Bagus. Ini tempat yang tepat."</h2>
+        <p class="callout-body">Pertanyaan seperti "apakah ini bertentangan dengan agama?", "apa yang sebenarnya bisa dan tidak bisa dijawab BaZi?", atau "kenapa hasil bacaan saya di tempat lain berbeda?" — semuanya dibahas di sini, tanpa defensif.</p>
+        <a href="/artikel/pertanyaan-kritis/" class="callout-link">Lihat artikel pertanyaan kritis →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 6: CTA AKHIR -->
+<section class="cta-section">
+    <div class="container-prose cta-inner text-center">
+      <p class="cta-body">
+        Kalau ada mekanisme atau situasi yang terasa relate setelah membaca — dan Anda ingin tahu apakah ini berlaku di chart Anda — tidak perlu langsung booking.
+      </p>
+      <a href="https://wa.me/081234567890?text=Halo%2C+saya+baru+baca+artikel+Life+Path+dan+ada+situasi+yang+ingin+saya+tanyakan." 
+         class="btn-wa"
+         onclick="if(typeof gtag !== 'undefined') gtag('event', 'cta_whatsapp_click', { 'page_location': window.location.href });">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Mulai Percakapan via WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<div data-include="footer"></div>
+
+<script>
+  // Filter JavaScript
+  document.addEventListener("DOMContentLoaded", () => {
+    const pills = document.querySelectorAll('.filter-pill');
+    const cards = document.querySelectorAll('[data-category]');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', (e) => {
+        // Hanya preventDefault jika sedang di halaman index artikel (agar di hub page tetap jalan link-nya)
+        e.preventDefault();
+        
+        const filter = pill.dataset.filter;
+
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex'; // menggunakan flex krn class aslinya display:flex
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

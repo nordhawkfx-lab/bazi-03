@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendekatan: Keilmuan, Tools & Disiplin 5 Tahap | Bazi Life Path by DJ Nordhawk</title>
+  <meta name="description" content="Bagaimana kami mengenali masalah, tools apa yang dipakai di setiap tahap (BaZi, Vedic, Javanese Esoteric), dan mengapa sistem ini berbeda dari pembacaan astrologi biasa." />
+  <link rel="stylesheet" href="bazi.css" />
+  <style>
+    /* ── PAGE-SPECIFIC: Pendekatan ── */
+
+    .text-center { text-align: center; }
+    
+    .intro {
+      max-width: 860px; margin: 0 auto;
+      padding: var(--sp-7) var(--sp-gutter) var(--sp-6); text-align: center;
+    }
+    .intro p {
+      font-size: var(--font-prose); line-height: var(--line-prose);
+      color: var(--text-dk-secondary); margin-bottom: var(--sp-3);
+    }
+    .intro a { color: var(--gold-warm); border-bottom: 1px solid rgba(184,134,11,.3); transition: border-color .2s; }
+    .intro a:hover { border-color: var(--gold-warm); }
+
+    /* Layout Split: Peta vs Aksi */
+    .layers-section {
+      background: var(--charcoal); padding: var(--sp-7) var(--sp-gutter) var(--sp-6);
+      position: relative; overflow: hidden;
+    }
+    .layers-inner { max-width: 1000px; margin: 0 auto; position: relative; z-index: var(--z-index-base); }
+    .layers-header { text-align: center; margin-bottom: var(--sp-6); }
+    
+    .cluster-title {
+      font-family: var(--ff-display); font-size: var(--font-h3); color: var(--champagne);
+      margin: var(--sp-6) 0 var(--sp-4); padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-dk);
+      text-align: left;
+    }
+    .cluster-title:first-child { margin-top: 0; }
+    .cluster-title span { font-size: 1rem; color: var(--text-dk-meta); text-transform: uppercase; letter-spacing: 0.1em; margin-left: 1rem; }
+
+    .layer-row {
+      display: grid; grid-template-columns: 80px 1fr; gap: var(--sp-4);
+      margin-bottom: var(--sp-4); padding: var(--sp-4);
+      border: 1px solid transparent; transition: background 0.3s, border-color 0.3s;
+    }
+    .layer-row:hover { background: rgba(255,255,255,0.02); border-color: var(--border-dk); }
+    
+    .layer-row.action-layer {
+      background: color-mix(in srgb, var(--emerald-light) 5%, transparent);
+      border: 1px solid var(--border-emerald-subtle);
+    }
+
+    .layer-row.premium-card { border: none; }
+    .layer-card-content { display: contents; }
+
+    .layer-num-col { text-align: center; background: transparent; border-right: none; }
+    .layer-num-col .zh { display: block; font-family: var(--ff-display); font-size: var(--font-h2); color: var(--gold-warm); opacity: 0.3; }
+    .layer-num-col .num { display: block; font-family: var(--ff-body); font-size: var(--font-h4); color: var(--text-dk-primary); font-weight: 600; margin-top: 0.2rem; }
+    
+    .action-layer .zh { color: var(--emerald) !important; }
+    .action-layer .num { color: var(--emerald-light) !important; }
+    
+    .layer-title { font-family: var(--ff-display); font-size: var(--font-h4); color: #fff; margin-bottom: 0.5rem; font-weight: 400; }
+    .layer-desc { font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose); }
+    .layer-desc strong { color: var(--champagne); }
+    .layer-desc a { border-bottom: 1px solid rgba(184,134,11,.3); display: inline; }
+    .layer-desc a:hover { border-color: var(--gold-warm); }
+    
+    .layers-intro {
+      color: var(--text-dk-secondary); font-size: var(--font-prose); line-height: var(--line-prose); max-width: 62ch; margin: 0 auto;
+    }
+    
+    /* Case Studies: Timeline Format */
+    .cases-section { padding: var(--sp-7) var(--sp-gutter); }
+    .cases-inner { max-width: 1000px; margin: 0 auto; }
+    .cases-header { text-align: center; margin-bottom: var(--sp-6); }
+
+    .timeline-case {
+      border-left: 2px solid var(--border-dk); padding-left: var(--sp-5);
+      margin-bottom: var(--sp-7); position: relative;
+    }
+    .timeline-case-h3 {
+      font-family: var(--ff-display); font-size: var(--font-h3); color: #fff;
+      margin-bottom: var(--sp-4); font-weight: 400;
+    }
+    .timeline-case-h3::before {
+      content: ""; position: absolute; left: -7px; top: 12px;
+      width: 12px; height: 12px; border-radius: var(--radius-full); background: var(--gold-warm);
+    }
+    
+    .t-step { margin-bottom: var(--sp-4); }
+    .t-label { font-family: var(--ff-body); font-size: var(--font-micro); letter-spacing: 0.15em; text-transform: uppercase; color: var(--emerald-light); font-weight: 600; margin-bottom: 0.3rem; }
+    .t-body { font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose); }
+    
+    .t-result {
+      background: rgba(255,255,255,0.03); padding: var(--sp-4);
+      border-left: 2px solid var(--gold-warm);
+      margin-top: var(--sp-4);
+    }
+    .t-result strong { color: var(--champagne); }
+
+    /* Limitations */
+    .limits-section { background: var(--charcoal); padding: var(--sp-7) var(--sp-gutter); }
+    .limits-inner { max-width: 860px; margin: 0 auto; }
+    .limits-card { border: 1px solid var(--border-dk); padding: var(--sp-5); }
+    .limits-h3 { font-family: var(--ff-display); font-size: var(--font-h3); color: #fff; margin-bottom: 1.5rem; font-weight: 400; }
+    .limit-item {
+      display: flex; gap: var(--sp-4); margin-bottom: 1rem;
+      font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose);
+    }
+    .limit-x { color: var(--warning-red); flex-shrink: 0; font-weight: bold; }
+
+    .hero--pendekatan { align-items: flex-end; padding-bottom: var(--sp-6); }
+    .hero--pendekatan .hero-bg { background-image: url('image/pendekatan.jpg'); filter: brightness(.68) saturate(.95); }
+
+    .hero-intro-text {
+      font-size: var(--font-prose);
+      line-height: var(--line-prose);
+      color: var(--text-dk-secondary);
+      margin-top: var(--sp-3);
+      max-width: 800px;
+      margin-inline: auto;
+    }
+
+    .limits-note {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: var(--font-prose);
+      color: var(--text-dk-secondary);
+      line-height: var(--line-prose);
+    }
+
+    @media (max-width: 768px) {
+      .layer-row { grid-template-columns: 1fr; gap: var(--sp-4); }
+      .layer-num-col { text-align: left; display: flex; align-items: center; gap: var(--sp-4); border-bottom: 1px solid var(--border-dk); padding-bottom: 0.5rem; }
+      .layer-num-col .zh { display: none; }
+      .timeline-case { padding-left: var(--sp-4); }
+    }
+  </style>
+  <script src="js/includes.js"></script>
+</head>
+<body>
+
+<svg style="display:none">
+  <symbol id="wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </symbol>
+</svg>
+
+<div data-include="header"></div>
+
+<section class="hero hero--tall hero--pendekatan">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <span class="hero-zh">法</span>
+  <div class="hero-content text-center">
+    <p class="hero-eyebrow anim-fade-up anim-delay-1">Disiplin & Tools Keilmuan</p>
+    <h1 class="hero-h1 anim-fade-up anim-delay-2">Bukan sekadar membaca peta.<br>Kami tahu <em>kapan memakai kompas mana.</em></h1>
+    <div class="hero-hr hero-hr--center anim-fade-up anim-delay-3"></div>
+    <p class="ds-hero-text anim-fade-up" style="animation-delay:.85s;">Setiap sistem astrologi punya kekuatan dan batas kemampuannya sendiri. BaZi unggul dalam mendiagnosa Wealth & Love serta eksekusi taktis. Vedic unggul untuk melihat bloking energi planet. Javanese Esoteric dipanggil untuk kondisi yang keduanya belum cukup.</p>
+    <p class="ds-hero-text anim-fade-up" style="animation-delay:.9s;">Astrologi bagi kami adalah peta data, bukan sekadar ramalan nasib. Kami menggunakan 5 tahap sistematis untuk memisahkan antara diagnosa masalah dan eksekusi solusi. Ini bukan sinkretisme serampangan, melainkan sebuah disiplin di mana setiap langkah diambil dengan logika yang dapat divalidasi oleh realita kejadian di masa lalu Anda.</p>
+    <div class="ds-cta-wrapper">
+      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+tertarik+dengan+pendekatan+ini.+Boleh+saya+cerita+situasi+saya+dulu%3F" class="btn-wa">
+        <svg><use href="#wa"/></svg> Ceritakan Situasi Anda
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="layers-section">
+  <div class="layers-inner">
+    <div class="layers-header">
+      <h2 class="section-h2">Metodologi <em>5 Tahap</em></h2>
+      <div class="section-hr"></div>
+      <p class="layers-intro">Setiap sistem keilmuan punya kekuatan dan porsinya masing-masing. BaZi unggul dalam mendiagnosa Wealth & Love (80% masalah manusia) dengan pendekatan taktis di dunia nyata. Vedic unggul untuk mendeteksi bloking energi planet. Javanese Esoteric diturunkan untuk kondisi ekstrem yang belum bisa ditembus keduanya.<br><br>Ini bukan sinkretisme serampangan yang dicampur aduk. Ada urutan, ada tujuan, dan ada batas yang jelas antara satu tahap dengan berikutnya.</p>
+    </div>
+
+    <!-- Tahap 1 -->
+    <div class="layer-row premium-card anim-card" data-zh="命">
+      <div class="premium-card-content layer-card-content">
+        <div class="layer-num-col"><span class="zh">命</span><span class="num">01</span></div>
+        <div class="layer-body-col">
+          <div class="layer-title">BaZi x Vedic Birthchart Assessment</div>
+          <div class="layer-desc"><strong>Tool: BaZi + Vedic (kombinasi awal).</strong> Ini titik masuk. BaZi membaca struktur kepribadian dasar, titik buta psikologis, dan kecenderungan pola keputusan Anda. Vedic digunakan bersamaan untuk memetakan posisi planet yang memengaruhi kondisi energi saat ini. Hasilnya adalah gambaran utuh dari dua sistem yang saling mengkonfirmasi — bukan sekadar deskripsi karakter generik.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tahap 2 -->
+    <div class="layer-row premium-card anim-card" data-zh="運">
+      <div class="premium-card-content layer-card-content">
+        <div class="layer-num-col"><span class="zh">運</span><span class="num">02</span></div>
+        <div class="layer-body-col">
+          <div class="layer-title">BaZi Timing — Pemetaan Siklus Makro</div>
+          <div class="layer-desc"><strong>Tool: BaZi (Da Yun/dekade &amp; Liu Nian/tahunan).</strong> Setelah peta dasar terbaca, kita masuk ke dimensi waktu. Di mana posisi Anda dalam siklus dekade Anda saat ini? Tahun mana dalam siklus 10 tahun Anda yang energinya rawan clash? Tahap ini adalah kalender risiko Anda — bukan prediksi nasib, melainkan peta cuaca yang bisa Anda jadikan panduan operasional.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tahap 3 -->
+    <div class="layer-row premium-card anim-card" data-zh="斷">
+      <div class="premium-card-content layer-card-content">
+        <div class="layer-num-col"><span class="zh">斷</span><span class="num">03</span></div>
+        <div class="layer-body-col">
+          <div class="layer-title">Diagnosis: Labeling & Prioritizing Masalah</div>
+          <div class="layer-desc"><strong>Tool: BaZi (interpretasi).</strong> Dari peta di dua tahap sebelumnya, kita tarik ke situasi riil Anda hari ini. Kenapa uang tunai terus bocor bulan ini? Kenapa selalu bertemu partner yang menguras energi? Kenapa keputusan besar Anda selalu salah timing? Setiap pola diberi nama dan penyebab strukturalnya — bukan asumsi, tapi konfirmasi dari data chart yang dicocokkan dengan kejadian nyata masa lalu Anda.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cluster 2: Action -->
+    <h3 class="cluster-title">Fase Solusi <span>(Perumusan Remedy)</span></h3>
+    <p class="layers-intro" style="margin-bottom: var(--sp-6); text-align: left; font-size: var(--font-prose);">Remedy adalah tindakan nyata yang <strong>harus Anda eksekusi</strong>, baik sebelum maupun sesudah masalah terjadi. Tugas kami di fase ini adalah <em>merumuskan strateginya secara presisi</em> untuk mencapai 5 tujuan: <strong>memitigasi</strong> (mencegah bencana), <strong>mengalihkan</strong> (memecah rintangan besar), <strong>meringankan</strong> (mengurangi beban yang hadir), <strong>menyelesaikan</strong> (menuntaskan masalah), hingga <strong>memperkuat</strong> (misalnya memperkuat energi Surya lewat puasa dan medium spesifik untuk akselerasi karier).</p>
+
+    <!-- Tahap 4 -->
+    <div class="layer-row action-layer premium-card anim-card" data-zh="策">
+      <div class="premium-card-content layer-card-content">
+        <div class="layer-num-col"><span class="zh">策</span><span class="num">04</span></div>
+        <div class="layer-body-col">
+          <div class="layer-title">External Remedy (BaZi) &mdash; Langkah Konkret di Dunia Nyata</div>
+          <div class="layer-desc">
+            <strong>Tool: BaZi (Tindakan Fisik).</strong> Pendekatan praktis yang bisa langsung Anda terapkan dalam keseharian. Mulai dari menahan diri untuk tidak mengambil risiko finansial besar di tahun yang rawan, menyesuaikan cara merespons pasangan di bulan yang penuh potensi konflik (clash), hingga mengarahkan karier ke industri yang elemennya selaras dengan Anda. Setiap langkah adalah bentuk antisipasi berdasar logika yang bisa Anda verifikasi sendiri.
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tahap 5 -->
+    <div class="layer-row action-layer premium-card anim-card" data-zh="心">
+      <div class="premium-card-content layer-card-content">
+        <div class="layer-num-col"><span class="zh">心</span><span class="num">05</span></div>
+        <div class="layer-body-col">
+          <div class="layer-title">Internal Remedy (Vedic & Javanese Esoteric) - Kalibrasi Energi</div>
+          <div class="layer-desc"><strong>Tool: Vedic (standar) + Javanese Esoteric (kasus ekstrem).</strong> Strategi eksternal sehebat apapun bisa gagal jika eksekutornya dihantui bloking energi yang kacau. Vedic digunakan untuk mendiagnosis planet mana yang sedang menghambat secara energetik, dan apa tindakan kalibrasi yang spesifik (puasa, donasi terarah, pelepasan objek energetik). Untuk kasus-kasus berat yang tidak merespons standar Vedic, Javanese Esoteric - tradisi transmisi lisan - dipanggil sebagai lapisan terakhir.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- CASE STUDIES TIMELINE -->
+<div class="cases-section" id="case-studies">
+  <div class="cases-inner">
+    <div class="cases-header">
+      <span class="section-eyebrow">Dari Peta ke Realita</span>
+      <h2 class="section-h2">Contoh <em>Studi Kasus</em></h2>
+      <div class="section-hr"></div>
+    </div>
+
+    <!-- Case 1 -->
+    <div class="timeline-case">
+      <h3 class="timeline-case-h3">Kasus 1: Cinta yang Awalnya Melindungi, Berujung Membakar</h3>
+      
+      <div class="t-step">
+        <div class="t-label">命01 — BaZi x Vedic Birthchart Assessment</div>
+        <div class="t-body">Klien (34 tahun) selalu punya pasangan, tapi pola berulang: awalnya terasa aman, lalu perlahan jadi pasangan toxic yang mengkontrol. Chart BaZi menunjukkan Day Master lemah, dikepung elemen yang merepresentasikan sosok pasangan (DO) di tiga pilar sekaligus. Selain itu Vedic mengonfirmasi Venus klien dalam kondisi yang membuatnya terus menarik figur dominan.</div>
+      </div>
+      
+      <div class="t-step">
+        <div class="t-label">運02 — BaZi Timing</div>
+        <div class="t-body">Dekade berjalan (usia 29–38) di Api Yin / Kambing (Ding Wei) membawa elemen ekspresi diri klien masuk ke posisi "Kong Wang" atau Death &amp; Emptyness — setiap kali ia melawan secara emosional, energinya bukan menang, malah tersedot habis duluan. Upaya kerasnya mengejar uang (Kambing adalah elemen Harta) atau kebahagiaan sering kali terasa sia-sia atau terlepas dari genggaman pada detik terakhir.</div>
+      </div>
+      
+      <div class="t-step">
+        <div class="t-label">斷03 — Diagnosis</div>
+        <div class="t-body">Pola pemilihan pasangan ini bukan kebetulan. Elemen diri klien (kayu) secara struktur "terikat" pada elemen pasangan — bukan sekadar tertarik. Istana pasangan di peta kelahirannya juga berposisi sebagai tekanan tajam (7K), membuat pernikahan tidak menjadi rumah tempat kembali.<br>Konfirmasi silang: figur pasangan di kehidupan nyata klien memang selalu tampil "membakar" — menuntut, menekan, tidak pernah padam.</div>
+      </div>
+
+      <div class="t-step">
+        <div class="t-label">策04 — External Remedy (BaZi)</div>
+        <div class="t-body">Berhenti melawan dengan konfrontasi — itu justru membakar diri sendiri lebih dulu. Strategi taktisnya: ambil jarak elegan, siapkan proteksi legal sebelum bertindak, tunda komitmen baru sampai keluar dari dekade ini.<br><span class="text-highlight-gold">Fangshen utk melunasi karma secara aktif di hari2 khusus utk mengaktifkan elemen air di alam semesta.</span></div>
+      </div>
+
+      <div class="t-step">
+        <div class="t-label">心05 — Internal Remedy (Vedic: Surya)</div>
+        <div class="t-body">Sisi energetik dari pola "pasangan selalu membakar" ini dilacak ke posisi Surya di peta klien. Remedy yang diberikan: puasa hari Minggu secara rutin sebagai kalibrasi Surya, dipasangkan dengan medium spesifik yang disesuaikan kondisi planetnya — tujuannya meredam sifat membakar itu di akarnya, bukan cuma menghindarinya dari luar.</div>
+      </div>
+
+      <div class="t-result">
+        <strong>Hasil Nyata:</strong> Klien berhenti terjebak siklus melawan-lalu-kehabisan-tenaga. Jarak yang diambil bertahan tanpa drama, dan tekanan dari pasangan mulai terasa lebih bisa dikelola alih-alih menguras habis.
+      </div>
+    </div>
+
+    <!-- Case 2 -->
+    <div class="timeline-case">
+      <h3 class="timeline-case-h3">Kasus 2: Uang Selalu Ada, Tapi Badan yang Jadi Taruhannya</h3>
+      
+      <div class="t-step">
+        <div class="t-label">命01 — BaZi x Vedic Birthchart Assessment</div>
+        <div class="t-body">Klien (34 tahun, pengusaha pastry) menjalankan bisnis seorang diri. Setiap kali mencoba merekrut karyawan, prosesnya selalu berujung lelah pikiran dan akhirnya kembali kerja sendirian. Chart BaZi menunjukkan Day Master lemah, dikepung elemen tanggung jawab kerja di tiga pilar sekaligus — struktur yang sama juga membentuk pola relasinya (lihat studi kasus Love Path), kali ini terbaca lewat lensa Harta &amp; Karir.</div>
+      </div>
+      
+      <div class="t-step">
+        <div class="t-label">運02 — BaZi Timing</div>
+        <div class="t-body">Dekade berjalan (usia 29–38) membawa elemen Harta masuk dan berbenturan langsung dengan fondasi dasar chart-nya - pola membuka gudang rejeki. Benturan ini membuka peluang besar di depan mata, tapi kapasitas fisik klien saat ini tidak dalam kondisi untuk menampung semuanya sekaligus.</div>
+      </div>
+      
+      <div class="t-step">
+        <div class="t-label">斷03 — Diagnosis</div>
+        <div class="t-body">Klien memang terlahir tanpa elemen pendamping sejenis di peta dan memiliki dayseat 7K — secara struktur, ia memang ditakdirkan bekerja sendirian. Setiap kali ia memaksakan menambah orang ke dalam bisnisnya, elemen 7K yang sudah dominan langsung "menebang" rekrutan itu — karyawan jadi tidak betah atau malah menambah beban.<br>Bisnis tetap membuat Uang tetap mengalir karena klien menaklukkan tekanan itu lewat kerja tangan langsung (hasil karya/produk). Tapi cara menaklukkannya butuh tenaga besar — Day Master-nya sendiri yang terbakar habis untuk membiayai kemenangan itu.</div>
+      </div>
+      
+      <div class="t-step">
+        <div class="t-label">策04 — External Remedy (BaZi)</div>
+        <div class="t-body">Larangan pertama: jangan menambah beban dengan mencari rekan sejenis (co-founder/rekan berkarya).<br><span class="text-highlight-gold">Yang dibutuhkan bukan orang untuk berbagi kreativitas, tapi sistem yang menggantikan kehadiran fisiknya — buku resep baku, takaran pasti, panduan tertulis kaku yang bisa memimpin proses tanpa klien harus turun tangan langsung.</span><br>Delegasi diarahkan ke tugas administratif/pendukung, bukan ke posisi yang menuntut pengambilan keputusan kreatif.</div>
+      </div>
+
+      <div class="t-step">
+        <div class="t-label">心05 — Internal Remedy (Vedic: Saturnus)</div>
+        <div class="t-body">Pola "menang lewat membakar diri sendiri" ini dilacak ke posisi Saturnus di peta klien — planet yang mengatur tempo, disiplin, dan batas kelelahan. Remedy yang diberikan: puasa hari Sabtu secara rutin sebagai kalibrasi Saturnus, ditujukan untuk memaksa jeda yang selama ini tidak pernah diambil sukarela — untuk menambah hasil, tapi untuk melindungi akar yang selama ini menopang semuanya.</div>
+      </div>
+
+      <div class="t-result">
+        <strong>Hasil Nyata:</strong> Klien berhenti mencoba merekrut rekan berkarya dan beralih ke sistem tertulis + asisten teknis. Uang tetap mengalir sesuai pola dasarnya, namun ritme kerja klien mulai punya jeda yang sebelumnya tidak pernah ada.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg" style="background-image:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1400&auto=format&q=75');"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-inner">
+    <span class="cta-zh">策</span>
+    <p class="cta-eyebrow">Mulai dari Situasi Anda</p>
+    <h2 class="cta-h2">Tertarik membedah <em>pola situasi Anda sekarang?</em></h2>
+    <div class="cta-hr"></div>
+    <p class="cta-body">Nggak perlu langsung ambil keputusan besar. Chat aja dulu, ceritain situasinya, dan kita lihat apakah metode 5 layer ini cocok buat ngeberesin masalah yang lagi Anda hadapi.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+baru+baca+halaman+Pendekatan+dan+mau+cerita+dulu." class="btn-wa">
+        <svg><use href="#wa"/></svg> Hubungi via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div data-include="footer"></div>
+
+<script>
+  // Simple intersection observer for layers
+  const rows = document.querySelectorAll('.timeline-case');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  rows.forEach(r => {
+    r.style.opacity = '0';
+    r.style.transform = 'translateY(20px)';
+    r.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    obs.observe(r);
+  });
+</script>
+</body>
+</html>
+

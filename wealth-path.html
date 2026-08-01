@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wealth Path — Pola Rezeki dari Chart | Life Path by DJ Nordhawk</title>
+  <meta name="description" content="Mengapa effort sudah maksimal tapi hasilnya tetap stagnan? BaZi membaca pola struktural rezeki Anda — dan memberikan langkah remedy konkret." />
+  <link rel="stylesheet" href="bazi.css" />
+
+  <style>
+    /* ════════════════════════════════════════════
+       WEALTH PATH — page-specific styles only.
+       All section spacing: use .section base class.
+       All containers: use .container-global.
+    ════════════════════════════════════════════ */
+
+    /* ── Hero overrides ── */
+    .wp-hero-bg {
+      position: absolute; inset: -5%;
+      background: url('image/wealth_path.jpg') center/cover no-repeat;
+      filter: grayscale(20%) brightness(0.45);
+      animation: slowPanZoom 25s ease-in-out infinite alternate;
+    }
+
+    /* Agitate strip */
+    .wp-hero-agitate {
+      display: flex; flex-direction: column; gap: var(--sp-3);
+      margin-bottom: var(--sp-6);
+    }
+    .wp-hero-agitate-item {
+      display: flex; align-items: flex-start; gap: var(--sp-2);
+      font-size: var(--font-base); color: var(--text-dk-secondary); line-height: var(--line-base);
+    }
+    .wp-hero-agitate-dash {
+      color: var(--gold-warm); flex-shrink: 0; margin-top: var(--sp-1);
+    }
+
+    /* Hero confidentiality note */
+    .wp-hero-meta {
+      font-size: var(--font-micro); color: var(--text-dk-meta); margin-top: var(--sp-4);
+    }
+
+    /* ── Mid CTA strip ── */
+    #wp-mid-cta {
+      background: var(--charcoal-d);
+      border-top: 1px solid var(--border-dk);
+      border-bottom: 1px solid var(--border-dk);
+      padding: var(--sp-7) var(--sp-gutter);
+      text-align: center;
+    }
+    .wp-mid-cta-text {
+      font-size: var(--font-base); color: var(--text-dk-secondary);
+      line-height: var(--line-base); margin-bottom: var(--sp-5); max-width: 800px; margin-inline: auto;
+    }
+    .wp-mid-cta-text strong { color: var(--text-dk-primary); font-family: var(--ff-display); font-size: var(--font-h6); }
+
+    /* ── Dua Sistem ── */
+    #wp-two-systems { background: var(--charcoal); }
+    .wp-sys-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 0; margin-top: var(--sp-7);
+      border: 1px solid var(--border-dk);
+    }
+    .wp-sys-card {
+      padding: var(--sp-5) var(--sp-4);
+      border-right: 1px solid var(--border-dk);
+    }
+    .wp-sys-card:last-child { border-right: none; }
+    .wp-sys-num {
+      font-family: var(--ff-display); font-size: var(--font-hero);
+      color: var(--gold-warm); opacity: .25; line-height: 1; margin-bottom: var(--sp-2);
+    }
+    .wp-sys-title { font-size: var(--font-h5); color: var(--text-dk-primary); margin-bottom: var(--sp-3); }
+    .wp-sys-system {
+      font-size: var(--font-micro); letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold-warm); margin-bottom: var(--sp-4);
+    }
+    .wp-sys-body { font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose); }
+    .wp-sys-quote {
+      margin-top: var(--sp-5); padding: var(--sp-2) var(--sp-3);
+      border-left: 2px solid var(--border-gold);
+      font-size: var(--font-micro);
+      color: var(--text-dk-primary); line-height: var(--line-base);
+    }
+    .wp-sys-integration {
+      margin-top: var(--sp-6); padding: var(--sp-5) var(--sp-4);
+      border: 1px solid var(--border-gold);
+      background: rgba(184,134,11,.025);
+      font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose);
+    }
+    .wp-sys-integration strong { color: var(--text-dk-primary); }
+
+    /* ── 14 Komponen ── */
+    #wp-concepts { background: var(--charcoal-d); }
+    .wp-con-intro {
+      color: var(--text-dk-secondary); font-size: var(--font-prose); line-height: var(--line-prose);
+      max-width: 720px; margin-bottom: var(--sp-2);
+    }
+    .wp-con-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--sp-5);
+      margin-top: var(--sp-6);
+    }
+    .wp-con-item {
+      padding: var(--sp-6);
+      border: 1px solid var(--border-dk);
+      border-radius: var(--radius-lg);
+      background: var(--charcoal);
+      transition: all .3s ease;
+      position: relative;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .wp-con-item:hover {
+      border-color: rgba(184,134,11,.4);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .wp-con-big-num {
+      position: absolute;
+      top: -1.5rem; right: -1rem;
+      font-family: var(--ff-display);
+      font-size: 8rem;
+      color: var(--gold-warm);
+      opacity: 0.04;
+      line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+    .wp-con-item.featured .wp-con-big-num {
+      top: -2rem; right: var(--sp-4);
+      font-size: 14rem; opacity: 0.02;
+    }
+
+    /* FEATURED card */
+    .wp-con-item.featured {
+      grid-column: 1 / -1;
+      border-color: var(--border-gold);
+      background: var(--gold-alpha-03);
+      padding: var(--sp-7) var(--sp-6);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 var(--sp-7);
+      align-items: start;
+    }
+    .wp-con-item.featured::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--gold-warm);
+    }
+    .wp-con-featured-right { border-left: 1px solid var(--border-gold); padding-left: var(--sp-7); }
+
+    .wp-con-badge {
+      display: inline-flex; align-items: center; gap: var(--sp-2);
+      font-size: var(--font-micro); letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold-warm); background: transparent;
+      border: 1px solid var(--border-gold);
+      padding: var(--sp-1) var(--sp-3); margin-top: var(--sp-4);
+    }
+    .wp-con-label {
+      font-size: var(--font-micro); letter-spacing: .15em; text-transform: uppercase;
+      color: var(--gold-warm); margin-bottom: var(--sp-2);
+    }
+    .wp-con-title {
+      font-family: var(--ff-display);
+      font-size: var(--font-h4); color: var(--text-dk-primary); margin-bottom: var(--sp-3);
+    }
+    .wp-con-item.featured .wp-con-title { font-size: var(--font-h3); }
+    .wp-con-q {
+      font-size: var(--font-micro); color: var(--gold-warm);
+      margin-bottom: var(--sp-2); line-height: var(--line-base);
+    }
+    .wp-con-body {
+      font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose);
+    }
+    .wp-con-item:not(.featured) .wp-con-title { font-size: var(--font-base); }
+    .wp-con-example {
+      margin-top: var(--sp-2);
+      font-size: var(--font-micro); color: var(--text-dk-meta);
+      line-height: var(--line-base);
+    }
+    .wp-con-more {
+      margin-top: var(--sp-6); padding: var(--sp-5) var(--sp-4);
+      border: 1px dashed var(--border-dk);
+      font-size: var(--font-micro); color: var(--text-dk-meta); line-height: var(--line-base);
+    }
+    .wp-con-right-label {
+      font-size: var(--font-micro); letter-spacing: .15em; text-transform: uppercase;
+      color: var(--gold-warm); margin-bottom: var(--sp-4);
+    }
+
+    /* ── Deliverable ── */
+    #wp-deliverable { background: var(--charcoal-d); }
+    .wp-deliv-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: var(--sp-5); margin-top: var(--sp-6);
+      text-align: left;
+    }
+    .wp-deliv-card {
+      padding: var(--sp-5) var(--sp-4); background: var(--text-dk-primary); border: 1px solid #e0dcd4;
+      position: relative;
+    }
+    .wp-deliv-num {
+      font-family: var(--ff-display); font-size: var(--font-h2); color: var(--emerald);
+      opacity: .25; line-height: 1; margin-bottom: var(--sp-2);
+    }
+    .wp-deliv-title { font-size: var(--font-base); color: var(--text-lt-primary); margin-bottom: var(--sp-2); }
+    .wp-deliv-desc { font-size: var(--font-prose); color: var(--text-lt-secondary); line-height: var(--line-prose); }
+    .wp-deliv-why {
+      margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid #eee;
+      font-size: var(--font-micro); color: var(--text-lt-meta); line-height: var(--line-base);
+    }
+    .wp-honest-note {
+      margin-top: var(--sp-7); padding: var(--sp-5) var(--sp-4);
+      border: 1px solid var(--border-dk);
+      font-size: var(--font-prose); color: var(--text-dk-secondary);
+      line-height: var(--line-prose);
+      background: transparent;
+    }
+    .wp-deliv-footer { margin-top: var(--sp-7); text-align: center; }
+
+    /* ── CTA meta ── */
+    .cta-meta {
+      font-size: var(--font-micro); color: var(--text-dk-meta); margin-top: var(--sp-4); line-height: var(--line-base);
+    }
+
+    /* ── Pain Recognition section ── */
+    .pain-recognition-section { background: var(--charcoal-d); }
+
+    /* ── Animations ── */
+    @keyframes slowPanZoom {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    @keyframes breatheGlow {
+      0% { opacity: 0.1; transform: translate(-50%, -50%) scale(0.95); }
+      50% { opacity: 0.25; transform: translate(-50%, -50%) scale(1.05); }
+      100% { opacity: 0.1; transform: translate(-50%, -50%) scale(0.95); }
+    }
+    .reveal-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .reveal-up.visible { opacity: 1; transform: translateY(0); }
+
+    .glow-orb {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(184, 134, 11, 0.8) 0%, transparent 60%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: breatheGlow 8s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .wp-sys-grid,
+      .wp-deliv-grid { grid-template-columns: 1fr; }
+      .wp-con-grid { grid-template-columns: 1fr; }
+      .bento-4 { grid-column: 1 / -1; }
+      .wp-con-item.featured {
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr;
+        padding: var(--sp-4) var(--sp-3);
+      }
+      .wp-con-item {
+        padding: var(--sp-4) var(--sp-3);
+      }
+      .wp-con-featured-right { border-left: none; padding-left: 0; border-top: 1px solid var(--border-gold); padding-top: var(--sp-4); margin-top: var(--sp-4); }
+      #wp-mid-cta { padding: var(--sp-6) var(--sp-gutter); }
+      .wp-sys-card { padding: var(--sp-4) var(--sp-3); border-right: none; border-bottom: 1px solid var(--border-dk); }
+      .wp-sys-card:last-child { border-bottom: none; }
+      .wp-deliv-card { padding: var(--sp-4) var(--sp-3); }
+    }
+  </style>
+  <script src="js/includes.js"></script>
+</head>
+<body>
+
+<svg style="display:none">
+  <symbol id="wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </symbol>
+</svg>
+
+<!-- NAV -->
+<div data-include="header"></div>
+
+
+<!-- ══ BLOK 1: HERO ══════════════════════════════════════════════════════════ -->
+<section class="hero hero--tall">
+  <div class="wp-hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content hero-content-center">
+    <p class="hero-eyebrow anim-fade-up">Wealth Path · Pola Rezeki dari Chart</p>
+    <h1 class="hero-h1 anim-fade-up anim-delay-1">
+      Kesiapan menyambut<br>
+      <em>apa yang akan datang.</em>
+    </h1>
+    <div class="hero-hr hero-hr--center anim-fade-up anim-delay-1"></div>
+    <p class="hero-body anim-fade-up anim-delay-2">
+      "Forecast baik hanya terwujud kalau kamu siap menyambutnya. Saya tidak cuma membaca apa yang akan datang — mari kita siapkan bersama kemampuan &amp; wadahmu agar bisa memanfaatkan peluang itu saat momennya tiba."
+    </p>
+    <div class="wp-hero-agitate anim-fade-up anim-delay-3">
+      <div class="wp-hero-agitate-item">
+        <span class="wp-hero-agitate-dash">—</span>
+        <span>Income masuk, tapi tidak pernah benar-benar bertahan</span>
+      </div>
+      <div class="wp-hero-agitate-item">
+        <span class="wp-hero-agitate-dash">—</span>
+        <span>Usaha sudah maksimal — hasilnya tetap sama, entah kenapa</span>
+      </div>
+      <div class="wp-hero-agitate-item">
+        <span class="wp-hero-agitate-dash">—</span>
+        <span>Ada orang di sekitar Anda yang rasanya selalu menguras energi dan resources</span>
+      </div>
+      <div class="wp-hero-agitate-item">
+        <span class="wp-hero-agitate-dash">&mdash;</span>
+        <span>Anda sudah pernah baca BaZi &mdash; tapi tidak ada yang bilang harus berbuat apa</span>
+      </div>
+    </div>
+    <div class="ds-cta-wrapper">
+      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+tertarik+dengan+Wealth+Path+Session.+Boleh+saya+cerita+situasi+saya+dulu%3F" class="btn-wa">
+        <svg><use href="#wa"/></svg> Hubungi via WhatsApp
+      </a>
+      <a href="yang-anda-dapatkan.html" class="btn-ghost">Lihat Detail Layanan</a>
+    </div>
+    <p class="wp-hero-meta">Semua yang dibicarakan dalam sesi dijaga kerahasiaannya sepenuhnya.</p>
+  </div>
+</section>
+
+
+<!-- ══ BLOK 1.5: PAIN RECOGNITION (4-Cluster Grid) ══════════════════════════ -->
+<section class="pain-recognition-section section">
+  <div class="container-global">
+    <p class="section-eyebrow">Apakah relevan untuk Anda?</p>
+    <h2 class="section-h2">Pertanyaan yang paling sering<br><em>dibawa ke sesi ini.</em></h2>
+    <div class="section-hr"></div>
+
+    <div class="pain-grid">
+
+      <!-- Cluster 1 -->
+      <div class="pain-card reveal-up anim-delay-1" data-zh="命">
+        <div class="pain-card-content">
+          <h3 class="pain-card-title">Siapa Saya?<br><span class="section-eyebrow" style="font-size:var(--font-micro); color:var(--emerald-light);">Identitas &amp; Tipe</span></h3>
+          <ul class="pain-list">
+            <li>Apakah saya tipe creator atau sustainer?</li>
+            <li>Cocokkah saya di lingkungan yang penuh SOP?</li>
+            <li>Apakah chart saya cocok untuk punya multiple bisnis?</li>
+            <li>Haruskah saya keliling atau ketemu banyak orang untuk dapat rezeki?</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Cluster 2 -->
+      <div class="pain-card reveal-up anim-delay-2" data-zh="結">
+        <div class="pain-card-content">
+          <h3 class="pain-card-title">Mengapa Macet?<br><span class="section-eyebrow" style="font-size:var(--font-micro); color:var(--emerald-light);">Diagnosis Kebuntuan</span></h3>
+          <ul class="pain-list">
+            <li>Kenapa rezeki selalu terkumpul lalu bocor lagi?</li>
+            <li>Saya terbelit hutang — apa yang harus saya lakukan?</li>
+            <li>Hal apa yang selama ini menjadi penyumbat utama rezeki saya?</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Cluster 3 -->
+      <div class="pain-card reveal-up anim-delay-3" data-zh="時">
+        <div class="pain-card-content">
+          <h3 class="pain-card-title">Kapan Bergerak?<br><span class="section-eyebrow" style="font-size:var(--font-micro); color:var(--emerald-light);">Timing &amp; Strategi</span></h3>
+          <ul class="pain-list">
+            <li>Kapan waktu terbaik untuk buka atau ekspansi bisnis?</li>
+            <li>Apa strategi terbaik saat chart saya di fase konsolidasi?</li>
+            <li>Harus bagaimana kalau saya sedang masuk di tahun ciong?</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Cluster 4 -->
+      <div class="pain-card reveal-up anim-delay-4" data-zh="策">
+        <div class="pain-card-content">
+          <h3 class="pain-card-title">Keputusan Operasional<br><span class="section-eyebrow" style="font-size:var(--font-micro); color:var(--emerald-light);">Pilihan Konkret</span></h3>
+          <ul class="pain-list">
+            <li>Cocok nggak aku buka usaha katering atau laundry?</li>
+            <li>Trader spekulatif di saham/kripto vs investor jangka panjang?</li>
+            <li>Karyawan seperti apa yang secara chart bawa hoki?</li>
+            <li>Apakah arah rumah atau tempat usaha sudah selaras?</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ MID CTA ════════════════════════════════════════════════════════════════ -->
+<section id="wp-mid-cta">
+  <div class="wp-mid-cta-text">
+    <strong>Situasinya terasa familiar?</strong><br>
+    Tidak perlu baca sampai selesai dulu. Ceritakan situasinya via WhatsApp — dari sana kita lihat apakah ini yang paling tepat untuk Anda.
+  </div>
+  <a href="https://wa.me/6282117175544?text=Halo%2C+saya+tertarik+dengan+Wealth+Path+Session.+Boleh+saya+cerita+situasi+saya+dulu%3F" class="btn-wa">
+    <svg><use href="#wa"/></svg> Hubungi via WhatsApp
+  </a>
+</section>
+
+
+<!-- ══ BLOK 4+5: METHODOLOGY (14 Komponen) ══════════════════════════════════ -->
+<section id="wp-concepts" class="section">
+  <div class="container-global">
+    <p class="section-eyebrow">Kerangka · 14 Komponen Wealth Path</p>
+    <h2 class="section-h2">Pendekatan sistematis dan terukur.<br><em>14 pertanyaan spesifik tentang pola rezeki Anda.</em></h2>
+    <div class="section-hr"></div>
+    <p class="wp-con-intro">
+      Sesi ini membedah 14 titik buta dalam chart Anda. Namun, karena 10 komponen lainnya sangat bergantung pada struktur utuh chart Anda dan bisa salah arah jika diterapkan sembarangan, di bawah ini hanya dijabarkan 4 komponen yang paling universal dan sering menjadi titik pencerahan:
+    </p>
+
+    <div class="wp-con-grid">
+
+      <!-- FEATURED: Energy-Draining People -->
+      <div class="wp-con-item featured">
+        <div class="wp-con-big-num">06</div>
+        <div class="wp-con-featured-left">
+          <div class="wp-con-label">Komponen 06</div>
+          <div class="wp-con-title">Energy-Draining People</div>
+          <div class="wp-con-q">Siapa yang secara chart menguras luck dan resources Anda — tanpa Anda sadari?</div>
+          <p class="wp-con-body">
+            Setiap orang membawa elemen tertentu dalam sistem BaZi. Elemen dari orang di sekitar kita bisa clash dengan elemen kita — menguras luck, energi, dan resources perlahan tanpa terasa. Ini bisa dari lingkar kerja, partner bisnis, bahkan lingkungan sosial terdekat.
+          </p>
+          <p class="wp-con-body" style="margin-top: var(--sp-2);">
+            Komponen ini sering menjawab: "Mengapa saya selalu lebih lelah setelah berinteraksi dengan orang tertentu — tanpa bisa menjelaskan alasannya?"
+          </p>
+          <div class="wp-con-badge">⚡ Paling Sering Mengejutkan Klien</div>
+        </div>
+        <div class="wp-con-featured-right">
+          <p class="wp-con-right-label">Apa artinya untuk Anda</p>
+          <p class="wp-con-body">
+            Tahu siapa yang perlu dijaga jaraknya secara elemental — tanpa harus memutus hubungan itu sepenuhnya. Fokus utamanya adalah memahami dinamika yang tidak terlihat dan mengatur strategi interaksi yang lebih sehat secara elemental.
+          </p>
+        </div>
+      </div>
+
+      <!-- Wealthflow -->
+      <div class="wp-con-item bento-4">
+        <div class="wp-con-big-num">01</div>
+        <div class="wp-con-label">Komponen 01</div>
+        <div class="wp-con-title">Wealthflow Analysis</div>
+        <div class="wp-con-q">Apakah aliran rezeki di chart saya intact, atau ada yang tersumbat?</div>
+        <p class="wp-con-body">
+          "Aliran wealth" dalam BaZi menggambarkan bagaimana jalur rezeki terbentuk di chart — bisa mengalir baik, tersumbat di satu titik, atau bocor di titik lain. Ini sering menjelaskan mengapa income masuk tapi tidak pernah bertahan.
+        </p>
+        <div class="wp-con-example">Apa artinya untuk Anda: titik kebocoran terbaca spesifik dari chart Anda — langkah yang diberikan adalah taktik spesifik yang langsung mengarah ke sana.</div>
+      </div>
+
+      <!-- Derajat Manusia -->
+      <div class="wp-con-item bento-4">
+        <div class="wp-con-big-num">02</div>
+        <div class="wp-con-label">Komponen 02</div>
+        <div class="wp-con-title">Derajat Manusia</div>
+        <div class="wp-con-q">Apa kapasitas natural rezeki saya — dan bagaimana strategi yang tepat?</div>
+        <p class="wp-con-body">
+          Dibaca jujur dalam tiga tingkat: ada yang chartnya terbuka sejak muda, ada yang butuh kredensial yang sengaja dibangun, dan ada yang puncak rezekinya ada di usia matang. Ini adalah panduan strategis.
+        </p>
+        <div class="wp-con-example">"Ini kelas satu." / "Ini agak susah kalau gak lengkap." / "Ini kaya di tua." — masing-masing membawa strategi yang berbeda.</div>
+      </div>
+
+      <!-- Wealth Timing -->
+      <div class="wp-con-item bento-4">
+        <div class="wp-con-big-num">13</div>
+        <div class="wp-con-label">Komponen 13</div>
+        <div class="wp-con-title">Wealth Timing</div>
+        <div class="wp-con-q">Kapan kondisi lebih kondusif — dan kapan lebih bijak untuk menunggu?</div>
+        <p class="wp-con-body">
+          BaZi memetakan siklus waktu makro Anda—menunjukkan tahun mana yang tepat untuk ekspansi dan kapan harus bertahan. Sementara Vedic bekerja di level energi planet, mengkalibrasi bloking agar Anda siap mengeksekusi timing tersebut tanpa sabotase diri.
+        </p>
+        <div class="wp-con-example">Apa artinya untuk Anda: window kapan harus bergerak di alam nyata (BaZi), dibarengi kesiapan mental dari dalam (Vedic).</div>
+      </div>
+
+    </div>
+
+    <div class="wp-con-more">
+      + 10 komponen lainnya (mencakup kesesuaian trading/investasi, arah rumah, hingga pemetaan periode hambatan) dianalisis sepenuhnya di dalam sesi. Keseluruhan 14 komponen ini akan saling menyilang membentuk kesatuan utuh.
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ BLOK 6: DELIVERABLE ════════════════════════════════════════════════════ -->
+<section id="wp-deliverable" class="section">
+  <div class="container-global">
+    <p class="section-eyebrow text-center" style="color:var(--emerald);">Deliverables</p>
+    <h2 class="section-h2 text-center">Tiga hal yang Anda bawa pulang dari sesi ini:</h2>
+
+    <div class="process-badges wp-deliv-grid">
+      <div class="process-badge reveal-up anim-delay-1">
+        <div class="process-badge-title">90 Menit Sesi Live</div>
+        <div class="process-badge-body">Tatap muka online (GMeet). Bebas bertanya dan eksplorasi solusi.</div>
+      </div>
+      <div class="process-badge reveal-up anim-delay-2">
+        <div class="process-badge-title">PDF Analisis</div>
+        <div class="process-badge-body">Dokumen ringkasan lengkap yang berisi temuan &amp; rekomendasi Remedy.</div>
+      </div>
+      <div class="process-badge reveal-up anim-delay-3">
+        <div class="process-badge-title">Rekaman Sesi</div>
+        <div class="process-badge-body">Akses seumur hidup untuk mendengarkan ulang pembacaan Anda.</div>
+      </div>
+    </div>
+
+    <div class="wp-deliv-footer">
+      <a href="yang-anda-dapatkan.html" class="btn-ghost">Lihat Detail Output &amp; Contoh Formatnya</a>
+    </div>
+
+    <div class="wp-honest-note">
+      Saya tidak menjanjikan outcome. Yang saya janjikan: analisis sedalam mungkin dan rencana aksi yang bisa langsung Anda eksekusi. "Manusia berusaha, Tuhan menentukan." Yang berubah adalah kejernihan Anda saat mengambil keputusan - dan dari kejernihan itu, kualitas keputusan yang lebih baik.
+    </div>
+  </div>
+</section>
+
+<!-- ══ BLOK 6.5: BACAAN LANJUTAN (ARTIKEL TERKAIT) ════════════════════════════ -->
+<section id="wp-related-articles" class="section">
+  <div class="container-global">
+    <p class="section-eyebrow text-center" style="color:var(--gold-warm);">Eksplorasi Lebih Lanjut</p>
+    <h2 class="section-h2 text-center">Bacaan Lanjutan tentang Pola Keuangan &amp; Bisnis di BaZi</h2>
+    
+    <div class="article-grid" style="margin-top: var(--sp-6);">
+      
+      <!-- ARTIKEL 1 -->
+      <a href="/artikel/bazi-101/wealth-path-framework-bazi.html" class="article-card anim-fade-up">
+        <div class="ac-content">
+          <span class="ac-badge badge-bazi101">BaZi 101</span>
+          <h3 class="ac-title">Wealth Path Framework: Cara Membaca Struktur Kekayaan di Balik Chart</h3>
+          <p class="ac-excerpt">Tujuh layer analisis BaZi yang membaca kekayaan sebagai sistem — dari kehadiran Wealth Star, aliran Qi, proteksi, sampai trajectory jangka panjang.</p>
+          <span class="ac-link">Baca Selengkapnya →</span>
+        </div>
+      </a>
+
+      <!-- ARTIKEL 2 -->
+      <a href="/artikel/bisnis-usaha/opm-pian-cai-uang-orang-lain-bazi.html" class="article-card anim-fade-up">
+        <div class="ac-content">
+          <span class="ac-badge badge-bisnisusaha">Bisnis &amp; Usaha</span>
+          <h3 class="ac-title">OPM &amp; Pian Cai: Tanda Chart yang Cocok Pegang Uang Orang Lain</h3>
+          <p class="ac-excerpt">Ada chart yang memang dibuat pegang dana investor, bagi hasil, dan leverage — dan ada yang akan hancur di jalur yang sama. BaZi membedakan keduanya.</p>
+          <span class="ac-link">Baca Selengkapnya →</span>
+        </div>
+      </a>
+
+      <!-- ARTIKEL 3 -->
+      <a href="/artikel/bisnis-usaha/trader-atau-investor-bazi.html" class="article-card anim-fade-up">
+        <div class="ac-content">
+          <span class="ac-badge badge-bisnisusaha">Bisnis &amp; Usaha</span>
+          <h3 class="ac-title">Trader atau Investor? Cara BaZi Membaca Kecenderungan Finansial Kamu</h3>
+          <p class="ac-excerpt">Cari tahu gaya finansialmu yang sebenarnya — sebelum market yang memberitahumu dengan cara yang menyakitkan.</p>
+          <span class="ac-link">Baca Selengkapnya →</span>
+        </div>
+      </a>
+
+      <!-- ARTIKEL 4 -->
+      <a href="/artikel/bisnis-usaha/knowledge-worker-bazi.html" class="article-card anim-fade-up">
+        <div class="ac-content">
+          <span class="ac-badge badge-bisnisusaha">Bisnis &amp; Usaha</span>
+          <h3 class="ac-title">Knowledge Worker: Chart yang Dibuat Untuk Menjual Skill</h3>
+          <p class="ac-excerpt">"Orang pintar tapi broke" ada penjelasannya di BaZi. Ini masalah antara Output dan Wealth star — dan kenapa karya yang dipuji bisa tetap tidak jadi cuan.</p>
+          <span class="ac-link">Baca Selengkapnya →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ BLOK 7: CLOSING + FINAL CTA ══════════════════════════════════════════ -->
+<section id="cta" class="cta-section">
+  <div class="glow-orb"></div>
+  <div class="cta-inner">
+    <span class="cta-zh">命</span>
+    <p class="cta-eyebrow">Mulai dari sini</p>
+    <h2 class="cta-h2 reveal-up">
+      "Forecast baik hanya terwujud<br>
+      <em>kalau kamu siap menyambutnya."</em>
+    </h2>
+    <div class="cta-hr"></div>
+    <p class="cta-body">
+      Tidak perlu tahu dulu mau tanya apa. Ceritakan situasinya via WhatsApp — dari sana kita lihat apakah ini yang paling tepat untuk kondisi Anda saat ini.
+    </p>
+    <div class="cta-actions">
+      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+tertarik+dengan+Wealth+Path+Session.+Boleh+saya+cerita+situasi+saya+dulu%3F" class="btn-wa">
+        <svg><use href="#wa"/></svg> Hubungi via WhatsApp
+      </a>
+      <a href="yang-anda-dapatkan.html" class="btn-ghost">Lihat Detail Layanan</a>
+    </div>
+    <p class="cta-meta">
+      Sesi 90 menit · PDF Analisis + Remedy · Rekaman Penuh<br>
+      Semua yang dibicarakan dijaga kerahasiaannya sepenuhnya.
+    </p>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<div data-include="footer"></div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal-up').forEach(function(el) {
+      observer.observe(el);
+    });
+  });
+</script>
+
+</body>
+</html>
