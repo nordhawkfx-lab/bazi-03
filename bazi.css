@@ -2115,13 +2115,16 @@ footer {
     }
     .about-page p { color: var(--page-text-sub); }
 
-    /*  FIX CTA & FOOTER OVERRIDE IN ABOUT PAGE  */
+    /*  FIX HERO, CTA & FOOTER OVERRIDE IN ABOUT PAGE  */
+    .about-page .hero h1, .about-page .hero h1.hero-h1,
     .about-page .cta-section h2, .about-page .cta-section h2.cta-h2 {
       color: var(--text-dk-primary);
     }
+    .about-page .hero p, .about-page .hero p.hero-body,
     .about-page .cta-section p, .about-page .cta-section p.cta-body {
       color: var(--text-dk-secondary);
     }
+    .about-page .hero p.hero-eyebrow,
     .about-page .cta-section p.cta-eyebrow {
       color: var(--gold-warm);
     }
