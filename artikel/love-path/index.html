@@ -20,214 +20,230 @@
   <link rel="stylesheet" href="../../bazi.css" />
 
   <style>
-    .breadcrumb {
-      font-size: var(--font-micro);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dk-meta);
-      margin-bottom: var(--sp-4);
+    .hub-page-container {
+      padding-top: calc(var(--sp-8) + var(--sp-4));
+      padding-bottom: var(--sp-8);
     }
-    .breadcrumb a { color: var(--emerald-light); text-decoration: none; }
-    
     .hub-header {
       margin-bottom: var(--sp-7);
       padding-bottom: var(--sp-5);
       border-bottom: 1px solid var(--border-dk);
     }
-    .hub-label {
-      font-size: var(--font-micro);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold-warm);
-      margin-bottom: var(--sp-2);
+    .badge-lovepath { color: #d4a5b8; }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-dk-meta);
+      font-size: 0.65rem;
+      border-radius: var(--radius-sm);
+      margin-left: 8px;
+      vertical-align: middle;
     }
-    .hub-title {
+    .card--coming-soon {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .card--coming-soon .ac-link {
+      cursor: default;
+      color: var(--text-dk-meta);
+    }
+    .card--coming-soon .ac-excerpt {
+      font-style: italic;
+    }
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border: 1px solid var(--border-dk);
+      padding: var(--sp-5);
+      text-decoration: none;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: var(--radius-sm);
+    }
+    .article-card:hover {
+      border-color: var(--gold-warm);
+      transform: translateY(-4px);
+    }
+    .ac-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .ac-badge {
+      font-family: var(--ff-body);
+      font-size: var(--font-micro);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: var(--sp-3);
+    }
+    .ac-title {
       font-family: var(--ff-display);
-      font-size: var(--font-h2);
+      font-size: var(--font-h4);
       color: var(--text-dk-primary);
       line-height: var(--line-tight);
-      margin-bottom: var(--sp-4);
+      margin-bottom: var(--sp-3);
     }
-    .hub-intro {
+    .ac-excerpt {
       font-size: var(--font-prose);
       color: var(--text-dk-secondary);
       line-height: var(--line-prose);
-      max-width: 800px;
+      margin-bottom: var(--sp-4);
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    
-    /* Article Grid & Card (Reusable from index) */
-    .article-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-5); margin-bottom: var(--sp-8); margin-top: var(--sp-6); }
-    @media (min-width: 768px) { .article-grid { grid-template-columns: repeat(2, 1fr); } }
-    .article-card {
-      display: flex; flex-direction: column; height: 100%; border: 1px solid var(--border-dk);
-      padding: var(--sp-5); text-decoration: none; transition: border-color 0.3s, transform 0.3s;
-      background: rgba(255, 255, 255, 0.01);
+    .ac-meta {
+      font-size: var(--font-micro);
+      color: var(--text-dk-meta);
+      margin-bottom: var(--sp-4);
+      letter-spacing: 0.05em;
     }
-    .article-card:hover { border-color: var(--gold-warm); transform: translateY(-4px); }
-    
-    .ac-content { flex: 1; display: flex; flex-direction: column; }
-    .ac-badge {
-      font-family: var(--ff-body); font-size: var(--font-micro); letter-spacing: 0.1em;
-      text-transform: uppercase; margin-bottom: var(--sp-3);
-    }
-    .badge-bazi101 { color: #c8a96e; }
-    .badge-bisnisusaha { color: #6b8c6b; }
-    .badge-dinamikakarir { color: #5a7a8c; }
-    .badge-psikologi { color: #7a6b8c; }
-    .badge-lovepath { color: #8c6b7a; }
-    .badge-kritis { color: #8c8c8c; }
-
-    .ac-title {
-      font-family: var(--ff-display); font-size: var(--font-h4); color: var(--text-dk-primary);
-      line-height: var(--line-tight); margin-bottom: var(--sp-3);
-    }
-    .ac-excerpt {
-      font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose);
-      margin-bottom: var(--sp-4); flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .ac-meta { font-size: var(--font-micro); color: var(--text-dk-meta); margin-bottom: var(--sp-4); }
     .ac-link {
-      font-family: var(--ff-body); font-size: var(--font-micro); letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--emerald-light); display: inline-flex; align-items: center; gap: var(--sp-1);
+      font-family: var(--ff-body);
+      font-size: var(--font-micro);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald-light);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-1);
+      transition: color 0.2s ease;
     }
-    .article-card:hover .ac-link { color: var(--champagne); }
-    
-    .card--coming-soon { opacity: 0.6; pointer-events: none; }
-    .card--coming-soon .ac-link { cursor: default; color: var(--text-dk-meta); }
-    .card--coming-soon .ac-excerpt { font-style: italic; }
-    .status-badge {
-      display: inline-block; padding: 2px 6px; background: rgba(255,255,255,0.1);
-      color: var(--text-dk-meta); font-size: 0.65rem; border-radius: 3px; margin-left: 8px; vertical-align: middle;
+    .article-card:hover .ac-link {
+      color: var(--champagne);
     }
-    
-    .back-link {
-      display: inline-flex; align-items: center; justify-content: center;
-      font-family: var(--ff-body); font-size: var(--font-micro); letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--text-dk-secondary); text-decoration: none;
-      margin-bottom: var(--sp-8); padding: var(--sp-3) var(--sp-5);
-      border: 1px solid var(--border-dk); border-radius: 40px; transition: all 0.3s;
-    }
-    .back-link:hover { color: var(--gold-warm); border-color: var(--gold-warm); background: rgba(255,255,255,0.02); }
-    
-    .hub-page-container { padding-top: 140px; }
   </style>
 
   <!-- Schema Markup Hub Page -->
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      "@id": "https://bazilifepath.com/artikel/love-path/#collection",
-      "name": "Love Path \u2014 Life Path",
-      "url": "https://bazilifepath.com/artikel/love-path/",
-      "isPartOf": {
-        "@id": "https://bazilifepath.com/#website"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://bazilifepath.com/artikel/love-path/#collection",
+        "name": "Love Path — Life Path",
+        "url": "https://bazilifepath.com/artikel/love-path/",
+        "isPartOf": {
+          "@id": "https://bazilifepath.com/#website"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Beranda",
+              "item": "https://bazilifepath.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Artikel",
+              "item": "https://bazilifepath.com/artikel.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Love Path",
+              "item": "https://bazilifepath.com/artikel/love-path/"
+            }
+          ]
+        },
+        "publisher": {
+          "@id": "https://bazilifepath.com/#organization"
+        }
       },
-      "breadcrumb": {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Beranda",
-            "item": "https://bazilifepath.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Artikel",
-            "item": "https://bazilifepath.com/artikel.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Love Path",
-            "item": "https://bazilifepath.com/artikel/love-path/"
-          }
+      {
+        "@type": "WebSite",
+        "@id": "https://bazilifepath.com/#website",
+        "url": "https://bazilifepath.com",
+        "name": "Bazi Life Path",
+        "publisher": {
+          "@id": "https://bazilifepath.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://bazilifepath.com/#organization",
+        "name": "DJ Nordhawk Advisory",
+        "url": "https://bazilifepath.com",
+        "sameAs": [
+          "https://www.instagram.com/djnordhawk",
+          "https://www.threads.net/@djnordhawk"
         ]
-      },
-      "publisher": {
-        "@id": "https://bazilifepath.com/#organization"
       }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://bazilifepath.com/#website",
-      "url": "https://bazilifepath.com",
-      "name": "Bazi Life Path",
-      "publisher": {
-        "@id": "https://bazilifepath.com/#organization"
-      }
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://bazilifepath.com/#organization",
-      "name": "DJ Nordhawk Advisory",
-      "url": "https://bazilifepath.com",
-      "sameAs": [
-        "https://www.instagram.com/djnordhawk",
-        "https://www.threads.net/@djnordhawk"
-      ]
-    }
-  ]
-}
-</script>
+    ]
+  }
+  </script>
 </head>
 <body>
 
-<div data-include="../../header.html"></div>
+<div data-include="header"></div>
 
 <div class="container-global hub-page-container">
-  <div class="breadcrumb">
-    <a href="/">Beranda</a> / <a href="../../artikel.html">Artikel</a> / Love Path
+  <div class="ah-breadcrumb" style="margin-bottom: var(--sp-5); text-align: left;">
+    <a href="/index.html">Beranda</a>
+    <span class="ah-breadcrumb-sep">/</span>
+    <a href="../../artikel.html">Artikel</a>
+    <span class="ah-breadcrumb-sep">/</span>
+    <span class="ah-breadcrumb-current">Love Path</span>
   </div>
 
   <div class="hub-header">
-    <div class="hub-label">CLUSTER DARI 6</div>
-    <h1 class="hub-title">Love Path: Relasi, Jodoh, dan Pola Pasangan</h1>
-    <p class="hub-intro">Relasi bukan sekadar kecocokan kepribadian, melainkan bagaimana elemen dua individu saling melengkapi atau berbenturan. Cluster ini akan membahas cara BaZi membaca pola pemilihan pasangan, menavigasi masa-masa krisis, serta memahami siapa yang secara struktural akan menguatkan atau menguras energi Anda.</p>
+    <div style="font-size: var(--font-micro); text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold-warm); font-weight: 700; margin-bottom: var(--sp-2);">
+      Cluster Love Path
+    </div>
+    <h1 style="font-family: var(--ff-display); font-size: var(--font-h2); color: var(--text-dk-primary); line-height: var(--line-tight); margin-bottom: var(--sp-4);">
+      Love Path: Relasi, Jodoh, dan Pola Pasangan
+    </h1>
+    <p style="font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose); max-width: 800px; margin: 0;">
+      Relasi bukan sekadar kecocokan kepribadian, melainkan bagaimana elemen dua individu saling melengkapi atau berbenturan. Cluster ini membahas cara BaZi membaca pola pemilihan pasangan, menavigasi masa-masa krisis, serta memahami siapa yang secara struktural menguatkan atau menguras energi Anda.
+    </p>
   </div>
   
-  <div class="article-grid">
+  <div class="grid-2" style="margin-bottom: var(--sp-8);">
     <a href="venus-in-rashi-vedic-astrology.html" class="article-card anim-fade-up" id="card-venus-rashi">
       <div class="ac-content">
-        <span class="ac-badge badge-lovepath">Love Path · Vedic Astrology</span>
+        <span class="ac-badge badge-lovepath">Love Path &middot; Vedic Astrology</span>
         <h3 class="ac-title">Karakter Romansa menurut Vedic Astrology: Cek Posisi Venus Mu!</h3>
         <p class="ac-excerpt">Venus atau Shukra menunjukkan cara kamu tertarik, mengekspresikan sayang, dan membawa energi romantis ke hubungan. Cek posisi Venus in Rashi-mu dan baca artinya langsung di sini.</p>
-        <div class="ac-meta">⏱️ 10 Menit &nbsp;·&nbsp; Vedic Astrology</div>
-        <span class="ac-link">Baca Artikel →</span>
+        <div class="ac-meta">&#9200; 10 Menit &nbsp;&middot;&nbsp; Vedic Astrology</div>
+        <span class="ac-link">Baca Artikel &rarr;</span>
       </div>
     </a>
 
     <a href="peachblossom-bazi.html" class="article-card anim-fade-up" id="card-peachblossom">
       <div class="ac-content">
-        <span class="ac-badge badge-lovepath">Love Path · BaZi</span>
+        <span class="ac-badge badge-lovepath">Love Path &middot; BaZi</span>
         <h3 class="ac-title">Peach Blossom (桃花) dalam BaZi: Simbol Daya Tarik yang Sering Disalahartikan</h3>
         <p class="ac-excerpt">桃花 bukan stempel karakter dan bukan ramalan selingkuh. Bedah teknis dua lapisan doktrin — formula cabang klasik Zi Ping dan doktrin struktural Mengpai 禄絆桃花 — plus batas tafsir yang benar.</p>
-        <div class="ac-meta">⏱️ 10 Menit &nbsp;·&nbsp; BaZi</div>
-        <span class="ac-link">Baca Artikel →</span>
+        <div class="ac-meta">&#9200; 10 Menit &nbsp;&middot;&nbsp; BaZi</div>
+        <span class="ac-link">Baca Artikel &rarr;</span>
       </div>
     </a>
 
     <a href="red-matchmaker-bazi.html" class="article-card anim-fade-up" id="card-red-matchmaker">
       <div class="ac-content">
-        <span class="ac-badge badge-lovepath">Love Path · BaZi &amp; Klasik Tiongkok</span>
+        <span class="ac-badge badge-lovepath">Love Path &middot; BaZi</span>
         <h3 class="ac-title">Red Matchmaker: 紅鸞 (Hóng Luán) — Bintang Pertemuan dan Sukacita Relasional</h3>
-        <p class="ac-excerpt">Bedah teknis 紅鸞 dari sumber klasik Zi Wei Dou Shu: tabel posisi 12 cabang, interaksi dengan Tiān Yǐ, Wén Chāng, Táo Huā, dan urutan metodologis membaca tanpa mengarang.</p>
-        <div class="ac-meta">⏱️ 13 Menit &nbsp;·&nbsp; BaZi &amp; Klasik Tiongkok</div>
-        <span class="ac-link">Baca Artikel →</span>
+        <p class="ac-excerpt">Bedah teknis 紅鸞 dalam BaZi: tabel posisi 12 cabang, pemetaan empat pilar, interaksi shén shà pendamping, dan momentum siklus waktu pernikahan.</p>
+        <div class="ac-meta">&#9200; 12 Menit &nbsp;&middot;&nbsp; BaZi</div>
+        <span class="ac-link">Baca Artikel &rarr;</span>
       </div>
     </a>
 
     <a href="hong-yan-bazi.html" class="article-card anim-fade-up" id="card-hong-yan">
       <div class="ac-content">
-        <span class="ac-badge badge-lovepath">Love Path · BaZi</span>
+        <span class="ac-badge badge-lovepath">Love Path &middot; BaZi</span>
         <h3 class="ac-title">Red Seductress: 紅艷煞 (Hóng Yàn Shà) — Pesona, Hasrat, dan Batas Pembacaannya</h3>
         <p class="ac-excerpt">Bedah teknis 紅艷煞 dari naskah klasik San Ming Tong Hui dan Shen Feng Tong Kao: disparitas varian tabel Day Stem, korespondensi empat pilar, dan etika evaluasi relasi.</p>
-        <div class="ac-meta">⏱️ 14 Menit &nbsp;·&nbsp; BaZi</div>
-        <span class="ac-link">Baca Artikel →</span>
+        <div class="ac-meta">&#9200; 14 Menit &nbsp;&middot;&nbsp; BaZi</div>
+        <span class="ac-link">Baca Artikel &rarr;</span>
       </div>
     </a>
 
@@ -236,15 +252,17 @@
         <span class="ac-badge badge-lovepath">Love Path <span class="status-badge">SEGERA HADIR</span></span>
         <h3 class="ac-title">Bagaimana BaZi Membaca Pola Pemilihan Pasangan</h3>
         <p class="ac-excerpt">BaZi bisa membaca profil pasangan yang menguatkan vs. yang menguras dari struktur chart — sebagai peta untuk keputusan yang lebih sadar.</p>
-        <div class="ac-meta">⏱️ 6 Menit</div>
+        <div class="ac-meta">&#9200; 6 Menit</div>
       </div>
     </div>
   </div>
   
-  <a href="../../artikel.html" class="back-link">← Lihat semua artikel</a>
+  <a href="../../artikel.html" class="btn-ghost" style="color:var(--text-dk-secondary); border-color:var(--border-dk); display:inline-flex; align-items:center; gap:var(--sp-2);">
+    &larr; Lihat Semua Artikel
+  </a>
 </div>
 
-<div data-include="../../footer.html"></div>
+<div data-include="footer"></div>
 
 <script src="../../js/includes.js"></script>
 
