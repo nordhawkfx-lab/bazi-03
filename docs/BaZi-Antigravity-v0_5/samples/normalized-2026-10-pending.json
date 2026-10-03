@@ -1,0 +1,3150 @@
+{
+  "schema_version": "0.5.0",
+  "month": "2026-10",
+  "metadata": {
+    "calendar_timezone": "Asia/Shanghai",
+    "access_timezone": "Asia/Jakarta",
+    "day_boundary": "00:00:00",
+    "source_schema_version": "1.0.0",
+    "source_sha256": "96f7d9bf108ceb84dfc138d04392043a38a62f0890d9e762ed4f05483409aa69",
+    "adapter_version": "0.5.0",
+    "boundary_policy_id": "tongshu_jie_date_any_bazi_year_segment_v1",
+    "method_approval_status": "pending",
+    "source_metadata": {
+      "schema_version": "1.0.0",
+      "calendar_timezone": "Asia/Shanghai",
+      "utc_offset": "+08:00",
+      "day_boundary": "00:00:00",
+      "bazi_year_boundary": "li_chun_instant",
+      "bazi_month_boundary": "12_jie_instants",
+      "tongshu_month_boundary": "jie_calendar_date",
+      "tongshu_yi_ji_sect": 1,
+      "solar_term_time_precision": "engine_seconds; independently_checked_against_HKO_to_minute_tolerance",
+      "personal_day_selection_rule": "tian_yi_common_jia_wu_geng_chou_wei_v1",
+      "engine": {
+        "name": "lunar-javascript",
+        "version": "1.7.7",
+        "license": "MIT",
+        "source": "https://github.com/6tail/lunar-javascript"
+      },
+      "zodiac_year_default": "lunar_new_year",
+      "zodiac_bazi_snapshot_time": "12:00:00+08:00",
+      "language": "id",
+      "raw_language": "zh-Hans",
+      "reference_files": {
+        "rules": "rules.json",
+        "glossary": "glossary.json",
+        "schema": "month.schema.json"
+      },
+      "limitations": [
+        "Tongshu mengikuti tabel engine ini; edisi atau aliran lain dapat berbeda.",
+        "Yong Shen dan Ji Shen personal wajib berasal dari analisis natal; data kalender hanya menyediakan fitur untuk pencocokan.",
+        "Hari memakai tanggal sipil China UTC+08. Konversi jam Jie ke WIB tidak mengubah basis kalender menjadi WIB.",
+        "Pilar jam dan penyesuaian true solar time tidak termasuk.",
+        "Tian Yi Gui Ren adalah sinyal tradisional, bukan keputusan tunggal hari baik."
+      ]
+    }
+  },
+  "days": [
+    {
+      "date": "2026-10-01",
+      "day_pillar": "戊申",
+      "candidate_month": {
+        "branch": "酉",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-01T00:00:00+08:00",
+            "until": "2026-10-02T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "闭"
+        },
+        "day_deity": {
+          "name": "白虎",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "冠笄",
+            "沐浴",
+            "出行",
+            "修造",
+            "动土",
+            "移徙",
+            "入宅",
+            "破土",
+            "安葬"
+          ],
+          "activity_ids": [
+            "activity_015",
+            "activity_067",
+            "activity_017",
+            "activity_009",
+            "activity_021",
+            "activity_077",
+            "activity_013",
+            "activity_073",
+            "activity_034"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "嫁娶",
+            "开市",
+            "祭祀",
+            "祈福",
+            "斋醮",
+            "纳采",
+            "修坟"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_042",
+            "activity_076",
+            "activity_075",
+            "activity_059",
+            "activity_086",
+            "activity_008"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "戊不受田田主不祥",
+          "申不安床鬼祟入房"
+        ],
+        "wealth_direction": {
+          "trigram": "坎",
+          "direction": "north",
+          "raw_zh": "正北"
+        }
+      },
+      "source_day_pointer": "/days/0",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "day_pillar": "己酉",
+      "candidate_month": {
+        "branch": "酉",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-02T00:00:00+08:00",
+            "until": "2026-10-03T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "建"
+        },
+        "day_deity": {
+          "name": "玉堂",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "出行"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_017"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "嫁娶",
+            "入宅",
+            "修造",
+            "动土",
+            "会亲友",
+            "破土"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_013",
+            "activity_009",
+            "activity_021",
+            "activity_005",
+            "activity_073"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "己不破券二比并亡",
+          "酉不会客醉坐颠狂"
+        ],
+        "wealth_direction": {
+          "trigram": "坎",
+          "direction": "north",
+          "raw_zh": "正北"
+        }
+      },
+      "source_day_pointer": "/days/1",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-03",
+      "day_pillar": "庚戌",
+      "candidate_month": {
+        "branch": "酉",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-03T00:00:00+08:00",
+            "until": "2026-10-04T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "除"
+        },
+        "day_deity": {
+          "name": "天牢",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "嫁娶",
+            "订盟",
+            "纳采",
+            "祭祀",
+            "祈福",
+            "出行",
+            "修造",
+            "动土",
+            "移徙",
+            "入宅"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_094",
+            "activity_086",
+            "activity_076",
+            "activity_075",
+            "activity_017",
+            "activity_009",
+            "activity_021",
+            "activity_077",
+            "activity_013"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "针灸",
+            "伐木",
+            "作梁",
+            "造庙",
+            "行丧",
+            "安葬"
+          ],
+          "activity_ids": [
+            "activity_107",
+            "activity_004",
+            "activity_006",
+            "activity_102",
+            "activity_090",
+            "activity_034"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "庚不经络织机虚张",
+          "戌不吃犬作怪上床"
+        ],
+        "wealth_direction": {
+          "trigram": "震",
+          "direction": "east",
+          "raw_zh": "正东"
+        }
+      },
+      "source_day_pointer": "/days/2",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "day_pillar": "辛亥",
+      "candidate_month": {
+        "branch": "酉",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-04T00:00:00+08:00",
+            "until": "2026-10-05T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "满"
+        },
+        "day_deity": {
+          "name": "玄武",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "出行",
+            "开市",
+            "交易",
+            "立券",
+            "安机械",
+            "出火",
+            "上梁",
+            "移徙"
+          ],
+          "activity_ids": [
+            "activity_017",
+            "activity_042",
+            "activity_003",
+            "activity_079",
+            "activity_032",
+            "activity_016",
+            "activity_001",
+            "activity_077"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "嫁娶",
+            "安葬",
+            "动土",
+            "造桥"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_034",
+            "activity_021",
+            "activity_103"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "辛不合酱主人不尝",
+          "亥不嫁娶不利新郎"
+        ],
+        "wealth_direction": {
+          "trigram": "震",
+          "direction": "east",
+          "raw_zh": "正东"
+        }
+      },
+      "source_day_pointer": "/days/3",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-05",
+      "day_pillar": "壬子",
+      "candidate_month": {
+        "branch": "酉",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-05T00:00:00+08:00",
+            "until": "2026-10-06T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "平"
+        },
+        "day_deity": {
+          "name": "司命",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "沐浴",
+            "修饰垣墙",
+            "平治道涂",
+            "馀事勿取"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_067",
+            "activity_011",
+            "activity_038"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": true
+        },
+        "ji": {
+          "raw": [
+            "斋醮",
+            "嫁娶",
+            "移徙",
+            "出行",
+            "上梁",
+            "入宅"
+          ],
+          "activity_ids": [
+            "activity_059",
+            "activity_030",
+            "activity_077",
+            "activity_017",
+            "activity_001",
+            "activity_013"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "壬不泱水更难提防",
+          "子不问卜自惹祸殃"
+        ],
+        "wealth_direction": {
+          "trigram": "离",
+          "direction": "south",
+          "raw_zh": "正南"
+        }
+      },
+      "source_day_pointer": "/days/4",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-06",
+      "day_pillar": "癸丑",
+      "candidate_month": {
+        "branch": "酉",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-06T00:00:00+08:00",
+            "until": "2026-10-07T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "定"
+        },
+        "day_deity": {
+          "name": "勾陈",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "嫁娶",
+            "造车器",
+            "安机械",
+            "祭祀",
+            "祈福",
+            "开光",
+            "安香",
+            "出火",
+            "出行",
+            "开市",
+            "立券",
+            "修造",
+            "动土",
+            "移徙",
+            "入宅",
+            "破土",
+            "安葬"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_106",
+            "activity_032",
+            "activity_076",
+            "activity_075",
+            "activity_040",
+            "activity_036",
+            "activity_016",
+            "activity_017",
+            "activity_042",
+            "activity_079",
+            "activity_009",
+            "activity_021",
+            "activity_077",
+            "activity_013",
+            "activity_073",
+            "activity_034"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "纳采",
+            "订盟",
+            "架马",
+            "词讼",
+            "开渠"
+          ],
+          "activity_ids": [
+            "activity_086",
+            "activity_094",
+            "activity_063",
+            "activity_095",
+            "activity_045"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "癸不词讼理弱敌强",
+          "丑不冠带主不还乡"
+        ],
+        "wealth_direction": {
+          "trigram": "离",
+          "direction": "south",
+          "raw_zh": "正南"
+        }
+      },
+      "source_day_pointer": "/days/5",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-07",
+      "day_pillar": "甲寅",
+      "candidate_month": {
+        "branch": "酉",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-07T00:00:00+08:00",
+            "until": "2026-10-08T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "执"
+        },
+        "day_deity": {
+          "name": "青龙",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "沐浴",
+            "捕捉",
+            "入殓",
+            "除服",
+            "成服",
+            "破土",
+            "启钻",
+            "安葬"
+          ],
+          "activity_ids": [
+            "activity_067",
+            "activity_053",
+            "activity_014",
+            "activity_109",
+            "activity_049",
+            "activity_073",
+            "activity_026",
+            "activity_034"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "祭祀",
+            "嫁娶",
+            "安床",
+            "开市",
+            "入宅",
+            "探病",
+            "上梁"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_030",
+            "activity_031",
+            "activity_042",
+            "activity_013",
+            "activity_055",
+            "activity_001"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "甲不开仓财物耗散",
+          "寅不祭祀神鬼不尝"
+        ],
+        "wealth_direction": {
+          "trigram": "艮",
+          "direction": "northeast",
+          "raw_zh": "东北"
+        }
+      },
+      "source_day_pointer": "/days/6",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "day_pillar": "乙卯",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-08T00:00:00+08:00",
+            "until": "2026-10-08T14:29:17+08:00",
+            "branch": "午"
+          },
+          {
+            "from": "2026-10-08T14:29:17+08:00",
+            "until": "2026-10-09T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "执"
+        },
+        "day_deity": {
+          "name": "勾陈",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "入殓",
+            "移柩",
+            "开生坟",
+            "破土",
+            "启钻",
+            "安葬",
+            "除服",
+            "成服",
+            "馀事勿取"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_014",
+            "activity_078",
+            "activity_046",
+            "activity_073",
+            "activity_026",
+            "activity_034",
+            "activity_109",
+            "activity_049"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": true
+        },
+        "ji": {
+          "raw": [
+            "无"
+          ],
+          "activity_ids": [],
+          "no_entries": true,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "乙不栽植千株不长",
+          "卯不穿井水泉不香"
+        ],
+        "wealth_direction": {
+          "trigram": "艮",
+          "direction": "northeast",
+          "raw_zh": "东北"
+        }
+      },
+      "source_day_pointer": "/days/7",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-09",
+      "day_pillar": "丙辰",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-09T00:00:00+08:00",
+            "until": "2026-10-10T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "破"
+        },
+        "day_deity": {
+          "name": "青龙",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "解除",
+            "破屋",
+            "坏垣",
+            "馀事勿取"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_093",
+            "activity_074",
+            "activity_027"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": true
+        },
+        "ji": {
+          "raw": [
+            "诸事不宜"
+          ],
+          "activity_ids": [],
+          "no_entries": false,
+          "avoid_all_major_activities": true,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": true
+        },
+        "pengzu_taboos": [
+          "丙不修灶必见灾殃",
+          "辰不哭泣必主重丧"
+        ],
+        "wealth_direction": {
+          "trigram": "坤",
+          "direction": "southwest",
+          "raw_zh": "西南"
+        }
+      },
+      "source_day_pointer": "/days/8",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-10",
+      "day_pillar": "丁巳",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-10T00:00:00+08:00",
+            "until": "2026-10-11T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "危"
+        },
+        "day_deity": {
+          "name": "明堂",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "嫁娶",
+            "求嗣",
+            "纳采",
+            "进人口",
+            "纳财",
+            "结网",
+            "纳畜",
+            "牧养",
+            "会亲友"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_066",
+            "activity_086",
+            "activity_100",
+            "activity_085",
+            "activity_088",
+            "activity_084",
+            "activity_069",
+            "activity_005"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "上梁",
+            "作灶",
+            "伐木",
+            "出行",
+            "安葬",
+            "安门",
+            "理发"
+          ],
+          "activity_ids": [
+            "activity_001",
+            "activity_007",
+            "activity_004",
+            "activity_017",
+            "activity_034",
+            "activity_035",
+            "activity_070"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "丁不剃头头必生疮",
+          "巳不远行财物伏藏"
+        ],
+        "wealth_direction": {
+          "trigram": "坤",
+          "direction": "southwest",
+          "raw_zh": "西南"
+        }
+      },
+      "source_day_pointer": "/days/9",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-11",
+      "day_pillar": "戊午",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-11T00:00:00+08:00",
+            "until": "2026-10-12T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "成"
+        },
+        "day_deity": {
+          "name": "天刑",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "嫁娶",
+            "祭祀",
+            "开市",
+            "开光",
+            "出行",
+            "入宅",
+            "移徙",
+            "出火",
+            "拆卸",
+            "修造",
+            "安床"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_076",
+            "activity_042",
+            "activity_040",
+            "activity_017",
+            "activity_013",
+            "activity_077",
+            "activity_016",
+            "activity_051",
+            "activity_009",
+            "activity_031"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "纳畜",
+            "伐木",
+            "置产",
+            "作梁",
+            "行丧",
+            "安葬",
+            "修坟",
+            "立碑"
+          ],
+          "activity_ids": [
+            "activity_084",
+            "activity_004",
+            "activity_089",
+            "activity_006",
+            "activity_090",
+            "activity_034",
+            "activity_008",
+            "activity_080"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "戊不受田田主不祥",
+          "午不苫盖屋主更张"
+        ],
+        "wealth_direction": {
+          "trigram": "坎",
+          "direction": "north",
+          "raw_zh": "正北"
+        }
+      },
+      "source_day_pointer": "/days/10",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "day_pillar": "己未",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-12T00:00:00+08:00",
+            "until": "2026-10-13T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "收"
+        },
+        "day_deity": {
+          "name": "朱雀",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "嫁娶",
+            "祭祀",
+            "作灶",
+            "纳财"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_076",
+            "activity_007",
+            "activity_085"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "安葬",
+            "开市",
+            "修坟",
+            "立碑"
+          ],
+          "activity_ids": [
+            "activity_034",
+            "activity_042",
+            "activity_008",
+            "activity_080"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "己不破券二比并亡",
+          "未不服药毒气入肠"
+        ],
+        "wealth_direction": {
+          "trigram": "坎",
+          "direction": "north",
+          "raw_zh": "正北"
+        }
+      },
+      "source_day_pointer": "/days/11",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "day_pillar": "庚申",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-13T00:00:00+08:00",
+            "until": "2026-10-14T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "开"
+        },
+        "day_deity": {
+          "name": "金匮",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "嫁娶",
+            "祭祀",
+            "祈福",
+            "求嗣",
+            "开光",
+            "出行",
+            "解除",
+            "出火",
+            "进人口",
+            "开市",
+            "交易",
+            "立券",
+            "挂匾",
+            "纳财",
+            "入宅",
+            "移徙",
+            "栽种",
+            "破土",
+            "谢土"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_076",
+            "activity_075",
+            "activity_066",
+            "activity_040",
+            "activity_017",
+            "activity_093",
+            "activity_016",
+            "activity_100",
+            "activity_042",
+            "activity_003",
+            "activity_079",
+            "activity_052",
+            "activity_085",
+            "activity_013",
+            "activity_077",
+            "activity_064",
+            "activity_073",
+            "activity_097"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "安床",
+            "安葬"
+          ],
+          "activity_ids": [
+            "activity_031",
+            "activity_034"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "庚不经络织机虚张",
+          "申不安床鬼祟入房"
+        ],
+        "wealth_direction": {
+          "trigram": "震",
+          "direction": "east",
+          "raw_zh": "正东"
+        }
+      },
+      "source_day_pointer": "/days/12",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "day_pillar": "辛酉",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-14T00:00:00+08:00",
+            "until": "2026-10-15T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "闭"
+        },
+        "day_deity": {
+          "name": "天德",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "嫁娶",
+            "祭祀",
+            "祈福",
+            "求嗣",
+            "动土",
+            "安床",
+            "扫舍",
+            "入殓",
+            "移柩",
+            "破土",
+            "启钻",
+            "安葬",
+            "作灶",
+            "整手足甲",
+            "补垣",
+            "除服",
+            "成服"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_076",
+            "activity_075",
+            "activity_066",
+            "activity_021",
+            "activity_031",
+            "activity_050",
+            "activity_014",
+            "activity_078",
+            "activity_073",
+            "activity_026",
+            "activity_034",
+            "activity_007",
+            "activity_058",
+            "activity_091",
+            "activity_109",
+            "activity_049"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "开光",
+            "栽种"
+          ],
+          "activity_ids": [
+            "activity_040",
+            "activity_064"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "辛不合酱主人不尝",
+          "酉不会客醉坐颠狂"
+        ],
+        "wealth_direction": {
+          "trigram": "震",
+          "direction": "east",
+          "raw_zh": "正东"
+        }
+      },
+      "source_day_pointer": "/days/13",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "day_pillar": "壬戌",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-15T00:00:00+08:00",
+            "until": "2026-10-16T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "建"
+        },
+        "day_deity": {
+          "name": "白虎",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "祈福",
+            "求嗣",
+            "开光",
+            "出行",
+            "解除",
+            "上梁",
+            "入宅",
+            "移徙",
+            "安床",
+            "安门",
+            "纳财",
+            "纳畜",
+            "造畜稠"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_075",
+            "activity_066",
+            "activity_040",
+            "activity_017",
+            "activity_093",
+            "activity_001",
+            "activity_013",
+            "activity_077",
+            "activity_031",
+            "activity_035",
+            "activity_085",
+            "activity_084",
+            "activity_104"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "伐木",
+            "行丧",
+            "破土",
+            "嫁娶",
+            "安葬",
+            "开渠"
+          ],
+          "activity_ids": [
+            "activity_004",
+            "activity_090",
+            "activity_073",
+            "activity_030",
+            "activity_034",
+            "activity_045"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "壬不泱水更难提防",
+          "戌不吃犬作怪上床"
+        ],
+        "wealth_direction": {
+          "trigram": "离",
+          "direction": "south",
+          "raw_zh": "正南"
+        }
+      },
+      "source_day_pointer": "/days/14",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "day_pillar": "癸亥",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-16T00:00:00+08:00",
+            "until": "2026-10-17T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "除"
+        },
+        "day_deity": {
+          "name": "玉堂",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "开光",
+            "出行",
+            "解除",
+            "理发",
+            "伐木",
+            "出火",
+            "拆卸",
+            "上梁",
+            "合脊",
+            "安床",
+            "造畜稠"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_040",
+            "activity_017",
+            "activity_093",
+            "activity_070",
+            "activity_004",
+            "activity_016",
+            "activity_051",
+            "activity_001",
+            "activity_025",
+            "activity_031",
+            "activity_104"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "嫁娶",
+            "安葬",
+            "行丧",
+            "词讼",
+            "造桥",
+            "作灶",
+            "破土",
+            "动土"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_034",
+            "activity_090",
+            "activity_095",
+            "activity_103",
+            "activity_007",
+            "activity_073",
+            "activity_021"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "癸不词讼理弱敌强",
+          "亥不嫁娶不利新郎"
+        ],
+        "wealth_direction": {
+          "trigram": "离",
+          "direction": "south",
+          "raw_zh": "正南"
+        }
+      },
+      "source_day_pointer": "/days/15",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-17",
+      "day_pillar": "甲子",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-17T00:00:00+08:00",
+            "until": "2026-10-18T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "满"
+        },
+        "day_deity": {
+          "name": "天牢",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "纳采",
+            "订盟",
+            "会亲友",
+            "沐浴",
+            "理发",
+            "裁衣",
+            "冠笄",
+            "安床",
+            "除服",
+            "成服",
+            "启钻",
+            "移柩",
+            "安葬",
+            "开生坟"
+          ],
+          "activity_ids": [
+            "activity_086",
+            "activity_094",
+            "activity_005",
+            "activity_067",
+            "activity_070",
+            "activity_092",
+            "activity_015",
+            "activity_031",
+            "activity_109",
+            "activity_049",
+            "activity_026",
+            "activity_078",
+            "activity_034",
+            "activity_046"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "开市",
+            "入宅",
+            "出行",
+            "嫁娶",
+            "修坟",
+            "祈福",
+            "动土",
+            "安门",
+            "谢土",
+            "上梁"
+          ],
+          "activity_ids": [
+            "activity_042",
+            "activity_013",
+            "activity_017",
+            "activity_030",
+            "activity_008",
+            "activity_075",
+            "activity_021",
+            "activity_035",
+            "activity_097",
+            "activity_001"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "甲不开仓财物耗散",
+          "子不问卜自惹祸殃"
+        ],
+        "wealth_direction": {
+          "trigram": "艮",
+          "direction": "northeast",
+          "raw_zh": "东北"
+        }
+      },
+      "source_day_pointer": "/days/16",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-18",
+      "day_pillar": "乙丑",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-18T00:00:00+08:00",
+            "until": "2026-10-19T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "平"
+        },
+        "day_deity": {
+          "name": "玄武",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "解除",
+            "祭祀",
+            "修饰垣墙",
+            "平治道涂",
+            "造畜稠",
+            "馀事勿取"
+          ],
+          "activity_ids": [
+            "activity_093",
+            "activity_076",
+            "activity_011",
+            "activity_038",
+            "activity_104"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": true
+        },
+        "ji": {
+          "raw": [
+            "嫁娶",
+            "开市",
+            "交易",
+            "入宅",
+            "入学",
+            "安葬"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_042",
+            "activity_003",
+            "activity_013",
+            "activity_012",
+            "activity_034"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "乙不栽植千株不长",
+          "丑不冠带主不还乡"
+        ],
+        "wealth_direction": {
+          "trigram": "艮",
+          "direction": "northeast",
+          "raw_zh": "东北"
+        }
+      },
+      "source_day_pointer": "/days/17",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-19",
+      "day_pillar": "丙寅",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-19T00:00:00+08:00",
+            "until": "2026-10-20T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "定"
+        },
+        "day_deity": {
+          "name": "司命",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "入殓",
+            "破土",
+            "启钻",
+            "安葬",
+            "除服",
+            "成服",
+            "馀事勿取"
+          ],
+          "activity_ids": [
+            "activity_014",
+            "activity_073",
+            "activity_026",
+            "activity_034",
+            "activity_109",
+            "activity_049"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": true
+        },
+        "ji": {
+          "raw": [
+            "开市",
+            "入宅",
+            "祭祀",
+            "置产",
+            "补垣",
+            "塞穴"
+          ],
+          "activity_ids": [
+            "activity_042",
+            "activity_013",
+            "activity_076",
+            "activity_089",
+            "activity_091",
+            "activity_029"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "丙不修灶必见灾殃",
+          "寅不祭祀神鬼不尝"
+        ],
+        "wealth_direction": {
+          "trigram": "坤",
+          "direction": "southwest",
+          "raw_zh": "西南"
+        }
+      },
+      "source_day_pointer": "/days/18",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-20",
+      "day_pillar": "丁卯",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-20T00:00:00+08:00",
+            "until": "2026-10-21T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "执"
+        },
+        "day_deity": {
+          "name": "勾陈",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "嫁娶",
+            "祭祀",
+            "祈福",
+            "求嗣",
+            "开光",
+            "出行",
+            "拆卸",
+            "修造",
+            "动土",
+            "上梁",
+            "安床",
+            "纳畜",
+            "入殓",
+            "破土"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_076",
+            "activity_075",
+            "activity_066",
+            "activity_040",
+            "activity_017",
+            "activity_051",
+            "activity_009",
+            "activity_021",
+            "activity_001",
+            "activity_031",
+            "activity_084",
+            "activity_014",
+            "activity_073"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "入宅",
+            "移徙",
+            "掘井",
+            "理发",
+            "伐木",
+            "交易",
+            "开市",
+            "作灶"
+          ],
+          "activity_ids": [
+            "activity_013",
+            "activity_077",
+            "activity_054",
+            "activity_070",
+            "activity_004",
+            "activity_003",
+            "activity_042",
+            "activity_007"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "丁不剃头头必生疮",
+          "卯不穿井水泉不香"
+        ],
+        "wealth_direction": {
+          "trigram": "坤",
+          "direction": "southwest",
+          "raw_zh": "西南"
+        }
+      },
+      "source_day_pointer": "/days/19",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "day_pillar": "戊辰",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-21T00:00:00+08:00",
+            "until": "2026-10-22T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "破"
+        },
+        "day_deity": {
+          "name": "青龙",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "沐浴",
+            "破屋",
+            "坏垣",
+            "馀事勿取"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_067",
+            "activity_074",
+            "activity_027"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": true
+        },
+        "ji": {
+          "raw": [
+            "嫁娶",
+            "入宅",
+            "上梁",
+            "出行",
+            "安葬"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_013",
+            "activity_001",
+            "activity_017",
+            "activity_034"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "戊不受田田主不祥",
+          "辰不哭泣必主重丧"
+        ],
+        "wealth_direction": {
+          "trigram": "坎",
+          "direction": "north",
+          "raw_zh": "正北"
+        }
+      },
+      "source_day_pointer": "/days/20",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-22",
+      "day_pillar": "己巳",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-22T00:00:00+08:00",
+            "until": "2026-10-23T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "危"
+        },
+        "day_deity": {
+          "name": "明堂",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "求嗣",
+            "冠笄",
+            "进人口",
+            "会亲友",
+            "安门",
+            "安床",
+            "经络",
+            "纳财",
+            "牧养",
+            "畋猎",
+            "放水",
+            "割蜜"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_066",
+            "activity_015",
+            "activity_100",
+            "activity_005",
+            "activity_035",
+            "activity_031",
+            "activity_087",
+            "activity_085",
+            "activity_069",
+            "activity_071",
+            "activity_056",
+            "activity_020"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "祈福",
+            "斋醮",
+            "纳采",
+            "订盟",
+            "嫁娶",
+            "入宅",
+            "安葬"
+          ],
+          "activity_ids": [
+            "activity_075",
+            "activity_059",
+            "activity_086",
+            "activity_094",
+            "activity_030",
+            "activity_013",
+            "activity_034"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "己不破券二比并亡",
+          "巳不远行财物伏藏"
+        ],
+        "wealth_direction": {
+          "trigram": "坎",
+          "direction": "north",
+          "raw_zh": "正北"
+        }
+      },
+      "source_day_pointer": "/days/21",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-23",
+      "day_pillar": "庚午",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-23T00:00:00+08:00",
+            "until": "2026-10-24T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "成"
+        },
+        "day_deity": {
+          "name": "天刑",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "嫁娶",
+            "纳采",
+            "订盟",
+            "开市",
+            "交易",
+            "立券",
+            "挂匾",
+            "祭祀",
+            "祈福",
+            "开光",
+            "造车器",
+            "出行",
+            "入宅",
+            "移徙",
+            "安床",
+            "安门",
+            "拆卸",
+            "修造",
+            "动土",
+            "栽种",
+            "安葬",
+            "破土",
+            "启钻",
+            "除服",
+            "成服",
+            "入殓",
+            "立碑"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_086",
+            "activity_094",
+            "activity_042",
+            "activity_003",
+            "activity_079",
+            "activity_052",
+            "activity_076",
+            "activity_075",
+            "activity_040",
+            "activity_106",
+            "activity_017",
+            "activity_013",
+            "activity_077",
+            "activity_031",
+            "activity_035",
+            "activity_051",
+            "activity_009",
+            "activity_021",
+            "activity_064",
+            "activity_034",
+            "activity_073",
+            "activity_026",
+            "activity_109",
+            "activity_049",
+            "activity_014",
+            "activity_080"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "探病",
+            "纳畜",
+            "伐木",
+            "起基",
+            "作梁",
+            "盖屋"
+          ],
+          "activity_ids": [
+            "activity_055",
+            "activity_084",
+            "activity_004",
+            "activity_099",
+            "activity_006",
+            "activity_072"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "庚不经络织机虚张",
+          "午不苫盖屋主更张"
+        ],
+        "wealth_direction": {
+          "trigram": "震",
+          "direction": "east",
+          "raw_zh": "正东"
+        }
+      },
+      "source_day_pointer": "/days/22",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-24",
+      "day_pillar": "辛未",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-24T00:00:00+08:00",
+            "until": "2026-10-25T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "收"
+        },
+        "day_deity": {
+          "name": "朱雀",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "冠笄",
+            "移徙",
+            "会亲友",
+            "纳财",
+            "理发",
+            "捕捉"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_015",
+            "activity_077",
+            "activity_005",
+            "activity_085",
+            "activity_070",
+            "activity_053"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "嫁娶",
+            "开市",
+            "开池",
+            "开厕",
+            "破土"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_042",
+            "activity_044",
+            "activity_041",
+            "activity_073"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "辛不合酱主人不尝",
+          "未不服药毒气入肠"
+        ],
+        "wealth_direction": {
+          "trigram": "震",
+          "direction": "east",
+          "raw_zh": "正东"
+        }
+      },
+      "source_day_pointer": "/days/23",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-25",
+      "day_pillar": "壬申",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-25T00:00:00+08:00",
+            "until": "2026-10-26T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "开"
+        },
+        "day_deity": {
+          "name": "金匮",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "祈福",
+            "求嗣",
+            "斋醮",
+            "开光",
+            "出行",
+            "嫁娶",
+            "求医",
+            "治病",
+            "动土",
+            "破土",
+            "入学",
+            "起基",
+            "扫舍",
+            "竖柱",
+            "上梁",
+            "开仓",
+            "出货财",
+            "置产",
+            "栽种",
+            "牧养",
+            "开生坟",
+            "谢土",
+            "立碑"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_075",
+            "activity_066",
+            "activity_059",
+            "activity_040",
+            "activity_017",
+            "activity_030",
+            "activity_065",
+            "activity_068",
+            "activity_021",
+            "activity_073",
+            "activity_012",
+            "activity_099",
+            "activity_050",
+            "activity_081",
+            "activity_001",
+            "activity_039",
+            "activity_018",
+            "activity_089",
+            "activity_064",
+            "activity_069",
+            "activity_046",
+            "activity_097",
+            "activity_080"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "安门",
+            "安床",
+            "裁衣",
+            "入宅",
+            "安葬"
+          ],
+          "activity_ids": [
+            "activity_035",
+            "activity_031",
+            "activity_092",
+            "activity_013",
+            "activity_034"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "壬不泱水更难提防",
+          "申不安床鬼祟入房"
+        ],
+        "wealth_direction": {
+          "trigram": "离",
+          "direction": "south",
+          "raw_zh": "正南"
+        }
+      },
+      "source_day_pointer": "/days/24",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-26",
+      "day_pillar": "癸酉",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-26T00:00:00+08:00",
+            "until": "2026-10-27T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "闭"
+        },
+        "day_deity": {
+          "name": "天德",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "嫁娶",
+            "裁衣",
+            "冠笄",
+            "合帐",
+            "祭祀",
+            "出行",
+            "安床",
+            "移徙",
+            "塞穴",
+            "入殓",
+            "破土",
+            "移柩",
+            "安葬"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_092",
+            "activity_015",
+            "activity_024",
+            "activity_076",
+            "activity_017",
+            "activity_031",
+            "activity_077",
+            "activity_029",
+            "activity_014",
+            "activity_073",
+            "activity_078",
+            "activity_034"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "开市",
+            "栽种",
+            "置产",
+            "词讼",
+            "安门",
+            "掘井",
+            "开光"
+          ],
+          "activity_ids": [
+            "activity_042",
+            "activity_064",
+            "activity_089",
+            "activity_095",
+            "activity_035",
+            "activity_054",
+            "activity_040"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "癸不词讼理弱敌强",
+          "酉不会客醉坐颠狂"
+        ],
+        "wealth_direction": {
+          "trigram": "离",
+          "direction": "south",
+          "raw_zh": "正南"
+        }
+      },
+      "source_day_pointer": "/days/25",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-27",
+      "day_pillar": "甲戌",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-27T00:00:00+08:00",
+            "until": "2026-10-28T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "建"
+        },
+        "day_deity": {
+          "name": "白虎",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "造车器",
+            "出行",
+            "修造",
+            "上梁",
+            "盖屋",
+            "安门",
+            "安床",
+            "造畜稠",
+            "教牛马"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_106",
+            "activity_017",
+            "activity_009",
+            "activity_001",
+            "activity_072",
+            "activity_035",
+            "activity_031",
+            "activity_104",
+            "activity_057"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "出货财",
+            "开仓",
+            "动土",
+            "破土",
+            "安葬",
+            "行丧",
+            "伐木",
+            "开渠",
+            "栽种"
+          ],
+          "activity_ids": [
+            "activity_018",
+            "activity_039",
+            "activity_021",
+            "activity_073",
+            "activity_034",
+            "activity_090",
+            "activity_004",
+            "activity_045",
+            "activity_064"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "甲不开仓财物耗散",
+          "戌不吃犬作怪上床"
+        ],
+        "wealth_direction": {
+          "trigram": "艮",
+          "direction": "northeast",
+          "raw_zh": "东北"
+        }
+      },
+      "source_day_pointer": "/days/26",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "day_pillar": "乙亥",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-28T00:00:00+08:00",
+            "until": "2026-10-29T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "除"
+        },
+        "day_deity": {
+          "name": "玉堂",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "开光",
+            "出行",
+            "解除",
+            "伐木",
+            "作梁",
+            "出火",
+            "拆卸",
+            "入宅",
+            "移徙",
+            "安床",
+            "修造",
+            "造畜稠",
+            "扫舍"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_040",
+            "activity_017",
+            "activity_093",
+            "activity_004",
+            "activity_006",
+            "activity_016",
+            "activity_051",
+            "activity_013",
+            "activity_077",
+            "activity_031",
+            "activity_009",
+            "activity_104",
+            "activity_050"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "造庙",
+            "嫁娶",
+            "掘井",
+            "栽种",
+            "造桥",
+            "作灶",
+            "动土"
+          ],
+          "activity_ids": [
+            "activity_102",
+            "activity_030",
+            "activity_054",
+            "activity_064",
+            "activity_103",
+            "activity_007",
+            "activity_021"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "乙不栽植千株不长",
+          "亥不嫁娶不利新郎"
+        ],
+        "wealth_direction": {
+          "trigram": "艮",
+          "direction": "northeast",
+          "raw_zh": "东北"
+        }
+      },
+      "source_day_pointer": "/days/27",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-29",
+      "day_pillar": "丙子",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-29T00:00:00+08:00",
+            "until": "2026-10-30T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "满"
+        },
+        "day_deity": {
+          "name": "天牢",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "纳采",
+            "订盟",
+            "开市",
+            "交易",
+            "立券",
+            "会亲友",
+            "纳畜",
+            "牧养",
+            "问名",
+            "移徙",
+            "解除",
+            "开厕",
+            "入学",
+            "起基",
+            "安床",
+            "开仓",
+            "出货财",
+            "安葬",
+            "启钻",
+            "入殓",
+            "除服",
+            "成服"
+          ],
+          "activity_ids": [
+            "activity_086",
+            "activity_094",
+            "activity_042",
+            "activity_003",
+            "activity_079",
+            "activity_005",
+            "activity_084",
+            "activity_069",
+            "activity_108",
+            "activity_077",
+            "activity_093",
+            "activity_041",
+            "activity_012",
+            "activity_099",
+            "activity_031",
+            "activity_039",
+            "activity_018",
+            "activity_034",
+            "activity_026",
+            "activity_014",
+            "activity_109",
+            "activity_049"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "ji": {
+          "raw": [
+            "入宅",
+            "上梁",
+            "斋醮",
+            "出火",
+            "谢土"
+          ],
+          "activity_ids": [
+            "activity_013",
+            "activity_001",
+            "activity_059",
+            "activity_016",
+            "activity_097"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "丙不修灶必见灾殃",
+          "子不问卜自惹祸殃"
+        ],
+        "wealth_direction": {
+          "trigram": "坤",
+          "direction": "southwest",
+          "raw_zh": "西南"
+        }
+      },
+      "source_day_pointer": "/days/28",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-30",
+      "day_pillar": "丁丑",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-30T00:00:00+08:00",
+            "until": "2026-10-31T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "平"
+        },
+        "day_deity": {
+          "name": "玄武",
+          "path": "black"
+        },
+        "yi": {
+          "raw": [
+            "祭祀",
+            "平治道涂",
+            "馀事勿取"
+          ],
+          "activity_ids": [
+            "activity_076",
+            "activity_038"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": true
+        },
+        "ji": {
+          "raw": [
+            "嫁娶",
+            "开市"
+          ],
+          "activity_ids": [
+            "activity_030",
+            "activity_042"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "丁不剃头头必生疮",
+          "丑不冠带主不还乡"
+        ],
+        "wealth_direction": {
+          "trigram": "坤",
+          "direction": "southwest",
+          "raw_zh": "西南"
+        }
+      },
+      "source_day_pointer": "/days/29",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    },
+    {
+      "date": "2026-10-31",
+      "day_pillar": "戊寅",
+      "candidate_month": {
+        "branch": "戌",
+        "method_id": "tongshu_jie_calendar_date_v1",
+        "approval_status": "pending"
+      },
+      "candidate_year": {
+        "branches": [
+          "午"
+        ],
+        "method_id": "bazi_year_segments_any_clash_v1",
+        "approval_status": "pending",
+        "segments": [
+          {
+            "from": "2026-10-31T00:00:00+08:00",
+            "until": "2026-11-01T00:00:00+08:00",
+            "branch": "午"
+          }
+        ]
+      },
+      "tongshu": {
+        "day_officer": {
+          "code": "定"
+        },
+        "day_deity": {
+          "name": "司命",
+          "path": "yellow"
+        },
+        "yi": {
+          "raw": [
+            "捕捉",
+            "畋猎",
+            "馀事勿取"
+          ],
+          "activity_ids": [
+            "activity_053",
+            "activity_071"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": true
+        },
+        "ji": {
+          "raw": [
+            "开市",
+            "交易",
+            "祭祀",
+            "入宅",
+            "安葬"
+          ],
+          "activity_ids": [
+            "activity_042",
+            "activity_003",
+            "activity_076",
+            "activity_013",
+            "activity_034"
+          ],
+          "no_entries": false,
+          "avoid_all_major_activities": false,
+          "avoid_other_activities": false
+        },
+        "flags": {
+          "forbid_all": false
+        },
+        "pengzu_taboos": [
+          "戊不受田田主不祥",
+          "寅不祭祀神鬼不尝"
+        ],
+        "wealth_direction": {
+          "trigram": "坎",
+          "direction": "north",
+          "raw_zh": "正北"
+        }
+      },
+      "source_day_pointer": "/days/30",
+      "validation_warnings": [
+        "BOUNDARY_METHOD_APPROVAL_PENDING",
+        "OVERLAY_SOURCE_APPROVAL_PENDING"
+      ]
+    }
+  ]
+}

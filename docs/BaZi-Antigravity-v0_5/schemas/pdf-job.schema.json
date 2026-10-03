@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.bazilifepath.invalid/v0.5/pdf-job.schema.json",
+  "title": "pdf-job v0.5",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "updated_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "last_tx_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "member_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "mode": {
+      "enum": [
+        "beramal",
+        "bisnis"
+      ]
+    },
+    "month": {
+      "$ref": "common.schema.json#/$defs/month"
+    },
+    "idempotency_key_hash": {
+      "$ref": "common.schema.json#/$defs/hash"
+    },
+    "state": {
+      "enum": [
+        "queued",
+        "running",
+        "ready",
+        "input_changed",
+        "failed",
+        "expired",
+        "revoked"
+      ]
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "profile_version": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "auth_version": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "entitlement_version": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "publication_generation": {
+          "$ref": "common.schema.json#/$defs/version"
+        },
+        "manifest_sha256": {
+          "$ref": "common.schema.json#/$defs/hash"
+        },
+        "rule_pack_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "calendar_sha256": {
+          "$ref": "common.schema.json#/$defs/hash"
+        },
+        "content_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "template_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "evaluator_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "boundary_policy_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "glossary_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "schema_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "adapter_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "profile_version",
+        "auth_version",
+        "entitlement_version",
+        "publication_generation",
+        "manifest_sha256",
+        "rule_pack_version",
+        "calendar_sha256",
+        "content_version",
+        "template_version",
+        "evaluator_version",
+        "boundary_policy_id",
+        "glossary_version",
+        "schema_version",
+        "adapter_version"
+      ],
+      "additionalProperties": false
+    },
+    "deadline_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "expires_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "lease_until": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "attempts": {
+      "$ref": "common.schema.json#/$defs/count"
+    },
+    "output_locator": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^pdf/[0-9a-f-]+\\.pdf$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "output_sha256": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/hash"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/key"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "record_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    }
+  },
+  "required": [
+    "schema_version",
+    "created_at",
+    "updated_at",
+    "last_tx_id",
+    "id",
+    "member_id",
+    "mode",
+    "month",
+    "idempotency_key_hash",
+    "state",
+    "snapshot",
+    "deadline_at",
+    "expires_at",
+    "lease_until",
+    "attempts",
+    "output_locator",
+    "output_sha256",
+    "error_code",
+    "record_version"
+  ],
+  "additionalProperties": false
+}

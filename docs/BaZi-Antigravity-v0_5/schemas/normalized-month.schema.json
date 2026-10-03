@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.bazilifepath.invalid/v0.5/normalized-month.schema.json",
+  "title": "normalized-month v0.5",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "month": {
+      "$ref": "common.schema.json#/$defs/month"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "calendar_timezone": {
+          "const": "Asia/Shanghai"
+        },
+        "access_timezone": {
+          "const": "Asia/Jakarta"
+        },
+        "day_boundary": {
+          "const": "00:00:00"
+        },
+        "source_schema_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "source_sha256": {
+          "$ref": "common.schema.json#/$defs/hash"
+        },
+        "adapter_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "boundary_policy_id": {
+          "const": "tongshu_jie_date_any_bazi_year_segment_v1"
+        },
+        "method_approval_status": {
+          "$ref": "common.schema.json#/$defs/approval"
+        },
+        "source_metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "calendar_timezone",
+        "access_timezone",
+        "day_boundary",
+        "source_schema_version",
+        "source_sha256",
+        "adapter_version",
+        "boundary_policy_id",
+        "method_approval_status",
+        "source_metadata"
+      ],
+      "additionalProperties": false
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "$ref": "day.schema.json"
+      },
+      "minItems": 28,
+      "maxItems": 31
+    }
+  },
+  "required": [
+    "schema_version",
+    "month",
+    "metadata",
+    "days"
+  ],
+  "additionalProperties": false
+}

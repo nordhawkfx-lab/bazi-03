@@ -1,0 +1,1049 @@
+{
+  "method_status": "ANALYST_PROPOSAL_PENDING_DOMAIN_APPROVAL",
+  "month_policy": "tongshu.month_ganzhi_by_jie_date sect1 date boundary",
+  "year_policy": "every year branch in full-day pillars.year_month_segments; samples have one unique year branch per day",
+  "assurance": "subset source invariants and conditional rule recomputation; not astronomical validation, formal original-schema validation, or production tests",
+  "files": [
+    {
+      "file": "tongshu-2026-10.json",
+      "month": "2026-10",
+      "days": 31,
+      "sha256": "96f7d9bf108ceb84dfc138d04392043a38a62f0890d9e762ed4f05483409aa69",
+      "yi42": 6,
+      "ji42": 11,
+      "yi_ji_overlap_days": 0,
+      "po_yellow": 2,
+      "source_checks_passed": true,
+      "profiles": {
+        "water": {
+          "business": {
+            "INELIGIBLE": 30,
+            "ELIGIBLE": 1
+          },
+          "general": {
+            "NORMAL": 19,
+            "BURUK": 8,
+            "BAIK": 4
+          },
+          "tiers": {
+            "BIASA": 1
+          },
+          "eligible_dates": [
+            "2026-10-13"
+          ]
+        },
+        "earth": {
+          "business": {
+            "INELIGIBLE": 30,
+            "ELIGIBLE": 1
+          },
+          "general": {
+            "BURUK": 8,
+            "NORMAL": 20,
+            "BAIK": 3
+          },
+          "tiers": {
+            "BIASA": 1
+          },
+          "eligible_dates": [
+            "2026-10-13"
+          ]
+        }
+      }
+    },
+    {
+      "file": "tongshu-2026-11.json",
+      "month": "2026-11",
+      "days": 30,
+      "sha256": "3896fff51259d778706112bad0bf897cb5ec7713fe5227651b9340ccd88483c8",
+      "yi42": 7,
+      "ji42": 12,
+      "yi_ji_overlap_days": 0,
+      "po_yellow": 1,
+      "source_checks_passed": true,
+      "profiles": {
+        "water": {
+          "business": {
+            "INELIGIBLE": 30
+          },
+          "general": {
+            "NORMAL": 15,
+            "BAIK": 6,
+            "BURUK": 8,
+            "SANGAT_BAIK": 1
+          },
+          "tiers": {},
+          "eligible_dates": []
+        },
+        "earth": {
+          "business": {
+            "INELIGIBLE": 30
+          },
+          "general": {
+            "BURUK": 9,
+            "NORMAL": 15,
+            "BAIK": 5,
+            "SANGAT_BAIK": 1
+          },
+          "tiers": {},
+          "eligible_dates": []
+        }
+      }
+    },
+    {
+      "file": "tongshu-2026-12.json",
+      "month": "2026-12",
+      "days": 31,
+      "sha256": "c3fa69290121119a8f415800c1cb5d599660b468c45dd89fc9676b73c4342a27",
+      "yi42": 4,
+      "ji42": 11,
+      "yi_ji_overlap_days": 0,
+      "po_yellow": 2,
+      "source_checks_passed": true,
+      "profiles": {
+        "water": {
+          "business": {
+            "INELIGIBLE": 30,
+            "ELIGIBLE": 1
+          },
+          "general": {
+            "NORMAL": 19,
+            "BURUK": 8,
+            "BAIK": 3,
+            "SANGAT_BAIK": 1
+          },
+          "tiers": {
+            "BAGUS_BANGET": 1
+          },
+          "eligible_dates": [
+            "2026-12-29"
+          ]
+        },
+        "earth": {
+          "business": {
+            "INELIGIBLE": 30,
+            "ELIGIBLE": 1
+          },
+          "general": {
+            "BURUK": 8,
+            "NORMAL": 18,
+            "BAIK": 4,
+            "SANGAT_BAIK": 1
+          },
+          "tiers": {
+            "BAGUS_BANGET": 1
+          },
+          "eligible_dates": [
+            "2026-12-29"
+          ]
+        }
+      }
+    },
+    {
+      "file": "tongshu-2027-03.json",
+      "month": "2027-03",
+      "days": 31,
+      "sha256": "55369fef911ec8214c3776ea12e061d061268ef2ab041d7a13d04473c448626e",
+      "yi42": 8,
+      "ji42": 9,
+      "yi_ji_overlap_days": 0,
+      "po_yellow": 3,
+      "source_checks_passed": true,
+      "profiles": {
+        "water": {
+          "business": {
+            "INELIGIBLE": 29,
+            "ELIGIBLE": 2
+          },
+          "general": {
+            "NORMAL": 19,
+            "BAIK": 3,
+            "BURUK": 8,
+            "SANGAT_BAIK": 1
+          },
+          "tiers": {
+            "BIASA": 1,
+            "BAGUS_BANGET": 1
+          },
+          "eligible_dates": [
+            "2027-03-13",
+            "2027-03-29"
+          ]
+        },
+        "earth": {
+          "business": {
+            "INELIGIBLE": 29,
+            "ELIGIBLE": 2
+          },
+          "general": {
+            "BURUK": 10,
+            "NORMAL": 16,
+            "BAIK": 4,
+            "SANGAT_BAIK": 1
+          },
+          "tiers": {
+            "BIASA": 1,
+            "BAGUS_BANGET": 1
+          },
+          "eligible_dates": [
+            "2027-03-13",
+            "2027-03-29"
+          ]
+        }
+      }
+    },
+    {
+      "file": "tongshu-2027-06.json",
+      "month": "2027-06",
+      "days": 30,
+      "sha256": "7f5cac15ff25cdf18c8716ff1e433ff61f793dfee5a78d01f8ce5b9348ba9821",
+      "yi42": 6,
+      "ji42": 7,
+      "yi_ji_overlap_days": 0,
+      "po_yellow": 3,
+      "source_checks_passed": true,
+      "profiles": {
+        "water": {
+          "business": {
+            "INELIGIBLE": 29,
+            "ELIGIBLE": 1
+          },
+          "general": {
+            "NORMAL": 18,
+            "BURUK": 8,
+            "BAIK": 3,
+            "SANGAT_BAIK": 1
+          },
+          "tiers": {
+            "BIASA": 1
+          },
+          "eligible_dates": [
+            "2027-06-10"
+          ]
+        },
+        "earth": {
+          "business": {
+            "INELIGIBLE": 28,
+            "ELIGIBLE": 2
+          },
+          "general": {
+            "NORMAL": 18,
+            "BAIK": 4,
+            "BURUK": 7,
+            "SANGAT_BAIK": 1
+          },
+          "tiers": {
+            "BIASA": 2
+          },
+          "eligible_dates": [
+            "2027-06-10",
+            "2027-06-22"
+          ]
+        }
+      }
+    },
+    {
+      "file": "tongshu-2027-10.json",
+      "month": "2027-10",
+      "days": 31,
+      "sha256": "41fd20ed77cb0dca351e29da62e725906010295ed3771841de27d0852431f1d0",
+      "yi42": 6,
+      "ji42": 15,
+      "yi_ji_overlap_days": 0,
+      "po_yellow": 3,
+      "source_checks_passed": true,
+      "profiles": {
+        "water": {
+          "business": {
+            "INELIGIBLE": 30,
+            "ELIGIBLE": 1
+          },
+          "general": {
+            "BURUK": 9,
+            "NORMAL": 18,
+            "BAIK": 4
+          },
+          "tiers": {
+            "BIASA": 1
+          },
+          "eligible_dates": [
+            "2027-10-08"
+          ]
+        },
+        "earth": {
+          "business": {
+            "INELIGIBLE": 30,
+            "ELIGIBLE": 1
+          },
+          "general": {
+            "NORMAL": 21,
+            "BURUK": 8,
+            "BAIK": 2
+          },
+          "tiers": {
+            "BIASA": 1
+          },
+          "eligible_dates": [
+            "2027-10-08"
+          ]
+        }
+      }
+    }
+  ],
+  "raw_fixtures": [
+    {
+      "id": "RAW-2026-10-06-water",
+      "source_file": "tongshu-2026-10.json",
+      "source_sha256": "96f7d9bf108ceb84dfc138d04392043a38a62f0890d9e762ed4f05483409aa69",
+      "date": "2026-10-06",
+      "conditional": true,
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "water",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "癸丑",
+          "deity_name": "勾陈",
+          "path": "black",
+          "yi_ids": [
+            "030",
+            "106",
+            "032",
+            "076",
+            "075",
+            "040",
+            "036",
+            "016",
+            "017",
+            "042",
+            "079",
+            "009",
+            "021",
+            "077",
+            "013",
+            "073",
+            "034"
+          ],
+          "ji_ids": [
+            "086",
+            "094",
+            "063",
+            "095",
+            "045"
+          ],
+          "forbid_all": false,
+          "officer_code": "定",
+          "month_branch": "酉",
+          "year_branches": [
+            "午"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "FAIL",
+          "G4": "PASS"
+        },
+        "reason_codes": [
+          "JI_DAY_STEM",
+          "NOT_YELLOW"
+        ],
+        "validation_errors": {
+          "general": [],
+          "business": []
+        }
+      }
+    },
+    {
+      "id": "RAW-2026-10-13-water",
+      "source_file": "tongshu-2026-10.json",
+      "source_sha256": "96f7d9bf108ceb84dfc138d04392043a38a62f0890d9e762ed4f05483409aa69",
+      "date": "2026-10-13",
+      "conditional": true,
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "water",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "庚申",
+          "deity_name": "金匮",
+          "path": "yellow",
+          "yi_ids": [
+            "030",
+            "076",
+            "075",
+            "066",
+            "040",
+            "017",
+            "093",
+            "016",
+            "100",
+            "042",
+            "003",
+            "079",
+            "052",
+            "085",
+            "013",
+            "077",
+            "064",
+            "073",
+            "097"
+          ],
+          "ji_ids": [
+            "031",
+            "034"
+          ],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "戌",
+          "year_branches": [
+            "午"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "ELIGIBLE",
+        "business_quality_tier": "BIASA",
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        },
+        "reason_codes": [],
+        "validation_errors": {
+          "general": [],
+          "business": []
+        }
+      }
+    },
+    {
+      "id": "RAW-2026-10-16-water",
+      "source_file": "tongshu-2026-10.json",
+      "source_sha256": "96f7d9bf108ceb84dfc138d04392043a38a62f0890d9e762ed4f05483409aa69",
+      "date": "2026-10-16",
+      "conditional": true,
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "water",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "癸亥",
+          "deity_name": "玉堂",
+          "path": "yellow",
+          "yi_ids": [
+            "076",
+            "040",
+            "017",
+            "093",
+            "070",
+            "004",
+            "016",
+            "051",
+            "001",
+            "025",
+            "031",
+            "104"
+          ],
+          "ji_ids": [
+            "030",
+            "034",
+            "090",
+            "095",
+            "103",
+            "007",
+            "073",
+            "021"
+          ],
+          "forbid_all": false,
+          "officer_code": "除",
+          "month_branch": "戌",
+          "year_branches": [
+            "午"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "FAIL",
+          "G4": "PASS"
+        },
+        "reason_codes": [
+          "JI_DAY_STEM",
+          "OPENING_NOT_IN_YI"
+        ],
+        "validation_errors": {
+          "general": [],
+          "business": []
+        }
+      }
+    },
+    {
+      "id": "RAW-2026-10-06-earth",
+      "source_file": "tongshu-2026-10.json",
+      "source_sha256": "96f7d9bf108ceb84dfc138d04392043a38a62f0890d9e762ed4f05483409aa69",
+      "date": "2026-10-06",
+      "conditional": true,
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "癸丑",
+          "deity_name": "勾陈",
+          "path": "black",
+          "yi_ids": [
+            "030",
+            "106",
+            "032",
+            "076",
+            "075",
+            "040",
+            "036",
+            "016",
+            "017",
+            "042",
+            "079",
+            "009",
+            "021",
+            "077",
+            "013",
+            "073",
+            "034"
+          ],
+          "ji_ids": [
+            "086",
+            "094",
+            "063",
+            "095",
+            "045"
+          ],
+          "forbid_all": false,
+          "officer_code": "定",
+          "month_branch": "酉",
+          "year_branches": [
+            "午"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "FAIL",
+          "G4": "PASS"
+        },
+        "reason_codes": [
+          "NOT_YELLOW"
+        ],
+        "validation_errors": {
+          "general": [],
+          "business": []
+        }
+      }
+    },
+    {
+      "id": "RAW-2026-10-13-earth",
+      "source_file": "tongshu-2026-10.json",
+      "source_sha256": "96f7d9bf108ceb84dfc138d04392043a38a62f0890d9e762ed4f05483409aa69",
+      "date": "2026-10-13",
+      "conditional": true,
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "庚申",
+          "deity_name": "金匮",
+          "path": "yellow",
+          "yi_ids": [
+            "030",
+            "076",
+            "075",
+            "066",
+            "040",
+            "017",
+            "093",
+            "016",
+            "100",
+            "042",
+            "003",
+            "079",
+            "052",
+            "085",
+            "013",
+            "077",
+            "064",
+            "073",
+            "097"
+          ],
+          "ji_ids": [
+            "031",
+            "034"
+          ],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "戌",
+          "year_branches": [
+            "午"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "ELIGIBLE",
+        "business_quality_tier": "BIASA",
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        },
+        "reason_codes": [],
+        "validation_errors": {
+          "general": [],
+          "business": []
+        }
+      }
+    },
+    {
+      "id": "RAW-2026-10-16-earth",
+      "source_file": "tongshu-2026-10.json",
+      "source_sha256": "96f7d9bf108ceb84dfc138d04392043a38a62f0890d9e762ed4f05483409aa69",
+      "date": "2026-10-16",
+      "conditional": true,
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "癸亥",
+          "deity_name": "玉堂",
+          "path": "yellow",
+          "yi_ids": [
+            "076",
+            "040",
+            "017",
+            "093",
+            "070",
+            "004",
+            "016",
+            "051",
+            "001",
+            "025",
+            "031",
+            "104"
+          ],
+          "ji_ids": [
+            "030",
+            "034",
+            "090",
+            "095",
+            "103",
+            "007",
+            "073",
+            "021"
+          ],
+          "forbid_all": false,
+          "officer_code": "除",
+          "month_branch": "戌",
+          "year_branches": [
+            "午"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "FAIL",
+          "G4": "PASS"
+        },
+        "reason_codes": [
+          "OPENING_NOT_IN_YI"
+        ],
+        "validation_errors": {
+          "general": [],
+          "business": []
+        }
+      }
+    },
+    {
+      "id": "RAW-2026-11-01-water",
+      "source_file": "tongshu-2026-11.json",
+      "source_sha256": "3896fff51259d778706112bad0bf897cb5ec7713fe5227651b9340ccd88483c8",
+      "date": "2026-11-01",
+      "conditional": true,
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "water",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "己卯",
+          "deity_name": "勾陈",
+          "path": "black",
+          "yi_ids": [
+            "030",
+            "086",
+            "094",
+            "076",
+            "075",
+            "066",
+            "059",
+            "040",
+            "036",
+            "016",
+            "102",
+            "077",
+            "017",
+            "013",
+            "099",
+            "081",
+            "001",
+            "031",
+            "084",
+            "053",
+            "083",
+            "034"
+          ],
+          "ji_ids": [
+            "042",
+            "073",
+            "054",
+            "023"
+          ],
+          "forbid_all": false,
+          "officer_code": "执",
+          "month_branch": "戌",
+          "year_branches": [
+            "午"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "FAIL",
+          "G4": "PASS"
+        },
+        "reason_codes": [
+          "NOT_YELLOW",
+          "OPENING_IN_JI",
+          "OPENING_NOT_IN_YI"
+        ],
+        "validation_errors": {
+          "general": [],
+          "business": []
+        }
+      }
+    },
+    {
+      "id": "RAW-2026-11-01-earth",
+      "source_file": "tongshu-2026-11.json",
+      "source_sha256": "3896fff51259d778706112bad0bf897cb5ec7713fe5227651b9340ccd88483c8",
+      "date": "2026-11-01",
+      "conditional": true,
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "己卯",
+          "deity_name": "勾陈",
+          "path": "black",
+          "yi_ids": [
+            "030",
+            "086",
+            "094",
+            "076",
+            "075",
+            "066",
+            "059",
+            "040",
+            "036",
+            "016",
+            "102",
+            "077",
+            "017",
+            "013",
+            "099",
+            "081",
+            "001",
+            "031",
+            "084",
+            "053",
+            "083",
+            "034"
+          ],
+          "ji_ids": [
+            "042",
+            "073",
+            "054",
+            "023"
+          ],
+          "forbid_all": false,
+          "officer_code": "执",
+          "month_branch": "戌",
+          "year_branches": [
+            "午"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "FAIL",
+          "G4": "PASS"
+        },
+        "reason_codes": [
+          "JI_DAY_STEM",
+          "NOT_YELLOW",
+          "OPENING_IN_JI",
+          "OPENING_NOT_IN_YI"
+        ],
+        "validation_errors": {
+          "general": [],
+          "business": []
+        }
+      }
+    },
+    {
+      "id": "RAW-2026-12-29-water",
+      "source_file": "tongshu-2026-12.json",
+      "source_sha256": "c3fa69290121119a8f415800c1cb5d599660b468c45dd89fc9676b73c4342a27",
+      "date": "2026-12-29",
+      "conditional": true,
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "water",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "丁丑",
+          "deity_name": "天德",
+          "path": "yellow",
+          "yi_ids": [
+            "094",
+            "086",
+            "106",
+            "076",
+            "075",
+            "017",
+            "036",
+            "009",
+            "021",
+            "001",
+            "042",
+            "003",
+            "079",
+            "077",
+            "013",
+            "005",
+            "032",
+            "064",
+            "084",
+            "072",
+            "099",
+            "031",
+            "104"
+          ],
+          "ji_ids": [
+            "073",
+            "034",
+            "090",
+            "046"
+          ],
+          "forbid_all": false,
+          "officer_code": "除",
+          "month_branch": "子",
+          "year_branches": [
+            "午"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "SANGAT_BAIK",
+        "business_eligibility": "ELIGIBLE",
+        "business_quality_tier": "BAGUS_BANGET",
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        },
+        "reason_codes": [],
+        "validation_errors": {
+          "general": [],
+          "business": []
+        }
+      }
+    },
+    {
+      "id": "RAW-2026-12-29-earth",
+      "source_file": "tongshu-2026-12.json",
+      "source_sha256": "c3fa69290121119a8f415800c1cb5d599660b468c45dd89fc9676b73c4342a27",
+      "date": "2026-12-29",
+      "conditional": true,
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "丁丑",
+          "deity_name": "天德",
+          "path": "yellow",
+          "yi_ids": [
+            "094",
+            "086",
+            "106",
+            "076",
+            "075",
+            "017",
+            "036",
+            "009",
+            "021",
+            "001",
+            "042",
+            "003",
+            "079",
+            "077",
+            "013",
+            "005",
+            "032",
+            "064",
+            "084",
+            "072",
+            "099",
+            "031",
+            "104"
+          ],
+          "ji_ids": [
+            "073",
+            "034",
+            "090",
+            "046"
+          ],
+          "forbid_all": false,
+          "officer_code": "除",
+          "month_branch": "子",
+          "year_branches": [
+            "午"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "SANGAT_BAIK",
+        "business_eligibility": "ELIGIBLE",
+        "business_quality_tier": "BAGUS_BANGET",
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        },
+        "reason_codes": [],
+        "validation_errors": {
+          "general": [],
+          "business": []
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "total_days": 184,
+  "all_subset_checks_passed": true
+}

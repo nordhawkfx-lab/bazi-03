@@ -120,11 +120,18 @@
     .t-body { font-size: var(--font-prose); color: var(--text-dk-secondary); line-height: var(--line-prose); }
     
     .t-result {
-      background: rgba(255,255,255,0.03); padding: var(--sp-4);
-      border-left: 2px solid var(--gold-warm);
+      background: rgba(200, 169, 110, 0.08);
+      padding: var(--sp-4) var(--sp-5);
+      border-left: 3px solid var(--gold-warm);
+      border-radius: 0 4px 4px 0;
       margin-top: var(--sp-4);
+      font-size: var(--font-prose);
+      color: rgba(255,255,255,0.8);
+      line-height: var(--line-prose);
     }
-    .t-result strong { color: var(--champagne); }
+    .t-result strong { color: var(--gold-warm); font-weight: 700; }
+    .t-result, .t-result * { color: rgba(255,255,255,0.82) !important; }
+    .t-result strong { color: var(--gold-warm) !important; }
 
     /* Limitations */
     .limits-section { background: var(--charcoal); padding: var(--sp-7) var(--sp-gutter); }
@@ -203,9 +210,9 @@
     <h1 class="hero-h1 anim-fade-up anim-delay-2">Bukan sekadar membaca peta.<br>Kami tahu <em>kapan memakai kompas mana.</em></h1>
     <div class="hero-hr hero-hr--center anim-fade-up anim-delay-3"></div>
     <p class="ds-hero-text anim-fade-up" style="animation-delay:.85s;">Setiap sistem astrologi punya kekuatan dan batas kemampuannya sendiri. BaZi unggul dalam mendiagnosa Wealth & Love serta eksekusi taktis. Vedic unggul untuk melihat bloking energi planet. Javanese Esoteric dipanggil untuk kondisi yang keduanya belum cukup.</p>
-    <p class="ds-hero-text anim-fade-up" style="animation-delay:.9s;">Astrologi bagi kami adalah peta data, bukan sekadar ramalan nasib. Kami menggunakan 5 tahap sistematis untuk memisahkan antara diagnosa masalah dan eksekusi solusi. Ini bukan sinkretisme serampangan, melainkan sebuah disiplin di mana setiap langkah diambil dengan logika yang dapat divalidasi oleh realita kejadian di masa lalu Anda.</p>
+    <p class="ds-hero-text anim-fade-up" style="animation-delay:.9s;">Astrologi bagi kami adalah peta data, bukan sekadar ramalan nasib. Kami menggunakan 5 tahap sistematis untuk memisahkan antara diagnosa masalah dan eksekusi solusi. Ini bukan sinkretisme serampangan, melainkan sebuah disiplin di mana setiap langkah diambil dengan logika yang dapat divalidasi oleh realita kejadian di masa lalu Anda (pelajari batasan analitis kami di <a href="artikel/pertanyaan-kritis/" style="color:var(--gold-warm); text-decoration:underline;">Pertanyaan Kritis</a>).</p>
     <div class="ds-cta-wrapper">
-      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+tertarik+dengan+pendekatan+ini.+Boleh+saya+cerita+situasi+saya+dulu%3F" class="btn-wa">
+      <a href="https://wa.me/62895366140330?text=Halo%2C+saya+tertarik+dengan+pendekatan+ini.+Boleh+saya+cerita+situasi+saya+dulu%3F" class="btn-wa">
         <svg><use href="#wa"/></svg> Ceritakan Situasi Anda
       </a>
     </div>
@@ -226,7 +233,7 @@
         <div class="layer-num-col"><span class="zh">命</span><span class="num">01</span></div>
         <div class="layer-body-col">
           <div class="layer-title">BaZi x Vedic Birthchart Assessment</div>
-          <div class="layer-desc"><strong>Tool: BaZi + Vedic (kombinasi awal).</strong> Ini titik masuk. BaZi membaca struktur kepribadian dasar, titik buta psikologis, dan kecenderungan pola keputusan Anda. Vedic digunakan bersamaan untuk memetakan posisi planet yang memengaruhi kondisi energi saat ini. Hasilnya adalah gambaran utuh dari dua sistem yang saling mengkonfirmasi — bukan sekadar deskripsi karakter generik.</div>
+          <div class="layer-desc"><strong>Tool: BaZi + Vedic (kombinasi awal).</strong> Titik masuk diagnosa. BaZi membaca struktur kepribadian dasar, titik buta psikologis, dan kecenderungan pola keputusan Anda. Anda juga dapat menghitung konfigurasi dasar empat pilar melalui <a href="kalkulator-bazi.html">Kalkulator BaZi Online</a>. Vedic digunakan bersamaan untuk memetakan posisi planet yang memengaruhi kondisi energi saat ini. Hasilnya adalah gambaran utuh dari dua sistem yang saling mengkonfirmasi.</div>
         </div>
       </div>
     </div>
@@ -288,7 +295,7 @@
 
 
 <!-- CASE STUDIES TIMELINE -->
-<div class="cases-section" id="case-studies">
+<div class="cases-section" id="case-studies" style="background: var(--charcoal);">
   <div class="cases-inner">
     <div class="cases-header">
       <span class="section-eyebrow">Dari Peta ke Realita</span>
@@ -370,7 +377,7 @@
 
 <!-- CTA -->
 <section class="cta-section">
-  <div class="cta-bg" style="background-image:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1400&auto=format&q=75');"></div>
+  <div class="cta-bg" style="background-image:url('image/bg-cta-pendekatan.jpg');"></div>
   <div class="cta-overlay"></div>
   <div class="cta-inner">
     <span class="cta-zh">策</span>
@@ -379,9 +386,10 @@
     <div class="cta-hr"></div>
     <p class="cta-body">Nggak perlu langsung ambil keputusan besar. Chat aja dulu, ceritain situasinya, dan kita lihat apakah metode 5 layer ini cocok buat ngeberesin masalah yang lagi Anda hadapi.</p>
     <div class="cta-actions">
-      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+baru+baca+halaman+Pendekatan+dan+mau+cerita+dulu." class="btn-wa">
+      <a href="https://wa.me/62895366140330?text=Halo%2C+saya+baru+baca+halaman+Pendekatan+dan+mau+cerita+dulu." class="btn-wa">
         <svg><use href="#wa"/></svg> Hubungi via WhatsApp
       </a>
+      <a href="kredensial.html" class="btn-ghost">Lihat Kredensial Praktisi</a>
     </div>
   </div>
 </section>

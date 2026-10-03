@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- 1. Charset -->
+  <meta charset="UTF-8">
+
+  <!-- 2. Viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 3. Title -->
+  <title>Kalkulator BaZi Four Pillars Online | Bazi Life Path</title>
+
+  <!-- 4. Meta description -->
+  <meta name="description" content="Kalkulator BaZi gratis untuk menghitung Empat Pilar kelahiran, Day Master, keseimbangan lima elemen, dan siklus Da Yun Anda secara akurat & terstruktur.">
+
+  <!-- 5. Canonical -->
+  <link rel="canonical" href="https://bazilifepath.com/kalkulator-bazi.html">
+
+  <!-- 6. OG Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bazilifepath.com/kalkulator-bazi.html">
+  <meta property="og:title" content="Kalkulator BaZi Four Pillars Online | Bazi Life Path">
+  <meta property="og:description" content="Kalkulator BaZi gratis untuk menghitung Empat Pilar kelahiran, Day Master, keseimbangan lima elemen, dan siklus Da Yun Anda secara akurat & terstruktur.">
+  <meta property="og:image" content="https://bazilifepath.com/image/og-default.jpg">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Bazi Life Path by DJ Nordhawk">
+
+  <!-- 7. Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kalkulator BaZi Four Pillars Online | Bazi Life Path">
+  <meta name="twitter:description" content="Kalkulator BaZi gratis untuk menghitung Empat Pilar kelahiran, Day Master, keseimbangan lima elemen, dan siklus Da Yun Anda secara akurat & terstruktur.">
+  <meta name="twitter:image" content="https://bazilifepath.com/image/og-default.jpg">
+
+  <!-- 8. Schema JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Kalkulator BaZi Four Pillars Online",
+    "url": "https://bazilifepath.com/kalkulator-bazi.html",
+    "description": "Kalkulator BaZi gratis untuk menghitung Empat Pilar kelahiran, Day Master, keseimbangan lima elemen, dan siklus Da Yun Anda secara akurat & terstruktur.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Bazi Life Path",
+      "url": "https://bazilifepath.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "DJ Nordhawk Advisory",
+      "url": "https://bazilifepath.com"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="bazi.css">
+
+  <style>
+    /* ── PAGE-SPECIFIC: BaZi Calculator ── */
+    .calc-hero {
+      padding: var(--sp-7) 0 var(--sp-5);
+      background: linear-gradient(180deg, var(--charcoal-d) 0%, var(--charcoal) 100%);
+      border-bottom: 1px solid var(--border-dk);
+      position: relative;
+    }
+    .calc-hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 var(--sp-gutter);
+    }
+    .calc-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: var(--font-micro);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-warm);
+      background: var(--bg-gold-tint);
+      border: 1px solid var(--border-gold-subtle);
+      padding: 0.35rem 1rem;
+      border-radius: var(--radius-full);
+      margin-bottom: var(--sp-3);
+    }
+    .calc-hero-title {
+      font-family: var(--ff-display);
+      font-size: var(--font-h1);
+      color: var(--text-dk-primary);
+      line-height: var(--line-tight);
+      margin-bottom: var(--sp-3);
+    }
+    .calc-hero-lead {
+      font-size: var(--font-prose);
+      color: var(--text-dk-secondary);
+      line-height: var(--line-prose);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Calculator Main Container (Standard Global Width: 1200px) */
+    .calc-section {
+      padding: var(--sp-6) 0 var(--sp-7);
+      background: var(--charcoal);
+    }
+    .calc-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--sp-gutter);
+    }
+
+    /* Form Card */
+    .calc-form-card {
+      background: var(--charcoal-d);
+      border: 1px solid var(--border-gold-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-5);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      margin-bottom: var(--sp-6);
+    }
+    .form-section-title {
+      font-family: var(--ff-display);
+      font-size: var(--font-h3);
+      color: var(--text-dk-primary);
+      margin-bottom: var(--sp-4);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border-dk);
+      padding-bottom: var(--sp-2);
+    }
+    .form-section-title span {
+      color: var(--gold-warm);
+      font-size: 1.2rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--sp-4);
+    }
+    .form-col-full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .form-label {
+      font-size: var(--font-micro);
+      letter-spacing: 0.05em;
+      color: var(--text-dk-primary);
+      font-weight: 500;
+    }
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--text-dk-meta);
+      line-height: 1.4;
+    }
+
+    .form-input, .form-select {
+      background: #141414;
+      border: 1px solid var(--border-dk);
+      color: var(--champagne);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--ff-body);
+      font-size: var(--font-base);
+      transition: all 0.2s ease;
+      outline: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .form-input:focus, .form-select:focus {
+      border-color: var(--gold-warm);
+      box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.15);
+      background: #191919;
+    }
+
+    /* Readonly Timezone Display Card */
+    .tz-readonly-card {
+      background: #141414;
+      border: 1px solid var(--border-dk);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      box-sizing: border-box;
+    }
+    .tz-readonly-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dk-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .tz-readonly-badge {
+      background: var(--bg-gold-tint);
+      border: 1px solid var(--border-gold-subtle);
+      color: var(--gold-warm);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .time-inputs-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-2);
+    }
+
+    .radio-group {
+      display: flex;
+      gap: var(--sp-4);
+      margin-top: 0.25rem;
+    }
+    .radio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: var(--font-base);
+      color: var(--text-dk-primary);
+      cursor: pointer;
+    }
+    .radio-label input[type="radio"] {
+      accent-color: var(--gold-warm);
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: var(--font-micro);
+      color: var(--text-dk-secondary);
+      cursor: pointer;
+      margin-top: 0.4rem;
+    }
+    .checkbox-label input[type="checkbox"] {
+      accent-color: var(--gold-warm);
+      margin-top: 0.15rem;
+    }
+
+    .calc-warning-box {
+      background: rgba(184, 134, 11, 0.08);
+      border-left: 3px solid var(--gold-warm);
+      padding: 0.6rem 0.9rem;
+      font-size: 0.82rem;
+      color: var(--champagne);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-top: 0.4rem;
+    }
+
+    .btn-submit-calc {
+      background: var(--gold-warm);
+      color: #000;
+      border: none;
+      padding: 1rem 2.2rem;
+      font-family: var(--ff-body);
+      font-size: var(--font-base);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      margin-top: var(--sp-4);
+    }
+    .btn-submit-calc:hover:not(:disabled) {
+      background: #cf9b1a;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(184, 134, 11, 0.35);
+    }
+    .btn-submit-calc:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spinner-inline {
+      width: 1.1rem;
+      height: 1.1rem;
+      border: 2px solid rgba(0, 0, 0, 0.2);
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Error Alert */
+    .bazi-error-box {
+      background: rgba(192, 57, 43, 0.15);
+      border: 1px solid rgba(192, 57, 43, 0.4);
+      color: #f1a9a0;
+      padding: var(--sp-3);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--sp-4);
+      font-size: var(--font-base);
+      display: none;
+    }
+
+    /* ── RESULTS STYLES ── */
+    #baziResults {
+      display: none;
+      animation: fadeIn 0.4s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-card {
+      background: var(--charcoal-d);
+      border: 1px solid var(--border-dk);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-5);
+      margin-bottom: var(--sp-5);
+    }
+    .result-card-header {
+      border-bottom: 1px solid var(--border-dk);
+      padding-bottom: var(--sp-3);
+      margin-bottom: var(--sp-4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+    }
+    .result-card-title {
+      font-family: var(--ff-display);
+      font-size: var(--font-h3);
+      color: var(--text-dk-primary);
+      margin: 0;
+    }
+    .result-card-tag {
+      font-size: var(--font-micro);
+      color: var(--gold-warm);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Day Master Summary Card */
+    .dm-card-inner {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: var(--sp-5);
+      align-items: center;
+    }
+    .dm-char-col {
+      background: rgba(184, 134, 11, 0.04);
+      border: 1px solid var(--border-gold-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--sp-4);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .dm-big-hanzi {
+      font-family: var(--ff-display);
+      font-size: 4.5rem;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .dm-pinyin {
+      font-size: 1.1rem;
+      color: var(--text-dk-secondary);
+      font-style: italic;
+    }
+    .dm-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: var(--font-micro);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .dm-title {
+      font-family: var(--ff-display);
+      font-size: var(--font-h3);
+      color: var(--text-dk-primary);
+      margin-bottom: 0.5rem;
+    }
+    .dm-desc {
+      font-size: var(--font-prose);
+      color: var(--text-dk-secondary);
+      line-height: var(--line-prose);
+      margin-bottom: var(--sp-3);
+    }
+    .dm-meta-chips {
+      display: flex;
+      gap: var(--sp-3);
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dk);
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: var(--font-micro);
+      color: var(--champagne);
+    }
+
+    /* ── BAZI MASTER CHART TABLE (FIXED GEOMETRIC GRID) ── */
+    .bazi-chart-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-gold-subtle);
+      border-radius: var(--radius-md);
+      background: #121314;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+      margin-bottom: var(--sp-4);
+    }
+    .bazi-master-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      text-align: center;
+    }
+    .bazi-master-table th,
+    .bazi-master-table td {
+      width: 25%;
+      padding: 0.85rem 0.6rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      vertical-align: middle;
+    }
+    .bazi-master-table th:last-child,
+    .bazi-master-table td:last-child {
+      border-right: none;
+    }
+    .bazi-master-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Day Pillar (DM) Highlight Column */
+    .bazi-master-table .col-day {
+      background: rgba(212, 175, 55, 0.045);
+      position: relative;
+    }
+    .bazi-master-table th.col-day {
+      background: rgba(212, 175, 55, 0.09);
+      border-top: 2px solid var(--gold-warm);
+    }
+
+    /* Row 1: Header */
+    .chart-th-title {
+      font-family: var(--ff-display);
+      font-size: 1.15rem;
+      color: var(--text-dk-primary);
+      letter-spacing: 0.03em;
+    }
+    .chart-th-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-dk-meta);
+      font-weight: normal;
+      margin-top: 0.2rem;
+    }
+
+    /* Row 2: Ten God Tag */
+    .chart-tg-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #4a90e2;
+      letter-spacing: 0.05em;
+    }
+    .chart-tg-tag.is-dm {
+      color: var(--gold-warm);
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Row 3 & 4: Stems & Branches Big Character Box */
+    .chart-char-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+    }
+    .chart-hanzi {
+      font-family: var(--ff-display);
+      font-size: 3rem;
+      line-height: 1;
+      font-weight: 700;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+    }
+    .chart-pinyin {
+      font-size: 0.85rem;
+      color: var(--text-dk-secondary);
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+    .chart-zodiac {
+      font-size: 0.75rem;
+      color: var(--champagne);
+    }
+    .chart-elem-text {
+      font-size: 0.75rem;
+      text-transform: capitalize;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* Row 5: Hidden Stems (Cang Gan Sub-Grid) */
+    .chart-hidden-stems-grid {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      gap: 0.4rem;
+      width: 100%;
+    }
+    .chart-hs-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      flex: 1;
+    }
+    .chart-hs-char {
+      font-family: var(--ff-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .chart-hs-pinyin {
+      font-size: 0.7rem;
+      color: var(--text-dk-meta);
+      font-style: italic;
+    }
+    .chart-hs-elem {
+      font-size: 0.68rem;
+      color: var(--text-dk-secondary);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .chart-hs-tg {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #4a90e2;
+      margin-top: 0.15rem;
+    }
+    .chart-elem-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-top: 0.25rem;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Row 6: Na Yin */
+    .chart-nayin-text {
+      font-size: 0.8rem;
+      color: var(--champagne);
+      font-style: italic;
+    }
+
+    /* Row 7: Interactions / Special */
+    .chart-inter-text {
+      font-size: 0.78rem;
+      color: #e05a47;
+      font-weight: 600;
+    }
+
+    /* Row 8: 12 Life Stages */
+    .chart-stage-text {
+      font-size: 0.85rem;
+      color: var(--text-dk-primary);
+      font-weight: 500;
+    }
+
+    /* Row 9: Shen Sha Star Badges */
+    .chart-stars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      align-items: center;
+      justify-content: center;
+    }
+    .chart-star-badge {
+      display: inline-block;
+      background: rgba(74, 144, 226, 0.08);
+      border: 1px solid rgba(74, 144, 226, 0.3);
+      color: #70b4ff;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .chart-star-badge:hover {
+      background: rgba(74, 144, 226, 0.18);
+      border-color: #70b4ff;
+    }
+
+    /* ── KONG WANG / VOID BRANCH STYLING (PROMINENT ACCENT) ── */
+    .bazi-master-table .col-kong-wang {
+      background: rgba(224, 90, 71, 0.028);
+    }
+    .bazi-master-table th.col-kong-wang {
+      background: rgba(224, 90, 71, 0.065);
+      border-top: 2px solid #e05a47;
+    }
+    .kw-header-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      background: linear-gradient(135deg, rgba(224, 90, 71, 0.22) 0%, rgba(200, 150, 62, 0.18) 100%);
+      border: 1px solid rgba(224, 90, 71, 0.55);
+      color: #ff8a7a;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 0.35rem;
+      box-shadow: 0 0 10px rgba(224, 90, 71, 0.2);
+    }
+    .kw-header-badge .kw-icon {
+      font-size: 0.92rem;
+      color: #ffb4a8;
+      font-weight: 800;
+    }
+    .kw-branch-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      background: rgba(224, 90, 71, 0.15);
+      border: 1px dashed rgba(224, 90, 71, 0.6);
+      color: #ff9b8e;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 0.35rem;
+      letter-spacing: 0.03em;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .xun-kong-box {
+      background: rgba(184, 134, 11, 0.05);
+      border: 1px solid var(--border-gold-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1.1rem;
+      font-size: 0.88rem;
+      color: var(--champagne);
+      margin-top: var(--sp-3);
+      line-height: 1.5;
+    }
+    .xun-kong-box code {
+      color: var(--gold-warm);
+      font-family: inherit;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.1);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+    }
+
+    /* Five Elements Balance Bars */
+    .elements-summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+      margin-bottom: var(--sp-4);
+    }
+    .elem-sub {
+      font-size: var(--font-micro);
+      color: var(--text-dk-secondary);
+      margin: 0;
+    }
+    .dominant-badge {
+      background: var(--bg-gold-tint);
+      border: 1px solid var(--border-gold-subtle);
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-full);
+      font-size: var(--font-micro);
+      color: var(--champagne);
+    }
+    .element-bars-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+    .element-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .elem-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+    }
+    .elem-name {
+      font-weight: 600;
+    }
+    .elem-score {
+      color: var(--text-dk-secondary);
+    }
+    .elem-track {
+      width: 100%;
+      height: 10px;
+      background: #111;
+      border: 1px solid var(--border-dk);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    .elem-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Professional Analysis */
+    .prof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--sp-4);
+      margin-bottom: var(--sp-4);
+    }
+    .prof-card {
+      background: #141414;
+      border: 1px solid var(--border-dk);
+      border-radius: var(--radius-md);
+      padding: var(--sp-4);
+    }
+    .prof-label {
+      font-size: var(--font-micro);
+      color: var(--gold-warm);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .prof-val {
+      font-family: var(--ff-display);
+      font-size: 1.25rem;
+      color: var(--text-dk-primary);
+      margin-bottom: 0.4rem;
+    }
+    .prof-note {
+      font-size: 0.82rem;
+      color: var(--text-dk-meta);
+      line-height: 1.45;
+      margin: 0;
+    }
+    .fav-unfav-wrap {
+      font-size: 0.92rem;
+      color: var(--text-dk-primary);
+      margin-bottom: 0.4rem;
+      line-height: 1.6;
+    }
+    .fav-row, .unfav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.4rem;
+    }
+    .fav-tag-label {
+      font-weight: 700;
+      font-size: 0.82rem;
+      min-width: 90px;
+    }
+    .elem-badge-pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .prof-interpret-box {
+      background: rgba(12, 60, 45, 0.2);
+      border: 1px solid var(--border-emerald-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--sp-4);
+    }
+    .interpret-title {
+      font-family: var(--ff-display);
+      font-size: 1.1rem;
+      color: var(--emerald-light);
+      margin-bottom: 0.4rem;
+    }
+    .interpret-text {
+      font-size: var(--font-prose);
+      color: var(--champagne);
+      line-height: var(--line-prose);
+      margin: 0;
+    }
+
+    /* Da Yun Luck Pillars */
+    .dayun-intro {
+      font-size: var(--font-micro);
+      color: var(--text-dk-secondary);
+      margin-bottom: var(--sp-3);
+    }
+    .dayun-scroll-track {
+      display: flex;
+      gap: var(--sp-3);
+      overflow-x: auto;
+      padding-bottom: 0.8rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .dayun-card {
+      background: #141414;
+      border: 1px solid var(--border-dk);
+      border-radius: var(--radius-md);
+      padding: var(--sp-3);
+      min-width: 105px;
+      text-align: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s;
+    }
+    .dayun-card:hover {
+      border-color: var(--border-gold);
+    }
+    .dayun-age {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-warm);
+    }
+    .dayun-years {
+      font-size: 0.72rem;
+      color: var(--text-dk-meta);
+      margin-bottom: 0.4rem;
+    }
+    .dayun-chars {
+      font-family: var(--ff-display);
+      font-size: 1.6rem;
+      line-height: 1.1;
+      color: var(--text-dk-primary);
+    }
+    .dayun-pinyin {
+      font-size: 0.75rem;
+      color: var(--text-dk-secondary);
+      font-style: italic;
+      margin-top: 0.25rem;
+    }
+
+    /* Stars & Interactions */
+    .stars-grid, .inter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--sp-3);
+    }
+    .star-item-card, .inter-item-card {
+      background: #141414;
+      border: 1px solid var(--border-dk);
+      border-radius: var(--radius-sm);
+      padding: var(--sp-3);
+    }
+    .star-item-header, .inter-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+    .star-name, .inter-type {
+      font-family: var(--ff-display);
+      font-size: 0.95rem;
+      color: var(--text-dk-primary);
+      font-weight: 600;
+    }
+    .star-pillar-tag, .inter-pillars {
+      font-size: 0.72rem;
+      color: var(--gold-warm);
+      background: var(--bg-gold-tint);
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+    }
+    .star-desc, .inter-desc {
+      font-size: 0.8rem;
+      color: var(--text-dk-secondary);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Action Next Steps CTA */
+    .calc-cta-card {
+      background: linear-gradient(135deg, rgba(12, 60, 45, 0.4) 0%, rgba(13, 13, 13, 0.95) 100%);
+      border: 1px solid var(--emerald-light);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-6);
+      text-align: center;
+      margin-top: var(--sp-6);
+      margin-bottom: var(--sp-5);
+    }
+    .calc-cta-title {
+      font-family: var(--ff-display);
+      font-size: var(--font-h2);
+      color: var(--text-dk-primary);
+      margin-bottom: var(--sp-3);
+    }
+    .calc-cta-body {
+      font-size: var(--font-prose);
+      color: var(--champagne);
+      line-height: var(--line-prose);
+      max-width: 680px;
+      margin: 0 auto var(--sp-5);
+    }
+    .calc-cta-btns {
+      display: flex;
+      justify-content: center;
+      gap: var(--sp-4);
+      flex-wrap: wrap;
+    }
+
+    /* Disclaimer Box */
+    .calc-disclaimer-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-dk);
+      border-radius: var(--radius-md);
+      padding: var(--sp-4);
+      margin-top: var(--sp-5);
+    }
+    .disclaimer-title {
+      font-size: var(--font-micro);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dk-meta);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .disclaimer-text {
+      font-size: 0.82rem;
+      color: var(--text-dk-secondary);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Educational / SEO Article Section */
+    .calc-edu-section {
+      background: var(--cream);
+      color: var(--text-lt-primary);
+      padding: var(--sp-7) 0;
+    }
+    .calc-edu-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 var(--sp-gutter);
+    }
+    .edu-h2 {
+      font-family: var(--ff-display);
+      font-size: var(--font-h2);
+      color: var(--text-lt-primary);
+      margin-bottom: var(--sp-3);
+      line-height: var(--line-tight);
+    }
+    .edu-p {
+      font-size: var(--font-prose);
+      color: var(--text-lt-secondary);
+      line-height: var(--line-prose);
+      margin-bottom: var(--sp-4);
+    }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-5);
+      margin: var(--sp-5) 0;
+    }
+    .edu-box {
+      background: #fff;
+      border: 1px solid var(--border-lt);
+      border-radius: var(--radius-md);
+      padding: var(--sp-5);
+    }
+    .edu-box h3 {
+      font-family: var(--ff-display);
+      font-size: var(--font-h4);
+      color: var(--text-lt-primary);
+      margin-bottom: var(--sp-2);
+    }
+    .edu-box p {
+      font-size: 0.95rem;
+      color: var(--text-lt-secondary);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .faq-accordion {
+      margin-top: var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border-lt);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: var(--sp-4);
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      color: var(--text-lt-primary);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .faq-question::after {
+      content: '+';
+      font-size: 1.3rem;
+      color: var(--gold-warm);
+      transition: transform 0.2s;
+    }
+    .faq-item.is-open .faq-question::after {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      padding: 0 var(--sp-4) var(--sp-4);
+      font-size: 0.95rem;
+      color: var(--text-lt-secondary);
+      line-height: 1.6;
+      display: none;
+    }
+    .faq-item.is-open .faq-answer {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .dm-card-inner { grid-template-columns: 1fr; }
+      .prof-grid { grid-template-columns: 1fr; }
+      .stars-grid, .inter-grid { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <script src="js/includes.js"></script>
+</head>
+<body>
+
+<!-- Hidden WA SVG sprite -->
+<svg style="display:none">
+  <symbol id="wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </symbol>
+</svg>
+
+<div data-include="header"></div>
+
+<!-- ── HERO SECTION ── -->
+<section class="calc-hero">
+  <div class="calc-hero-inner">
+    <div class="calc-hero-badge">
+      <span>✦</span> Alat Diagnostik Four Pillars
+    </div>
+    <h1 class="calc-hero-title">Kalkulator BaZi</h1>
+    <p class="calc-hero-lead">
+      Pola energi saat Anda lahir memuat peta konfigurasi elemen, kecenderungan respon stres, dan ritme waktu hidup. Masukkan data kelahiran untuk membaca struktur dasar BaZi Anda.
+    </p>
+  </div>
+</section>
+
+<!-- ── CALCULATOR MAIN WORKSPACE ── -->
+<section class="calc-section">
+  <div class="calc-container">
+
+    <!-- Form Card -->
+    <div class="calc-form-card">
+      <h2 class="form-section-title">
+        <span>01</span> Data Kelahiran Anda
+      </h2>
+
+      <!-- Error Alert Box -->
+      <div id="baziErrorBox" class="bazi-error-box" role="alert"></div>
+
+      <form id="baziForm" novalidate>
+        <div class="form-grid">
+
+          <!-- Tanggal Lahir -->
+          <div class="form-group">
+            <label class="form-label" for="birthDate">Tanggal Lahir (Masehi) *</label>
+            <input type="date" id="birthDate" class="form-input" required min="1900-01-01" max="2100-12-31" value="1995-06-15" />
+            <span class="form-hint">Format: Hari/Bulan/Tahun</span>
+          </div>
+
+          <!-- Waktu Lahir -->
+          <div class="form-group">
+            <label class="form-label">Waktu Lahir (Jam &amp; Menit) *</label>
+            <div class="time-inputs-row">
+              <input type="number" id="birthHour" class="form-input" placeholder="Jam (0-23)" min="0" max="23" value="10" required />
+              <input type="number" id="birthMinute" class="form-input" placeholder="Menit (0-59)" min="0" max="59" value="30" required />
+            </div>
+            <label class="checkbox-label">
+              <input type="checkbox" id="unknownTime" />
+              <span>Saya tidak mengetahui jam lahir</span>
+            </label>
+            <div id="unknownTimeWarning" class="calc-warning-box" style="display: none;">
+              Jam diatur ke 12:00 siang sebagai estimasi. Pembacaan Pilar Jam dan sebagian bintang auxiliary bersifat indikatif.
+            </div>
+          </div>
+
+          <!-- Tempat Lahir -->
+          <div class="form-group">
+            <label class="form-label" for="baziCity">Kota / Kabupaten Kelahiran *</label>
+            <select id="baziCity" class="form-select"></select>
+            <span class="form-hint">Pilih kota/kabupaten di Indonesia untuk sinkronisasi koordinat</span>
+          </div>
+
+          <!-- Zona Waktu (Tampilan Otomatis / Readonly) -->
+          <div class="form-group">
+            <label class="form-label">Zona Waktu (Otomatis)</label>
+            <div class="tz-readonly-card">
+              <div class="tz-readonly-val">
+                <span style="font-size: 1.1rem;">🌐</span>
+                <span id="tzLabelText">WIB · Asia/Jakarta</span>
+              </div>
+              <span id="tzUtcBadge" class="tz-readonly-badge">UTC+7</span>
+            </div>
+            <input type="hidden" id="baziTz" value="Asia/Jakarta" />
+            <span class="form-hint">Terkunci otomatis mengikuti kota kelahiran agar perhitungan akurat</span>
+          </div>
+
+          <!-- Kustom Kota Form (jika memilih opsi kustom/luar negeri) -->
+          <div id="customCityWrap" class="form-col-full" style="display: none;">
+            <div class="form-grid" style="background: #111; padding: var(--sp-3); border-radius: var(--radius-sm); border: 1px dashed var(--border-dk);">
+              <div class="form-group">
+                <label class="form-label" for="customCityName">Nama Kota Kustom / Luar Negeri</label>
+                <input type="text" id="customCityName" class="form-input" placeholder="Misal: Tokyo / Singapore / Sydney" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="customTzSelect">Zona Waktu Kustom</label>
+                <select id="customTzSelect" class="form-select">
+                  <option value="Asia/Jakarta">WIB — Asia/Jakarta (UTC+7)</option>
+                  <option value="Asia/Makassar">WITA — Asia/Makassar (UTC+8)</option>
+                  <option value="Asia/Jayapura">WIT — Asia/Jayapura (UTC+9)</option>
+                  <option value="Asia/Singapore">Asia/Singapore (UTC+8)</option>
+                  <option value="Asia/Kuala_Lumpur">Asia/Kuala Lumpur (UTC+8)</option>
+                  <option value="Asia/Bangkok">Asia/Bangkok (UTC+7)</option>
+                  <option value="Asia/Hong_Kong">Asia/Hong Kong (UTC+8)</option>
+                  <option value="Asia/Taipei">Asia/Taipei (UTC+8)</option>
+                  <option value="Asia/Tokyo">Asia/Tokyo (UTC+9)</option>
+                  <option value="Australia/Perth">Australia/Perth (UTC+8)</option>
+                  <option value="Australia/Sydney">Australia/Sydney (UTC+10/+11)</option>
+                  <option value="Europe/London">Europe/London (UTC+0/+1)</option>
+                  <option value="America/New_York">America/New York (UTC-5/-4)</option>
+                  <option value="America/Los_Angeles">America/Los Angeles (UTC-8/-7)</option>
+                </select>
+              </div>
+              <div class="form-group form-col-full">
+                <label class="form-label">Koordinat Geografis (Opsional)</label>
+                <div class="time-inputs-row">
+                  <input type="number" id="customLat" class="form-input" placeholder="Latitude (-90 s/d 90)" step="0.0001" />
+                  <input type="number" id="customLng" class="form-input" placeholder="Longitude (-180 s/d 180)" step="0.0001" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jenis Kelamin -->
+          <div class="form-group">
+            <label class="form-label">Jenis Kelamin Biologis *</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="sex" value="M" checked /> Laki-laki
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="sex" value="F" /> Perempuan
+              </label>
+            </div>
+            <span class="form-hint">Menentukan arah urutan Siklus Da Yun (maju atau mundur)</span>
+          </div>
+
+          <!-- Standar Waktu -->
+          <div class="form-group">
+            <label class="form-label" for="timeStandard">Standar Perhitungan Waktu</label>
+            <select id="timeStandard" class="form-select">
+              <option value="civil">Civil Time (Waktu Jam Standar Jam Dinding)</option>
+              <option value="true_solar">True Solar Time (Waktu Matahari Riil Berbasis Longitude)</option>
+            </select>
+            <span class="form-hint">True Solar Time mengoreksi deviasi menit meridian matahari</span>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-col-full">
+            <button type="submit" id="btnSubmitBazi" class="btn-submit-calc">
+              Hitung Bagan BaZi Sekarang <span>→</span>
+            </button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+
+    <!-- Loading State Indicator -->
+    <div id="baziLoading" style="display: none; text-align: center; padding: var(--sp-6) 0;">
+      <div class="spinner-inline" style="width: 2.4rem; height: 2.4rem; border-width: 3px; border-top-color: var(--gold-warm);"></div>
+      <p style="color: var(--champagne); margin-top: var(--sp-3); font-size: var(--font-base);">
+        Menghubungkan ke engine perhitungan astronomi &amp; memetakan 4 pilar...
+      </p>
+    </div>
+
+    <!-- ── DYNAMIC RESULTS CONTAINER ── -->
+    <div id="baziResults">
+
+      <!-- Card 1: Day Master -->
+      <div class="result-card">
+        <div class="result-card-header">
+          <h3 class="result-card-title">01. Master Elemen Diri (Day Master)</h3>
+          <span class="result-card-tag">Jangkar Inti Karakter</span>
+        </div>
+        <div id="dmSummaryCard"></div>
+      </div>
+
+      <!-- Card 2: Four Pillars Grid -->
+      <div class="result-card">
+        <div class="result-card-header">
+          <h3 class="result-card-title">02. Bagan Empat Pilar (BaZi Chart)</h3>
+          <span class="result-card-tag">Hour · Day · Month · Year</span>
+        </div>
+        <div id="pillarsTableBody"></div>
+      </div>
+
+      <!-- Card 3: Five Elements Balance -->
+      <div class="result-card">
+        <div class="result-card-header">
+          <h3 class="result-card-title">03. Keseimbangan Lima Elemen (Wu Xing)</h3>
+          <span class="result-card-tag">Distribusi Bobot Energi</span>
+        </div>
+        <div id="elementsBalanceWrap"></div>
+      </div>
+
+      <!-- Card 4: Professional Analysis -->
+      <div class="result-card">
+        <div class="result-card-header">
+          <h3 class="result-card-title">04. Analisis Struktur &amp; Elemen Penolong (Yong Shen)</h3>
+          <span class="result-card-tag">Diagnostik Konfigurasi</span>
+        </div>
+        <div id="profAnalysisWrap"></div>
+      </div>
+
+      <!-- Card 5: Da Yun Luck Pillars -->
+      <div class="result-card">
+        <div class="result-card-header">
+          <h3 class="result-card-title">05. Siklus Keberuntungan 10 Tahunan (Da Yun)</h3>
+          <span class="result-card-tag">Timing &amp; Iklim Dekade</span>
+        </div>
+        <div id="luckPillarsWrap"></div>
+      </div>
+
+      <!-- Card 6: Shen Sha & Branch Interactions -->
+      <div class="result-card">
+        <div class="result-card-header">
+          <h3 class="result-card-title">06. Bintang Simbolis (Shen Sha) &amp; Interaksi Cabang</h3>
+          <span class="result-card-tag">Dinamika Pilar</span>
+        </div>
+        <h4 style="font-family:var(--ff-display); font-size:1.1rem; color:var(--text-dk-primary); margin-bottom:var(--sp-2);">Bintang Simbolis (Shen Sha)</h4>
+        <div id="starsListWrap" style="margin-bottom: var(--sp-4);"></div>
+
+        <h4 style="font-family:var(--ff-display); font-size:1.1rem; color:var(--text-dk-primary); margin-bottom:var(--sp-2); border-top:1px solid var(--border-dk); padding-top:var(--sp-4);">Interaksi Cabang Bumi (Harmoni, Clash &amp; Punishment)</h4>
+        <div id="interactionsListWrap"></div>
+      </div>
+
+      <!-- Card 7: Consultation CTA -->
+      <div class="calc-cta-card">
+        <h3 class="calc-cta-title">Bagan adalah Peta. Eksekusinya Butuh Strategi.</h3>
+        <p class="calc-cta-body">
+          Mengetahui kelemahan elemen atau periode clash saja tidak menyelesaikan masalah. Di sesi konsultasi 1-on-1 bersama DJ Nordhawk, kita menerjemahkan data BaZi ini menjadi langkah operasional karir, pengelolaan uang, dan mitigasi relasi yang terukur.
+        </p>
+        <div class="calc-cta-btns">
+          <a href="https://wa.me/62895366140330?text=Halo%2C+saya+sudah+cek+kalkulator+BaZi+dan+ingin+konsultasi+pendalaman+chart+saya." class="btn-wa">
+            <svg><use href="#wa"/></svg> Diskusi Sesi di WhatsApp
+          </a>
+          <a href="yang-anda-dapatkan.html" class="btn-ghost">Pelajari Format Konsultasi</a>
+        </div>
+      </div>
+
+      <!-- Card 8: Disclaimer Box -->
+      <div class="calc-disclaimer-box">
+        <div class="disclaimer-title">
+          <span>⚠️</span> Disclaimer Penggunaan &amp; Privasi
+        </div>
+        <p class="disclaimer-text">
+          Hasil kalkulator ini disediakan untuk tujuan edukasi dan pemahaman diri. BaZi adalah sistem diagnostik pola energi dan bukan pengganti nasihat medis, hukum, keuangan berizin, atau psikologis profesional. Akurasi kalkulasi bergantung pada ketepatan waktu, tanggal, dan koordinat lahir yang dimasukkan. Data kelahiran Anda diproses secara anonim dan tidak disimpan secara permanen di database publik kami.
+        </p>
+      </div>
+
+    </div><!-- /baziResults -->
+
+  </div>
+</section>
+
+<!-- ── EDUCATIONAL / SEO ARTICLE SECTION ── -->
+<section class="calc-edu-section">
+  <div class="calc-edu-container">
+    <h2 class="edu-h2">Membaca Anatomi BaZi: Dari Elemen Menuju Keputusan Nyata</h2>
+    <p class="edu-p">
+      Sistem BaZi (Empat Pilar Nasib) mencatat posisi interaksi matahari dan bumi pada empat komponen waktu kelahiran: Tahun, Bulan, Hari, dan Jam. Masing-masing pilar terdiri atas <strong>Batang Langit (Tian Gan)</strong> di bagian atas dan <strong>Cabang Bumi (Di Zhi)</strong> di bagian bawah.
+    </p>
+
+    <div class="edu-grid">
+      <div class="edu-box">
+        <h3>Pilar Hari (Day Pillar) &amp; Day Master</h3>
+        <p>
+          Batang Langit pada pilar hari disebut Day Master (Master Diri). Ini adalah titik referensi pusat seluruh pembacaan. Hubungan antara Day Master dengan elemen di sekelilingnya membentuk Sepuluh Dewa (Ten Gods) yang memetakan relasi Anda dengan otoritas, modal, kreativitas, dan jejaring.
+        </p>
+      </div>
+      <div class="edu-box">
+        <h3>Siklus Da Yun (Periode 10 Tahunan)</h3>
+        <p>
+          Bagan kelahiran bersifat statis, sedangkan Da Yun adalah iklim eksternal yang bergerak setiap 10 tahun. Saat pilar Da Yun membawa elemen yang dibutuhkan (Yong Shen), usaha terasa lebih lancar. Sebaliknya, saat pilar membawa benturan (Clash), strategi adaptasi defensif diperlukan.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="edu-h2" style="margin-top: var(--sp-6);">Pertanyaan Umum (FAQ) Seputar Kalkulator BaZi</h2>
+    
+    <div class="faq-accordion">
+      <div class="faq-item">
+        <div class="faq-question" onclick="this.parentElement.classList.toggle('is-open')">
+          Apa perbedaan Civil Time dan True Solar Time pada kalkulator?
+        </div>
+        <div class="faq-answer">
+          Civil Time adalah waktu jam dinding standar zona waktu setempat (seperti WIB UTC+7). True Solar Time memperhitungkan garis bujur (longitude) posisi kota lahir terhadap meridian matahari sejati. Pada kota-kota di ujung zona waktu, selisih waktu solar bisa berkisar 10–30 menit yang terkadang menggeser pilar jam lahir ke shio jam yang berbeda.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="this.parentElement.classList.toggle('is-open')">
+          Bagaimana jika saya tidak tahu jam lahir saya sama sekali?
+        </div>
+        <div class="faq-answer">
+          Anda tetap dapat membaca tiga pilar utama (Tahun, Bulan, Hari), Day Master, serta sebagian besar interaksi elemen. Cukup centang opsi "Saya tidak mengetahui jam lahir", dan kalkulator akan menggunakan estimasi tengah hari (12:00) untuk memproses sisa bagan.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="this.parentElement.classList.toggle('is-open')">
+          Apakah elemen yang sedikit atau kosong berarti nasib saya buruk?
+        </div>
+        <div class="faq-answer">
+          Sama sekali tidak. Dalam BaZi klasik, kekuatan bukan berarti selalu baik dan ketiadaan elemen bukan berarti kekurangan. Kuncinya terletak pada peran elemen tersebut: apakah bagan Anda membutuhkan kehangatan, kontrol, atau penyaluran output. Banyak pengusaha sukses memiliki bagan yang sangat condong pada satu atau dua elemen dominan.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="this.parentElement.classList.toggle('is-open')">
+          Bagaimana cara mengetahui shio yang terkena ciong atau Fan Tai Sui 2027?
+        </div>
+        <div class="faq-answer">
+          Untuk mengecek apakah Cabang Tahun kelahiran Anda mengalami relasi Zhi, Chong, Xing, Hai, atau Po terhadap pilar tahun 2027 (丁未 / Kambing), Anda dapat menggunakan alat skrining khusus di <a href="artikel/psikologi-keputusan/cek-hoki-2027.html" style="color:var(--gold-warm); font-weight:600; text-decoration:underline;">Cek Hoki 2027</a>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="this.parentElement.classList.toggle('is-open')">
+          Apa langkah berikutnya setelah saya mengetahui hasil bagan ini?
+        </div>
+        <div class="faq-answer">
+          Gunakan wawasan elemen ini untuk mengevaluasi ritme kerja, lingkungan bisnis, dan cara Anda bermitra. Jika Anda membutuhkan rencana remedy terperinci yang mencakup diagnosis multi-layer (BaZi, Vedic Astrology, dan analisis operasional), Anda dapat menjadwalkan sesi konsultasi langsung bersama DJ Nordhawk.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script src="js/bazi-calculator.js"></script>
+
+</body>
+</html>

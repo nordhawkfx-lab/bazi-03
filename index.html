@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -26,7 +26,7 @@
     }
     .about-bg {
       position: absolute; inset: 0;
-      background: url('https://images.unsplash.com/photo-1536163713675-42cf53cbd4f5?w=1600&auto=format&q=75') center / cover no-repeat;
+      background: url('image/bg-hero-main.jpg') center / cover no-repeat;
       filter: grayscale(30%) brightness(0.35);
     }
     .about-overlay {
@@ -41,7 +41,7 @@
     }
     .approach-bg-img {
       position: absolute; inset: 0;
-      background: url('https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=1400&auto=format&q=75') center / cover no-repeat;
+      background: url('image/bg-about-section.jpg') center / cover no-repeat;
       opacity: .05;
     }
     .approach-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-7); margin-bottom: var(--sp-7); }
@@ -88,7 +88,7 @@
 
     /* CTA */
     #cta { text-align: center; position: relative; overflow: hidden; background: var(--charcoal-d); }
-    #cta .cta-bg { background-image: url('https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=1600&auto=format&q=80'); }
+    #cta .cta-bg { background-image: url('image/bg-cta-main.jpg'); }
 
     /* Purged Inline Styles */
     .hero-trust { gap: var(--sp-2); font-size: var(--font-micro); color: var(--text-dk-meta); margin-top: var(--sp-3); flex-wrap: wrap; }
@@ -254,7 +254,7 @@
             Saya tidak cuma membaca apa yang akan datang &mdash; mari kita siapkan bersama kemampuan &amp; wadahmu agar bisa memanfaatkan peluang itu saat momennya tiba.
           </p>
           <div class="ds-cta-wrapper">
-            <a href="https://wa.me/6282117175544?text=Halo%2C+saya+ingin+ngobrol+santai+dulu+soal+situasi+saya.+%28Dari+Halaman+Utama%29" class="btn-wa">
+            <a href="https://wa.me/62895366140330?text=Halo%2C+saya+ingin+ngobrol+santai+dulu+soal+situasi+saya.+%28Dari+Halaman+Utama%29" class="btn-wa">
               <svg><use href="#wa"/></svg> Hubungi via WhatsApp
             </a>
             <a href="pendekatan.html" class="btn-ghost">Gimana Cara Kerjanya?</a>
@@ -466,79 +466,43 @@
 </section>
 
 <!-- ── PROCESS ── -->
-<section id="process" class="section">
-  <div class="container-global">
-    <p class="section-eyebrow">Cara Kerja · Tiga Langkah</p>
-    <h2 class="section-h2">Dari data kelahiran <em>menuju langkah konkret yang bisa langsung dijalankan.</em></h2>
+<section id="process" style="background: var(--charcoal); padding: var(--sp-8) 0; position: relative; overflow: hidden;">
+  <span style="position:absolute; right:-80px; top:50%; transform:translateY(-50%); font-family:var(--ff-display); font-size:clamp(200px,30vw,320px); color:rgba(255,255,255,0.02); line-height:1; user-select:none; pointer-events:none;">道</span>
+  <div class="container-global" style="position:relative; z-index:1;">
+    <p class="section-eyebrow" style="color:var(--emerald);">Cara Kerja · Tiga Langkah</p>
+    <h2 class="section-h2" style="color:#fff;">Dari data kelahiran <em style="color:var(--gold-warm);">menuju langkah konkret yang bisa langsung dijalankan.</em></h2>
 
-    <div class="process-steps process-steps--index">
-      <div class="process-step">
-        <div class="process-step-num">01</div>
-        <div class="process-step-title">Chat dulu via WhatsApp</div>
-        <div class="process-step-body">Ceritakan situasinya via chat — santai saja. Dari obrolan awal ini saya bisa langsung menilai apakah pendekatan saya cocok untuk kondisi Anda saat ini.</div>
-      </div>
-      <div class="process-step">
-        <div class="process-step-num">02</div>
-        <div class="process-step-title">Sesi 90 Menit — Live & Interaktif</div>
-        <div class="process-step-body">Google Meet, 1-on-1. Saya baca pola dari chart kelahiran Anda, Anda bisa tanya langsung saat sesi. Tidak ada template — sesi mengikuti situasi nyata yang Anda bawa.</div>
-      </div>
-      <div class="process-step">
-        <div class="process-step-num">03</div>
-        <div class="process-step-title">Terima PDF + Rekaman Penuh</div>
-        <div class="process-step-body">Seluruh analisis dan rencana remedy dalam PDF yang bisa Anda baca ulang kapan saja. Plus rekaman sesi lengkap — tidak ada yang perlu dicatat ulang.</div>
-      </div>
-    </div>
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap: var(--sp-6); margin-top: var(--sp-7);">
 
-
-  </div>
-</section>
-
-<!-- ── THOUGHT LEADERSHIP (Dayos Principle) ── -->
-<section id="insights-preview" class="section insights-preview-sec">
-  <div class="container-global">
-    <div class="flex justify-between items-end insights-header">
-      <div>
-        <p class="section-eyebrow" style="margin-bottom: var(--sp-2);">Thought Leadership &middot; Insights</p>
-        <h2 class="section-h2" style="margin:0; text-align:left;">Catatan Praktik Dari Meja Konsultasi</h2>
+      <div style="border-top: 2px solid var(--emerald); padding-top: var(--sp-4);">
+        <div style="font-family:var(--ff-display); font-size:clamp(2.5rem,5vw,3.5rem); color:var(--emerald); opacity:0.4; line-height:1; margin-bottom:var(--sp-3);">01</div>
+        <div style="font-family:var(--ff-display); font-size:var(--font-h4); color:#fff; margin-bottom:var(--sp-3);">Chat dulu via WhatsApp</div>
+        <div style="font-size:var(--font-prose); color:var(--text-dk-secondary); line-height:var(--line-prose);">Ceritakan situasinya via chat — santai saja. Dari obrolan awal ini saya bisa langsung menilai apakah pendekatan saya cocok untuk kondisi Anda saat ini.</div>
       </div>
-      <a href="artikel.html" class="approach-link link-no-margin">Semua Catatan →</a>
-    </div>
-    <div class="premium-card-grid">
-      <!-- Card 1 -->
-      <a href="artikel-detail.html" class="premium-card anim-card">
-        <div class="premium-card-content">
-          <div class="premium-card-img">
-            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=300&auto=format&q=80" alt="Entrepreneur Stagnan" />
-          </div>
-          <div>
-            <span class="premium-card-tag">Studi Kasus</span>
-            <h3 class="premium-card-title">Kenapa Kerja Keras Saja Kadang Mentok?</h3>
-            <p class="premium-card-desc">Mitos entrepreneur stagnan: ketika energi benturan (clash) waktu membuat kerja keras membawa Anda berlari di atas treadmill.</p>
-          </div>
-        </div>
-      </a>
-      <!-- Card 2 -->
-      <a href="artikel.html" class="premium-card anim-card" style="transition-delay: 0.15s;">
-        <div class="premium-card-content">
-          <div class="premium-card-img">
-            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=300&auto=format&q=80" alt="Co-Founder" />
-          </div>
-          <div>
-            <span class="premium-card-tag">Operasional</span>
-            <h3 class="premium-card-title">Seni Mendelegasikan Hak Veto ke Co-Founder</h3>
-            <p class="premium-card-desc">Mengapa ego CEO sering menjadi ancaman terbesar, dan bagaimana mendelegasikan hak keputusan penting menyelamatkan bisnis Anda.</p>
-          </div>
-        </div>
-      </a>
+
+      <div style="border-top: 2px solid var(--gold-warm); padding-top: var(--sp-4);">
+        <div style="font-family:var(--ff-display); font-size:clamp(2.5rem,5vw,3.5rem); color:var(--gold-warm); opacity:0.4; line-height:1; margin-bottom:var(--sp-3);">02</div>
+        <div style="font-family:var(--ff-display); font-size:var(--font-h4); color:#fff; margin-bottom:var(--sp-3);">Sesi 90 Menit — Live &amp; Interaktif</div>
+        <div style="font-size:var(--font-prose); color:var(--text-dk-secondary); line-height:var(--line-prose);">Google Meet, 1-on-1. Saya baca pola dari chart kelahiran Anda, Anda bisa tanya langsung saat sesi. Tidak ada template — sesi mengikuti situasi nyata yang Anda bawa.</div>
+      </div>
+
+      <div style="border-top: 2px solid rgba(255,255,255,0.2); padding-top: var(--sp-4);">
+        <div style="font-family:var(--ff-display); font-size:clamp(2.5rem,5vw,3.5rem); color:rgba(255,255,255,0.2); line-height:1; margin-bottom:var(--sp-3);">03</div>
+        <div style="font-family:var(--ff-display); font-size:var(--font-h4); color:#fff; margin-bottom:var(--sp-3);">Terima PDF + Rekaman Penuh</div>
+        <div style="font-size:var(--font-prose); color:var(--text-dk-secondary); line-height:var(--line-prose);">Seluruh analisis dan rencana remedy dalam PDF yang bisa Anda baca ulang kapan saja. Plus rekaman sesi lengkap — tidak ada yang perlu dicatat ulang.</div>
+      </div>
+
     </div>
   </div>
 </section>
+
+
 
 
 
 <!-- ── CTA FINAL ── -->
 <section id="cta" class="cta-section">
-  <div class="cta-bg" style="background-image:url('https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=1600&auto=format&q=80');filter:brightness(.18) saturate(.5)"></div>
+  <div class="cta-bg" style="background-image:url('image/bg-cta-main.jpg');filter:brightness(0.38) saturate(0.7)"></div>
   <div class="cta-overlay"></div>
   <div class="cta-inner">
     <span class="cta-zh">命</span>
@@ -547,7 +511,7 @@
     <div class="cta-hr"></div>
     <p class="cta-body">Langsung sampaikan apa yang sedang terasa berat saat ini. Pilih pintu yang paling dekat dengan situasi Anda — atau sekadar cerita dulu via WhatsApp. Privasi 100% aman.</p>
     <div class="cta-actions">
-      <a href="https://wa.me/6282117175544?text=Halo%2C+saya+ingin+ngobrol+santai+dulu+soal+situasi+saya.+%28Dari+CTA+Bawah%29" class="btn-wa">
+      <a href="https://wa.me/62895366140330?text=Halo%2C+saya+ingin+ngobrol+santai+dulu+soal+situasi+saya.+%28Dari+CTA+Bawah%29" class="btn-wa">
         <svg><use href="#wa"/></svg> Hubungi via WhatsApp
       </a>
       <a href="pendekatan.html" class="btn-ghost">Gimana Cara Kerjanya?</a>

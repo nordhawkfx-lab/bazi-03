@@ -1,0 +1,76 @@
+{
+  "schema_version": "0.5.0",
+  "registry_version": "v0.5-prod",
+  "sections": [
+    {
+      "key": "hari_beramal",
+      "title": "Beramal",
+      "group": "calendar",
+      "order": 1,
+      "type": "calendar",
+      "file_locator": null,
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "hari_bisnis",
+      "title": "Buka Bisnis",
+      "group": "calendar",
+      "order": 2,
+      "type": "calendar",
+      "file_locator": null,
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "remedy_bisnis",
+      "title": "Remedy & Penyelarasan Buka Bisnis",
+      "group": "cina",
+      "order": 10,
+      "type": "content",
+      "file_locator": "cina/remedy_bisnis.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "tian_yi",
+      "title": "Bintang Penolong Tian Yi Guiren",
+      "group": "cina",
+      "order": 11,
+      "type": "content",
+      "file_locator": "cina/tian_yi.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "vedic_jupiter",
+      "title": "Penyelarasan Guru (Jupiter) untuk Kemakmuran",
+      "group": "vedic",
+      "order": 20,
+      "type": "content",
+      "file_locator": "vedic/jupiter.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "jawa_weton",
+      "title": "Kearifan Neptu Weton & Penguatan Usaha",
+      "group": "jawa",
+      "order": 30,
+      "type": "content",
+      "file_locator": "jawa/weton.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "filosofi_5elemen",
+      "title": "Prinsip Dinamika Lima Elemen (Wu Xing)",
+      "group": "filosofi",
+      "order": 40,
+      "type": "content",
+      "file_locator": "filosofi/lima_elemen.html",
+      "active": true,
+      "content_version": "1.0.0"
+    }
+  ]
+}

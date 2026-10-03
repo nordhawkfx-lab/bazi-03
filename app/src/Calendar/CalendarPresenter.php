@@ -1,0 +1,372 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Calendar;
+
+use App\Core\ClockInterface;
+use App\RuleEngine\RuleEvaluator;
+use DateTimeImmutable;
+use DateTimeZone;
+use InvalidArgumentException;
+
+final class CalendarPresenter
+{
+    private CalendarAdapter $adapter;
+    private RuleEvaluator $evaluator;
+    private ClockInterface $clock;
+    private string $calendarSourceDir;
+
+    public const MONTH_NAMES_ID = [
+        '01' => 'Januari', '02' => 'Februari', '03' => 'Maret', '04' => 'April',
+        '05' => 'Mei', '06' => 'Juni', '07' => 'Juli', '08' => 'Agustus',
+        '09' => 'September', '10' => 'Oktober', '11' => 'November', '12' => 'Desember'
+    ];
+
+    public const MONTH_SHORT_ID = [
+        '01' => 'Jan', '02' => 'Feb', '03' => 'Mar', '04' => 'Apr',
+        '05' => 'Mei', '06' => 'Jun', '07' => 'Jul', '08' => 'Agt',
+        '09' => 'Sep', '10' => 'Okt', '11' => 'Nov', '12' => 'Des'
+    ];
+
+    public const DAY_NAMES_ID = [
+        'Sunday' => 'Minggu', 'Monday' => 'Senin', 'Tuesday' => 'Selasa',
+        'Wednesday' => 'Rabu', 'Thursday' => 'Kamis', 'Friday' => 'Jumat', 'Saturday' => 'Sabtu'
+    ];
+
+    public const ELEMENT_NAMES_ID = [
+        'wood' => 'Kayu',
+        'fire' => 'Api',
+        'earth' => 'Tanah',
+        'metal' => 'Logam',
+        'water' => 'Air',
+    ];
+
+    public function __construct(
+        CalendarAdapter $adapter,
+        RuleEvaluator $evaluator,
+        ClockInterface $clock,
+        string $calendarSourceDir
+    ) {
+        $this->adapter = $adapter;
+        $this->evaluator = $evaluator;
+        $this->clock = $clock;
+        $this->calendarSourceDir = rtrim($calendarSourceDir, '/\\');
+    }
+
+    /**
+     * Membangun DTO Kalender lengkap yang siap disajikan ke tampilan HTML atau API.
+     *
+     * @param array $member Data member dari MemberRepository
+     * @param string|null $requestedMode 'bisnis' atau 'beramal' (opsional)
+     * @param string|null $requestedMonth 'YYYY-MM' (opsional)
+     * @param string|null $requestedDate 'YYYY-MM-DD' (opsional)
+     * @return array DTO Kalender
+     */
+    public function buildCalendarDto(
+        array $member,
+        ?string $requestedMode = null,
+        ?string $requestedMonth = null,
+        ?string $requestedDate = null
+    ): array {
+        // 1. Guard Mode Entitlement
+        $sections = $member['sections'] ?? [];
+        $hasBisnis = in_array('hari_bisnis', $sections, true);
+        $hasBeramal = in_array('beramal', $sections, true);
+
+        if ($requestedMode !== null && $requestedMode !== '') {
+            $mode = strtolower(trim($requestedMode));
+            if (!in_array($mode, ['bisnis', 'beramal'], true)) {
+                throw new InvalidArgumentException("Mode '{$requestedMode}' tidak dikenal.", 400);
+            }
+            if ($mode === 'bisnis' && !$hasBisnis) {
+                throw new ModeNotPermittedException('bisnis', "Mode 'bisnis' tidak aktif untuk akun Anda.");
+            }
+            if ($mode === 'beramal' && !$hasBeramal) {
+                throw new ModeNotPermittedException('beramal', "Mode 'beramal' tidak aktif untuk akun Anda.");
+            }
+        } else {
+            // Default mode landing: Beramal -> Bisnis
+            if ($hasBeramal) {
+                $mode = 'beramal';
+            } elseif ($hasBisnis) {
+                $mode = 'bisnis';
+            } else {
+                throw new ModeNotPermittedException('none', "Akun Anda belum memiliki akses ke section kalender.");
+            }
+        }
+
+        // 2. Guard Horizon 3 Bulan (Asia/Jakarta)
+        $nowUtcIso = $this->clock->utcIso();
+        $allowedMonths = RuleEvaluator::accessMonths($nowUtcIso);
+
+        if ($requestedMonth !== null && $requestedMonth !== '') {
+            $month = trim($requestedMonth);
+            if (!preg_match('/^\d{4}-\d{2}$/', $month)) {
+                throw new InvalidArgumentException("Format parameter bulan tidak sah (harus YYYY-MM): {$requestedMonth}", 400);
+            }
+            if (!in_array($month, $allowedMonths, true)) {
+                throw new HorizonAccessDeniedException($month);
+            }
+        } else {
+            $month = $allowedMonths[0]; // Bulan pertama di horizon
+        }
+
+        // 3. Validasi Tanggal Terpilih (jika ada)
+        if ($requestedDate !== null && $requestedDate !== '') {
+            $date = trim($requestedDate);
+            if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+                throw new InvalidArgumentException("Format parameter tanggal tidak sah: {$requestedDate}", 400);
+            }
+            if (!str_starts_with($date, $month . '-')) {
+                throw new InvalidArgumentException("Tanggal {$date} tidak sesuai dengan bulan {$month}", 400);
+            }
+        } else {
+            $date = null;
+        }
+
+        // 4. Muat Berkas Kalender Sumber
+        $filePath = $this->calendarSourceDir . DIRECTORY_SEPARATOR . "tongshu-{$month}.json";
+        if (!file_exists($filePath)) {
+            throw new CalendarUnavailableException($month);
+        }
+
+        $monthData = $this->adapter->loadMonthFile($filePath);
+
+        // 5. Bangun Vektor Profil Member
+        $isVerified = ($member['verification']['status'] ?? '') === 'verified';
+        $natalDayPillar = $member['natal_day_pillar'] ?? null;
+        $yongElement = is_array($member['yong_shen'] ?? null) ? ($member['yong_shen'][0] ?? null) : ($member['yong_element'] ?? null);
+        $jiElement = is_array($member['ji_shen'] ?? null) ? ($member['ji_shen'][0] ?? null) : ($member['ji_element'] ?? null);
+
+        $profileVector = [
+            'verified' => $isVerified,
+            'natal_day_pillar' => $natalDayPillar,
+            'yong_element' => $yongElement,
+            'ji_element' => $jiElement,
+        ];
+
+        // 6. Evaluasi Setiap Tanggal
+        $daysList = [];
+        $eligibleCount = 0;
+        $ineligibleCount = 0;
+        $unknownCount = 0;
+        $totalCount = 0;
+
+        foreach ($monthData['days'] as $rawDay) {
+            $totalCount++;
+            $evalResult = $this->evaluator->evaluate([
+                'profile' => $profileVector,
+                'day' => $rawDay,
+            ]);
+
+            $bizElig = $evalResult['business_eligibility'];
+            if ($bizElig === 'ELIGIBLE') {
+                $eligibleCount++;
+            } elseif ($bizElig === 'INELIGIBLE') {
+                $ineligibleCount++;
+            } else {
+                $unknownCount++;
+            }
+
+            $calDate = $rawDay['calendar_date'];
+            $dt = new DateTimeImmutable($calDate);
+            $dayOfWeek = $dt->format('l');
+            $dayNameId = self::DAY_NAMES_ID[$dayOfWeek] ?? $dayOfWeek;
+            $monthNum = $dt->format('m');
+            $dayNum = $dt->format('d');
+            $monthShort = self::MONTH_SHORT_ID[$monthNum] ?? $monthNum;
+            $monthFull = self::MONTH_NAMES_ID[$monthNum] ?? $monthNum;
+
+            // Hitung interval WIB: Berlaku D-1 23:00 s/d D 23:00 WIB
+            $prevDayDt = $dt->modify('-1 day');
+            $prevDayNum = $prevDayDt->format('j');
+            $prevMonthShort = self::MONTH_SHORT_ID[$prevDayDt->format('m')] ?? $prevDayDt->format('m');
+            $wibInterval = "Berlaku {$prevDayNum} {$prevMonthShort} 23:00 – {$dt->format('j')} {$monthShort} 23:00 WIB";
+
+            // Status label & badge
+            if ($mode === 'bisnis') {
+                if ($bizElig === 'ELIGIBLE') {
+                    $statusLabel = 'Memenuhi seluruh syarat';
+                    $statusClass = 'eligible';
+                } elseif ($bizElig === 'INELIGIBLE') {
+                    $statusLabel = 'Tidak memenuhi syarat';
+                    $statusClass = 'ineligible';
+                } else {
+                    $statusLabel = 'Belum dapat dinilai';
+                    $statusClass = 'unknown';
+                }
+            } else {
+                // Mode Beramal
+                $genStatus = $evalResult['general_status'];
+                $statusClass = strtolower($genStatus);
+                $statusLabel = match ($genStatus) {
+                    'SANGAT_BAIK' => 'Sangat Baik',
+                    'BAIK' => 'Baik',
+                    'NORMAL' => 'Normal',
+                    'BURUK' => 'Buruk',
+                    default => 'Belum dapat dinilai',
+                };
+            }
+
+            // Human-readable checklists untuk 4 Gate Bisnis
+            $checklist = $this->buildGatesChecklist($member, $rawDay, $evalResult);
+
+            $dayDto = [
+                'calendar_date' => $calDate,
+                'day_number' => $dayNum,
+                'day_name_id' => $dayNameId,
+                'month_short' => $monthShort,
+                'month_full' => $monthFull,
+                'year' => $dt->format('Y'),
+                'day_pillar' => $rawDay['day_pillar'],
+                'officer_code' => $rawDay['officer_code'],
+                'path' => $rawDay['path'],
+                'deity_name' => $rawDay['deity_name'],
+                'wib_interval_label' => $wibInterval,
+                'business_eligibility' => $bizElig,
+                'general_status' => $evalResult['general_status'],
+                'business_quality_tier' => $evalResult['business_quality_tier'],
+                'tier_label' => match ($evalResult['business_quality_tier']) {
+                    'BAGUS_BANGET' => 'Bagus banget',
+                    'BAGUS' => 'Bagus',
+                    'BIASA' => 'Biasa',
+                    default => null,
+                },
+                'status_label' => $statusLabel,
+                'status_class' => $statusClass,
+                'gate_results' => $evalResult['gate_results'],
+                'reason_codes' => $evalResult['reason_codes'],
+                'checklist' => $checklist,
+                'validation_errors' => $evalResult['validation_errors'],
+            ];
+
+            $daysList[] = $dayDto;
+        }
+
+        // Tentukan selected_day
+        $selectedDay = null;
+        if ($date !== null) {
+            foreach ($daysList as $d) {
+                if ($d['calendar_date'] === $date) {
+                    $selectedDay = $d;
+                    break;
+                }
+            }
+        }
+        if ($selectedDay === null && !empty($daysList)) {
+            // Pilih tanggal eligible pertama, atau tanggal pertama jika tidak ada yang eligible
+            foreach ($daysList as $d) {
+                if ($d['business_eligibility'] === 'ELIGIBLE') {
+                    $selectedDay = $d;
+                    break;
+                }
+            }
+            if ($selectedDay === null) {
+                $selectedDay = $daysList[0];
+            }
+        }
+
+        // Susun pilihan bulan yang diizinkan untuk navigasi
+        $allowedMonthTabs = [];
+        foreach ($allowedMonths as $mStr) {
+            [$y, $m] = explode('-', $mStr);
+            $lbl = (self::MONTH_NAMES_ID[$m] ?? $m) . " {$y}";
+            $allowedMonthTabs[] = [
+                'key' => $mStr,
+                'label' => $lbl,
+                'is_current' => $mStr === $month,
+            ];
+        }
+
+        [$curY, $curM] = explode('-', $month);
+        $monthLabel = (self::MONTH_NAMES_ID[$curM] ?? $curM) . " {$curY}";
+
+        $zeroEligible = ($eligibleCount === 0 && $unknownCount === 0);
+        $zeroPlusUnknown = ($eligibleCount === 0 && $unknownCount > 0);
+
+        return [
+            'mode' => $mode,
+            'has_bisnis' => $hasBisnis,
+            'has_beramal' => $hasBeramal,
+            'month' => $month,
+            'month_label' => $monthLabel,
+            'allowed_months' => $allowedMonthTabs,
+            'summary' => [
+                'eligible' => $eligibleCount,
+                'ineligible' => $ineligibleCount,
+                'unknown' => $unknownCount,
+                'total' => $totalCount,
+            ],
+            'zero_eligible' => $zeroEligible,
+            'zero_plus_unknown' => $zeroPlusUnknown,
+            'is_unverified' => !$isVerified,
+            'days' => $daysList,
+            'selected_day' => $selectedDay,
+            'member_profile' => [
+                'name' => $member['identity']['name'] ?? '',
+                'natal_day_pillar' => $natalDayPillar,
+                'yong_shen' => $yongElement,
+                'ji_shen' => $jiElement,
+                'is_verified' => $isVerified,
+            ],
+        ];
+    }
+
+    private function buildGatesChecklist(array $member, array $rawDay, array $evalResult): array
+    {
+        $gates = $evalResult['gate_results'] ?? [];
+        $dayPillar = $rawDay['day_pillar'] ?? '';
+        $natalPillar = $member['natal_day_pillar'] ?? '';
+
+        $dayBranch = mb_strlen($dayPillar) >= 2 ? mb_substr($dayPillar, 1, 1) : '';
+        $dayStem = mb_strlen($dayPillar) >= 1 ? mb_substr($dayPillar, 0, 1) : '';
+        $natalBranch = mb_strlen($natalPillar) >= 2 ? mb_substr($natalPillar, 1, 1) : '';
+
+        $stemElement = RuleEvaluator::STEM_ELEMENTS[$dayStem] ?? 'unknown';
+        $stemElementId = self::ELEMENT_NAMES_ID[$stemElement] ?? $stemElement;
+
+        $jiElement = is_array($member['ji_shen'] ?? null) ? ($member['ji_shen'][0] ?? '') : '';
+        $jiElementId = self::ELEMENT_NAMES_ID[$jiElement] ?? $jiElement;
+
+        $g1Pass = ($gates['G1'] ?? $gates['GATE_1_NATAL_CLASH'] ?? '') === 'PASS';
+        $g2Pass = ($gates['G2'] ?? $gates['GATE_2_JI_STEM'] ?? '') === 'PASS';
+        $g3Pass = ($gates['G3'] ?? $gates['GATE_3_YI_042_YELLOW'] ?? '') === 'PASS';
+        $g4Pass = ($gates['G4'] ?? $gates['GATE_4_PO_MONTH_YEAR_CLASH'] ?? '') === 'PASS';
+
+        return [
+            1 => [
+                'gate' => 1,
+                'title' => 'Tidak clash dengan cabang hari lahir',
+                'pass' => $g1Pass,
+                'detail' => $g1Pass
+                    ? "Natal {$natalBranch}; tanggal {$dayBranch} (Bukan pasangan clash)."
+                    : "Cabang hari tanggal ({$dayBranch}) clash dengan cabang hari lahir ({$natalBranch}).",
+            ],
+            2 => [
+                'gate' => 2,
+                'title' => 'Batang hari bukan Ji Shen',
+                'pass' => $g2Pass,
+                'detail' => $g2Pass
+                    ? "Batang {$dayStem} ({$stemElementId}); Ji Shen: {$jiElementId}."
+                    : "Batang hari tanggal ({$dayStem} - {$stemElementId}) adalah elemen pantangan (Ji Shen: {$jiElementId}).",
+            ],
+            3 => [
+                'gate' => 3,
+                'title' => 'Tongshu mendukung pembukaan usaha',
+                'pass' => $g3Pass,
+                'detail' => $g3Pass
+                    ? "开市 (Buka Usaha) dianjurkan dan jalur kuning (Yellow Path)."
+                    : "Tidak memenuhi rekomendasi Tongshu untuk pembukaan usaha atau berada di jalur hitam.",
+            ],
+            4 => [
+                'gate' => 4,
+                'title' => 'Bukan Po, Yue Po, atau Sui Po',
+                'pass' => $g4Pass,
+                'detail' => $g4Pass
+                    ? "Bukan hari Po, Yue Po (clash bulan), atau Sui Po (clash tahun)."
+                    : "Hari terkena pantangan Po, Yue Po, atau Sui Po.",
+            ],
+        ];
+    }
+}

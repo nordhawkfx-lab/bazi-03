@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.bazilifepath.invalid/v0.5/member.schema.json",
+  "title": "member v0.5",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "updated_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "last_tx_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "username_normalized": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 30,
+      "pattern": "^[a-z0-9._-]{4,30}$"
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        }
+      },
+      "required": [
+        "name",
+        "email"
+      ],
+      "additionalProperties": false
+    },
+    "password_hash": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 500,
+      "pattern": "^\\$(argon2id|2[aby])\\$"
+    },
+    "natal_day_pillar": {
+      "$ref": "common.schema.json#/$defs/pillar"
+    },
+    "yong_shen": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/element"
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "ji_shen": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/element"
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "unverified",
+            "verified"
+          ]
+        },
+        "analyzed_by": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/subject"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verified_at": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method_note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "analyzed_by",
+        "verified_at",
+        "method_note",
+        "evidence_ref",
+        "method_version"
+      ],
+      "additionalProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/key"
+      },
+      "minItems": 0,
+      "maxItems": 64,
+      "uniqueItems": true
+    },
+    "active": {
+      "$ref": "common.schema.json#/$defs/bool"
+    },
+    "profile_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "auth_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "entitlement_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "deleted_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "purge_after": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "inactive_since": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "created_at",
+    "updated_at",
+    "last_tx_id",
+    "id",
+    "username_normalized",
+    "identity",
+    "password_hash",
+    "natal_day_pillar",
+    "yong_shen",
+    "ji_shen",
+    "verification",
+    "sections",
+    "active",
+    "profile_version",
+    "auth_version",
+    "entitlement_version",
+    "deleted_at",
+    "purge_after",
+    "inactive_since"
+  ],
+  "additionalProperties": false
+}

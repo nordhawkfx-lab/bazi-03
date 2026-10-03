@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.5.0",
+  "created_at": "2026-10-02T21:21:21Z",
+  "updated_at": "2026-10-02T21:21:21Z",
+  "last_tx_id": "33333333-3333-4333-8333-333333333333",
+  "id": "33333333-3333-4333-8333-333333333333",
+  "challenge_id": "33333333-3333-4333-8333-333333333333",
+  "state": "expired",
+  "encrypted_payload": null,
+  "expires_at": "2026-10-02T21:21:21Z",
+  "attempts": 0,
+  "last_error_code": null,
+  "delivered_at": null,
+  "record_version": 1
+}

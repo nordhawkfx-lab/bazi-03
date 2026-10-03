@@ -1,0 +1,129 @@
+{
+  "schema_version": "0.5.0",
+  "rule_pack_version": "analyst-proposed-0.5.0",
+  "evaluator_version": "0.5.0",
+  "boundary_policy_id": "tongshu_jie_date_any_bazi_year_segment_v1",
+  "approval_status": "pending",
+  "reviewed_by": null,
+  "reviewed_at": null,
+  "tables": {
+    "stem_elements": {
+      "甲": "wood",
+      "乙": "wood",
+      "丙": "fire",
+      "丁": "fire",
+      "戊": "earth",
+      "己": "earth",
+      "庚": "metal",
+      "辛": "metal",
+      "壬": "water",
+      "癸": "water"
+    },
+    "branch_elements": {
+      "子": "water",
+      "丑": "earth",
+      "寅": "wood",
+      "卯": "wood",
+      "辰": "earth",
+      "巳": "fire",
+      "午": "fire",
+      "未": "earth",
+      "申": "metal",
+      "酉": "metal",
+      "戌": "earth",
+      "亥": "water"
+    },
+    "clash_pairs": [
+      [
+        "子",
+        "午"
+      ],
+      [
+        "丑",
+        "未"
+      ],
+      [
+        "寅",
+        "申"
+      ],
+      [
+        "卯",
+        "酉"
+      ],
+      [
+        "辰",
+        "戌"
+      ],
+      [
+        "巳",
+        "亥"
+      ]
+    ],
+    "tian_yi_by_natal_stem": {
+      "甲": [
+        "丑",
+        "未"
+      ],
+      "戊": [
+        "丑",
+        "未"
+      ],
+      "庚": [
+        "丑",
+        "未"
+      ],
+      "乙": [
+        "子",
+        "申"
+      ],
+      "己": [
+        "子",
+        "申"
+      ],
+      "丙": [
+        "亥",
+        "酉"
+      ],
+      "丁": [
+        "亥",
+        "酉"
+      ],
+      "辛": [
+        "寅",
+        "午"
+      ],
+      "壬": [
+        "卯",
+        "巳"
+      ],
+      "癸": [
+        "卯",
+        "巳"
+      ]
+    },
+    "yue_de_by_month_branch": {
+      "寅": "丙",
+      "午": "丙",
+      "戌": "丙",
+      "申": "壬",
+      "子": "壬",
+      "辰": "壬",
+      "亥": "甲",
+      "卯": "甲",
+      "未": "甲",
+      "巳": "庚",
+      "酉": "庚",
+      "丑": "庚"
+    }
+  },
+  "opening_activity_id": "activity_042",
+  "glossary_sha256": "832e0ed86683161bbc25e3d13fc1272f95712a1a370a4b652d6a7d2d46cc7eb8",
+  "source_references": [
+    "SRS v0.5 normative rule tables; not new astronomical calculation",
+    "Six attached upstream sources metadata: tian_yi_common_jia_wu_geng_chou_wei_v1"
+  ],
+  "overlay_approvals": {
+    "pengzu": "pending",
+    "wealth_direction": "pending"
+  }
+}

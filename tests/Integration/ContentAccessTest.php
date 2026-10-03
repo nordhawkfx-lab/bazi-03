@@ -1,0 +1,375 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Integration;
+
+use App\Auth\SessionService;
+use App\Content\ContentController;
+use App\Content\ContentService;
+use App\Content\HtmlSanitizer;
+use App\Core\Config;
+use App\Core\FrozenClock;
+use App\Storage\AuthIndexRepository;
+use App\Storage\FlockMutex;
+use App\Storage\MemberRepository;
+use App\Storage\TransactionContext;
+use App\Storage\TransactionManager;
+use RuntimeException;
+
+final class ContentAccessTest
+{
+    private string $tempStorage;
+    private FrozenClock $clock;
+    private FlockMutex $mutex;
+    private TransactionManager $txManager;
+    private MemberRepository $memberRepo;
+    private AuthIndexRepository $authIndex;
+    private SessionService $sessionService;
+    private HtmlSanitizer $sanitizer;
+    private ContentService $contentService;
+    private ContentController $contentController;
+    private Config $config;
+
+    private function assertTrue(bool $condition, string $msg = 'Assertion failed'): void
+    {
+        if (!$condition) {
+            throw new RuntimeException($msg);
+        }
+    }
+
+    private function assertEquals(mixed $expected, mixed $actual, string $msg = ''): void
+    {
+        if ($expected !== $actual) {
+            throw new RuntimeException(
+                ($msg ? $msg . ': ' : '') . "Expected " . var_export($expected, true) . ", got " . var_export($actual, true)
+            );
+        }
+    }
+
+    public function setUp(): void
+    {
+        $this->tempStorage = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'bazi_content_test_' . bin2hex(random_bytes(6));
+        mkdir($this->tempStorage . '/locks', 0750, true);
+        mkdir($this->tempStorage . '/subjects/members', 0750, true);
+        mkdir($this->tempStorage . '/index', 0750, true);
+        mkdir($this->tempStorage . '/transactions', 0750, true);
+        mkdir($this->tempStorage . '/security/sessions', 0750, true);
+
+        $this->clock = new FrozenClock('2026-10-03T10:00:00Z');
+        $this->mutex = new FlockMutex($this->tempStorage . '/locks');
+        $this->txManager = new TransactionManager($this->tempStorage, $this->mutex, $this->clock);
+        $this->memberRepo = new MemberRepository($this->tempStorage, $this->clock);
+        $this->authIndex = new AuthIndexRepository($this->tempStorage, $this->clock);
+        $this->sessionService = new SessionService($this->tempStorage, $this->clock, $this->authIndex);
+
+        $baseConfig = require dirname(__DIR__, 2) . '/app/config/app.php';
+        $baseConfig['PRIVATE_STORAGE_ROOT'] = $this->tempStorage;
+        $this->config = new Config($baseConfig);
+
+        $this->sanitizer = new HtmlSanitizer();
+        $registryPath = dirname(__DIR__, 2) . '/app/data/registry.json';
+        $contentRootDir = dirname(__DIR__, 2) . '/app/content';
+        $this->contentService = new ContentService($registryPath, $contentRootDir, $this->sanitizer);
+
+        $this->contentController = new ContentController(
+            $this->contentService,
+            $this->memberRepo,
+            $this->sessionService,
+            $this->config
+        );
+    }
+
+    public function tearDown(): void
+    {
+        $this->mutex->releaseAll();
+        $it = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($this->tempStorage, \FilesystemIterator::SKIP_DOTS),
+            \RecursiveIteratorIterator::CHILD_FIRST
+        );
+        foreach ($it as $file) {
+            if ($file->isDir()) {
+                @rmdir($file->getRealPath());
+            } else {
+                @unlink($file->getRealPath());
+            }
+        }
+        @rmdir($this->tempStorage);
+    }
+
+    public function testSanitizerCleansDangerousScriptsAndAttributes(): void
+    {
+        $dirtyHtml = <<<'HTML'
+        <h2>Judul Remedy Sah</h2>
+        <script>alert('pwned');</script>
+        <p onclick="stealCookies()" style="color:red; position:fixed; top:0;">Paragraf Berbahaya</p>
+        <img src="https://example.com/safe.jpg" onerror="evil()" alt="Contoh">
+        <a href="javascript:alert(1)">Klik saya</a>
+        <a href="https://example.com/ok">Tautan Aman</a>
+        <svg><text>SVG Text</text></svg>
+        <iframe src="https://attacker-domain.invalid/malicious.html"></iframe>
+HTML;
+
+        $clean = $this->sanitizer->sanitize($dirtyHtml);
+
+        // Pastikan script, svg, iframe asing dibersihkan
+        $this->assertTrue(!str_contains($clean, '<script>'), 'Must not contain script tags');
+        $this->assertTrue(!str_contains($clean, 'alert('), 'Must not contain alert calls');
+        $this->assertTrue(!str_contains($clean, 'onclick'), 'Must not contain onclick attributes');
+        $this->assertTrue(!str_contains($clean, 'onerror'), 'Must not contain onerror attributes');
+        $this->assertTrue(!str_contains($clean, 'style='), 'Must not contain inline style attributes');
+        $this->assertTrue(!str_contains($clean, 'javascript:'), 'Must not contain javascript: URLs');
+        $this->assertTrue(!str_contains($clean, '<svg>'), 'Must not contain svg tags');
+        $this->assertTrue(!str_contains($clean, 'attacker-domain.invalid'), 'Must not allow untrusted iframes');
+
+        // Pastikan elemen sah dipertahankan
+        $this->assertTrue(str_contains($clean, '<h2>Judul Remedy Sah</h2>'), 'Must keep valid h2');
+        $this->assertTrue(str_contains($clean, '<p>Paragraf Berbahaya</p>'), 'Must keep paragraph content without attributes');
+        $this->assertTrue(str_contains($clean, 'rel="noopener noreferrer"'), 'Links must have rel noopener');
+        $this->assertTrue($this->sanitizer->hasHeading($clean), 'Must detect heading properly');
+    }
+
+    public function testClickToLoadVideoTransformation(): void
+    {
+        $htmlWithIframe = <<<'HTML'
+        <h2>Panduan Video</h2>
+        <p>Tonton video berikut:</p>
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video Usaha"></iframe>
+HTML;
+
+        $clean = $this->sanitizer->sanitize($htmlWithIframe);
+
+        // Iframe harus digantikan komponen click-to-load
+        $this->assertTrue(!str_contains($clean, '<iframe'), 'Must not directly render iframe on initial view');
+        $this->assertTrue(str_contains($clean, 'class="click-to-load-video"'), 'Must have click-to-load wrapper');
+        $this->assertTrue(str_contains($clean, 'data-video-src="https://www.youtube.com/embed/dQw4w9WgXcQ"'), 'Must preserve video source in data attribute');
+        $this->assertTrue(str_contains($clean, 'Muat &amp; Putar Video'), 'Must have load button');
+    }
+
+    public function testMemberWithoutSectionRemedyBisnisReceives404(): void
+    {
+        // Member hanya punya section 'hari_bisnis', tidak punya 'remedy_bisnis'
+        $memberId = 'member-cnt-001';
+        $username = 'member.no.remedy';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Member Tanpa Remedy',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['metal'],
+                'ji_shen' => ['fire'],
+                'sections' => ['hari_bisnis'],
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+
+        $sessionToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId) {
+            return $this->sessionService->createMemberSession($ctx, $memberId, 1);
+        });
+
+        // Akses langsung ke URL /panduan/remedy_bisnis
+        $resp = $this->contentController->handle(
+            'GET',
+            '/panduan/remedy_bisnis',
+            [],
+            [],
+            [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+
+        $this->assertEquals(404, $resp->getStatusCode());
+        $this->assertTrue(str_contains($resp->getBody(), '404 Panduan Tidak Ditemukan'), 'Must return generic 404');
+    }
+
+    public function testMemberWithSectionCanAccessContent(): void
+    {
+        // Member memiliki hak 'remedy_bisnis'
+        $memberId = 'member-cnt-002';
+        $username = 'member.with.remedy';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Member Berhak Remedy',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['metal'],
+                'ji_shen' => ['fire'],
+                'sections' => ['hari_bisnis', 'remedy_bisnis'],
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+
+        $sessionToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId) {
+            return $this->sessionService->createMemberSession($ctx, $memberId, 1);
+        });
+
+        $resp = $this->contentController->handle(
+            'GET',
+            '/panduan/remedy_bisnis',
+            [],
+            [],
+            [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+
+        $this->assertEquals(200, $resp->getStatusCode());
+        $body = $resp->getBody();
+        $this->assertTrue(str_contains($body, 'Remedy &amp; Penyelarasan Buka Bisnis') || str_contains($body, 'Remedy & Penyelarasan Buka Bisnis'), 'Must render remedy title');
+        $this->assertTrue(str_contains($body, 'Penataan Arah dan Aliran Qi'), 'Must render article content');
+        $this->assertTrue(str_contains($body, 'click-to-load-video'), 'Must contain click-to-load video wrapper');
+    }
+
+    public function testPathTraversalAttemptBlocked(): void
+    {
+        $memberId = 'member-cnt-003';
+        $username = 'traversal.user';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Traversal User',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['metal'],
+                'ji_shen' => ['fire'],
+                'sections' => ['hari_bisnis'],
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+
+        $sessionToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId) {
+            return $this->sessionService->createMemberSession($ctx, $memberId, 1);
+        });
+
+        // Mencoba path traversal
+        $resp = $this->contentController->handle(
+            'GET',
+            '/panduan/..%2f..%2fetc%2fpasswd',
+            [],
+            [],
+            [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+
+        $this->assertEquals(404, $resp->getStatusCode());
+    }
+
+    public function testEntitlementsPollingApi(): void
+    {
+        $memberId = 'member-cnt-004';
+        $username = 'poll.user';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Polling User',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['metal'],
+                'ji_shen' => ['fire'],
+                'sections' => ['hari_bisnis', 'tian_yi'],
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+
+        $sessionToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId) {
+            return $this->sessionService->createMemberSession($ctx, $memberId, 1);
+        });
+
+        // 1. GET /api/me/entitlements dengan sesi valid
+        $resp = $this->contentController->handle(
+            'GET',
+            '/api/me/entitlements',
+            [],
+            [],
+            [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+
+        $this->assertEquals(200, $resp->getStatusCode());
+        $data = json_decode($resp->getBody(), true);
+        $this->assertTrue(is_array($data), 'Must return valid JSON');
+        $this->assertEquals(true, $data['active']);
+        $this->assertTrue(in_array('tian_yi', $data['sections'], true), 'Sections must contain tian_yi');
+
+        // 2. GET /api/me/entitlements tanpa sesi -> 401
+        $unauthResp = $this->contentController->handle('GET', '/api/me/entitlements');
+        $this->assertEquals(401, $unauthResp->getStatusCode());
+    }
+
+    public function testPanduanIndexAndEmptyState(): void
+    {
+        // 1. Member dengan section panduan
+        $memberId = 'member-cnt-005';
+        $username = 'index.user';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Index User',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['metal'],
+                'ji_shen' => ['fire'],
+                'sections' => ['hari_bisnis', 'vedic_jupiter', 'filosofi_5elemen'],
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+
+        $sessionToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId) {
+            return $this->sessionService->createMemberSession($ctx, $memberId, 1);
+        });
+
+        $resp = $this->contentController->handle(
+            'GET',
+            '/panduan',
+            [],
+            [],
+            [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+
+        $this->assertEquals(200, $resp->getStatusCode());
+        $body = $resp->getBody();
+        $this->assertTrue(str_contains($body, 'Penyelarasan Guru (Jupiter)'), 'Must list Jupiter section');
+        $this->assertTrue(str_contains($body, 'Prinsip Dinamika Lima Elemen'), 'Must list Wu Xing section');
+        // Tidak memuat section yang tidak berhak
+        $this->assertTrue(!str_contains($body, 'Kearifan Neptu Weton'), 'Must not list Jawa Weton since unentitled');
+
+        // 2. Member tanpa section panduan apapun (hanya kalender)
+        $memberId2 = 'member-cnt-006';
+        $username2 = 'empty.user';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId2, $username2) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId2,
+                'username' => $username2,
+                'name' => 'Empty User',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['metal'],
+                'ji_shen' => ['fire'],
+                'sections' => ['hari_bisnis'], // tidak ada section content
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId2, 'member', $username2, 1, true);
+        });
+
+        $sessionToken2 = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId2) {
+            return $this->sessionService->createMemberSession($ctx, $memberId2, 1);
+        });
+
+        $emptyResp = $this->contentController->handle(
+            'GET',
+            '/panduan',
+            [],
+            [],
+            [ContentController::COOKIE_MEMBER_SESSION => $sessionToken2]
+        );
+
+        $this->assertEquals(200, $emptyResp->getStatusCode());
+        $this->assertTrue(str_contains($emptyResp->getBody(), 'Panduan untuk Akun Anda Belum Diaktifkan'), 'Must show SCR-08 empty state');
+    }
+}

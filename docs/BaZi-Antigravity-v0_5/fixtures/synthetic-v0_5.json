@@ -1,0 +1,1526 @@
+{
+  "fixture_pack_version": "0.5",
+  "synthetic": true,
+  "note": "Hand-declared domain vectors and expected normative states. No asserted relationship between vectors and astronomical date. Method approvals true only synthetic test conditions. NOT production override.",
+  "cases": [
+    {
+      "id": "SYN-01",
+      "purpose": "Independent results: GENERAL NORMAL, BUSINESS ELIGIBLE",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "ELIGIBLE",
+        "business_quality_tier": "BIASA"
+      }
+    },
+    {
+      "id": "SYN-02",
+      "purpose": "16-gate-combination PPPP",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "ELIGIBLE",
+        "business_quality_tier": "BIASA",
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        }
+      }
+    },
+    {
+      "id": "SYN-03",
+      "purpose": "16-gate-combination PPPF",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "破",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "FAIL"
+        }
+      }
+    },
+    {
+      "id": "SYN-04",
+      "purpose": "16-gate-combination PPFP",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "FAIL",
+          "G4": "PASS"
+        }
+      }
+    },
+    {
+      "id": "SYN-05",
+      "purpose": "16-gate-combination PPFF",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "破",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "FAIL",
+          "G4": "FAIL"
+        }
+      }
+    },
+    {
+      "id": "SYN-06",
+      "purpose": "16-gate-combination PFPP",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "戊辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "PASS",
+          "G4": "PASS"
+        }
+      }
+    },
+    {
+      "id": "SYN-07",
+      "purpose": "16-gate-combination PFPF",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "戊辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "破",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "PASS",
+          "G4": "FAIL"
+        }
+      }
+    },
+    {
+      "id": "SYN-08",
+      "purpose": "16-gate-combination PFFP",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "戊辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "FAIL",
+          "G4": "PASS"
+        }
+      }
+    },
+    {
+      "id": "SYN-09",
+      "purpose": "16-gate-combination PFFF",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "戊辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "破",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "FAIL",
+          "G4": "FAIL"
+        }
+      }
+    },
+    {
+      "id": "SYN-10",
+      "purpose": "16-gate-combination FPPP",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲午",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "FAIL",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "PASS"
+        }
+      }
+    },
+    {
+      "id": "SYN-11",
+      "purpose": "16-gate-combination FPPF",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲午",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "破",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "FAIL",
+          "G2": "PASS",
+          "G3": "PASS",
+          "G4": "FAIL"
+        }
+      }
+    },
+    {
+      "id": "SYN-12",
+      "purpose": "16-gate-combination FPFP",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲午",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "FAIL",
+          "G2": "PASS",
+          "G3": "FAIL",
+          "G4": "PASS"
+        }
+      }
+    },
+    {
+      "id": "SYN-13",
+      "purpose": "16-gate-combination FPFF",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲午",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "破",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "FAIL",
+          "G2": "PASS",
+          "G3": "FAIL",
+          "G4": "FAIL"
+        }
+      }
+    },
+    {
+      "id": "SYN-14",
+      "purpose": "16-gate-combination FFPP",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "戊午",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "FAIL",
+          "G2": "FAIL",
+          "G3": "PASS",
+          "G4": "PASS"
+        }
+      }
+    },
+    {
+      "id": "SYN-15",
+      "purpose": "16-gate-combination FFPF",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "戊午",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "破",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "FAIL",
+          "G2": "FAIL",
+          "G3": "PASS",
+          "G4": "FAIL"
+        }
+      }
+    },
+    {
+      "id": "SYN-16",
+      "purpose": "16-gate-combination FFFP",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "戊午",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "FAIL",
+          "G2": "FAIL",
+          "G3": "FAIL",
+          "G4": "PASS"
+        }
+      }
+    },
+    {
+      "id": "SYN-17",
+      "purpose": "16-gate-combination FFFF",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "戊午",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "破",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null,
+        "gate_results": {
+          "G1": "FAIL",
+          "G2": "FAIL",
+          "G3": "FAIL",
+          "G4": "FAIL"
+        }
+      }
+    },
+    {
+      "id": "SYN-18",
+      "purpose": "Yue De only tier",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "water",
+          "yong_element": "metal"
+        },
+        "day": {
+          "day_pillar": "丙辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "ELIGIBLE",
+        "business_quality_tier": "BAGUS"
+      }
+    },
+    {
+      "id": "SYN-19",
+      "purpose": "Yong support dominates tier",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "丙辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BAIK",
+        "business_eligibility": "ELIGIBLE",
+        "business_quality_tier": "BAGUS_BANGET"
+      }
+    },
+    {
+      "id": "SYN-20",
+      "purpose": "Tian Yi support dominates tier",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "乙丑",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BAIK",
+        "business_eligibility": "ELIGIBLE",
+        "business_quality_tier": "BAGUS_BANGET"
+      }
+    },
+    {
+      "id": "SYN-21",
+      "purpose": "Ji branch alone does not trigger bad: stem Ji does",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "戊辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-22",
+      "purpose": "Missing required before known failed gate",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲午",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "BURUK",
+        "business_eligibility": "UNKNOWN",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-23",
+      "purpose": "Yi/ji activity conflict",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [
+            "042"
+          ],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "UNKNOWN",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-24",
+      "purpose": "Yi vs forbid_all conflict",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": true,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "UNKNOWN",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-25",
+      "purpose": "Ji42 without yi42 coherent fail",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [],
+          "ji_ids": [
+            "042"
+          ],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-26",
+      "purpose": "Month break veto",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "戌",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-27",
+      "purpose": "Full-day year any-branch veto",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅",
+            "戌"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-28",
+      "purpose": "Full-day two valid branches no veto",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅",
+            "卯"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "ELIGIBLE",
+        "business_quality_tier": "BIASA"
+      }
+    },
+    {
+      "id": "SYN-29",
+      "purpose": "Unapproved production method",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": false
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "UNKNOWN",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-30",
+      "purpose": "Unverified profile",
+      "input": {
+        "profile": {
+          "verified": false,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "UNKNOWN",
+        "business_eligibility": "UNKNOWN",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-31",
+      "purpose": "Invalid Ganzhi parity",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲丑",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "UNKNOWN",
+        "business_eligibility": "UNKNOWN",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-32",
+      "purpose": "Black path normal general but business fail",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "白虎",
+          "path": "black",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "INELIGIBLE",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-33",
+      "purpose": "Deity/path contradiction",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "白虎",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "UNKNOWN",
+        "business_eligibility": "UNKNOWN",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-34",
+      "purpose": "Missing G4 officer does not affect GEN",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "UNKNOWN",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-35",
+      "purpose": "Optional unavailable overlays invariant",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true,
+          "overlays": {
+            "wealth_direction": null,
+            "pengzu": null
+          }
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "ELIGIBLE",
+        "business_quality_tier": "BIASA"
+      }
+    },
+    {
+      "id": "SYN-36",
+      "purpose": "Yong equals Ji invalid profile",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "earth"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "UNKNOWN",
+        "business_eligibility": "UNKNOWN",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-37",
+      "purpose": "Absent method ID is unknown",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": null,
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "UNKNOWN",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-38",
+      "purpose": "Null deity name not required by GEN; business needs it",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": null,
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "tongshu_jie_calendar_date_v1",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "UNKNOWN",
+        "business_quality_tier": null
+      }
+    },
+    {
+      "id": "SYN-39",
+      "purpose": "Unsupported month method ID",
+      "input": {
+        "profile": {
+          "verified": true,
+          "natal_day_pillar": "甲子",
+          "ji_element": "earth",
+          "yong_element": "fire"
+        },
+        "day": {
+          "day_pillar": "甲辰",
+          "deity_name": "青龙",
+          "path": "yellow",
+          "yi_ids": [
+            "042"
+          ],
+          "ji_ids": [],
+          "forbid_all": false,
+          "officer_code": "开",
+          "month_branch": "寅",
+          "year_branches": [
+            "寅"
+          ],
+          "month_method_id": "UNSUPPORTED_METHOD",
+          "year_method_id": "bazi_year_segments_any_clash_v1",
+          "month_method_approved": true,
+          "year_method_approved": true
+        }
+      },
+      "expected": {
+        "general_status": "NORMAL",
+        "business_eligibility": "UNKNOWN",
+        "business_quality_tier": null
+      }
+    }
+  ],
+  "time_cases": [
+    {
+      "id": "TIME-SYN-01",
+      "server_instant": "2026-09-30T16:59:59Z",
+      "expected_months": [
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ]
+    },
+    {
+      "id": "TIME-SYN-02",
+      "server_instant": "2026-09-30T17:00:00Z",
+      "expected_months": [
+        "2026-10",
+        "2026-11",
+        "2026-12"
+      ]
+    },
+    {
+      "id": "TIME-SYN-03",
+      "server_instant": "2026-12-31T17:00:00Z",
+      "expected_months": [
+        "2027-01",
+        "2027-02",
+        "2027-03"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.bazilifepath.invalid/v0.5/deletion-ledger.schema.json",
+  "title": "deletion-ledger v0.5",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "event_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "subject": {
+      "$ref": "common.schema.json#/$defs/subject"
+    },
+    "intent_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "purged_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reason_category": {
+      "enum": [
+        "retention_expired",
+        "owner_delete",
+        "verified_privacy_request"
+      ]
+    },
+    "source_record_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "evidence_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "replication_state": {
+      "enum": [
+        "pending",
+        "independently_durable",
+        "completed"
+      ]
+    },
+    "independent_receipt_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "previous_event_sha256": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/hash"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "event_sha256": {
+      "$ref": "common.schema.json#/$defs/hash"
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "subject",
+    "intent_at",
+    "purged_at",
+    "reason_category",
+    "source_record_version",
+    "evidence_ref",
+    "replication_state",
+    "independent_receipt_ref",
+    "previous_event_sha256",
+    "event_sha256"
+  ],
+  "additionalProperties": false
+}

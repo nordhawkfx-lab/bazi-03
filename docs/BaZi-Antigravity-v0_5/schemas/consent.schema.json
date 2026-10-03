@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.bazilifepath.invalid/v0.5/consent.schema.json",
+  "title": "consent v0.5",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "updated_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "last_tx_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "member_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "notice_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "processing_basis": {
+      "enum": [
+        "consent",
+        "contract",
+        "legal_obligation",
+        "other_reviewed_basis"
+      ]
+    },
+    "purpose_code": {
+      "$ref": "common.schema.json#/$defs/key"
+    },
+    "status": {
+      "enum": [
+        "recorded",
+        "withdrawn",
+        "superseded"
+      ]
+    },
+    "recorded_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "withdrawn_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "retention_decision_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "record_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    }
+  },
+  "required": [
+    "schema_version",
+    "created_at",
+    "updated_at",
+    "last_tx_id",
+    "id",
+    "member_id",
+    "notice_version",
+    "processing_basis",
+    "purpose_code",
+    "status",
+    "recorded_at",
+    "withdrawn_at",
+    "evidence_ref",
+    "retention_decision_ref",
+    "record_version"
+  ],
+  "additionalProperties": false
+}

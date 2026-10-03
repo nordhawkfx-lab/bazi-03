@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.bazilifepath.invalid/v0.5/audit.schema.json",
+  "title": "audit v0.5",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "event_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "tx_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "occurred_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "actor": {
+      "$ref": "common.schema.json#/$defs/subject"
+    },
+    "action": {
+      "$ref": "common.schema.json#/$defs/key"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/subject"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "success",
+        "denied",
+        "failure",
+        "pending"
+      ]
+    },
+    "versions": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/version"
+      }
+    },
+    "correlation_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "previous_event_sha256": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/hash"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "event_sha256": {
+      "$ref": "common.schema.json#/$defs/hash"
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "tx_id",
+    "occurred_at",
+    "actor",
+    "action",
+    "target",
+    "outcome",
+    "versions",
+    "correlation_id",
+    "previous_event_sha256",
+    "event_sha256"
+  ],
+  "additionalProperties": false
+}

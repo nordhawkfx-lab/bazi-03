@@ -1,0 +1,2813 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="SRS Interaction BaZi Life Path v0.5 — aturan, layar, state, acceptance, traceability dan evidence gates"><title>SRS Interaction — BaZi Life Path v0.5</title><style>
+:root{--paper:#fffdf8;--ink:#18352c;--muted:#52645c;--line:#d7dfd8;--fill:#f0f4ef;--accent:#8a5a16}*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:#edece5;color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Segoe UI','Noto Sans',sans-serif}main{max-width:1180px;margin:40px auto;padding:56px 64px 64px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #173b2920}header{border-bottom:1px solid var(--line);margin-bottom:40px;padding-bottom:28px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.16em;color:var(--accent)}header p{margin:6px 0;color:var(--muted)}h1{font:500 clamp(30px,4vw,52px)/1.13 Georgia,serif;letter-spacing:-.025em;max-width:870px;margin:18px 0 24px}h2{font:500 30px/1.3 Georgia,serif;letter-spacing:-.015em;margin:56px 0 20px;padding-top:24px;border-top:2px solid var(--ink);scroll-margin-top:18px}h3{font-size:19px;line-height:1.35;margin:30px 0 12px}p{margin:14px 0}a{color:#145a43;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #8a5a16;outline-offset:3px}blockquote{margin:24px 0;padding:16px 24px;border-left:4px solid var(--accent);background:#f3eddf;border-radius:0 8px 8px 0}blockquote p{margin:0}strong{font-weight:700}code{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#edf1eb;border-radius:3px;padding:2px 4px}li{margin:8px 0}ol,ul{padding-left:25px}.table-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;min-width:680px}th{text-align:left;background:#193c30;color:#fff;font-weight:650;padding:12px 14px}td{vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}tbody tr:nth-child(even){background:#f2f5ef}tbody tr:last-child td{border-bottom:none}td:first-child{min-width:115px;font-weight:550}td code{font-size:11px}nav{padding:20px 24px;margin:28px 0;background:var(--fill);border:1px solid var(--line);border-radius:8px}nav h2{border:0;font:700 14px/1.4 system-ui;margin:0 0 12px;padding:0}nav ol{columns:2;column-gap:36px;list-style:none;padding:0;margin:0}nav li{break-inside:avoid;font-size:13px;margin:7px 0}nav a{text-decoration:none}footer{border-top:1px solid var(--line);padding-top:24px;margin-top:48px;font-size:12px;color:var(--muted)}@media(max-width:760px){body{background:var(--paper)}main{margin:0;border:0;border-radius:0;padding:28px 20px;box-shadow:none}h2{font-size:25px;margin-top:42px}h1{font-size:34px}nav{padding:18px}nav ol{columns:1}table{font-size:12px}blockquote{padding:14px 16px}}@media print{@page{size:A4;margin:16mm 12mm}body{background:#fff;font-size:10pt;line-height:1.45}main{border:0;margin:0;padding:0;box-shadow:none;max-width:none}header{margin-bottom:20px}h1{font-size:26pt}h2{font-size:17pt;break-after:avoid;margin:24pt 0 10pt;padding-top:12pt}h3{font-size:12pt;break-after:avoid}nav{break-after:page}nav ol{columns:2}.table-wrap{overflow:visible;border:0;border-radius:0;break-inside:auto}table{min-width:0;font-size:7.8pt;line-height:1.35;table-layout:fixed}th,td{padding:6pt 5pt;min-width:0!important}thead{display:table-header-group}tr{break-inside:avoid}blockquote{break-inside:avoid}a{color:inherit}code{font-size:7.3pt}footer{font-size:8pt}}
+</style></head><body><main><header><div class="eyebrow">BAZI LIFE PATH · INTERACTION REQUIREMENTS</div><h1>SRS Interaction — Portal Member BaZi Life Path</h1><p>109 requirements · v0.5: empat gate · 3 perspektif reviewer AI · audit sampel aktual terpisah</p></header>
+<p><strong>Versi 0.5 · 3 Oktober 2026 · Pemilik produk: DJ Nordhawk · bazilifepath.com</strong></p>
+<p><strong>Status: baseline rancangan v0.5 untuk handoff coding dan review domain.</strong> Revisi ini diotorisasi pengguna pada 3 Oktober 2026. Aturan yang telah dikonfirmasi tetap dipertahankan; keputusan teknis system analyst diberi label. Pemeriksaan dokumen dan oracle bukan pengujian produk. Review tiga agen AI memakai perspektif system analyst, devil’s advocate, dan heuristik Nielsen Norman Group; tidak mewakili firma, sertifikasi, atau audit resmi NN/G.</p>
+<blockquote>
+<p><strong>Konsep pengalaman: “Your Personal Almanac” — kalender personal yang tenang, jelas, dan dapat ditelusuri.</strong> Member menemukan tanggal yang memenuhi aturan, memahami alasannya, lalu membaca panduan yang memang diberikan untuk dirinya.</p>
+</blockquote>
+<nav aria-label="Daftar isi"><h2>Daftar isi · 18 bagian</h2><ol><li><a href="#section-1">1. Mandat, tujuan, dan batas bukti</a></li><li><a href="#section-2">2. Bahasa domain dan sumber kebenaran</a></li><li><a href="#section-3">3. Aktor, hak akses, dan batas navigasi</a></li><li><a href="#section-4">4. Mesin keputusan: aturan baru yang dapat diimplementasikan</a></li><li><a href="#section-5">5. Kontrak tanggal, waktu, dan entitlement</a></li><li><a href="#section-6">6. Interaction specification: kontrak per layar</a></li><li><a href="#section-7">7. Sistem desain dan arahan visual premium</a></li><li><a href="#section-8">8. Kontrak komponen, aksesibilitas, dan microcopy</a></li><li><a href="#section-9">9. Rujukan desain: apa yang dipelajari dan batas adaptasi</a></li><li><a href="#section-10">10. Autentikasi, admin, section, dan konten</a></li><li><a href="#section-11">11. PDF sebagai snapshot personal yang terkendali</a></li><li><a href="#section-12">12. Arsitektur, data, dan kontrak integrasi</a></li><li><a href="#section-13">13. Nonfunctional, keamanan, privasi, dan operasi</a></li><li><a href="#section-14">14. Bukti data dan acceptance scenarios</a></li><li><a href="#section-15">15. Evidence gates: cara membuktikan kualitas, bukan memberi label</a></li><li><a href="#section-16">16. Diskusi reviewer dan keputusan yang dihasilkan</a></li><li><a href="#section-17">17. Risiko, dependensi, dan keputusan Owner berikutnya</a></li><li><a href="#section-18">18. Keterlacakan dan paket handoff</a></li></ol></nav><h2 id="section-1">1. Mandat, tujuan, dan batas bukti</h2>
+<p>Portal tertutup untuk klien Life Path. Owner dan Asisten mengatur akun, profil natal, serta section konten; member membaca kalender, detail hari, remedy, dan PDF miliknya. PHP native, file JSON, serta shared hosting cPanel tetap menjadi batas arsitektur awal. Tidak ada pekerjaan membuat website dalam deliverable ini.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sasaran</th>
+<th>Keberhasilan yang harus dibuktikan saat implementasi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G1 · Keputusan hari bisnis akurat terhadap aturan Owner</td>
+<td>Empat gate wajib independen; hasil dan alasan UI/PDF konsisten dengan evaluator yang sama.</td>
+</tr>
+<tr>
+<td>G2 · Member memahami rekomendasi</td>
+<td>Minimal 90% peserta uji memahami empat gate dan membedakan penilaian umum dari kelayakan bisnis.</td>
+</tr>
+<tr>
+<td>G3 · Layanan personal yang aman</td>
+<td>Tidak ada pembacaan lintas member; perubahan akses menghentikan request berikutnya, termasuk unduhan PDF.</td>
+</tr>
+<tr>
+<td>G4 · Pengalaman premium yang fungsional</td>
+<td>Seluruh state dirancang; kinerja, aksesibilitas, dan tugas utama memenuhi gate §15.</td>
+</tr>
+<tr>
+<td>G5 · Operasi sederhana dan dapat dipulihkan</td>
+<td>Penulisan JSON konsisten; backup dapat dipulihkan; sumber keputusan dapat direproduksi.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Dalam lingkup v1:</strong> login member/admin, akses sementara via OTP pemulihan member, administrasi Owner/Asisten, kalender beramal dan buka bisnis, konten sesuai entitlement, PDF, audit, backup, serta spesifikasi interaksi seluruh state. <strong>Di luar lingkup:</strong> pembayaran, pendaftaran mandiri, kalkulasi chart dari waktu lahir, prediksi keuntungan, penentuan jam baik, notifikasi push, chatbot, multi-bahasa, beberapa Yong/Ji sekaligus, dan penggantian hosting atau stack. “Webflow” pada permintaan diperlakukan sebagai <strong>alur pengalaman web</strong>; platform Webflow tidak diwajibkan karena baseline PHP/cPanel dipertahankan.</p>
+<p><strong>Bukti pada revisi ini:</strong> SRS v0.4, plan kelengkapan, dan enam JSON aktual yang diserahkan pengguna: Oktober–Desember 2026, Maret/Juni/Oktober 2027 (184 tanggal). Pengguna menyatakan kalender lengkap tiga tahun sudah tetap tersedia; enam lampiran adalah sampel yang diperiksa, bukan inventaris seluruh tiga tahun. Audit historis 186 tanggal v0.3 tetap diarsipkan di §14 dan tidak dianggap recompute v0.5. <strong>Belum tersedia:</strong> bukti uji aplikasi, pengukuran hosting, usability test manusia, pentest, inventaris seluruh kalender, dan persetujuan praktisi atas metode boundary G4/tier.</p>
+<h3>1.1 Riwayat dan otoritas perubahan</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area v0.2</th>
+<th>Pengganti v0.3</th>
+<th>Otoritas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>§5.4 Ji melalui batang ATAU cabang</td>
+<td>BIS-02: Ji hanya melalui elemen batang hari</td>
+<td>Aturan baru eksplisit Owner</td>
+</tr>
+<tr>
+<td>“Tongshu hari baik” ambigu</td>
+<td>BIS-03: 开市 dianjurkan DAN path yellow</td>
+<td>Jawaban klarifikasi Owner pada 30 September 2026</td>
+</tr>
+<tr>
+<td>DM dianggap pilar lengkap</td>
+<td>DAY-01: Day Master = batang; pilar natal dan cabangnya diberi nama terpisah</td>
+<td>Koreksi istilah; interpretasi cabang pilar hari mengikuti konteks aturan</td>
+</tr>
+<tr>
+<td>Angka 92 hari / Bisnis 1,1,0</td>
+<td>Lampiran bukti enam file dan 186 hari</td>
+<td>Hasil hitung lampiran yang dapat diperiksa</td>
+</tr>
+<tr>
+<td>Status umum bisa menjadi filter Bisnis</td>
+<td>DAY-02: general_status dan business_eligibility independen</td>
+<td>Koreksi logika agar sesuai aturan baru</td>
+</tr>
+<tr>
+<td>UX berupa kalender berwarna</td>
+<td>§6–9: kontrak layar, state, komponen, motion, copy, dan rujukan</td>
+<td>Usulan desain untuk baseline</td>
+</tr>
+<tr>
+<td>Cache PDF hanya member/bulan/setup</td>
+<td>DATA-05: seluruh versi input + pemeriksaan akses unduhan</td>
+<td>Koreksi integritas dan keamanan</td>
+</tr>
+</tbody></table></div>
+<p>Seluruh ketentuan v0.2 yang relevan digantikan oleh dokumen lengkap ini. Tidak ada acceptance criterion berupa tanda “—”. Prioritas <strong>M</strong> wajib untuk release baseline, <strong>S</strong> dapat ditunda dengan persetujuan Owner, <strong>C</strong> ide berikutnya. “Wajib” berlaku pada baseline yang disetujui; tidak berarti produknya sudah lolos pengujian.</p>
+<h3>1.2 Perubahan v0.3 → v0.4</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Ketentuan</th>
+<th>Otoritas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GEN-01 · <strong>diubah</strong> — Ji Shen Beramal</td>
+<td>Dari “batang ATAU cabang” (v0.2/v0.3) menjadi “batang saja”, disamakan dengan Bisnis. Membalik independensi formula yang sebelumnya dipertahankan sengaja (§16). FX-01/02/05/09 dan rekap Oktober §14 jadi usang, menunggu recompute dari data mentah.</td>
+<td>Permintaan pemilik produk, sesi 30 September 2026</td>
+</tr>
+<tr>
+<td>BIS-10 · <strong>baru</strong> — Veto Po/Sui Po/Yue Po</td>
+<td>Gate 4 baru untuk Bisnis. Membalik keputusan “belum aktif” v0.3 (§4.4) meski audit 186 hari v0.3 tidak menemukan kasus yang berubah hasilnya. Bergantung pada field earthly branch bulan/tahun kandidat yang belum terkonfirmasi ada (§17 D8).</td>
+<td>Permintaan pemilik produk, sesi 30 September 2026</td>
+</tr>
+<tr>
+<td>AUX-03 · baru v0.4, nomenklatur dikoreksi v0.5</td><td>Identitas 12 day deity yellow/black dipertahankan pada name_zh/path; day officer Jian Chu disimpan terpisah. v0.4 salah memberi nama officer pada deity; koreksi source mapping §1.3/§4.1.</td><td>Permintaan pemilik produk, sesi 30 September 2026</td>
+</tr>
+<tr>
+<td>BIS-11 · <strong>baru</strong> — business_quality_tier bertingkat</td>
+<td>ELIGIBLE memiliki tier BIASA/BAGUS/BAGUS_BANGET dari Tian Yi/Yong dan Yue De Guiren. 月德贵人 berbeda dari 天德 day deity. Tier tidak mengubah empat gate; response nullable yang konsisten ditetapkan v0.5.</td><td>Permintaan pemilik produk, sesi 30 September 2026</td>
+</tr>
+<tr>
+<td>PZB-01 · Peng Zu Bai Ji (彭祖百忌)</td>
+<td>Overlay informasional tabu harian per heavenly stem dan earthly branch hari; tidak mengubah <code>general_status</code> maupun <code>business_eligibility</code>. Aktif menampilkan field hanya bila tabel tabu tersedia.</td>
+<td>Permintaan pemilik produk, sesi 30 September 2026</td>
+</tr>
+<tr>
+<td>DIR-01 · Arah Dewa Kekayaan (财神方位)</td>
+<td>Overlay informasional arah harian, tampil <strong>hanya</strong> pada tab Buka Bisnis; tidak pernah tampil pada tab Beramal karena tidak ada dewa arah rotasi harian untuk sedekah dalam tradisi Tongshu. Tidak menjadi gate.</td>
+<td>Permintaan pemilik produk, sesi 30 September 2026</td>
+</tr>
+</tbody></table></div>
+<p>PZB-01 dan DIR-01 sebelumnya menunggu sumber pada v0.4. Enam JSON yang diserahkan kini memuat taboo dan wealth direction. Gunakan source tersebut dengan provenance; review terjemahan dan interpretasi konten tetap diperlukan. Status S dipertahankan agar keputusan aktivasi overlay dapat ditunda tanpa memblokir empat gate.</p><h3 id="revision-05">1.3 Perubahan v0.4 → v0.5 dan sumber kebenaran handoff</h3>
+<p>109 requirement ID dipertahankan. Koreksi berikut memperjelas kontrak yang sudah ada; tidak menambahkan shio tahun natal, pemilihan jam, atau kalkulasi natal otomatis.</p>
+<div class="table-wrap"><table><thead><tr><th>Area</th><th>Keputusan v0.5</th><th>Otoritas / batas</th></tr></thead><tbody>
+<tr><td>Empat gate</td><td>G1–G4 wajib di evaluator, UI, PDF, copy, dan acceptance. Bukti tiga gate hanya sejarah v0.3.</td><td>BIS-10 yang telah ditetapkan Owner; sinkronisasi analis.</td></tr>
+<tr><td>Officer vs deity</td><td><code>tongshu.day_officer.hanzi/id</code> (Jian Chu; 破/destruction) berbeda dari <code>tongshu.day_deity.name_zh/path</code> (yellow/black). Adapter tidak menukar keduanya.</td><td>Dibuktikan struktur enam JSON aktual.</td></tr>
+<tr><td>Prioritas validity</td><td>Input wajib bisnis missing/invalid/conflict → UNKNOWN sebelum agregasi; data sah + satu FAIL → INELIGIBLE; seluruh PASS → ELIGIBLE. GEN memakai dependency-nya sendiri.</td><td>Penegasan BIS-04/05 dan DATA-10.</td></tr>
+<tr><td>Kontrak tier</td><td><code>business_quality_tier</code> selalu ada, nullable; null untuk INELIGIBLE/UNKNOWN, tidak dirender UI. Tier hanya layer pendukung.</td><td>Koreksi inkonsistensi response; BIS-11 tetap.</td></tr>
+<tr><td>Metode G4/tier</td><td>Usulan <code>tongshu_jie_date_any_bazi_year_segment_v1</code>: month dari <code>month_ganzhi_by_jie_date</code>; year dari seluruh segmen BaZi dalam tanggal China; veto bila salah satu year clash.</td><td>Pilihan konservatif analis, belum persetujuan aliran domain. Review praktisi/metode dan fixture Li Chun wajib sebelum aktivasi produksi.</td></tr>
+<tr><td>Sampel aktual</td><td>184 tanggal pada enam bulan kini tersedia, termasuk November 2026. Horizon Okt–Des dapat diperiksa. Coverage tiga tahun adalah keterangan pengguna sampai manifest penuh diserahkan.</td><td>Lampiran pengguna 3 Oktober 2026; checksum audit aktual di §14.</td></tr>
+<tr><td>Overlay</td><td>Peng Zu Bai Ji dan arah wealth memang hadir pada JSON sumber. PZB-01/DIR-01 tetap S; data tidak perlu dikarang. Arah wealth hanya konteks Bisnis.</td><td>Field source aktual; terjemahan/domain review tersendiri.</td></tr>
+<tr><td>Transaksi/cache</td><td>Commit lintas record/index/audit mempunyai protokol recovery; evaluator dan entitlement generation masuk fingerprint snapshot.</td><td>Spesifikasi data/kontrak teknis pendamping.</td></tr>
+</tbody></table></div>
+<p>Urutan otoritas: aturan Owner dalam SRS → keputusan aktif v0.5 → Rule Engine Specification → normalized schema/source mapping → technical contracts → UI blueprint. Konflik tidak diselesaikan dengan memilih teks lama. Metode domain belum disetujui memblokir publikasi rule pack produksi terkait, tetapi schema, fixture sintetis, dan modul staging dapat dikembangkan.</p>
+<p>Paket pendamping bernomor: 02 Sitemap/Routes/Flows; 03 Data/Storage + schema/sample; 04 Rule Engine/Fixtures; 05 UX Blueprint/Review + wireframe; 06 Technical Contracts; 07 Verification/Retrocheck; 08 Handoff/Runbook. Semua merupakan rancangan implementasi, bukan bukti aplikasi sudah berjalan.</p><h2 id="section-2">2. Bahasa domain dan sumber kebenaran</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Istilah / field</th>
+<th>Definisi operasional</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>natal_day_pillar</code></td>
+<td>Kombinasi batang+cabang hari lahir, salah satu dari 60 pasangan sah; contoh 甲子. Field lama <code>day_master</code> dimigrasi ke sini.</td>
+</tr>
+<tr>
+<td>Day Master / <code>natal_day_stem</code></td>
+<td>Batang natal yang diturunkan dari pilar; contoh 甲. Tidak mempunyai zodiac sendiri.</td>
+</tr>
+<tr>
+<td>“Zodiac DM” / <code>natal_day_branch</code></td>
+<td>Cabang pilar hari natal; contoh 子/Tikus. Ini yang dibandingkan dengan cabang hari untuk clash; bukan shio tahun lahir.</td>
+</tr>
+<tr>
+<td>“Hari atas”</td>
+<td><code>days[].pillars.day.stem.element</code>; elemen batang hari kandidat.</td>
+</tr>
+<tr>
+<td>Yong Shen / Ji Shen</td>
+<td>Elemen menguntungkan / elemen yang dihindari menurut analisis personal Owner; v1 masing-masing tepat satu dari wood/fire/earth/metal/water. Tidak disimpulkan otomatis dari DM.</td>
+</tr>
+<tr>
+<td>Tongshu</td>
+<td>Dataset almanak dengan yi, ji, deity path, officer, clash, dan metadata metode; bukan bukti ilmiah keberhasilan bisnis.</td>
+</tr>
+<tr>
+<td>开市 / <code>activity_042</code></td>
+<td>Aktivitas membuka usaha/market opening pada dataset terlampir; tidak otomatis berarti penandatanganan kontrak, pindah kantor, atau transaksi investasi.</td>
+</tr>
+<tr>
+<td>Yellow / black</td>
+<td>Nilai <code>tongshu.day_deity.path</code>. Label ini bukan pengganti yi/ji aktivitas.</td>
+</tr>
+<tr>
+<td>Tian Yi</td>
+<td>Sinyal nobles dari batang natal; overlay informasi, tidak menghapus gate gagal.</td>
+</tr>
+<tr>
+<td>Kong Wang</td>
+<td>Dua cabang xun kosong dari pilar natal; informasi, tidak menjadi veto v1.</td>
+</tr>
+<tr>
+<td><code>ELIGIBLE</code>, <code>INELIGIBLE</code>, <code>UNKNOWN</code></td>
+<td>Memenuhi seluruh gate; ada gate gagal pada input sah; atau belum dapat dinilai karena input hilang/tidak valid/bertentangan.</td>
+</tr>
+<tr>
+<td>“Hari baik bisnis”</td>
+<td>Singkatan UI untuk memenuhi seluruh empat gate bisnis dalam rule pack v0.5; bukan jaminan keuntungan atau keberhasilan.</td>
+</tr>
+<tr>
+<td>Peng Zu Bai Ji / <code>pengzu_taboo</code></td>
+<td>Daftar tabu harian klasik: satu baris per heavenly stem (10) dan satu per earthly branch (12) hari kandidat. Overlay informasional pada detail hari; bukan veto, tidak mengubah <code>general_status</code> atau <code>business_eligibility</code>. Beberapa versi teks beredar di sumber berbeda.</td>
+</tr>
+<tr>
+<td>Arah Dewa Kekayaan / <code>wealth_god_direction</code></td>
+<td>财神方位: arah kompas harian terkait aktivitas kekayaan/bisnis. Field khusus konteks Bisnis; <strong>tidak berlaku dan tidak ditampilkan</strong> pada konteks Beramal, karena tradisi Tongshu tidak mempunyai dewa arah rotasi harian untuk sedekah.</td>
+</tr>
+<tr>
+<td>Yue De Guiren / <code>yue_de_guiren</code></td>
+<td>月德贵人: bonus dari cabang bulan Tongshu kandidat terhadap batang harinya; bukan 天德 pada day deity yellow/black. Nilai month mengikuti metode rule pack berversi, bukan natal month atau snapshot noon tanpa deklarasi.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Hierarki otoritas:</strong> aturan Owner yang dikonfirmasi → rule pack berversi → data kalender tervalidasi dengan provenance → evaluator → presentasi UI/PDF. Remedy dan overlay tidak boleh menulis ulang hasil evaluator. Analisis AI reviewer adalah saran, bukan persetujuan praktisi manusia atau sumber natal.</p>
+<p><strong>Sampel kalender aktual:</strong> <code>tongshu-2026-10.json</code>, <code>tongshu-2026-11.json</code>, <code>tongshu-2026-12.json</code>, <code>tongshu-2027-03.json</code>, <code>tongshu-2027-06.json</code>, <code>tongshu-2027-10.json</code>. Seluruhnya schema_version 1.0.0; metadata engine lunar-javascript 1.7.7, Tongshu sect 1, Asia/Shanghai, batas tanggal 00:00. Metadata HKO tetap klaim pembuat data, bukan hasil validasi astronomi pada revisi ini.</p>
+<p><strong>Dependency:</strong> source <code>rules.json</code>, <code>glossary.json</code>, dan <code>month.schema.json</code> yang direferensikan metadata belum diserahkan; schema/model yang dibuat dalam paket ini adalah kontrak baru berlabel v0.5, bukan berkas asli yang hilang. Inventaris remedy/aset, profil member nyata dan manifest seluruh kalender tiga tahun perlu dilengkapi saat deploy. Kalender enam bulan yang tersedia dapat dipakai untuk audit dan fixture aktual. Tiga tahun penuh tidak dianggap sudah diaudit hanya dari sampel ini.</p>
+<h2 id="section-3">3. Aktor, hak akses, dan batas navigasi</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tindakan</th>
+<th>Member</th>
+<th>Asisten</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lihat kalender/konten/PDF</td>
+<td>Milik sendiri dan section aktif</td>
+<td>Preview member, baca saja</td>
+<td>Preview member, baca saja</td>
+</tr>
+<tr>
+<td>Buat/ubah profil dan section member</td>
+<td>Tidak</td>
+<td>Ya</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>Nonaktifkan/aktifkan akun</td>
+<td>Tidak</td>
+<td>Ya</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>Reset password member</td>
+<td>Tidak</td>
+<td>Tidak</td>
+<td>Ya; autentikasi ulang</td>
+</tr>
+<tr>
+<td>Kelola akun admin</td>
+<td>Tidak</td>
+<td>Tidak</td>
+<td>Ya; autentikasi ulang</td>
+</tr>
+<tr>
+<td>Hapus/restore member</td>
+<td>Tidak</td>
+<td>Tidak</td>
+<td>Ya; soft delete 30 hari</td>
+</tr>
+<tr>
+<td>Lihat audit</td>
+<td>Tidak</td>
+<td>Tidak</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>Publikasikan rule/data kalender/remedy</td>
+<td>Tidak</td>
+<td>Tidak</td>
+<td>Owner melalui deployment terkontrol, bukan editor bebas di v1</td>
+</tr>
+</tbody></table></div>
+<p>Permintaan member mengidentifikasi dirinya dari sesi server, bukan menerima member ID bebas sebagai otoritas. Preview memakai identitas admin, mencatat audit, menampilkan banner <strong>PRATINJAU · [nama]</strong>, dan tidak menghasilkan sesi member. Semua tombol admin yang dilarang disembunyikan <strong>dan</strong> request-nya ditolak server.</p>
+<p>IA member: <strong>Kalender Saya</strong> → tab <strong>Beramal / Buka Bisnis</strong> jika aktif; <strong>Panduan Saya</strong> → grup Vedic/Jawa/Cina/Filosofi sesuai entitlement; <strong>Bantuan</strong> dan <strong>Keluar</strong> selalu tersedia. Tidak ada dashboard pemasaran atau onboarding berulang. Member tanpa section mendapat pesan “Panduan untuk akun Anda belum diaktifkan. Hubungi admin”, bantuan, dan logout. Login masuk ke section pertama yang tersedia: kalender beramal → bisnis → panduan pertama menurut urutan registry; tanpa section masuk state tersebut.</p>
+<p>Registry konten: <code>hari_beramal</code>, <code>hari_bisnis</code>; <code>vedic.surya</code>, <code>vedic.moon</code>, <code>vedic.mars</code>, <code>vedic.mercury</code>, <code>vedic.jupiter</code>, <code>vedic.venus</code>, <code>vedic.saturn</code>, <code>vedic.rahu</code>, <code>vedic.ketu</code>; <code>jawa.puasa_apit_weton</code>, <code>jawa.ruwatan</code>; <code>cina.tai_sui</code>, <code>cina.kong_wang</code>, <code>cina.tian_yi</code>; <code>filosofi</code>. Kunci flat berbasis namespace dipakai konsisten; jangan menyimpan delapan graha tanpa prefix hanya karena tabel lama menyingkatnya.</p>
+<h2 id="section-4">4. Mesin keputusan: aturan baru yang dapat diimplementasikan</h2>
+<h3>4.1 Requirement aturan</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID · P</th>
+<th>Ketentuan normatif</th>
+<th>Acceptance criterion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span id="day-01">DAY-01</span> · M</td>
+<td>Sistem wajib menurunkan batang dan cabang dari pilar natal sah, tanpa menggunakan shio tahun.</td>
+<td>甲子 → stem 甲, branch 子; 甲丑 ditolak form dan server.</td>
+</tr>
+<tr>
+<td><span id="day-02">DAY-02</span> · M</td>
+<td>Sistem wajib menghitung status umum dan kelayakan bisnis sebagai dua hasil independen.</td>
+<td>Fixture sintetis SYN-01 (natal甲子, Yong Api, Ji Tanah; day甲辰, Tongshu yellow+yi42, tidak ada G4 veto) → umum NORMAL dan bisnis ELIGIBLE/BIASA. Kedua hasil dihitung terpisah. Dengan input valid dan clash/Ji stem yang sama, ELIGIBLE tidak dapat sekaligus umum BURUK; contoh FX-01 versi lama dikarantina. Hilangnya data G4 tidak menimpa GEN yang dependensinya lengkap.</td>
+</tr>
+<tr>
+<td><span id="bis-01">BIS-01</span> · M</td>
+<td>Gate 1 wajib PASS jika cabang hari tidak clash dengan cabang natal.</td>
+<td>Enam pasangan 子午/丑未/寅申/卯酉/辰戌/巳亥 simetris; 子 vs 午 FAIL; 子 vs 子 PASS.</td>
+</tr>
+<tr>
+<td><span id="bis-02">BIS-02</span> · M</td>
+<td>Gate 2 wajib PASS jika elemen batang hari bukan Ji Shen klien.</td>
+<td>丁丑 + Ji Tanah PASS; 戊午 + Ji Tanah FAIL. Elemen cabang, hidden stems, dan nayin tidak digunakan.</td>
+</tr>
+<tr>
+<td><span id="bis-03">BIS-03</span> · M</td>
+<td>Gate 3 wajib PASS jika <code>activity_042</code> ada dalam yi dan path = yellow, pada data yang sah dan konsisten.</td>
+<td>yi42+yellow PASS; yi42+black FAIL; yellow tanpa yi42 FAIL. yi kosong tidak berarti semua aktivitas dianjurkan.</td>
+</tr>
+<tr>
+<td><span id="bis-04">BIS-04</span> · M</td>
+<td>Sistem wajib menahan evaluasi jika aktivitas yang sama ada di yi dan ji, atau yi42 bertentangan dengan larangan menyeluruh yang relevan.</td>
+<td>konflik menghasilkan UNKNOWN/DATA_CONFLICT, rekomendasi dan PDF “hari baik” tidak diterbitkan untuk tanggal itu. ji42 tanpa yi42 pada data sah adalah FAIL.</td>
+</tr>
+<tr>
+<td><span id="bis-05">BIS-05</span> · M</td>
+<td>Hasil bisnis wajib ELIGIBLE hanya jika keempat gate PASS setelah validasi seluruh input wajib bisnis. Missing/invalid/conflicting input wajib menghasilkan UNKNOWN final walau gate lain FAIL; bukti yang masih dapat dihitung ditampilkan secara diagnostik.</td>
+<td>Tabel §4.2 mencakup 16 kombinasi PASS/FAIL pada data sah dan precedence UNKNOWN. Hilang month/year/method/path tidak diubah menjadi PASS, black, atau NORMAL. Unknown final bukan label tanggal buruk.</td>
+</tr>
+<tr>
+<td><span id="bis-06">BIS-06</span> · M</td>
+<td>Sistem wajib menampilkan semua alasan gagal, bukan hanya alasan pertama.</td>
+<td>2029-05-28 + natal甲子 Ji Tanah menunjukkan clash dan Ji batang, ditambah kegagalan Tongshu bila ada.</td>
+</tr>
+<tr>
+<td><span id="bis-07">BIS-07</span> · M</td>
+<td>Overlay Tian Yi/Yong Shen wajib informasional; tidak menyelamatkan clash, Ji batang, atau gate Tongshu gagal.</td>
+<td>2026-10-06 癸丑 + Ji Air tetap INELIGIBLE walau Tian Yi.</td>
+</tr>
+<tr>
+<td><span id="bis-08">BIS-08</span> · M</td>
+<td>Daftar hasil wajib berurutan tanggal naik; tidak ada probabilitas keberhasilan atau ranking “pasti terbaik”.</td>
+<td>Dua tanggal eligible ditampilkan kronologis; badge pendukung tidak mengubah posisi.</td>
+</tr>
+<tr>
+<td><span id="bis-09">BIS-09</span> · M</td>
+<td>Filter member wajib tidak menawarkan pelemahan gate; “hampir lolos” bukan rekomendasi v1.</td>
+<td>Zero-result tidak menyisipkan tanggal gagal sebagai hari baik; detail tanggal lain tetap bisa dibuka melalui “Lihat semua tanggal”.</td>
+</tr>
+<tr>
+<td><span id="bis-10">BIS-10</span> · M <strong>[baru v0.4]</strong></td>
+<td>Gate 4 mempunyai tiga subcek veto: (1) <code>tongshu.day_officer.hanzi</code> = 破 atau ID destruction; (2) day branch clash dengan candidate month branch (Yue Po); (3) day branch clash dengan salah satu candidate year branches (Sui Po). Officer bukan field day deity. Enam pasangan clash sama dengan G1. Data year/month harus berasal dari adapter dan metode rule pack yang dinyatakan; usulan v0.5 memakai month Tongshu Jie-date dan seluruh year segments dalam tanggal China (§1.3).</td>
+<td>Pada input sah, satu subcek FAIL → G4 FAIL; seluruh subcek PASS → G4 PASS. Missing/invalid subcek wajib → G4 UNKNOWN, walau subcek lain FAIL; final bisnis UNKNOWN mengikuti BIS-05. Reason: PO_DAY, MONTH_BREAK, YEAR_BREAK, beserta field/interval sumber. G4 FAIL tidak diselamatkan Tian Yi/Yong; boundary Li Chun diuji dengan fixture sintetis dan kemudian data aktual sebelum production approval.</td>
+</tr>
+<tr>
+<td><span id="bis-11">BIS-11</span> · M <strong>[baru v0.4]</strong></td>
+<td>Hanya ketika <code>business_eligibility</code> = ELIGIBLE, sistem wajib menghitung <code>business_quality_tier</code> dari dua sumber bonus independen yang <strong>tidak pernah mengubah ELIGIBLE/INELIGIBLE/UNKNOWN itu sendiri</strong>: <strong>(a) bonus personal</strong> — Tian Yi (AUX-01) ATAU Yong Shen (elemen batang/cabang hari = Yong Shen klien) cocok; <strong>(b) bonus Tongshu</strong> — Yue De Guiren (月德贵人, BUKAN 天德 day deity di AUX-03 — dua konsep berbeda) cocok: cabang bulan hari kandidat (field sama dengan BIS-10) menunjuk batang acuan (寅/午/戌→丙; 申/子/辰→壬; 亥/卯/未→甲; 巳/酉/丑→庚), dan batang hari kandidat sendiri sama dengan itu. Prioritas: (a) terpenuhi → <code>BAGUS_BANGET</code> tanpa peduli (b); (a) tidak tapi (b) terpenuhi → <code>BAGUS</code>; keduanya tidak → <code>BIASA</code>. INELIGIBLE/UNKNOWN tidak pernah punya tier (field null).</td>
+<td>Hari ELIGIBLE dengan Tian Yi atau Yong Shen cocok selalu <code>BAGUS_BANGET</code> walau Yue De tidak cocok. Hari ELIGIBLE tanpa Tian Yi/Yong Shen tapi Yue De cocok → <code>BAGUS</code>. Hari ELIGIBLE tanpa ketiganya → <code>BIASA</code>. Hari INELIGIBLE/UNKNOWN: <code>business_quality_tier</code> tidak ditampilkan sama sekali, bukan ditampilkan kosong.</td>
+</tr>
+<tr>
+<td><span id="gen-01">GEN-01</span> · M</td>
+<td>Status umum Beramal memakai Ji Shen dari elemen heavenly stem hari saja; earthly branch tidak menjadi jalur Ji. Yong tetap elemen batang atau cabang. Evaluasi GEN tidak memakai G4 atau yi42 sebagai veto. Keputusan ini menggantikan GEN versi v0.3.</td>
+<td>Synthetic stem-only/branch-only memastikan Ji cabang saja tidak memberi BURUK. Recompute sampel aktual memakai formula v0.5 dan mencantumkan rule/profil/checksum. Expected historis lama bukan oracle v0.5. Mandatory dependency GEN yang hilang → GEN UNKNOWN tanpa menebak NORMAL.</td>
+</tr>
+<tr>
+<td><span id="gen-02">GEN-02</span> · M</td>
+<td>Tongshu tetap informasi pada Beramal; status BaZi personal tidak dinarasikan sebagai jaminan baik untuk semua aktivitas.</td>
+<td>Judul “Penilaian umum (Beramal)” dan Tongshu berada pada bagian berbeda.</td>
+</tr>
+<tr>
+<td><span id="aux-01">AUX-01</span> · M</td>
+<td>Tian Yi wajib memakai lookup batang natal common v1: 甲/戊/庚→丑未;乙/己→子申;丙/丁→亥酉;辛→寅午;壬/癸→卯巳.</td>
+<td>Seluruh sepuluh lookup cocok rule pack; metadata rule ID berbeda ditahan untuk review.</td>
+</tr>
+<tr>
+<td><span id="aux-02">AUX-02</span> · M</td>
+<td>Kong Wang wajib diturunkan dari xun pilar natal; tidak mengubah hasil Bisnis/umum.</td>
+<td>甲子→戌亥; 戊申→寅卯; cocok seluruh 60 pilar referensi.</td>
+</tr>
+<tr>
+<td><span id="aux-03">AUX-03</span> · M <strong>[baru v0.4]</strong></td>
+<td>Identitas <code>tongshu.day_deity.name_zh</code> dan <code>path</code> wajib disimpan/display: yellow = 青龙/明堂/金匮/天德/玉堂/司命; black = 天刑/朱雀/白虎/天牢/玄武/勾陈. Simpan pula officer Jian Chu terpisah dari <code>tongshu.day_officer.hanzi/id</code>; 破 adalah officer, bukan deity. G3/GEN memakai path; G4 Po memakai officer.</td>
+<td>Contoh payload dapat memuat officer破 dan deity青龙/path yellow sekaligus tanpa enum collision. Detail memberi label “Petugas hari (Jian Chu)” dan “Dewa hari · jalur Tongshu”; adapter mempertahankan bukti source paths yang berbeda. Mapping enum dan path tidak konsisten menghasilkan DATA_INVALID, bukan fallback.</td>
+</tr>
+<tr>
+<td><span id="pzb-01">PZB-01</span> · S</td>
+<td>Tampilkan overlay informasional Peng Zu Bai Ji dari <code>tongshu.pengzu_taboos_zh</code> yang ada pada sumber terpilih, dengan provenance. Adapter mengidentifikasi baris stem/branch dari source yang valid; tanpa data tidak mengarang tabu. Teks asli boleh ditampilkan dengan label; terjemahan hanya bila disediakan dan direview. Tidak mengubah GEN atau business eligibility.</td>
+<td>Field source pada enam sampel dapat dipetakan; overlay hadir/hilang tidak mengubah evaluator dasar. Teks terjemahan mempunyai versi dan sumber, bukan terjemahan AI tanpa review.</td>
+</tr>
+<tr>
+<td><span id="dir-01">DIR-01</span> · S</td>
+<td>Tampilkan arah Dewa Kekayaan dari <code>tongshu.directions.wealth.direction/raw_zh</code> hanya pada konteks Bisnis. Tab Beramal tidak memuat overlay arah harian. Data ini sudah hadir pada enam sampel. Overlay tidak menjadi gate dan tidak mengubah tier atau hasil dasar.</td>
+<td>Tanggal yang sama pada Beramal tidak merender arah; pada Bisnis menunjukkan arah sumber jika valid. Direction missing hanya menyembunyikan overlay, tidak menurunkan kelayakan. Tidak diklaim sebagai lokasi/jam bisnis yang dipilih otomatis.</td>
+</tr>
+</tbody></table></div>
+<p>PZB-01 dan DIR-01 tetap prioritas S. Field source sekarang tersedia dalam sampel aktual, sehingga gap field telah ditutup. Aktivasi mengikuti source/rule pack terpilih dan review konten; tidak dibutuhkan tabel baru yang berbeda dari dataset yang dipakai pengguna. Bila Owner menunda overlay, kedua elemen disembunyikan dan core empat gate tetap berjalan.</p>
+<p><code>BIS-04</code> adalah pengamanan integritas sumber, bukan tambahan veto aliran BaZi. <code>avoid_all_major_activities</code> di yi atau ji tidak boleh diabaikan bila yi42 dianjurkan sekaligus. <code>avoid_other_activities</code> sendiri tidak melarang aktivitas yang secara eksplisit ada pada yi; raw sentinel harus diterjemahkan melalui kontrak glossary, bukan dianggap ID aktivitas. <code>no_entries</code> tidak menyiratkan PASS.</p>
+<h3>4.2 Tabel keputusan dan kontrak hasil</h3>
+<p>Dependency profil wajib: pilar natal sah, satu Yong/Ji berbeda, profil verified dan provenance rule yang kompatibel. Dependency bisnis: day stem/branch, coherent yi/ji/items/flags, deity/path, Jian Chu officer, month/year kandidat serta metadata metode. Semua wajib valid sebelum final bisnis. Dependency GEN hanya profil, day stem/branch, path dan rule lookup GEN. Optional taboo/direction/video tidak menjadi dependency hasil dasar.</p>
+<div class="table-wrap"><table><thead><tr><th>Input bisnis sah</th><th>G1</th><th>G2</th><th>G3</th><th>G4</th><th>Hasil bisnis</th></tr></thead><tbody><tr><td>Ya</td><td>PASS</td><td>PASS</td><td>PASS</td><td>PASS</td><td>ELIGIBLE</td></tr><tr><td>Ya</td><td>PASS</td><td>PASS</td><td>PASS</td><td>FAIL</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>PASS</td><td>PASS</td><td>FAIL</td><td>PASS</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>PASS</td><td>PASS</td><td>FAIL</td><td>FAIL</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>PASS</td><td>FAIL</td><td>PASS</td><td>PASS</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>PASS</td><td>FAIL</td><td>PASS</td><td>FAIL</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>PASS</td><td>FAIL</td><td>FAIL</td><td>PASS</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>PASS</td><td>FAIL</td><td>FAIL</td><td>FAIL</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>FAIL</td><td>PASS</td><td>PASS</td><td>PASS</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>FAIL</td><td>PASS</td><td>PASS</td><td>FAIL</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>FAIL</td><td>PASS</td><td>FAIL</td><td>PASS</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>FAIL</td><td>PASS</td><td>FAIL</td><td>FAIL</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>FAIL</td><td>FAIL</td><td>PASS</td><td>PASS</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>FAIL</td><td>FAIL</td><td>PASS</td><td>FAIL</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>FAIL</td><td>FAIL</td><td>FAIL</td><td>PASS</td><td>INELIGIBLE</td></tr><tr><td>Ya</td><td>FAIL</td><td>FAIL</td><td>FAIL</td><td>FAIL</td><td>INELIGIBLE</td></tr><tr><td>Tidak</td><td colspan="4">PASS/FAIL/UNKNOWN apa pun</td><td>UNKNOWN</td></tr></tbody></table></div>
+<p>G3: yi activity_042 dianjurkan dan deity path yellow pada sumber konsisten; ji42 atau larangan yang bertentangan dengan yi42 → DATA_CONFLICT/UNKNOWN. G4: tiga subcek Po, Yue Po, Sui Po; required subcek UNKNOWN didahulukan dari FAIL. Reason fail yang terbukti tetap dapat dibaca, tetapi tidak menjadi rekomendasi parsial.</p>
+<p>Kontrak evaluasi: <code>calendar_date</code>, <code>calendar_timezone</code>, <code>general_status</code>, <code>business_eligibility</code>, tepat empat <code>gate_results</code> dengan G1–G4 dan PASS/FAIL/UNKNOWN; <code>reason_codes[]</code>, evidence source paths, <code>support_badges[]</code>, <code>business_quality_tier</code> selalu ada dan nullable. Saat ELIGIBLE: BIASA/BAGUS/BAGUS_BANGET; selain itu null dan tidak dirender. Detail G4 memuat tiga subcek; detail G3 memuat dua positive check dan integritas larangan.</p>
+<p>Provenance: profile_version, auth_version, entitlement_generation, rule_pack_version, evaluator_version, source/normalized calendar checksum, schema/glossary versions, content/template versions relevan, manifest generation serta candidate_branch_method. Fingerprint dihitung dari serialisasi canonical. UI/PDF tidak melakukan rules ulang; semua response personal <code>Cache-Control: private, no-store</code>.</p>
+<p>Reason minimum: CLASH_NATAL_DAY_BRANCH, JI_DAY_STEM, OPENING_NOT_IN_YI, OPENING_IN_JI, NOT_YELLOW, PO_DAY, MONTH_BREAK, YEAR_BREAK, DATA_MISSING, DATA_INVALID, DATA_CONFLICT, PROFILE_INVALID, RULE_VERSION_MISMATCH. Pesan UNKNOWN menjelaskan dependency yang belum dapat dinilai; reason internasional dipetakan copy Indonesia dengan satu glossary versi.</p><h3>4.3 Status umum Beramal — formula aktif v0.5</h3>
+<p><code>clash</code> = day branch berlawanan dengan natal day branch; <code>ji</code> = hanya elemen batang sama dengan Ji; <code>yong</code> = elemen batang ATAU cabang sama dengan Yong; <code>tianyi</code> = lookup common dari stem natal; <code>hitam</code> = deity path black. Urutan: clash atau ji → BURUK; selain itu hitam → NORMAL; selain itu tianyi dan yong → SANGAT BAIK; salah satu → BAIK; lainnya → NORMAL. Invalid dependency GEN → UNKNOWN. Missing G4 month/year/yi42 tidak membatalkan GEN yang datanya lengkap. Ini independensi scope, bukan izin memaksa contoh ELIGIBLE sekaligus BURUK.</p>
+<p>Copy member: “Perlu perhatian” untuk kode BURUK, dengan keterangan “Label aturan umum: Buruk”. Label lain “Sangat mendukung / Mendukung / Netral” disertai label aturan aslinya di detail dan legenda. Penggantian copy tidak mengubah kategori maupun menutupi alasan. Di mode Bisnis, warna dan status utama mengikuti kelayakan bisnis, bukan status umum.</p>
+<h3>4.4 Riwayat keputusan dan aturan yang tetap di luar v1</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Saran</th>
+<th>Manfaat / konsekuensi</th>
+<th>Keputusan v0.3</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Veto officer 破/Po, 岁破/月破</td>
+<td>Menambah lapisan aliran tradisional; perlu definisi dan data yang konsisten.</td>
+<td><strong>v0.3:</strong> belum aktif. Delapan Po yellow dalam lampiran tidak memiliki yi42; tidak ada bukti celah hari bisnis eligible dari kasus itu. <strong>v0.4:</strong> diaktifkan sebagai BIS-10 atas keputusan pemilik produk meski audit di atas tidak menunjukkan kasus yang berubah hasilnya pada 186 sampel — nilai tambahnya baru teruji di tanggal mendatang, bukan di sampel yang sudah diaudit.</td>
+</tr>
+<tr>
+<td>Kong Wang, harm, punishment, natal year/month/hour</td>
+<td>Pemilihan personal lebih luas; mengubah hasil dan kebutuhan profil.</td>
+<td>Fase terpisah, rule pack baru setelah persetujuan praktisi/Owner.</td>
+</tr>
+<tr>
+<td>Menilai jam pembukaan</td>
+<td>Memerlukan lokasi, timezone, hour pillar dan metode solar time.</td>
+<td>Di luar v1; tanggal tidak berarti semua jam baik.</td>
+</tr>
+<tr>
+<td>Multi-elemen Yong/Ji</td>
+<td>Lebih sesuai beberapa praktik natal, tetapi perlu prioritas dan semantik bobot.</td>
+<td>Skema array disiapkan; v1 tepat satu masing-masing.</td>
+</tr>
+<tr>
+<td>Alternatif Tian Yi untuk 庚</td>
+<td>Perbedaan aliran; hasil overlay dapat berbeda.</td>
+<td>Common v1 tetap; override manual bukan fitur tersembunyi.</td>
+</tr>
+<tr>
+<td>Menampilkan “hampir lolos”</td>
+<td>Membantu diskusi admin tetapi berisiko membingungkan rekomendasi member.</td>
+<td>Tidak aktif pada member v1; bila ditambah, admin diagnostic dan label bukan rekomendasi.</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-5">5. Kontrak tanggal, waktu, dan entitlement</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID · P</th>
+<th>Ketentuan normatif</th>
+<th>Acceptance criterion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span id="time-01">TIME-01</span> · M</td>
+<td>Mesin tanggal wajib mengikuti Asia/Shanghai, batas 00:00; alternatif late Zi 23:00 pada JSON tidak aktif.</td>
+<td>30 September 22:59:59 WIB → tanggal kalender 30 Sep; 23:00 WIB → tanggal kalender 1 Okt.</td>
+</tr>
+<tr>
+<td><span id="time-02">TIME-02</span> · M</td>
+<td>Jendela izin wajib bulan berjalan Asia/Jakarta + dua bulan berikutnya, sesuai baseline lama.</td>
+<td>Pada 30 Sep 23:30 WIB, izin tetap Sep–Nov; pada 1 Okt 00:00 WIB menjadi Okt–Des. Tanggal kalender kini Okt tidak mengubah izin lebih awal.</td>
+</tr>
+<tr>
+<td><span id="time-03">TIME-03</span> · M</td>
+<td>Kalender wajib memakai tanggal China sebagai tanggal kandidat dan menjelaskan perbedaan lokal ketika relevan.</td>
+<td>Detail tanggal 1 Okt mencantumkan “Berlaku 30 Sep 23:00–1 Okt 23:00 WIB (akhir tidak termasuk)”. UI/PDF sama.</td>
+</tr>
+<tr>
+<td><span id="time-04">TIME-04</span> · M</td>
+<td>Penanda “hari kalender saat ini” wajib berbeda dari tanggal sipil WIB ketika selisih terjadi; tidak diberi label “hari ini” tanpa zona.</td>
+<td>23:30 WIB menampilkan “Tanggal kalender China: 1 Okt · Tanggal lokal: 30 Sep”.</td>
+</tr>
+<tr>
+<td><span id="time-05">TIME-05</span> · M</td>
+<td>Query/PDF yang melewati jendela wajib ditolak server walau file tersedia.</td>
+<td>2029-08 pada sesi Sep 2026 tidak dapat diakses; sampel masa depan hanya fixture pengujian.</td>
+</tr>
+<tr>
+<td><span id="ent-01">ENT-01</span> · M</td>
+<td>Section nonaktif wajib hilang dari menu dan direct URL member memberi 404 generik.</td>
+<td>Mengetik URL konten nonaktif tidak merender judul, isi, atau cache lama.</td>
+</tr>
+<tr>
+<td><span id="ent-02">ENT-02</span> · M</td>
+<td>Pencabutan akun/section wajib diperiksa pada request berikutnya; halaman personal terbuka divalidasi ulang saat kembali fokus dan interval 60 detik saat terlihat.</td>
+<td>Sejak transaksi revoke committed, setiap guarded request berikutnya ditolak; ≤5 detik berarti latency respons, bukan window akses stale; client menghapus view saat polling/focus menemukan revoke. Tidak diklaim menghapus PDF yang sudah disimpan pengguna.</td>
+</tr>
+<tr>
+<td><span id="ent-03">ENT-03</span> · M</td>
+<td>Riwayat browser/deep link wajib menjaga bulan/mode/tanggal sah tanpa menyimpan profil rahasia di URL.</td>
+<td>Back dari detail mengembalikan filter, bulan, scroll dan fokus; URL di luar akses tetap ditolak.</td>
+</tr>
+</tbody></table></div>
+<p>Pilihan TIME-02 mempertahankan baseline, bukan menebak aturan baru. Bila Owner kelak ingin horizon mengikuti Shanghai, wajib change request karena perbedaan rollover satu jam memengaruhi izin dan cache.</p>
+<p><strong>Boundary candidate branch:</strong> date-level month untuk G4/Yue De berasal dari Tongshu Jie-calendar-date. Year memakai seluruh BaZi year segments yang menutup interval 00:00–00:00 China pada usulan konservatif v0.5. Year/month noon hanya diagnostik, tidak mengganti day pillar. Metode ini mempunyai status proposed sampai review domain; detail §17 D9. Tidak ada fitur rekomendasi jam dalam v1.</p><h2 id="section-6">6. Interaction specification: kontrak per layar</h2>
+<p>Semua screen di bawah adalah <strong>spesifikasi</strong>, bukan mockup website. Viewport referensi 390×844 dan 1440×900; QA juga 360, 768 dan 1024 px. Layout tidak boleh mengandalkan panjang teks contoh atau hanya keadaan sukses.</p>
+<h3>6.1 Matriks layar dan state wajib</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Isi utama / aksi</th>
+<th>State yang wajib didesain</th>
+<th>Pemulihan dan fokus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SCR-01 Login</td>
+<td>Username, password, tampilkan password, Masuk, Lupa akses, bantuan</td>
+<td>idle, submitting, gagal, rate limited, maintenance</td>
+<td>Fokus error summary lalu field; username tetap, password dikosongkan setelah gagal.</td>
+</tr>
+<tr>
+<td>SCR-02 Minta OTP</td>
+<td>Username/email terdaftar, Kirim kode, kembali Login</td>
+<td>idle, submitting, respons netral, cooldown</td>
+<td>Pesan identik akun ada/tidak; jangan menampilkan email mask berdasarkan username sebelum pembuktian.</td>
+</tr>
+<tr>
+<td>SCR-03 Verifikasi OTP</td>
+<td>Satu input 6 digit, paste/autofill, countdown, Kirim ulang</td>
+<td>menunggu, verifying, salah/expired, locked, resend</td>
+<td>Tidak ada enam input terpisah; kode lama batal saat resend; username tetap.</td>
+</tr>
+<tr>
+<td>SCR-04 Kalender Saya</td>
+<td>Nama, mode, bulan, ringkasan, daftar/grid, legenda, detail, PDF</td>
+<td>loading, ready, zero eligible, missing/corrupt/partial data, unavailable access</td>
+<td>Gagal load menjaga bulan/mode; Retry tersedia; zero tidak ditampilkan seperti error jaringan.</td>
+</tr>
+<tr>
+<td>SCR-05 Detail tanggal</td>
+<td>Tanggal+zona, hasil, empat gate, overlay, Tongshu, disclaimer</td>
+<td>ready, unknown, refresh changed, unauthorized</td>
+<td>Desktop side panel; mobile dialog; kembali memulihkan fokus ke tanggal asal.</td>
+</tr>
+<tr>
+<td>SCR-06 Panduan</td>
+<td>Menu section aktif, judul, daftar remedy, konten</td>
+<td>ready, section kosong, asset/video unavailable, permission revoked</td>
+<td>Accordion judul bermakna; link kontak admin; video gagal tidak menghilangkan teks.</td>
+</tr>
+<tr>
+<td>SCR-07 PDF</td>
+<td>Bulan/mode/jumlah tanggal, Buat PDF, status, Download</td>
+<td>idle, generating, ready, failed, input changed, revoked</td>
+<td>Tidak memakai persen palsu; retry tanpa duplikasi; fokus status/error; download dapat diulang jika akses masih sah.</td>
+</tr>
+<tr>
+<td>SCR-10 Member admin</td>
+<td>Search, filter, tabel/list, Buat member</td>
+<td>ready, zero match, loading, server error</td>
+<td>Query/filter tersimpan selama sesi; zero memberi “Hapus filter”.</td>
+</tr>
+<tr>
+<td>SCR-11 Form member</td>
+<td>Identitas, pilar, Yong/Ji, section, preview, Simpan</td>
+<td>pristine, dirty, validation errors, saving, saved, version conflict</td>
+<td>Tidak autosave profil BaZi; error per field dan summary; nilai input tidak hilang saat konflik.</td>
+</tr>
+<tr>
+<td>SCR-12 Preview</td>
+<td>Tampilan member dengan banner admin</td>
+<td>ready, missing content, inactive account preview</td>
+<td>Keluar preview jelas; tidak ada tombol operasional member atau impersonation.</td>
+</tr>
+<tr>
+<td>SCR-13 Aksi Owner</td>
+<td>Reset, delete, restore, kelola admin</td>
+<td>konfirmasi, autentikasi ulang, processing, success/fail</td>
+<td>Nama target dan dampak ditulis; fokus awal ke Batal pada aksi destruktif.</td>
+</tr>
+<tr>
+<td>SCR-14 Audit/operasi</td>
+<td>Log terbatas Owner, hasil validasi, kesehatan data</td>
+<td>loading, ready, unavailable</td>
+<td>Galat tidak menampilkan secrets; request ID untuk admin, bukan stack trace member.</td>
+</tr>
+</tbody></table></div>
+<h3>6.2 Flow menemukan tanggal bisnis</h3>
+<ol>
+<li>Login berhasil → landing sesuai entitlement → pilih <strong>Buka Bisnis</strong> jika bukan default. Mode tersimpan dalam sesi; tidak mengubah section.</li>
+<li>Header menunjukkan bulan, basis waktu, serta jumlah <strong>memenuhi / tidak memenuhi / belum dapat dinilai</strong>. Daftar eligible bulan menjadi tampilan awal mobile; kalender grid sebagai alternatif. Desktop menampilkan kalender dan ringkasan daftar.</li>
+<li>Bila ada tanggal eligible, tampilkan seluruhnya kronologis tanpa cutoff Top 3 yang menyembunyikan hasil; setiap item memuat tanggal, hari, label “Memenuhi seluruh syarat”, dan aksi <strong>Lihat alasan</strong>.</li>
+<li>Detail memuat gate 1 “Tidak clash dengan cabang hari lahir”, gate 2 “Batang hari bukan Ji Shen”, gate 3 “开市 dianjurkan + hari kuning”, gate 4 “Bukan hari Po, bukan Sui Po/Yue Po” (v0.4). Bukti contoh: “丁 · Api; Ji Shen Anda: Tanah”. Hanzi ditemani istilah Indonesia; jargon bukan navigasi utama.</li>
+<li>Untuk ELIGIBLE, hasil utama “Memenuhi seluruh syarat” diikuti keterangan pendukung “Dukungan tambahan: Biasa/Bagus/Bagus banget”. Tier mempunyai penjelasan Tian Yi/Yong/Yue De, tidak menutupi empat gate, tidak mengubah urutan tanggal, dan tidak tampil pada INELIGIBLE/UNKNOWN.</li><li>Tombol <strong>Lihat semua tanggal</strong> menampilkan tanggal eligible maupun gagal/unknown, dengan status eksplisit. Hasil umum berada pada disclosure kedua berlabel “Penilaian umum (aturan berbeda)”, bukan badge merah yang menimpa kelayakan bisnis.</li>
+<li>Klik <strong>Unduh panduan bulan ini</strong> membuka ringkasan ekspor, lalu membuat PDF sesuai mode; file memuat provenance dan basis tanggal.</li>
+</ol>
+<p>Tidak ada tindakan pemesanan, pembayaran, atau “Mulai bisnis sekarang”. Memilih tanggal adalah membaca detail, bukan komitmen irreversible. “Show stopping” diarahkan pada presentasi personal dan bukti tiga syarat, bukan urgensi atau klaim nasib.</p>
+<h3>6.3 Flow Beramal dan konten</h3>
+<p>Kalender Beramal memakai empat status umum dengan legenda selalu mudah ditemukan; detail menjelaskan clash/Ji/Yong/Tian Yi dan Tongshu sebagai informasi aktivitas terpisah. Konten remedy bukan instruksi baru yang dibuat evaluator. Member membuka grup yang diaktifkan, memilih remedy, membaca ringkasan dan konten; sumber file yang kosong mendapat state persiapan. Video dimuat setelah klik, bukan autoplay. PDF umum berasal dari bulan dan mode aktif; konten remedy tidak otomatis disisipkan tanpa template yang disetujui.</p>
+<h3>6.4 Flow administrasi profil</h3>
+<p>Asisten/Owner memilih <strong>Buat member</strong> → mengisi identitas → pilar natal dari picker pasangan sah dengan label batang/cabang → mengisi grup <strong>Riwayat analisis</strong> (analyzed_by, verified_at, method_note, reference bukti, konvensi) → memilih elemen Yong/Ji → memilih section → meninjau ringkasan → <strong>Simpan member</strong>. Tian Yi/Kong Wang pratinjau muncul setelah pilar valid. Status verified hanya dapat dipilih setelah sumber analisis ditinjau; simpan tidak otomatis memverifikasi. Member aktif dengan profil unverified tetap dapat login dan membaca konten, tetapi rekomendasi personal UNKNOWN. Tombol simpan disabled hanya saat request berjalan; field error tidak semata membuat tombol tidak bisa dipahami.</p>
+<p>Perubahan pilar/Yong/Ji/section wajib menunjukkan daftar field berubah serta dampak “Kalender dan PDF berikutnya akan dihitung ulang”. Password awal acak ditampilkan sekali setelah transaksi sukses, dengan <strong>Salin password</strong> dan peringatan tutup layar; tidak ada email otomatis berisi password. Admin menyerahkan melalui kanal yang sudah disepakati di luar portal. Password display-once tidak disimpan di audit/URL/localStorage. Edit profil biasa hanya menaikkan profile_version untuk hitung ulang; auth_version dan revocation dipakai untuk perubahan keamanan/entitlement yang relevan, bukan logout massal setiap koreksi natal.</p>
+<p>Versi profil konflik: “Data member ini sudah diubah oleh admin lain. Input Anda belum disimpan.” Aksi <strong>Lihat versi terbaru</strong> dan <strong>Kembali ke input saya</strong>; merge field hanya setelah admin meninjau kedua versi. Tidak ada last-writer-wins. Batal/menutup form dirty meminta “Buang perubahan?”; form pristine boleh ditutup langsung.</p>
+<h2 id="section-7">7. Sistem desain dan arahan visual premium</h2>
+<p>Arahan ini merupakan pilihan desain orisinal untuk produk, bukan rekomendasi literal NN/G. Identitas: <strong>private editorial almanac</strong>. Kalender menyatu dengan tipografi editorial, ruang putih, warna hangat, serta garis orbit abstrak yang dekoratif. Tidak ada stok zodiak ramai yang mempersulit tanggal.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID · P</th>
+<th>Kontrak visual / perilaku</th>
+<th>Acceptance criterion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span id="vis-01">VIS-01</span> · M</td>
+<td>Hierarki wajib menempatkan tanggal, hasil dan aksi utama sebelum istilah teknis.</td>
+<td>Pada 390×844, nama mode/bulan, ringkasan dan hasil pertama terlihat tanpa hero yang memenuhi layar; pada zoom teks 200% alur tetap berfungsi.</td>
+</tr>
+<tr>
+<td><span id="vis-02">VIS-02</span> · M</td>
+<td>Desain wajib memakai token semantic konsisten untuk warna, spasi, font, border, radius dan shadow.</td>
+<td>Semua screen §6 termasuk errors/empty memakai satu token set; tidak ada status berwarna tanpa ikon/teks.</td>
+</tr>
+<tr>
+<td><span id="vis-03">VIS-03</span> · M</td>
+<td>Angka tanggal wajib tabular; font Hanzi mempunyai fallback; body ≥16px, line-height 1.5–1.7.</td>
+<td>丁丑/甲子 dan tanggal 11/28 terbaca lintas browser; font gagal tidak menghilangkan glyph.</td>
+</tr>
+<tr>
+<td><span id="vis-04">VIS-04</span> · M</td>
+<td>Signature moment wajib berupa kartu detail dengan empat jalur bukti yang terbuka berurutan setelah dipilih.</td>
+<td>Hasil muncul langsung; animasi tidak menunda informasi, tidak mengubah eligibility, dan punya padanan statis.</td>
+</tr>
+<tr>
+<td><span id="vis-05">VIS-05</span> · M</td>
+<td>Layout wajib membedakan selected, current calendar date, hover, focus, eligible, ineligible, unknown.</td>
+<td>Screenshot semua kombinasi tidak ambigu, termasuk current+selected+ineligible.</td>
+</tr>
+<tr>
+<td><span id="vis-06">VIS-06</span> · S</td>
+<td>Konten wajib mempunyai art direction editorial: judul, konteks, langkah/bagian, kutipan bila ada sumber, dan media relevan.</td>
+<td>Owner memeriksa tiga remedy panjang/pendek; dekorasi tidak menggeser pembacaan dan hak penggunaan asset tercatat.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Token awal untuk designer:</strong> latar porcelain <code>#F7F4EC</code>, surface <code>#FFFFFF</code>, ink <code>#152A24</code>, muted <code>#52625A</code>, forest <code>#145A43</code>, ochre <code>#8A5A16</code>, wine <code>#8F3040</code>, border <code>#CCD5CF</code>. Gold/ochre digunakan sebagai accent, bukan teks kecil di atas emas muda. Pasangan warna final wajib diuji kontras; palette ini belum disertifikasi. Heading serif editorial dengan font berlisensi dan fallback Georgia; body sans system/Inter berlisensi; font self-hosted bila memungkinkan. Spasi 4/8/12/16/24/32/48/64; radius 8 untuk kontrol, 16 untuk card, 24 untuk panel; shadow maksimal dua level.</p>
+<p><strong>Responsive:</strong> &lt;768px satu kolom, daftar tanggal default, dialog detail maksimal 90dvh dengan scroll isi; 768–1023 kalender+detail vertikal; ≥1024 kalender di kiri dan panel 360–420px kanan. Lebar konten maksimal 1280px; gutter 16/24/40px. Sticky controls hanya bila tidak menutupi fokus/isi. Header bukan menu hamburger satu-satunya untuk tugas utama; dua mode kalender visible jika aktif.</p>
+<p><strong>Motion:</strong> respons hover/focus 120–180ms; transisi panel 180–240ms; bukti empat gate 240–360ms total; hanya opacity/transform bila sesuai. Tidak ada scroll hijacking, cursor custom wajib, parallax konten inti, intro wajib ditonton, atau animasi angka yang menyerupai skor probabilitas. <code>prefers-reduced-motion</code> menghapus perpindahan/stagger dan menampilkan hasil langsung. Motion tidak menghalangi klik atau menunda pembacaan screen reader.</p>
+<h2 id="section-8">8. Kontrak komponen, aksesibilitas, dan microcopy</h2>
+<h3>8.1 Komponen interaktif</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID · P</th>
+<th>Ketentuan</th>
+<th>Acceptance criterion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span id="ix-01">IX-01</span> · M</td>
+<td>Date grid wajib memakai satu roving tab stop dan navigasi arrow; daftar alternatif memakai tautan/button native.</td>
+<td>Arrow kiri/kanan ±1 hari, atas/bawah ±7, Home/End awal/akhir minggu; batas bulan tidak melompati izin; Enter/Space membuka detail.</td>
+</tr>
+<tr>
+<td><span id="ix-02">IX-02</span> · M</td>
+<td>Calendar cell wajib mempunyai accessible name tanggal lengkap, hasil mode aktif dan keadaan dipilih; current date memakai semantik konsisten.</td>
+<td>Pembaca layar dapat mengenali tanggal tanpa warna/Hanzi; sel padding bukan tanggal aktif.</td>
+</tr>
+<tr>
+<td><span id="ix-03">IX-03</span> · M</td>
+<td>Dialog mobile wajib trap focus, Escape/close, label judul, background inert dan restore focus.</td>
+<td>Tab tidak keluar dialog; close mengembalikan fokus tanggal asal; jika asal hilang karena refresh, fokus ke heading bulan.</td>
+</tr>
+<tr>
+<td><span id="ix-04">IX-04</span> · M</td>
+<td>Panel desktop nonmodal wajib tidak trap focus; urutan reading calendar→detail logis.</td>
+<td>Keyboard tetap mencapai navigasi bulan; setelah membuka detail fokus ke heading detail melalui programmatic focus.</td>
+</tr>
+<tr>
+<td><span id="ix-05">IX-05</span> · M</td>
+<td>Filter/mode/tab wajib mengumumkan selection dan ringkasan hasil; request lama tidak menimpa pilihan terbaru.</td>
+<td>Pilih Oktober lalu November cepat: respons Oktober yang terlambat diabaikan; aria-live ringkas mengumumkan November.</td>
+</tr>
+<tr>
+<td><span id="ix-06">IX-06</span> · M</td>
+<td>Loading wajib memberi feedback setelah 300ms, menjaga layout, dan tidak mengumumkan setiap shimmer.</td>
+<td>Tidak ada tanggal palsu/skeleton terlihat seperti eligible; placeholder presentational.</td>
+</tr>
+<tr>
+<td><span id="ix-07">IX-07</span> · M</td>
+<td>Error/empty state wajib mengandung arti dan aksi pemulihan sesuai §8.2.</td>
+<td>Jaringan gagal tidak ditulis “Tidak ada hari baik”; UNKNOWN tidak dinarasikan sebagai INELIGIBLE.</td>
+</tr>
+<tr>
+<td><span id="ix-08">IX-08</span> · M</td>
+<td>Accordion remedy wajib button native dengan expanded state; konten tetap punya heading hierarchy.</td>
+<td>Enter/Space membuka; tautan di konten dapat difokuskan; default tidak menutup remedy karena scroll.</td>
+</tr>
+<tr>
+<td><span id="ix-09">IX-09</span> · M</td>
+<td>OTP wajib mendukung paste dan password manager/autofill tanpa puzzle atau hambatan kognitif.</td>
+<td>Paste 6 digit sekali diterima; leading zero tidak hilang; karakter non-digit ditolak dengan pesan jelas.</td>
+</tr>
+<tr>
+<td><span id="ix-10">IX-10</span> · M</td>
+<td>Feedback save sukses wajib persisten di halaman, toast hanya tambahan; submit ganda tidak menggandakan akun.</td>
+<td>Double click menghasilkan satu akun; success menyebut target; gagal tetap menyimpan input aman.</td>
+</tr>
+<tr>
+<td>A11Y-01 · M</td>
+<td>Produk wajib memenuhi WCAG 2.2 AA yang berlaku pada semua flow kritis.</td>
+<td>Audit manual+otomatis menunjukkan tidak ada pelanggaran AA belum selesai; scope dan keterbatasan dicatat.</td>
+</tr>
+<tr>
+<td>A11Y-02 · M</td>
+<td>Teks normal wajib kontras ≥4.5:1, teks besar ≥3:1; kontrol/indikator relevan ≥3:1.</td>
+<td>Laporan pasangan warna termasuk muted/error/focus/selected.</td>
+</tr>
+<tr>
+<td>A11Y-03 · M</td>
+<td>Target utama wajib ≥44×44 CSS px sebagai target produk; fokus visible dan tidak tertutup.</td>
+<td>Uji sentuh dan keyboard seluruh screen; grid 360px tidak memakai hit area yang bertumpuk.</td>
+</tr>
+<tr>
+<td>A11Y-04 · M</td>
+<td>Reflow wajib berfungsi pada 320 CSS px dan zoom 400%; tidak ada horizontal scroll body yang menghalangi tugas.</td>
+<td>Daftar mengganti grid bila ruang tidak cukup; tabel admin diberi alternatif card/list berlabel.</td>
+</tr>
+<tr>
+<td>A11Y-05 · M</td>
+<td>Status wajib tidak mengandalkan warna; hasil dinamis penting diumumkan seperlunya.</td>
+<td>Uji grayscale dan screen reader; ikon dekoratif tidak dibaca dua kali.</td>
+</tr>
+</tbody></table></div>
+<p>Rujukan implementasi pola: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/">W3C APG Grid</a> dan <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">Modal Dialog</a>. Target produk 44px lebih ketat daripada minimum AA target size WCAG 2.2 yang menggunakan 24px atau pengecualian jarak. ARIA bukan pengganti elemen HTML native atau uji aksesibilitas.</p>
+<h3>8.2 Copy final untuk state utama</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Teks yang ditampilkan</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bisnis ELIGIBLE</td>
+<td>“Tanggal ini memenuhi seluruh syarat buka bisnis Anda.”</td>
+<td>Lihat alasan; Unduh panduan</td>
+</tr>
+<tr>
+<td>Bisnis INELIGIBLE</td>
+<td>“Tanggal ini belum memenuhi aturan buka bisnis Anda.” + seluruh gate gagal</td>
+<td>Lihat tanggal yang memenuhi</td>
+</tr>
+<tr>
+<td>Zero eligible, data lengkap</td>
+<td>“Belum ada tanggal yang memenuhi seluruh syarat pada bulan ini. Aturan Anda tetap diterapkan.”</td>
+<td>Bulan berikutnya jika izin; Lihat semua tanggal</td>
+</tr>
+<tr>
+<td>Dataset bulan hilang</td>
+<td>“Data kalender bulan ini belum tersedia.”</td>
+<td>Pilih bulan lain; Hubungi admin</td>
+</tr>
+<tr>
+<td>Satu/lebih tanggal invalid</td>
+<td>“Sebagian tanggal belum dapat dinilai. Jumlah hasil hanya mencakup data yang valid.”</td>
+<td>Lihat tanggal belum dapat dinilai</td>
+</tr>
+<tr>
+<td>Data konflik/korup</td>
+<td>“Data tanggal ini sedang diperiksa. Kami belum menampilkan rekomendasi.”</td>
+<td>Coba lagi; Hubungi admin</td>
+</tr>
+<tr>
+<td>Jaringan gagal</td>
+<td>“Kalender belum berhasil dimuat. Pilihan bulan Anda tetap tersimpan.”</td>
+<td>Coba lagi</td>
+</tr>
+<tr>
+<td>Form version conflict</td>
+<td>“Data member sudah diperbarui admin lain. Input Anda belum disimpan.”</td>
+<td>Lihat versi terbaru; Kembali ke input saya</td>
+</tr>
+<tr>
+<td>OTP request</td>
+<td>“Jika akun sesuai, kode akses akan dikirim. Periksa email atau hubungi admin.”</td>
+<td>Masukkan kode; kembali Login</td>
+</tr>
+<tr>
+<td>OTP salah/expired</td>
+<td>“Kode belum dapat digunakan. Periksa kode atau minta kode baru.”</td>
+<td>Coba kode; kirim ulang setelah cooldown</td>
+</tr>
+<tr>
+<td>PDF generating</td>
+<td>“Panduan bulan ini sedang disiapkan.”</td>
+<td>Tetap jelajah; kembali status</td>
+</tr>
+<tr>
+<td>PDF input berubah</td>
+<td>“Profil atau kalender berubah saat panduan dibuat. Silakan buat ulang.”</td>
+<td>Buat ulang</td>
+</tr>
+<tr>
+<td>Konten kosong</td>
+<td>“Konten sedang disiapkan.”</td>
+<td>Kembali ke panduan; Hubungi admin</td>
+</tr>
+<tr>
+<td>Sesi berakhir</td>
+<td>“Sesi Anda telah berakhir. Silakan masuk kembali.”</td>
+<td>Login; target aman dipulihkan setelah autentikasi</td>
+</tr>
+</tbody></table></div>
+<p>Disclaimer UI detail dan PDF: <strong>“Panduan ini mengikuti aturan tradisional yang dipilih untuk profil Anda. Ini bukan jaminan hasil bisnis. Penilaian tanggal tidak mencakup pemilihan jam pembukaan.”</strong> Tidak ada wording “sial”, ancaman, upsell takut, atau persen keberhasilan yang tidak bersumber.</p>
+<h3>8.3 Pemetaan Nielsen Norman Group</h3>
+<p>Penerapan berikut adalah rancangan produk berdasarkan sepuluh heuristik Jakob Nielsen; bukan hasil audit NN/G. Rujukan: <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">10 Usability Heuristics</a> dan <a href="https://www.nngroup.com/articles/progressive-disclosure/">Progressive Disclosure</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Heuristik</th>
+<th>Penerapan</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Status sistem terlihat</td>
+<td>loading, hasil, proses PDF</td>
+<td>IX-06, PDF-02</td>
+</tr>
+<tr>
+<td>Bahasa pengguna</td>
+<td>alasan Indonesia, Hanzi pendamping</td>
+<td>VIS-01, BIS-06</td>
+</tr>
+<tr>
+<td>Kontrol dan kebebasan</td>
+<td>close, back, batal</td>
+<td>IX-03, ADM-04</td>
+</tr>
+<tr>
+<td>Konsistensi</td>
+<td>token dan state seragam</td>
+<td>VIS-02</td>
+</tr>
+<tr>
+<td>Pencegahan kesalahan</td>
+<td>pilar sah, preview, konflik versi</td>
+<td>DAY-01, DATA-04</td>
+</tr>
+<tr>
+<td>Pengenalan</td>
+<td>legenda dan empat gate terlihat</td>
+<td>IX-02, BIS-06</td>
+</tr>
+<tr>
+<td>Efisiensi</td>
+<td>grid/daftar, keyboard</td>
+<td>IX-01</td>
+</tr>
+<tr>
+<td>Fokus estetika</td>
+<td>detail teknis disclosure</td>
+<td>VIS-01, VIS-04</td>
+</tr>
+<tr>
+<td>Pemulihan galat</td>
+<td>pesan dengan aksi</td>
+<td>IX-07</td>
+</tr>
+<tr>
+<td>Bantuan kontekstual</td>
+<td>definisi istilah dan zona</td>
+<td>TIME-03, SEC-04</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-9">9. Rujukan desain: apa yang dipelajari dan batas adaptasi</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rujukan primer</th>
+<th>Aspek yang dirujuk</th>
+<th>Penerjemahan ke SRS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://linear.app/">Linear</a></td>
+<td>Produk kerja dengan struktur konteks, navigasi, dan detail yang jelas</td>
+<td>Inspirasi panel detail dan kepadatan informasi terkendali; bukan menyalin aplikasi yang belum diaudit.</td>
+</tr>
+<tr>
+<td><a href="https://stripe.com/">Stripe</a></td>
+<td>Presentasi produk, tipografi dan hierarki konten</td>
+<td>Inspirasi komposisi editorial dan penjelasan nilai; kalender tetap tugas utama.</td>
+</tr>
+<tr>
+<td><a href="https://www.awwwards.com/websites/calendar/">Awwwards: Calendar collection</a></td>
+<td>Direktori kalender dengan contoh storytelling dan interaction</td>
+<td>Moodboard untuk motif tanggal, rhythm dan microinteraction; bukan template hasil keputusan atau bukti mutu portal ini.</td>
+</tr>
+<tr>
+<td><a href="https://www.awwwards.com/websites/interaction-design/">Awwwards: Interaction Design</a></td>
+<td>Galeri referensi interaksi</td>
+<td>Kandidat reference browsing designer; halaman ini belum diaudit dalam riset, tidak dijadikan bukti aksesibilitas.</td>
+</tr>
+<tr>
+<td><a href="https://www.awwwards.com/about-evaluation/">Awwwards: Evaluation</a></td>
+<td>Referensi proses penjurian</td>
+<td>Halaman tidak berhasil diambil pada sesi ini; tidak ada bobot/nilai resmi yang diasumsikan.</td>
+</tr>
+<tr>
+<td><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></td>
+<td>Standar aksesibilitas</td>
+<td>Gate A11Y, audit seluruh state; penghargaan visual tidak menggantikan compliance.</td>
+</tr>
+<tr>
+<td><a href="https://www.iso.org/standard/72089.html">ISO/IEC/IEEE 29148:2018</a></td>
+<td>Requirements engineering dan informasi requirement</td>
+<td>Kerangka ID, acceptance, traceability, keputusan, verification; bukan klaim audit kesesuaian standar penuh.</td>
+</tr>
+</tbody></table></div>
+<p>Referensi ditelusuri 30 September 2026. Observasi situs publik Linear/Stripe bukan pengujian usability atau aksesibilitas aplikasi berlogin. Tidak diperlukan WebGL, React, GSAP, atau Webflow untuk mencapai arah visual ini. Designer harus memilih asset/typography secara orisinal dan memvalidasi ulang bila rujukan berubah.</p>
+<h2 id="section-10">10. Autentikasi, admin, section, dan konten</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID · P</th>
+<th>Ketentuan normatif</th>
+<th>Acceptance criterion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span id="auth-01">AUTH-01</span> · M</td>
+<td>Login member wajib username/password; username case-insensitive dan trim luar konsisten.</td>
+<td>Budi01/budi01 sama; salah memberi pesan netral; username 4–30 ASCII huruf/angka/._- unik.</td>
+</tr>
+<tr>
+<td><span id="auth-02">AUTH-02</span> · M</td>
+<td>Pemulihan member wajib OTP 6 digit ke email tercatat, 10 menit, sekali pakai; sukses memberi sesi, password tidak berubah.</td>
+<td>Hash password sebelum/sesudah sama; dua request consume serentak hanya satu sukses. UI menyebut “kode akses sementara”, bukan password reset.</td>
+</tr>
+<tr>
+<td><span id="auth-03">AUTH-03</span> · M</td>
+<td>OTP wajib membatasi 5 salah/kode, resend ≥60 detik dan ≤5 request/jam/akun serta IP; resend membatalkan kode lama.</td>
+<td>Percobaan ke-6 ditolak; resend tidak mereset budget gagal rolling ≤10/jam/akun; leading zero sah.</td>
+</tr>
+<tr>
+<td><span id="auth-04">AUTH-04</span> · M</td>
+<td>Login wajib dikunci 15 menit setelah 5 gagal berturut-turut per akun; throttling IP terpisah menangani banyak akun.</td>
+<td>Waktu server otoritatif; akun tidak ada mempunyai jalur dan teks setara; abusive IP tidak membuka budget baru lewat username baru.</td>
+</tr>
+<tr>
+<td><span id="auth-05">AUTH-05</span> · M</td>
+<td>Form pemulihan wajib tidak mengungkap keberadaan akun melalui teks, email mask atau hasil pengiriman.</td>
+<td>Akun ada/tidak memberi bentuk respons sama; distribusi latency diuji, perbedaan median ≤100ms pada 100 percobaan terkontrol setelah email masuk queue.</td>
+</tr>
+<tr>
+<td><span id="auth-06">AUTH-06</span> · M</td>
+<td>Sesi member wajib satu aktif; cookie Secure/HttpOnly/SameSite=Lax, ID dirotasi saat login; idle dan absolute expiry masing-masing 30 hari.</td>
+<td>Login baru membatalkan token lama pada request berikutnya; refresh tidak memperpanjang absolute expiry; logout membatalkan server-side.</td>
+</tr>
+<tr>
+<td><span id="auth-07">AUTH-07</span> · M</td>
+<td>Nonaktif/reset/delete/perubahan keamanan wajib menaikkan auth_version dan mengakhiri sesi relevan.</td>
+<td>Sejak commit revoke, setiap guarded request berikutnya ditolak, dengan latency respons ≤5 detik; job/PDF tidak boleh memakai auth snapshot lama sebagai otoritas.</td>
+</tr>
+<tr>
+<td><span id="auth-08">AUTH-08</span> · M</td>
+<td>Member wajib tidak mempunyai register atau ubah password/profil/credential.</td>
+<td>UI dan rute mutasi member tidak tersedia; request buatan tidak mengubah data.</td>
+</tr>
+<tr>
+<td><span id="auth-09">AUTH-09</span> · M</td>
+<td>Admin wajib username/password plus OTP login; sesi idle 30 menit, absolute 8 jam, tanpa remember-me 30 hari.</td>
+<td>Password saja tidak membuka panel; OTP pemulihan admin saja tidak menghasilkan sesi berprivilege; Owner locked memakai runbook server terkontrol.</td>
+</tr>
+<tr>
+<td><span id="auth-10">AUTH-10</span> · M</td>
+<td>Reset/hapus/admin privilege wajib autentikasi ulang Owner bila bukti autentikasi &gt;5 menit.</td>
+<td>Bukti autentikasi &gt;5 menit memicu step-up; tanpanya aksi ditolak; bukti ≤5 menit dapat dipakai ulang; seluruh aksi mencatat audit. Risiko sesi curian dengan bukti masih fresh tetap residual, bukan diklaim hilang.</td>
+</tr>
+<tr>
+<td><span id="auth-11">AUTH-11</span> · M</td>
+<td>OTP wajib cryptographic random, hashed dengan secret server, constant-time compare dan consume atomik di bawah lock.</td>
+<td>OTP tidak muncul pada log; consume ganda/replay/resend race ditolak; increment budget gagal/request/resend juga atomik; TTL mengikuti jam server.</td>
+</tr>
+<tr>
+<td><span id="adm-01">ADM-01</span> · M</td>
+<td>Form member wajib memvalidasi nama/email/pilar/Yong/Ji/username serta section registry di server.</td>
+<td>Email format sah; Yong≠Ji; tepat satu elemen per field; key section asing ditolak. Nama/email wajib, section boleh kosong.</td>
+</tr>
+<tr>
+<td><span id="adm-02">ADM-02</span> · M</td>
+<td>Password awal/reset wajib acak ≥16 karakter, hash Argon2id atau bcrypt terkalibrasi, tampil sekali.</td>
+<td>Tidak bisa dibaca dari admin berikutnya, backup log, atau refresh; tidak memuat username/nama; secret tidak diaudit.</td>
+</tr>
+<tr>
+<td><span id="adm-03">ADM-03</span> · M</td>
+<td>Role permission wajib sesuai matriks §3 dan mencegah penghapusan/nonaktif Owner terakhir.</td>
+<td>Asisten reset/delete/manage-admin →403; Owner terakhir tidak dapat mengunci seluruh administrasi lewat form.</td>
+</tr>
+<tr>
+<td><span id="adm-04">ADM-04</span> · M</td>
+<td>Form dirty wajib mengingatkan sebelum buang perubahan; save wajib eksplisit dan version aware.</td>
+<td>Batal pristine langsung; batal dirty menampilkan pilihan simpan/kembali/buang sesuai konteks.</td>
+</tr>
+<tr>
+<td><span id="adm-05">ADM-05</span> · M</td>
+<td>Delete wajib soft delete 30 hari, revoke segera, restore hanya Owner dalam window.</td>
+<td>Hari ke-31 purge dijadwalkan; restore tidak membuka sesi lama dan melalui konfirmasi active/section/profil.</td>
+</tr>
+<tr>
+<td><span id="adm-06">ADM-06</span> · S</td>
+<td>Daftar member wajib search nama/username, filter status/section dan sort stabil.</td>
+<td>Zero match mempunyai reset filter; pagination tidak menggandakan atau menghilangkan member.</td>
+</tr>
+<tr>
+<td><span id="adm-07">ADM-07</span> · M</td>
+<td>Preview wajib baca saja dan diaudit menggunakan akun admin.</td>
+<td>Banner selalu tampil; tidak ada cookie member baru; nama target preview jelas.</td>
+</tr>
+<tr>
+<td><span id="adm-08">ADM-08</span> · M</td>
+<td>Audit wajib mencatat actor, UTC time, action, target opaque ID, outcome, versi, correlation ID; akses hanya Owner.</td>
+<td>Tidak berisi password, OTP, nama lengkap, email, pilar atau isi remedy pribadi; modifikasi di app tidak tersedia.</td>
+</tr>
+<tr>
+<td><span id="sec-01">SEC-01</span> · M</td>
+<td>Registry wajib memetakan kunci section→file tetap, judul, grup, urutan, tipe.</td>
+<td>Input path traversal ditolak; entitlement diverifikasi sebelum file dibaca.</td>
+</tr>
+<tr>
+<td><span id="sec-02">SEC-02</span> · M</td>
+<td>Section aktif wajib menampilkan seluruh remedy dalam file, bukan hanya yang pertama.</td>
+<td>Fixture file tiga section remedy memperlihatkan tiga judul dan isi.</td>
+</tr>
+<tr>
+<td><span id="sec-03">SEC-03</span> · M</td>
+<td>File hilang/kosong wajib menampilkan state persiapan dan log admin, tanpa stack trace member.</td>
+<td>Tidak menjadi 500; menu aktif tetap dapat dipahami.</td>
+</tr>
+<tr>
+<td><span id="sec-04">SEC-04</span> · S</td>
+<td>Bantuan kontekstual wajib menjelaskan istilah dan basis tanggal, serta kontak admin resmi dari konfigurasi.</td>
+<td>Semua bantuan bisa keyboard; tidak mengirim pesan otomatis kepada pihak lain.</td>
+</tr>
+<tr>
+<td><span id="con-01">CON-01</span> · M</td>
+<td>Konten wajib satu file HTML/sub dengan section remedy berjudul h2; sumber/provenance konten dikelola Owner.</td>
+<td>Import tanpa heading ditahan; lint melaporkan file/gambar/link yang bermasalah.</td>
+</tr>
+<tr>
+<td><span id="con-02">CON-02</span> · M</td>
+<td>Renderer wajib HTML whitelist; script/event/style berbahaya ditolak; iframe hanya embed HTTPS YouTube/Vimeo yang diizinkan.</td>
+<td>javascript URL, onerror, SVG aktif, traversal dan iframe domain tiruan tidak dieksekusi; CSP selaras.</td>
+</tr>
+<tr>
+<td><span id="con-03">CON-03</span> · M</td>
+<td>Video eksternal wajib click-to-load dengan disclosure pihak ketiga; teks tetap tersedia.</td>
+<td>Membuka remedy tidak mengirim request video sebelum klik; video gagal tidak merusak halaman.</td>
+</tr>
+<tr>
+<td><span id="con-04">CON-04</span> · S</td>
+<td>Penambahan sub wajib cukup registry + file + validation, tanpa ubah evaluator/auth inti.</td>
+<td>Sub baru valid mengikuti entitlement, layout dan sanitization yang sama.</td>
+</tr>
+</tbody></table></div>
+<p>AUTH-09/10 memperketat keamanan admin dibanding baseline lama dan merupakan usulan normatif prioritas tinggi. Owner dapat menolak melalui change control, tetapi perubahan harus dinilai dampaknya; tidak boleh dihapus diam-diam oleh developer. Email bukan faktor anti-phishing; untuk risiko lebih tinggi pertimbangkan TOTP/passkey sebagai fase tersendiri, bukan dependensi tersembunyi v1.</p>
+<h2 id="section-11">11. PDF sebagai snapshot personal yang terkendali</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID · P</th>
+<th>Ketentuan normatif</th>
+<th>Acceptance criterion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span id="pdf-01">PDF-01</span> · M</td>
+<td>Ekspor wajib memakai bulan, mode, entitlement dan evaluator yang sama dengan layar aktif.</td>
+<td>Mode Bisnis memuat semua eligible dan jumlah failed/unknown; tidak mencampur hasil umum sebagai gate.</td>
+</tr>
+<tr>
+<td><span id="pdf-02">PDF-02</span> · M</td>
+<td>Generasi wajib state idle/generating/ready/failed/input_changed; submit berulang input sama tidak membuat job ganda.</td>
+<td>Status dapat dicek lagi saat kembali halaman; processing deadline 30 detik sejak job mulai memberi gagal/retry; queue wait maksimal 60 detik sebelum timeout/retry, bukan spinner tanpa akhir.</td>
+</tr>
+<tr>
+<td><span id="pdf-03">PDF-03</span> · M</td>
+<td>PDF umum wajib A4 grid+legenda lalu tabel detail; Bisnis wajib daftar tanggal eligible+gate ringkas.</td>
+<td>Header nama, bulan, mode; footer page number, rule version, timestamp WIB/UTC, timezone, disclaimer; Hanzi tampil.</td>
+</tr>
+<tr>
+<td><span id="pdf-04">PDF-04</span> · M</td>
+<td>PDF wajib terbaca grayscale; teks hasil/ikon tidak bergantung fill warna.</td>
+<td>Print hitam putih tetap membedakan status; heading tabel diulang dan baris tidak terpotong merusak tanggal/alasan.</td>
+</tr>
+<tr>
+<td><span id="pdf-05">PDF-05</span> · M</td>
+<td>Hasil wajib provenance snapshot lengkap dan tidak diterbitkan bila profil/rule/data/entitlement berubah sebelum selesai.</td>
+<td>Ubah Ji saat generate → input_changed; tombol buat ulang; file lama tidak ditawarkan sebagai hasil terbaru.</td>
+</tr>
+<tr>
+<td><span id="pdf-06">PDF-06</span> · M</td>
+<td>Endpoint download wajib autentikasi dan cek akses ulang; file sementara di luar web root.</td>
+<td>Tebak URL/token member lain atau nonaktif sesaat sebelum download → ditolak. Snapshot versi profil/rule/calendar/content/template/entitlement wajib dibandingkan ulang saat download; mismatch →409/input_changed dan buat ulang; file tidak dilayani CDN/public cache.</td>
+</tr>
+<tr>
+<td><span id="pdf-07">PDF-07</span> · M</td>
+<td>Zero eligible wajib PDF valid yang menyatakan nol hasil tanpa tanggal pengganti; unknown tidak dihitung sebagai failed.</td>
+<td>Mode Bisnis zero pada bulan valid menghasilkan ringkasan dan syarat. Bulan hilang/ditolak memblokir ekspor, bukan PDF nol hasil. Jika bulan structurally complete mempunyai tanggal UNKNOWN, PDF boleh dibuat dengan evaluated/unknown counts dan daftar tanggal UNKNOWN yang eksplisit.</td>
+</tr>
+<tr>
+<td><span id="pdf-08">PDF-08</span> · S</td>
+<td>Cache PDF wajib per member dan seluruh versi sumber/template; TTL maksimal 24 jam atau revoke lebih dahulu.</td>
+<td>Profil, data, rules, content/PDF template change mengubah key; browser mendapat no-store.</td>
+</tr>
+</tbody></table></div>
+<p>PDF yang telah diunduh ke perangkat member tidak bisa dicabut oleh server. Tidak ada klaim revoke retroaktif. Filename tidak memakai email/secret; nama member tetap muncul di dokumen sesuai baseline sehingga PDF harus diperlakukan sebagai data personal oleh penerima.</p>
+<h2 id="section-12">12. Arsitektur, data, dan kontrak integrasi</h2>
+<p>Komponen logical: Auth &amp; Entitlement; Profile Repository; Calendar Repository &amp; Validator; Rule Evaluator; Content Renderer; Presentation; PDF Generator; Audit/Operations. UI dan PDF membaca hasil evaluator yang sama. File data di luar document root; hanya entry PHP dan asset publik berada pada <code>public_html</code>. Tidak ada rule derivation melalui CSS/JavaScript browser.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID · P</th>
+<th>Ketentuan normatif</th>
+<th>Acceptance criterion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span id="data-01">DATA-01</span> · M</td>
+<td>Member record wajib punya ID immutable, username normalized, identity, password_hash, natal_day_pillar, Yong/Ji arrays, sections, active, profile_version, auth_version, timestamps dan deleted_at.</td>
+<td>Derived fields tidak boleh di-edit terpisah; akun lama dua-char day_master migrasi lossless; duplikat setelah normalisasi ditahan.</td>
+</tr>
+<tr>
+<td><span id="data-02">DATA-02</span> · M</td>
+<td>Profil wajib mencatat analyzed_by, verified_at, method_note dan provenance versi. Perubahan natal/Yong/Ji membatalkan verifikasi lama; analis dapat memverifikasi nilai baru dengan bukti baru dalam transaksi eksplisit. Yong/Ji tidak dihitung otomatis dari DM.</td>
+<td>Unverified → PROFILE_INVALID/UNKNOWN. Section/identity edit tidak membatalkan verification natal, tetapi version dan access rules tetap berlaku. Preview menunjukkan status verification; tidak memalsukan nama analis.</td>
+</tr>
+<tr>
+<td><span id="data-03">DATA-03</span> · M</td>
+<td>Repository wajib transaksi read-modify-write memakai stable lockfile, validasi expected version, temp pada filesystem sama, flush/fsync bila didukung, dan atomic rename. Mutasi record/index/audit/deletion ledger menggunakan commit protocol dan recovery yang dinyatakan di Data Storage Specification; rename satu file tidak dianggap transaksi lintas file.</td>
+<td>Dua edit member berbeda tidak kehilangan data; dua edit member sama menghasilkan satu409; crash setiap titik commit direcovery sebelum guarded reads; disk penuh tidak memberi success. Auth index tidak tertinggal dari committed revoke.</td>
+</tr>
+<tr>
+<td><span id="data-04">DATA-04</span> · M</td>
+<td>Update wajib memeriksa expected profile_version setelah lock dan memberi konflik bila stale.</td>
+<td>Dua edit member sama: yang kedua ditolak 409 tanpa overwrite; input admin tetap ada; baru merge setelah review.</td>
+</tr>
+<tr>
+<td><span id="data-05">DATA-05</span> · M</td>
+<td>Fingerprint cache/snapshot memuat member ID, profile_version, auth_version, entitlement_generation, rule_pack_version, evaluator_version, calendar source/normalized SHA, manifest generation, schema/glossary versions dan content/template version yang memengaruhi output.</td>
+<td>Setiap dependency berubah mengubah fingerprint; session/current auth dan horizon diperiksa lagi saat delivery. Cache tidak memberi hasil antar member, tidak mengandalkan mtime-only.</td>
+</tr>
+<tr>
+<td><span id="data-06">DATA-06</span> · M</td>
+<td>Validator kalender wajib memeriksa schema, enum, tanggal unik/lengkap, cycle index, elemen, branch/zodiac/clash koheren, metadata dan flag consistency.</td>
+<td>Duplicate day, wrong month, gap, invalid ganzhi, unexpected timezone/rule ID menolak aktivasi baru; data aktif lama tetap dipertahankan.</td>
+</tr>
+<tr>
+<td><span id="data-07">DATA-07</span> · M</td>
+<td>Aktivitas raw wajib diterjemahkan melalui glossary; sentinel raw tidak dianggap item aktivitas.</td>
+<td>61 perbedaan panjang raw/item pada sampel tidak ditolak hanya karena cardinality; 无/馀事勿取/诸事不宜 cocok flag yang ditetapkan.</td>
+</tr>
+<tr>
+<td><span id="data-08">DATA-08</span> · M</td>
+<td>Publikasi kalender/rules wajib atomic version switch setelah validasi dan review, dengan checksum manifest dan rollback.</td>
+<td>Upload rusak tidak menimpa live; replacement file lama membatalkan cache; log menunjukkan versi sebelum/sesudah.</td>
+</tr>
+<tr>
+<td><span id="data-09">DATA-09</span> · M</td>
+<td>Manifest mencatat month/file/checksum/source method/status validation/reviewer dan daftar coverage aktual. Pisahkan availability yang dinyatakan pengguna untuk tiga tahun dari sampel yang telah diinspeksi.</td>
+<td>Enam sampel aktual terdiri Okt/Nov/Des2026, Mar/Jun/Okt2027. Okt–Des horizon awal tersedia. Bulan yang tidak dilampirkan berstatus inventory-pending, bukan dipastikan missing; full release inventory divalidasi sebelum publish.</td>
+</tr>
+<tr>
+<td><span id="data-10">DATA-10</span> · M</td>
+<td>Antarmuka integrasi wajib data contract immutable dan timezone explicit; UI tidak boleh mengevaluasi rules ulang.</td>
+<td>Response general_status/business_eligibility/gates/provenance sesuai §4.2; contract test memastikan UI dan PDF fixture sama. Setiap response mengambil satu snapshot profil dan manifest immutable (rule/calendar/content); perubahan mid-request tidak boleh mencampur versi, melainkan selesai dengan snapshot konsisten atau input_changed/retry. Akses terkini tetap dicek sebelum delivery.</td>
+</tr>
+</tbody></table></div>
+<p>Urutan transaksi DATA-03: lock stable file → baca versi terkini → cek expected version → validasi dan merge → tulis temp → flush dan fsync bila didukung → rename atomik → rilis lock. Lock inode <code>members.json</code> lalu rename saja tidak memadai karena writer lain bisa memakai inode baru. Hosting yang tidak menyediakan atomic rename/flock yang benar tidak lulus prasyarat arsitektur file. Import bulan tidak lengkap/rusak struktural ditolak seluruhnya; state partial/UNKNOWN adalah defensif untuk tanggal dengan konflik semantik pada bulan lengkap, kerusakan runtime, atau masalah profil—bukan izin mempublikasikan bulan berlubang.</p>
+<p>Filesystem layanan: public PHP/assets; source modules; storage member/admin JSON, session/OTP/index, cache, log dan backup; calendar JSON/rules/glossary/schema; content registry/HTML/assets. Account auth index kecil diverifikasi tiap request; mtime-only tidak cukup karena resolusi timestamp dan replace cepat. Gunakan versi/manifest generation yang terbarui atomik. Evaluator bisnis tidak memakai year/month snapshots at noon untuk mengganti day pillar.</p>
+<p>Integrasi email: server mengantre OTP, SMTP cPanel yang dikonfigurasi, SPF/DKIM/DMARC, credential di luar web root. Email OTP gagal diketahui operasi; publik tetap respons netral. Integrasi PDF: pustaka PHP yang terkunci versi dan didukung, font Hanzi lokal, remote resource fetch dimatikan atau strict allowlist. Integrasi embed video sesuai CON-03. Server tidak menerima arbitrary remote URL untuk kalender, remedy, atau PDF.</p>
+<h2 id="section-13">13. Nonfunctional, keamanan, privasi, dan operasi</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID · P</th>
+<th>Ketentuan normatif</th>
+<th>Acceptance criterion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span id="nfr-01">NFR-01</span> · M</td>
+<td>Kalender wajib p95 ≤1 detik warm dan ≤3 detik cold server response pada beban baseline.</td>
+<td>Staging setara hosting; 500 member fixture, 50 sesi aktif, 10 request/detik selama 10 menit; warm/cold terpisah, error &lt;1%; report CPU/memory.</td>
+</tr>
+<tr>
+<td><span id="nfr-02">NFR-02</span> · M</td>
+<td>PDF wajib processing p95 ≤10 detik/job; maksimum 2 worker/job concurrent, sisanya antre dengan queue wait terpisah maksimal 60 detik.</td>
+<td>Uji 20 ekspor berurutan serta burst 10 submit; waktu processing tidak memasukkan queue wait yang dilaporkan terpisah; memory per worker &lt;70% limit PHP dan tidak memutus kalender.</td>
+</tr>
+<tr>
+<td><span id="nfr-03">NFR-03</span> · M</td>
+<td>UI wajib target LCP≤2.5s, INP≤200ms, CLS≤0.1 pada p75 sesi yang dapat diukur.</td>
+<td>Field measurement bila volume cukup; sebelum release uji lab 390px midrange/4G sebagai proksi, tidak disebut bukti p75 field.</td>
+</tr>
+<tr>
+<td><span id="nfr-04">NFR-04</span> · M</td>
+<td>Payload awal kalender wajib ≤500KB transfer compressed, JS custom ≤100KB gzip, gambar ≤150KB tiap asset utama.</td>
+<td>Network report cold load; video tidak ikut awal; dekorasi dihapus bila budget atau tugas utama gagal.</td>
+</tr>
+<tr>
+<td><span id="nfr-05">NFR-05</span> · M</td>
+<td>Runtime wajib PHP 8.4+ yang masih didukung saat deploy, HTTPS, cron, locks, atomic rename dan storage privat.</td>
+<td>Checklist hosting dan version report; PHP 8.1 baseline lama tidak dipakai sebagai target baru.</td>
+</tr>
+<tr>
+<td><span id="nfr-06">NFR-06</span> · M</td>
+<td>Browser wajib current dan previous major Chrome/Edge/Firefox/Safari serta iOS Safari current+previous.</td>
+<td>Device/browser matrix release dicatat tanggal dan hasil; native HTML fallback berfungsi jika enhancer gagal.</td>
+</tr>
+<tr>
+<td><span id="nfr-07">NFR-07</span> · S</td>
+<td>Ketersediaan wajib target 99% bulanan, terukur dari probe 5-menit dan server error log.</td>
+<td>Semua downtime termasuk planned maintenance dilaporkan; target bukan SLA vendor yang tidak dijanjikan.</td>
+</tr>
+<tr>
+<td><span id="secur-01">SECUR-01</span> · M</td>
+<td>Data/session/OTP/backups wajib tidak dapat diakses web; least privilege filesystem dan secret rotation diterapkan.</td>
+<td>HTTP langsung data, cache PDF dan backup →404/403; log dan backup tidak memuat OTP plaintext.</td>
+</tr>
+<tr>
+<td><span id="secur-02">SECUR-02</span> · M</td>
+<td>Mutasi wajib CSRF token, validation server dan contextual output escaping; CSP diterapkan sesuai embed allowlist.</td>
+<td>CSRF/XSS fixtures termasuk konten admin dan atribut berbahaya ditolak.</td>
+</tr>
+<tr>
+<td><span id="secur-03">SECUR-03</span> · M</td>
+<td>Baseline keamanan wajib memakai OWASP ASVS versi yang dibekukan saat release, Level 1 plus kontrol admin/personal access yang relevan.</td>
+<td>Checklist requirement ASVS berlaku/tidak berlaku beserta bukti; bukan hanya badge “ASVS compliant”.</td>
+</tr>
+<tr>
+<td><span id="secur-04">SECUR-04</span> · M</td>
+<td>PDF/resource renderer wajib mencegah SSRF/path traversal dan kebocoran profil melalui error/log/referrer.</td>
+<td>URL internal/localhost/cloud metadata dan traversal ditolak; request route normal tidak memuat data natal/email di URL.</td>
+</tr>
+<tr>
+<td><span id="priv-01">PRIV-01</span> · M</td>
+<td>Onboarding wajib merekam dasar pemrosesan dan bukti persetujuan bila consent digunakan; admin tidak boleh mengarang consent.</td>
+<td>Timestamp, versi notice dan reference bukti tersedia; checkbox admin tanpa bukti tidak menandai consent valid.</td>
+</tr>
+<tr>
+<td><span id="priv-02">PRIV-02</span> · M</td>
+<td>Privacy notice wajib menyebut data, tujuan, pihak email/video, retensi, hak/kontak dan proses permintaan data.</td>
+<td>Owner melakukan review UU PDP; tanggal review tercatat; tidak diklaim kepatuhan hukum penuh dari dokumen ini.</td>
+</tr>
+<tr>
+<td><span id="priv-03">PRIV-03</span> · M</td>
+<td>Data access/delete request wajib diverifikasi identitasnya dan ditangani menurut tenggat hukum berlaku.</td>
+<td>Acknowledge target internal ≤2 hari kerja; proses yang berhak tidak ditunda oleh target operasional umum 14 hari; register request dan keputusan ada.</td>
+</tr>
+<tr>
+<td><span id="priv-04">PRIV-04</span> · M</td>
+<td>Retensi wajib sesuai tabel berikut; restore wajib menerapkan tombstone penghapusan terkini.</td>
+<td>Backup lama tidak menghidupkan kembali akun/data yang sudah harus dihapus; verifikasi restore mencakup tombstone. Deletion ledger terbaru disimpan independen/off-server, diperbarui saat purge, lalu diterapkan pada backup lama sebelum layanan dibuka.</td>
+</tr>
+<tr>
+<td><span id="ops-01">OPS-01</span> · M</td>
+<td>Backup wajib harian, encrypted, 14 hari rolling dan 4 salinan mingguan off-server; akses terbatas Owner/operator.</td>
+<td>Restore drill staging memenuhi RPO≤24jam/RTO≤4jam; backup failure diketahui ≤24jam.</td>
+</tr>
+<tr>
+<td><span id="ops-02">OPS-02</span> · M</td>
+<td>Runbook wajib pemulihan Owner, restore, publikasi kalender, rollback, secret rotation dan incident response.</td>
+<td>Operator melakukan latihan dan Owner meninjau hasil, tidak hanya daftar judul runbook.</td>
+</tr>
+<tr>
+<td><span id="ops-03">OPS-03</span> · M</td>
+<td>Audit aplikasi wajib append-only; integrity log dan snapshot off-server membuktikan tampering sejauh kemampuan hosting.</td>
+<td>Mutasi lewat app ditolak; checksum chain diverifikasi. Owner server masih dapat mengubah file: batas ini didokumentasikan.</td>
+</tr>
+<tr>
+<td><span id="ops-04">OPS-04</span> · M</td>
+<td>Observabilitas wajib menangkap missing/invalid data, error email/PDF, disk dan job timeout tanpa data personal.</td>
+<td>Disk&gt;80%, ≥3 email gagal beruntun atau validation fail memberi alert operator; request ID menghubungkan error.</td>
+</tr>
+<tr>
+<td><span id="ops-05">OPS-05</span> · S</td>
+<td>Migrasi SQLite wajib dipertimbangkan bila kapasitas/lock contention melampaui gate, tidak hanya jumlah akun.</td>
+<td>Evaluasi saat &gt;500 member atau p95 lock wait&gt;200ms pada baseline; service contract tetap sama.</td>
+</tr>
+</tbody></table></div>
+<p>Core Web Vitals thresholds mengacu pada <a href="https://web.dev/articles/vitals">web.dev</a>; budget payload dan beban adalah pilihan produk untuk disepakati, bukan angka wajib NN/G. Runtime mengacu <a href="https://www.php.net/supported-versions.php">PHP Supported Versions</a>; persyaratan keamanan memakai <a href="https://owasp.org/projects/asvs">OWASP ASVS</a>. Rujukan privasi: <a href="https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022">UU No.27/2022 — JDIH BPK</a>; implementasi dan tenggat aktual tetap memerlukan review pemilik tanggung jawab hukum.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kategori data</th>
+<th>Usulan retensi baseline</th>
+<th>Mekanisme</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Profil aktif</td>
+<td>Selama layanan dan dasar pemrosesan berlaku</td>
+<td>Review tujuan/akses periodik</td>
+</tr>
+<tr>
+<td>Profil nonaktif</td>
+<td>Maksimum 12 bulan kecuali dasar sah lain</td>
+<td>Purge terjadwal, bukan aktif kembali otomatis</td>
+</tr>
+<tr>
+<td>Soft delete</td>
+<td>30 hari untuk pemulihan</td>
+<td>Revoke segera; purge setelah window atau lebih cepat bila permintaan sah mewajibkan</td>
+</tr>
+<tr>
+<td>OTP</td>
+<td>Sampai expiry/consume; cleanup ≤24jam</td>
+<td>Hash+metadata saja; budget abuse agregat TTL 24jam</td>
+</tr>
+<tr>
+<td>Sesi</td>
+<td>Sampai logout/expiry/revoke</td>
+<td>Cleanup ≤24jam; auth check tidak menunggu cleanup</td>
+</tr>
+<tr>
+<td>PDF cache</td>
+<td>Maksimum 24jam / invalidasi lebih cepat</td>
+<td>Tidak ikut backup profil</td>
+</tr>
+<tr>
+<td>Audit/log keamanan</td>
+<td>180 hari</td>
+<td>ID opaque; tidak menyimpan isi profil; evaluasi legal hold yang sah</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>14 harian +4 mingguan, maksimum 28 hari</td>
+<td>Encrypted; deletion ledger/tombstone saat restore</td>
+</tr>
+<tr>
+<td>Bukti consent/request</td>
+<td>Selama diperlukan untuk membuktikan dasar/proses yang sah</td>
+<td>Owner menetapkan jadwal terpisah dan review hukum sebelum release</td>
+</tr>
+</tbody></table></div>
+<p>Deployment: local → staging akses terbatas tanpa data nyata yang tidak diperlukan → production member.bazilifepath.com. Cron untuk backup/purge/OTP/cache/manifest kesehatan. Release memasukkan versioned rule pack, schema, glossary, sanitized content dan test report. Perubahan aturan memerlukan impact report atas fixtures serta contoh hasil berubah, bukan hot edit file tanpa trace.</p>
+<h2 id="section-14">14. Bukti data dan acceptance scenarios</h2>
+<h3>14.1 Arsip audit v0.3 — bukan hasil v0.5</h3>
+<p><strong>HISTORIS / QUARANTINED:</strong> tabel dan checksum berikut disalin dari v0.4 sebagai riwayat audit 186 tanggal lama. Empat bulan lama tidak dilampirkan pada revisi ini. Tidak ada angka di bagian ini yang dianggap rerun v0.5. Audit aktual enam file yang baru diserahkan disajikan pada §14.4.</p><p>Profil uji <strong>pilar natal 甲子, Yong Api</strong>, dua Ji alternatif. Formula lama = yi42+yellow+no clash+no Ji batang/cabang; baru = yi42+yellow+no clash+no Ji batang serta validasi larangan/konflik sumber. Tidak ada larangan menyeluruh pada kandidat yi42 di sampel, sehingga penambahan integritas tidak mengubah hitungan tersebut.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bulan</th>
+<th align="right">Hari</th>
+<th align="right">Ji Air lama → baru</th>
+<th align="right">Ji Tanah lama → baru</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-10</td>
+<td align="right">31</td>
+<td align="right">1 → 1</td>
+<td align="right">1 → 1</td>
+</tr>
+<tr>
+<td>2026-12</td>
+<td align="right">31</td>
+<td align="right">1 → 1</td>
+<td align="right">0 → 1</td>
+</tr>
+<tr>
+<td>2027-08</td>
+<td align="right">31</td>
+<td align="right">4 → 4</td>
+<td align="right">2 → 3</td>
+</tr>
+<tr>
+<td>2028-05</td>
+<td align="right">31</td>
+<td align="right">1 → 1</td>
+<td align="right">0 → 2</td>
+</tr>
+<tr>
+<td>2029-05</td>
+<td align="right">31</td>
+<td align="right">1 → 1</td>
+<td align="right">0 → 2</td>
+</tr>
+<tr>
+<td>2029-08</td>
+<td align="right">31</td>
+<td align="right">4 → 4</td>
+<td align="right">4 → 6</td>
+</tr>
+</tbody></table></div>
+<p>Pada profil Ji Air, total sama bukan bukti aturan sama: profil Ji Tanah menunjukkan perubahan nyata. Sampel tidak mewakili distribusi seluruh klien atau seluruh tahun.</p>
+<p><strong>Pemeriksaan yang berhasil pada sampel:</strong> 186 tanggal; kontinuitas tanggal dan siklus di dalam setiap file; 186/186 xun_kong cocok rumus; mapping clash dan cycle index konsisten. Aktivitas 042 cocok raw 开市 pada 41 kemunculan yi dan 63 ji; nol konflik yi42/ji42. Delapan officer Po yellow, nol yi42. Ada 61 perbedaan panjang raw/item karena sentinel; bukan otomatis korupsi. Schema lengkap tidak tersedia, maka ini audit subset invariants, bukan full schema validation atau validasi astronomi independen.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>SHA-256 bytes asli</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>tongshu-2026-10.json</td>
+<td><code>96f7d9bf108ceb84dfc138d04392043a38a62f0890d9e762ed4f05483409aa69</code></td>
+</tr>
+<tr>
+<td>tongshu-2026-12.json</td>
+<td><code>c3fa69290121119a8f415800c1cb5d599660b468c45dd89fc9676b73c4342a27</code></td>
+</tr>
+<tr>
+<td>tongshu-2027-08.json</td>
+<td><code>e5b81e4799bb6cf184fb8176dff3fd03cab9a180fc096090fa6ee801b6034f40</code></td>
+</tr>
+<tr>
+<td>tongshu-2028-05.json</td>
+<td><code>b4755891a680910d520a46feb0cef1363e22e850f9988349f2c9833c342cb477</code></td>
+</tr>
+<tr>
+<td>tongshu-2029-05.json</td>
+<td><code>68eaed536c7dc70124e2b754f66155d9a1a5a4edd0b0c1caf41f3dbaebedf7af</code></td>
+</tr>
+<tr>
+<td>tongshu-2029-08.json</td>
+<td><code>e3e7abd93173a981f10497338a1ed28db008de20cf795a9a26d37f443c283830</code></td>
+</tr>
+</tbody></table></div>
+<h3>14.2 Fixture FX historis — dikarantina dari oracle aktif</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Profil uji</th>
+<th>Tanggal / pilar</th>
+<th>Expected dan alasan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FX-01</td>
+<td>甲子, Yong Api, Ji Tanah</td>
+<td>2026-12-29 丁丑</td>
+<td><strong>[HISTORIS; RECOMPUTE REQUIRED v0.5] </strong><strong>[USANG v0.4]</strong> Bisnis ELIGIBLE: no clash, stem Api, yi42+yellow. Umum BURUK karena Ji cabang — berlaku untuk formula v0.2/v0.3 saja. Sejak GEN-01 v0.4, cabang tidak lagi memicu Ji; expected umum untuk tanggal ini wajib dihitung ulang dari data mentah, bukan diasumsikan NORMAL.</td>
+</tr>
+<tr>
+<td>FX-02</td>
+<td>sama</td>
+<td>2028-05-16 辛丑</td>
+<td><strong>[HISTORIS; RECOMPUTE REQUIRED v0.5] </strong><strong>[USANG v0.4]</strong> Bisnis ELIGIBLE, umum BURUK karena Ji cabang (formula lama); stem Logam tidak gagal Ji Tanah — perlu dihitung ulang di bawah GEN-01 v0.4.</td>
+</tr>
+<tr>
+<td>FX-03</td>
+<td>sama</td>
+<td>2029-05-11 辛丑</td>
+<td>Bisnis ELIGIBLE; kondisi sama, month berbeda; membuktikan cache tidak hanya day ganzhi.<strong>[HISTORIS; RECOMPUTE REQUIRED v0.5] </strong></td>
+</tr>
+<tr>
+<td>FX-04</td>
+<td>sama</td>
+<td>2029-05-28 戊午</td>
+<td>Bisnis INELIGIBLE: clash 子 dan Ji stem Tanah; Tongshu PASS. Dua alasan wajib terlihat.<strong>[HISTORIS; RECOMPUTE REQUIRED v0.5] </strong></td>
+</tr>
+<tr>
+<td>FX-05</td>
+<td>甲子, Yong Api, Ji Air</td>
+<td>2026-10-04 辛亥</td>
+<td><strong>[HISTORIS; RECOMPUTE REQUIRED v0.5] </strong><strong>[USANG v0.4]</strong> Bisnis INELIGIBLE hanya gate Tongshu black; Ji bisnis PASS walau cabang Air. Umum BURUK — formula lama; dihitung ulang di bawah GEN-01 v0.4.</td>
+</tr>
+<tr>
+<td>FX-06</td>
+<td>sama</td>
+<td>2026-10-06 癸丑</td>
+<td>Bisnis INELIGIBLE: Ji stem Air dan black; Tian Yi tidak menyelamatkan.<strong>[HISTORIS; RECOMPUTE REQUIRED v0.5] </strong></td>
+</tr>
+<tr>
+<td>FX-07</td>
+<td>sama</td>
+<td>2026-10-11 戊午</td>
+<td>Bisnis INELIGIBLE: clash dan black; yi42 ada.<strong>[HISTORIS; RECOMPUTE REQUIRED v0.5] </strong></td>
+</tr>
+<tr>
+<td>FX-08</td>
+<td>sama</td>
+<td>2026-10-13 庚申</td>
+<td>Bisnis ELIGIBLE: stem Logam, clash寅 bukan子, yi42+yellow; umum NORMAL.<strong>[HISTORIS; RECOMPUTE REQUIRED v0.5] </strong></td>
+</tr>
+<tr>
+<td>FX-09</td>
+<td>sama</td>
+<td>2026-10-29 丙子</td>
+<td><strong>[HISTORIS; RECOMPUTE REQUIRED v0.5] </strong><strong>[USANG v0.4]</strong> Bisnis INELIGIBLE karena black; Ji bisnis PASS; umum BURUK karena Ji cabang Air — formula lama; dihitung ulang di bawah GEN-01 v0.4.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Distribusi lama Oktober tidak menjadi expected aktif.</strong> Ji cabang telah dinonaktifkan untuk GEN. Fixture aktual 2026 dapat direcompute dari file baru; tanggal 2028/2029 yang tidak dilampirkan tetap dikarantina. Jangan menganggap seluruh FX lama selesai hanya karena empat di antaranya diberi label usang pada v0.4.</p>
+<h3>14.3 Scenario adversarial yang wajib diuji pada produk</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Given / When</th>
+<th>Expected</th>
+<th>Trace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AT-01</td>
+<td>yi42 dan ji42 bersama pada tanggal synthetic</td>
+<td>UNKNOWN/DATA_CONFLICT, tidak eligible</td>
+<td>BIS-04/05</td>
+</tr>
+<tr>
+<td>AT-02</td>
+<td>Metadata timezone/method tidak cocok atau field wajib hilang</td>
+<td>Aktivasi ditolak/UNKNOWN; jangan fabricate Normal</td>
+<td>DATA-06/08</td>
+</tr>
+<tr>
+<td>AT-03</td>
+<td>Dua admin save bersamaan dari versi sama</td>
+<td>Satu sukses, satu konflik; input tidak hilang</td>
+<td>DATA-03/04, SCR-11</td>
+</tr>
+<tr>
+<td>AT-04</td>
+<td>Dua OTP consume serentak; lalu resend dan kode lama</td>
+<td>Hanya satu consume sukses; kode lama invalid; budget tetap</td>
+<td>AUTH-02/03/11</td>
+</tr>
+<tr>
+<td>AT-05</td>
+<td>Member A menebak file/PDF/memberID B</td>
+<td>Tidak mendapat body personal B</td>
+<td>SECUR-01, PDF-06</td>
+</tr>
+<tr>
+<td>AT-06</td>
+<td>Nonaktif/section revoked saat PDF berjalan</td>
+<td>Job batal/tidak terbit; download ditolak</td>
+<td>AUTH-07, ENT-02, PDF-05/06</td>
+</tr>
+<tr>
+<td>AT-07</td>
+<td>Remedy berisi event handler, traversal, remote metadata URL</td>
+<td>Disanitasi/ditolak tanpa eksekusi atau fetch</td>
+<td>CON-02, SECUR-04</td>
+</tr>
+<tr>
+<td>AT-08</td>
+<td>30 Sep 2026 23:30 WIB vs 1 Okt 00:00 WIB</td>
+<td>Tanggal China Okt pada keduanya; izin bulan berubah hanya 00:00 WIB</td>
+<td>TIME-01/02/04</td>
+</tr>
+<tr>
+<td>AT-09</td>
+<td>Zero eligible vs bulan hilang vs satu tanggal unknown</td>
+<td>Tiga state berbeda, jumlah benar, aksi pemulihan berbeda</td>
+<td>IX-07, PDF-07</td>
+</tr>
+<tr>
+<td>AT-10</td>
+<td>Klik bulan cepat, respons lama datang belakangan</td>
+<td>Pilihan terakhir saja yang dirender</td>
+<td>IX-05</td>
+</tr>
+<tr>
+<td>AT-11</td>
+<td>Keyboard/screen reader/reduced motion/zoom</td>
+<td>Semua tugas utama selesai, fokus kembali dan hasil langsung</td>
+<td>IX-01…04, A11Y</td>
+</tr>
+<tr>
+<td>AT-12</td>
+<td>Restore backup sebelum permintaan deletion</td>
+<td>Tombstone terbaru diterapkan; data terhapus tidak kembali</td>
+<td>PRIV-04, OPS-01</td>
+</tr>
+<tr>
+<td>AT-13</td>
+<td>Membuka 2029-08 saat server Sep 2026</td>
+<td>Tetap ditolak meskipun dataset tersedia</td>
+<td>TIME-05</td>
+</tr>
+<tr>
+<td>AT-14</td>
+<td>Sekumpulan synthetic pasangan pilar sah</td>
+<td>Bisnis: 60 natal×60 hari×5 Ji =18.000 kombinasi cocok oracle, dengan Yong sah berbeda dari setiap Ji; Tongshu state diuji terpisah/terintegrasi. Umum: tambah 4 Yong sah/Ji =72.000 kombinasi</td>
+<td>DAY/BIS/AUX</td>
+</tr>
+</tbody></table></div>
+<p>Oracle AT-14 terpisah dari implementasi produksi. Tambahkan 16 kombinasi empat gate, missing/invalid/conflict precedence, tiga veto G4, seluruh tier, Ji stem-only/branch-only, independensi GEN, dan overlay invariance. Rencana 18.000/72.000 kombinasi bukan klaim pengujian aplikasi. Fixture SYN aktif dan fixture RAW recompute pada paket04 tidak menggantikan data/domain review.</p>
+<h3 id="source-audit-05">14.4 Audit sampel aktual dan recompute bersyarat v0.5</h3>
+<p><strong>184 tanggal · enam bulan aktual · profil uji natal甲子, Yong Api, Ji Air/Tanah.</strong> Berkas asli tidak diubah. Recompute memakai formula GEN stem-only dan empat gate, dengan metode analis <code>tongshu_jie_date_any_bazi_year_segment_v1</code>. Hasil bisnis/tier di bawah adalah <strong>conditional terhadap metode tersebut</strong>, bukan domain approval atau rekomendasi produksi. Seluruh sampel hanya mempunyai satu year branch dalam satu tanggal; boundary pergantian year Li Chun belum tersedia pada enam file ini.</p>
+<div class="table-wrap"><table><thead><tr><th>Bulan</th><th>Tanggal</th><th>Eligible Ji Air</th><th>Eligible Ji Tanah</th><th>yi42</th><th>ji42</th><th>Po + yellow</th></tr></thead><tbody><tr><td>2026-10</td><td>31</td><td>1</td><td>1</td><td>6</td><td>11</td><td>2</td></tr><tr><td>2026-11</td><td>30</td><td>0</td><td>0</td><td>7</td><td>12</td><td>1</td></tr><tr><td>2026-12</td><td>31</td><td>1</td><td>1</td><td>4</td><td>11</td><td>2</td></tr><tr><td>2027-03</td><td>31</td><td>2</td><td>2</td><td>8</td><td>9</td><td>3</td></tr><tr><td>2027-06</td><td>30</td><td>1</td><td>2</td><td>6</td><td>7</td><td>3</td></tr><tr><td>2027-10</td><td>31</td><td>1</td><td>1</td><td>6</td><td>15</td><td>3</td></tr></tbody></table></div>
+<p>Subset check: parse JSON, tanggal unik/lengkap per bulan, ganzhi/cycle/element/clash coherence, metadata timezone/boundary, officer/deity terpisah, dan year-month segments menutup tanggal tanpa gap. 37 kemunculan yi42;65ji42; nol hari overlap yi/ji;14Po+yellow. Ini pemeriksaan subset data dan oracle referensi, bukan validasi astronomi independen atau schema asli yang belum diberikan.</p>
+<p>Oktober2026 hasil GEN: Ji Air NORMAL19/BURUK8/BAIK4/SANGAT_BAIK0; Ji Tanah NORMAL20/BURUK8/BAIK3/SANGAT_BAIK0. Distribusi formula lama dalam §14.2 tidak berlaku.</p>
+<div class="table-wrap"><table><thead><tr><th>Fixture aktual / synthetic</th><th>Expected aktif dengan kondisi disebutkan</th></tr></thead><tbody>
+<tr><td>RAW 2026-10-13; natal甲子 YongApi JiAir/Tanah</td><td>GEN NORMAL; bisnis ELIGIBLE, tier BIASA, keempat gate PASS (conditional method). Ini contoh perbedaan scope, bukan umum BURUK sekaligus eligible.</td></tr>
+<tr><td>RAW 2026-12-29; natal甲子 YongApi JiAir/Tanah</td><td>GEN SANGAT_BAIK:丁Api memberi Yong,丑 memberi TianYi; bisnis ELIGIBLE/BAGUS_BANGET; seluruh gate PASS (conditional method). FX-01 historis ditutup untuk tanggal/profil yang direcompute ini saja.</td></tr>
+<tr><td>RAW November2026, profil yang sama</td><td>Nol ELIGIBLE pada bulan lengkap yang diuji; ini zero-result valid, bukan file bulan hilang. Profil lain dapat berbeda; tidak diklaim universal.</td></tr>
+<tr><td>SYN invalid method / missing year / conflicting source</td><td>Bisnis UNKNOWN dan tier null; GEN tetap dihitung jika dependency-nya lengkap. Semua fixture SYN adalah test data, bukan kalender astronomis.</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>File aktual</th><th>SHA-256 bytes sumber</th></tr></thead><tbody><tr><td>tongshu-2026-10.json</td><td><code>96f7d9bf108ceb84dfc138d04392043a38a62f0890d9e762ed4f05483409aa69</code></td></tr><tr><td>tongshu-2026-11.json</td><td><code>3896fff51259d778706112bad0bf897cb5ec7713fe5227651b9340ccd88483c8</code></td></tr><tr><td>tongshu-2026-12.json</td><td><code>c3fa69290121119a8f415800c1cb5d599660b468c45dd89fc9676b73c4342a27</code></td></tr><tr><td>tongshu-2027-03.json</td><td><code>55369fef911ec8214c3776ea12e061d061268ef2ab041d7a13d04473c448626e</code></td></tr><tr><td>tongshu-2027-06.json</td><td><code>7f5cac15ff25cdf18c8716ff1e433ff61f793dfee5a78d01f8ce5b9348ba9821</code></td></tr><tr><td>tongshu-2027-10.json</td><td><code>41fd20ed77cb0dca351e29da62e725906010295ed3771841de27d0852431f1d0</code></td></tr></tbody></table></div>
+<p>Bukti machine-readable di <code>fixtures/source-audit-conditional-v0_5.json</code>, oracle dan synthetic fixtures di paket04. Method approved flags pada input audit adalah <strong>konfigurasi test untuk recompute bersyarat</strong>; bukan bukti approval Owner yang nyata. Production adapter memerlukan approval record yang sah dan tidak menerima flag tersebut dari client.</p><h2 id="section-15">15. Evidence gates: cara membuktikan kualitas, bukan memberi label</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Bukti wajib</th>
+<th>Ambang release</th>
+<th>Status saat dokumen dibuat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q1 · Requirement quality</td>
+<td>Register ID, sumber, owner, prioritas, acceptance dan trace</td>
+<td>100% requirement M terpetakan; tidak ada duplikat ID/AC kosong</td>
+<td>Struktur dokumen diperiksa; baseline tetap draft</td>
+</tr>
+<tr>
+<td>Q2 · Rule integrity</td>
+<td>Golden fixtures, truth table, oracle/property tests</td>
+<td>100% Must lulus; tidak ada veto implisit; domain Owner menandatangani</td>
+<td>Recompute bersyarat184tanggal dan oracle data tersedia pada paket04/07; tes produk dan domain approval belum dilakukan.</td></tr>
+<tr>
+<td>Q3 · UX comprehension</td>
+<td>Rekaman/sheet task test 12 member representatif, ≥6 mobile, ≥4 desktop</td>
+<td>≥11/12 berhasil menemukan tanggal+alasan; ≥11/12 memahami empat gate dan umum vs bisnis; nol error kritis</td>
+<td>Belum dilakukan</td>
+</tr>
+<tr>
+<td>Q4 · Admin correctness</td>
+<td>3 admin/operator mencoba buat/edit/preview/conflict/revoke</td>
+<td>Semua tugas kritis selesai tanpa profil salah tersimpan; konflik dipahami</td>
+<td>Belum dilakukan</td>
+</tr>
+<tr>
+<td>Q5 · Visual craft</td>
+<td>Mockup seluruh SCR/state, token spec, review 3 reviewer dengan alasan per dimensi</td>
+<td>Internal mean ≥4/5 untuk hierarchy/typography/composition/interaction/content; tidak ada dimensi &lt;3</td>
+<td>Arahan dan acceptance tersedia; mockup/score belum ada</td>
+</tr>
+<tr>
+<td>Q6 · Accessibility</td>
+<td>Axe/lint + manual keyboard, NVDA/Firefox dan VoiceOver/Safari, zoom, contrast, motion</td>
+<td>Nol pelanggaran AA unresolved pada flow kritis; tidak ada akses hanya mouse</td>
+<td>Belum dilakukan</td>
+</tr>
+<tr>
+<td>Q7 · Security/privacy</td>
+<td>ASVS applicability, pentest akses personal, OTP/race/PDF, privacy review</td>
+<td>Nol critical/high terbuka; Owner menutup risiko residual</td>
+<td>Requirement tersedia; pengujian belum dilakukan</td>
+</tr>
+<tr>
+<td>Q8 · Performance/operations</td>
+<td>p95 load report, field/lab UI, restore drill, alert proof</td>
+<td>NFR dan RPO/RTO lulus pada hosting setara; budget dipenuhi</td>
+<td>Belum dilakukan</td>
+</tr>
+<tr>
+<td>Q9 · Data completeness</td>
+<td>Manifest calendar, rule/schema/glossary, provenance dan review praktisi</td>
+<td>Semua bulan release horizon tersedia/validated; semua dependensi rule lengkap</td>
+<td>Enam sampel184tanggal tersedia dan subset diperiksa, horizonOkt–Des ada; coverage full3tahun user-reported sampai manifest semua bulan tervalidasi.</td></tr>
+<tr>
+<td>Q10 · Governance</td>
+<td>Decisions/risks signoff dan evidence bundle</td>
+<td>Nol keputusan P0 terbuka; setiap change tercatat</td>
+<td>Aturan utama disepakati; release signoff belum ada</td>
+</tr>
+</tbody></table></div>
+<p>Uji Q3 tanpa coaching: (1) cari tanggal bisnis pada bulan yang diizinkan; (2) jelaskan empat gate dan semua alasan gagal; (3) bandingkan fixture GEN NORMAL tetapi bisnis ELIGIBLE dan jelaskan perbedaan scope; (4) bedakan nol eligible dari unknown/missing; (5) unduh PDF dan jelaskan interval WIB. Gunakan data synthetic atau actual fixture yang sudah direview; tidak menggunakan FX-01 usang. Laporkan sukses, waktu median, error dan komentar. Target waktu median ≤60 detik setelah login adalah sasaran uji, bukan hasil yang sudah dibuktikan.</p>
+<p>Q5 adalah rubric internal yang diusulkan. Ia tidak identik skor Awwwards atau standar Accenture. Jika ingin menyebut produk “worldclass” pada publik, gunakan hasil gate yang sudah lulus, batas audit, serta review independen nyata. SRS yang baik dapat membuat kualitas dapat diuji; SRS sendiri tidak membuktikan produk memenuhi seluruh gate.</p>
+<h2 id="section-16">16. Diskusi reviewer dan keputusan yang dihasilkan</h2>
+<p>Review dilakukan dua agen AI dengan mandat perspektif senior analis sistem dan praktisi BaZi. Tidak ada klaim keduanya mempunyai riwayat kerja nyata 20 tahun. Keduanya membaca sumber, berkomunikasi langsung, dan saling menguji konsekuensi; ringkasan berikut memparafrasekan diskusi, bukan transkrip manusia.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topik</th>
+<th>Tantangan analis</th>
+<th>Respons domain / hasil diskusi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Definisi Tongshu baik</td>
+<td>“Yellow saja atau aktivitas tertentu?”</td>
+<td>Activity-only dipertimbangkan, lalu ditarik setelah Owner memilih yi开市+yellow.</td>
+</tr>
+<tr>
+<td>Ji batang saja</td>
+<td>“Status umum Buruk bisa lolos Bisnis; apakah bug?”</td>
+<td>v0.3: bukan bug, keputusan Owner; FX-01 membuktikan, wajib dua field dan penjelasan ruang aturan. <strong>v0.4: Owner membalik keputusan ini</strong> — lihat GEN-01; divergensi yang tadinya dijelaskan ke member sebagai fitur kini dihapus, FX-01 jadi bukti usang alih-alih bukti berlaku.</td>
+</tr>
+<tr>
+<td>Po yellow</td>
+<td>“Apakah benar celah filter?”</td>
+<td>Riwayat v0.3: veto belum aktif. Pada baseline v0.5, BIS-10 aktif sebagai requirement M dan menggunakan officer terpisah. Audit historis tidak menggantikan recompute sumber aktual.</td>
+</tr>
+<tr>
+<td>Data raw vs ID</td>
+<td>“Panjang array berbeda apakah corrupt?”</td>
+<td>61 perbedaan terkait sentinel; validator harus memahami glossary/flags, bukan zip semua array.</td>
+</tr>
+<tr>
+<td>Kalender dan waktu</td>
+<td>“WIB horizon versus China date?”</td>
+<td>Dua konsep dipisahkan; aturan boundary dan contoh satu jam ditulis eksplisit.</td>
+</tr>
+<tr>
+<td>Cache/PDF</td>
+<td>“Hasil salah profil atau data lama?”</td>
+<td>Key seluruh provenance dan recheck akses sebelum download; snapshot berubah dibatalkan.</td>
+</tr>
+<tr>
+<td>Security UX</td>
+<td>“OTP recovery/admin/session ambigu?”</td>
+<td>Recovery member tetap login tanpa reset; admin lebih kuat; response netral dan konsumsi atomik.</td>
+</tr>
+<tr>
+<td>Estetika</td>
+<td>“Award-level terlalu abstrak untuk developer?”</td>
+<td>Kontrak screen/state, token, focus, motion, copy, budget dan quality gate ditambahkan.</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-17">17. Risiko, dependensi, dan keputusan Owner berikutnya</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Risiko / keputusan</th>
+<th>Dampak / owner</th>
+<th>Penanganan dan syarat penutupan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D1</td>
+<td>“Zodiac DM” ditafsirkan natal day branch</td>
+<td>Hasil clash; Owner/domain</td>
+<td>Konfirmasi nomenklatur sebelum implementasi; contoh 甲子→子 tertulis. Tidak beralih ke shio tahun.</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Jendela bulan WIB berbeda satu jam dari tanggal China</td>
+<td>Akses tanggal; Owner</td>
+<td>Baseline dipertahankan §5; perubahan memerlukan change request.</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Schema/glossary/rules sumber dan inventaris full kalender/remedy belum diserahkan; enam kalender aktual sudah tersedia.</td>
+<td>Release blocker; pengelola data</td>
+<td>Paket v0.5 menyediakan schema/fixture rancangan; pemilik data menyertakan source reference asli atau menyetujui adapter/glossary baru. Validasi manifest full release; tidak mengklaim sumber belum ada hanya karena tidak dilampirkan.</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Peningkatan auth admin, retensi dan baseline beban</td>
+<td>Biaya/operasi; Owner/security/operator</td>
+<td>Review acceptance dan host compatibility sebelum baseline; hindari downgrade tanpa risk signoff.</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Pilihan aliran dan akurasi natal</td>
+<td>Rekomendasi personal; Owner/praktisi</td>
+<td>Profil verified dan provenance; review manusia atas fixtures/lookup, bukan sekadar engine concordance.</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Sumber yi/ji tradisional berbeda antaredisi</td>
+<td>Trust; Owner/domain</td>
+<td>Metode dataset dinyatakan; konflik diangkat untuk review, tidak combine sumber diam-diam.</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>PZB dan wealth hadir di JSON aktual; review terjemahan/source interpretation dan keputusan aktivasi overlay S.</td>
+<td>Akurasi konten; Owner/praktisi</td>
+<td>Gunakan field raw dari dataset terpilih dan provenance; tidak bikin tabel pengganti tanpa sumber. Overlay opsional tidak memblokir core atau mengubah eligibility.</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Presence field G4/tier terkonfirmasi: day_officer, month_ganzhi_by_jie_date, bazi_year_at_noon dan year_month_segments.</td>
+<td>Akurasi Gate 4 dan tier Tongshu; Engineering/domain</td>
+<td>Gap field ditutup oleh enam file; adapter memakai path actual terpisah. Validitas metode, boundary dan source references tetap diperiksa sesuai D9. Tidak fallback ke natal year atau snapshot noon.</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>Filter ketat dapat menghasilkan sedikit/nol tanggal</td>
+<td>UX; product/design</td>
+<td>State zero jujur; bulan lain dalam horizon; tidak longgarkan filter secara otomatis.</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Istilah umum Buruk membuat member takut/bingung</td>
+<td>UX; Owner/content</td>
+<td>Copy tenang dengan kategori transparan; uji perbedaan scope §15.</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>SMTP spam/gagal</td>
+<td>Login; operator</td>
+<td>Uji Gmail/Outlook/Yahoo; queue/retry terukur; bantuan admin, bukan bocorkan email.</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Shared hosting lock/PDF/memory tidak memadai</td>
+<td>Availability; operator</td>
+<td>Gate beban, concurrency limit, migrate bila gagal; bukan janji performa tanpa data.</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Admin salah input profil</td>
+<td>Akurasi; Owner</td>
+<td>Validasi, provenance, preview, save explicit, fixture review.</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Artwork/motion mengurangi fungsi</td>
+<td>UX/performance; design</td>
+<td>Freeze konsep, audit budget/keyboard/reduced-motion; hapus dekorasi yang gagal.</td>
+</tr>
+<tr><td>D9</td><td>Metode candidate branch pada date-level G4/tier.</td><td>Owner/praktisi + analyst</td><td>Usulan tongshu_jie_date_any_bazi_year_segment_v1: month Tongshu Jie-date; veto jika day clash salah satu year segment. Semua enam sampel tidak mencakup pergantian year Li Chun; synthetic boundary disiapkan. Domain reviewer menetapkan approval/method version sebelum rule pack produksi; jika metode belum approved, publish ditolak. Jangan menganggap metadata BaZi instant otomatis menyetujui agregasi date-level ini.</td></tr></tbody></table></div>
+<p>Tindak lanjut v0.5: gunakan paket handoff bernomor untuk coding; domain reviewer menutup D1/D5/D6/D9 yang relevan; operator menutup hosting/SMTP/PDF/restore. BIS-10 aktif dalam requirement; hanya metode sumbernya yang membutuhkan persetujuan domain. D3 ditutup dengan berkas/manifest dan validasi nyata, bukan jawaban “setuju”.</p>
+<h2 id="section-18">18. Keterlacakan dan paket handoff</h2>
+<p>Acceptance setiap requirement memetakan VT-[ID]; seluruh VT aplikasi tetap belum dijalankan. SYN/RAW pada paket04 adalah oracle aktif dengan status eksekusi terpisah; FX lama diarsipkan. Register di bawah mempertahankan 109 requirement dan owner akuntabilitas sebagai peran, bukan tanda tangan aktual.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>P</th>
+<th>Goal</th>
+<th>Sumber</th>
+<th>Owner</th>
+<th>Screen/scope</th>
+<th>Test acceptance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#day-01">DAY-01</a></td>
+<td>M</td>
+<td>G1</td>
+<td>Koreksi istilah dan review gabungan</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/11</td>
+<td>VT-DAY-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#day-02">DAY-02</a></td>
+<td>M</td>
+<td>G1</td>
+<td>Koreksi istilah dan review gabungan</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/11</td>
+<td>VT-DAY-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#bis-01">BIS-01</a></td>
+<td>M</td>
+<td>G1/G2</td>
+<td>Aturan baru Owner + klarifikasi + review integritas</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/07</td>
+<td>VT-BIS-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#bis-02">BIS-02</a></td>
+<td>M</td>
+<td>G1/G2</td>
+<td>Aturan baru Owner + klarifikasi + review integritas</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/07</td>
+<td>VT-BIS-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#bis-03">BIS-03</a></td>
+<td>M</td>
+<td>G1/G2</td>
+<td>Aturan baru Owner + klarifikasi + review integritas</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/07</td>
+<td>VT-BIS-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#bis-04">BIS-04</a></td>
+<td>M</td>
+<td>G1/G2</td>
+<td>Aturan baru Owner + klarifikasi + review integritas</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/07</td>
+<td>VT-BIS-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#bis-05">BIS-05</a></td>
+<td>M</td>
+<td>G1/G2</td>
+<td>Aturan baru Owner + klarifikasi + review integritas</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/07</td>
+<td>VT-BIS-05 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#bis-06">BIS-06</a></td>
+<td>M</td>
+<td>G1/G2</td>
+<td>Aturan baru Owner + klarifikasi + review integritas</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/07</td>
+<td>VT-BIS-06 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#bis-07">BIS-07</a></td>
+<td>M</td>
+<td>G1/G2</td>
+<td>Aturan baru Owner + klarifikasi + review integritas</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/07</td>
+<td>VT-BIS-07 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#bis-08">BIS-08</a></td>
+<td>M</td>
+<td>G1/G2</td>
+<td>Aturan baru Owner + klarifikasi + review integritas</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/07</td>
+<td>VT-BIS-08 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#bis-09">BIS-09</a></td>
+<td>M</td>
+<td>G1/G2</td>
+<td>Aturan baru Owner + klarifikasi + review integritas</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/07</td>
+<td>VT-BIS-09 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#bis-10">BIS-10</a></td>
+<td>M</td>
+<td>G1</td>
+<td>Permintaan pemilik produk, sesi 30 September 2026 — membalik keputusan §4.4 v0.3</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/07</td>
+<td>VT-BIS-10 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#bis-11">BIS-11</a></td>
+<td>M</td>
+<td>G1/G4</td>
+<td>Permintaan pemilik produk, sesi 30 September 2026</td>
+<td>Owner/domain</td>
+<td>SCR-04/05/07</td>
+<td>VT-BIS-11 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#gen-01">GEN-01</a></td>
+<td>M</td>
+<td>G1/G2</td>
+<td>v0.2 §5.3 diubah v0.4 — keputusan pemilik produk, sesi 30 September 2026</td>
+<td>Owner/domain</td>
+<td>SCR-04/05</td>
+<td>VT-GEN-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#gen-02">GEN-02</a></td>
+<td>M</td>
+<td>G1/G2</td>
+<td>v0.2 §5.3 dipertahankan</td>
+<td>Owner/domain</td>
+<td>SCR-04/05</td>
+<td>VT-GEN-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#aux-01">AUX-01</a></td>
+<td>M</td>
+<td>G1</td>
+<td>v0.2 §5.1/5.2 + metadata sampel</td>
+<td>Owner/domain</td>
+<td>SCR-05/11</td>
+<td>VT-AUX-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#aux-02">AUX-02</a></td>
+<td>M</td>
+<td>G1</td>
+<td>v0.2 §5.1/5.2 + metadata sampel</td>
+<td>Owner/domain</td>
+<td>SCR-05/11</td>
+<td>VT-AUX-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#aux-03">AUX-03</a></td>
+<td>M</td>
+<td>G1/G4</td>
+<td>Permintaan pemilik produk, sesi 30 September 2026</td>
+<td>Owner/domain</td>
+<td>SCR-05/11</td>
+<td>VT-AUX-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#pzb-01">PZB-01</a></td>
+<td>S</td>
+<td>G1/G4</td>
+<td>Permintaan pemilik produk, sesi 30 September 2026</td>
+<td>Owner/domain</td>
+<td>SCR-05/11</td>
+<td>VT-PZB-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#dir-01">DIR-01</a></td>
+<td>S</td>
+<td>G1/G4</td>
+<td>Permintaan pemilik produk, sesi 30 September 2026</td>
+<td>Owner/domain</td>
+<td>SCR-05/11</td>
+<td>VT-DIR-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#time-01">TIME-01</a></td>
+<td>M</td>
+<td>G1/G3</td>
+<td>v0.2 CAL01/04 + koreksi timezone</td>
+<td>Owner/data</td>
+<td>SCR-04/05/07</td>
+<td>VT-TIME-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#time-02">TIME-02</a></td>
+<td>M</td>
+<td>G1/G3</td>
+<td>v0.2 CAL01/04 + koreksi timezone</td>
+<td>Owner/data</td>
+<td>SCR-04/05/07</td>
+<td>VT-TIME-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#time-03">TIME-03</a></td>
+<td>M</td>
+<td>G1/G3</td>
+<td>v0.2 CAL01/04 + koreksi timezone</td>
+<td>Owner/data</td>
+<td>SCR-04/05/07</td>
+<td>VT-TIME-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#time-04">TIME-04</a></td>
+<td>M</td>
+<td>G1/G3</td>
+<td>v0.2 CAL01/04 + koreksi timezone</td>
+<td>Owner/data</td>
+<td>SCR-04/05/07</td>
+<td>VT-TIME-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#time-05">TIME-05</a></td>
+<td>M</td>
+<td>G1/G3</td>
+<td>v0.2 CAL01/04 + koreksi timezone</td>
+<td>Owner/data</td>
+<td>SCR-04/05/07</td>
+<td>VT-TIME-05 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ent-01">ENT-01</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH07/SEC01 + review akses</td>
+<td>Owner/security</td>
+<td>SCR-04/06/07</td>
+<td>VT-ENT-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ent-02">ENT-02</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH07/SEC01 + review akses</td>
+<td>Owner/security</td>
+<td>SCR-04/06/07</td>
+<td>VT-ENT-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ent-03">ENT-03</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH07/SEC01 + review akses</td>
+<td>Owner/security</td>
+<td>SCR-04/06/07</td>
+<td>VT-ENT-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#vis-01">VIS-01</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>Permintaan premium Owner + rancangan editorial</td>
+<td>Design lead</td>
+<td>Seluruh SCR</td>
+<td>VT-VIS-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#vis-02">VIS-02</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>Permintaan premium Owner + rancangan editorial</td>
+<td>Design lead</td>
+<td>Seluruh SCR</td>
+<td>VT-VIS-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#vis-03">VIS-03</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>Permintaan premium Owner + rancangan editorial</td>
+<td>Design lead</td>
+<td>Seluruh SCR</td>
+<td>VT-VIS-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#vis-04">VIS-04</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>Permintaan premium Owner + rancangan editorial</td>
+<td>Design lead</td>
+<td>Seluruh SCR</td>
+<td>VT-VIS-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#vis-05">VIS-05</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>Permintaan premium Owner + rancangan editorial</td>
+<td>Design lead</td>
+<td>Seluruh SCR</td>
+<td>VT-VIS-05 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#vis-06">VIS-06</a></td>
+<td>S</td>
+<td>G2/G4</td>
+<td>Permintaan premium Owner + rancangan editorial</td>
+<td>Design lead</td>
+<td>Seluruh SCR</td>
+<td>VT-VIS-06 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ix-01">IX-01</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>NN/G/APG + rancangan perilaku produk</td>
+<td>UX lead</td>
+<td>Seluruh SCR</td>
+<td>VT-IX-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ix-02">IX-02</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>NN/G/APG + rancangan perilaku produk</td>
+<td>UX lead</td>
+<td>Seluruh SCR</td>
+<td>VT-IX-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ix-03">IX-03</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>NN/G/APG + rancangan perilaku produk</td>
+<td>UX lead</td>
+<td>Seluruh SCR</td>
+<td>VT-IX-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ix-04">IX-04</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>NN/G/APG + rancangan perilaku produk</td>
+<td>UX lead</td>
+<td>Seluruh SCR</td>
+<td>VT-IX-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ix-05">IX-05</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>NN/G/APG + rancangan perilaku produk</td>
+<td>UX lead</td>
+<td>Seluruh SCR</td>
+<td>VT-IX-05 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ix-06">IX-06</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>NN/G/APG + rancangan perilaku produk</td>
+<td>UX lead</td>
+<td>Seluruh SCR</td>
+<td>VT-IX-06 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ix-07">IX-07</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>NN/G/APG + rancangan perilaku produk</td>
+<td>UX lead</td>
+<td>Seluruh SCR</td>
+<td>VT-IX-07 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ix-08">IX-08</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>NN/G/APG + rancangan perilaku produk</td>
+<td>UX lead</td>
+<td>Seluruh SCR</td>
+<td>VT-IX-08 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ix-09">IX-09</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>NN/G/APG + rancangan perilaku produk</td>
+<td>UX lead</td>
+<td>Seluruh SCR</td>
+<td>VT-IX-09 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ix-10">IX-10</a></td>
+<td>M</td>
+<td>G2/G4</td>
+<td>NN/G/APG + rancangan perilaku produk</td>
+<td>UX lead</td>
+<td>Seluruh SCR</td>
+<td>VT-IX-10 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#auth-01">AUTH-01</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH + review keamanan OTP/admin</td>
+<td>Security lead</td>
+<td>SCR-01/02/03/13</td>
+<td>VT-AUTH-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#auth-02">AUTH-02</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH + review keamanan OTP/admin</td>
+<td>Security lead</td>
+<td>SCR-01/02/03/13</td>
+<td>VT-AUTH-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#auth-03">AUTH-03</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH + review keamanan OTP/admin</td>
+<td>Security lead</td>
+<td>SCR-01/02/03/13</td>
+<td>VT-AUTH-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#auth-04">AUTH-04</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH + review keamanan OTP/admin</td>
+<td>Security lead</td>
+<td>SCR-01/02/03/13</td>
+<td>VT-AUTH-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#auth-05">AUTH-05</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH + review keamanan OTP/admin</td>
+<td>Security lead</td>
+<td>SCR-01/02/03/13</td>
+<td>VT-AUTH-05 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#auth-06">AUTH-06</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH + review keamanan OTP/admin</td>
+<td>Security lead</td>
+<td>SCR-01/02/03/13</td>
+<td>VT-AUTH-06 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#auth-07">AUTH-07</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH + review keamanan OTP/admin</td>
+<td>Security lead</td>
+<td>SCR-01/02/03/13</td>
+<td>VT-AUTH-07 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#auth-08">AUTH-08</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH + review keamanan OTP/admin</td>
+<td>Security lead</td>
+<td>SCR-01/02/03/13</td>
+<td>VT-AUTH-08 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#auth-09">AUTH-09</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH + review keamanan OTP/admin</td>
+<td>Security lead</td>
+<td>SCR-01/02/03/13</td>
+<td>VT-AUTH-09 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#auth-10">AUTH-10</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH + review keamanan OTP/admin</td>
+<td>Security lead</td>
+<td>SCR-01/02/03/13</td>
+<td>VT-AUTH-10 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#auth-11">AUTH-11</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 AUTH + review keamanan OTP/admin</td>
+<td>Security lead</td>
+<td>SCR-01/02/03/13</td>
+<td>VT-AUTH-11 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#adm-01">ADM-01</a></td>
+<td>M</td>
+<td>G3/G5</td>
+<td>v0.2 ADM + review governance</td>
+<td>Owner/QA</td>
+<td>SCR-10/11/12/13/14</td>
+<td>VT-ADM-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#adm-02">ADM-02</a></td>
+<td>M</td>
+<td>G3/G5</td>
+<td>v0.2 ADM + review governance</td>
+<td>Owner/QA</td>
+<td>SCR-10/11/12/13/14</td>
+<td>VT-ADM-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#adm-03">ADM-03</a></td>
+<td>M</td>
+<td>G3/G5</td>
+<td>v0.2 ADM + review governance</td>
+<td>Owner/QA</td>
+<td>SCR-10/11/12/13/14</td>
+<td>VT-ADM-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#adm-04">ADM-04</a></td>
+<td>M</td>
+<td>G3/G5</td>
+<td>v0.2 ADM + review governance</td>
+<td>Owner/QA</td>
+<td>SCR-10/11/12/13/14</td>
+<td>VT-ADM-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#adm-05">ADM-05</a></td>
+<td>M</td>
+<td>G3/G5</td>
+<td>v0.2 ADM + review governance</td>
+<td>Owner/QA</td>
+<td>SCR-10/11/12/13/14</td>
+<td>VT-ADM-05 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#adm-06">ADM-06</a></td>
+<td>S</td>
+<td>G3/G5</td>
+<td>v0.2 ADM + review governance</td>
+<td>Owner/QA</td>
+<td>SCR-10/11/12/13/14</td>
+<td>VT-ADM-06 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#adm-07">ADM-07</a></td>
+<td>M</td>
+<td>G3/G5</td>
+<td>v0.2 ADM + review governance</td>
+<td>Owner/QA</td>
+<td>SCR-10/11/12/13/14</td>
+<td>VT-ADM-07 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#adm-08">ADM-08</a></td>
+<td>M</td>
+<td>G3/G5</td>
+<td>v0.2 ADM + review governance</td>
+<td>Owner/QA</td>
+<td>SCR-10/11/12/13/14</td>
+<td>VT-ADM-08 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#sec-01">SEC-01</a></td>
+<td>M</td>
+<td>G2/G3</td>
+<td>v0.2 section + review navigasi</td>
+<td>Owner/content</td>
+<td>SCR-04/06</td>
+<td>VT-SEC-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#sec-02">SEC-02</a></td>
+<td>M</td>
+<td>G2/G3</td>
+<td>v0.2 section + review navigasi</td>
+<td>Owner/content</td>
+<td>SCR-04/06</td>
+<td>VT-SEC-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#sec-03">SEC-03</a></td>
+<td>M</td>
+<td>G2/G3</td>
+<td>v0.2 section + review navigasi</td>
+<td>Owner/content</td>
+<td>SCR-04/06</td>
+<td>VT-SEC-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#sec-04">SEC-04</a></td>
+<td>S</td>
+<td>G2/G3</td>
+<td>v0.2 section + review navigasi</td>
+<td>Owner/content</td>
+<td>SCR-04/06</td>
+<td>VT-SEC-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#con-01">CON-01</a></td>
+<td>M</td>
+<td>G3/G4</td>
+<td>v0.2 CON + review konten/embed</td>
+<td>Owner/content/security</td>
+<td>SCR-06</td>
+<td>VT-CON-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#con-02">CON-02</a></td>
+<td>M</td>
+<td>G3/G4</td>
+<td>v0.2 CON + review konten/embed</td>
+<td>Owner/content/security</td>
+<td>SCR-06</td>
+<td>VT-CON-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#con-03">CON-03</a></td>
+<td>M</td>
+<td>G3/G4</td>
+<td>v0.2 CON + review konten/embed</td>
+<td>Owner/content/security</td>
+<td>SCR-06</td>
+<td>VT-CON-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#con-04">CON-04</a></td>
+<td>S</td>
+<td>G3/G4</td>
+<td>v0.2 CON + review konten/embed</td>
+<td>Owner/content/security</td>
+<td>SCR-06</td>
+<td>VT-CON-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#pdf-01">PDF-01</a></td>
+<td>M</td>
+<td>G1/G3/G4</td>
+<td>v0.2 PDF + review snapshot/race</td>
+<td>QA/PDF lead</td>
+<td>SCR-07</td>
+<td>VT-PDF-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#pdf-02">PDF-02</a></td>
+<td>M</td>
+<td>G1/G3/G4</td>
+<td>v0.2 PDF + review snapshot/race</td>
+<td>QA/PDF lead</td>
+<td>SCR-07</td>
+<td>VT-PDF-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#pdf-03">PDF-03</a></td>
+<td>M</td>
+<td>G1/G3/G4</td>
+<td>v0.2 PDF + review snapshot/race</td>
+<td>QA/PDF lead</td>
+<td>SCR-07</td>
+<td>VT-PDF-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#pdf-04">PDF-04</a></td>
+<td>M</td>
+<td>G1/G3/G4</td>
+<td>v0.2 PDF + review snapshot/race</td>
+<td>QA/PDF lead</td>
+<td>SCR-07</td>
+<td>VT-PDF-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#pdf-05">PDF-05</a></td>
+<td>M</td>
+<td>G1/G3/G4</td>
+<td>v0.2 PDF + review snapshot/race</td>
+<td>QA/PDF lead</td>
+<td>SCR-07</td>
+<td>VT-PDF-05 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#pdf-06">PDF-06</a></td>
+<td>M</td>
+<td>G1/G3/G4</td>
+<td>v0.2 PDF + review snapshot/race</td>
+<td>QA/PDF lead</td>
+<td>SCR-07</td>
+<td>VT-PDF-06 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#pdf-07">PDF-07</a></td>
+<td>M</td>
+<td>G1/G3/G4</td>
+<td>v0.2 PDF + review snapshot/race</td>
+<td>QA/PDF lead</td>
+<td>SCR-07</td>
+<td>VT-PDF-07 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#pdf-08">PDF-08</a></td>
+<td>S</td>
+<td>G1/G3/G4</td>
+<td>v0.2 PDF + review snapshot/race</td>
+<td>QA/PDF lead</td>
+<td>SCR-07</td>
+<td>VT-PDF-08 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#data-01">DATA-01</a></td>
+<td>M</td>
+<td>G1/G5</td>
+<td>v0.2 data + audit JSON/review transaksi</td>
+<td>Data/engineering lead</td>
+<td>SCR-04/05/11/14</td>
+<td>VT-DATA-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#data-02">DATA-02</a></td>
+<td>M</td>
+<td>G1/G5</td>
+<td>v0.2 data + audit JSON/review transaksi</td>
+<td>Data/engineering lead</td>
+<td>SCR-04/05/11/14</td>
+<td>VT-DATA-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#data-03">DATA-03</a></td>
+<td>M</td>
+<td>G1/G5</td>
+<td>v0.2 data + audit JSON/review transaksi</td>
+<td>Data/engineering lead</td>
+<td>SCR-04/05/11/14</td>
+<td>VT-DATA-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#data-04">DATA-04</a></td>
+<td>M</td>
+<td>G1/G5</td>
+<td>v0.2 data + audit JSON/review transaksi</td>
+<td>Data/engineering lead</td>
+<td>SCR-04/05/11/14</td>
+<td>VT-DATA-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#data-05">DATA-05</a></td>
+<td>M</td>
+<td>G1/G5</td>
+<td>v0.2 data + audit JSON/review transaksi</td>
+<td>Data/engineering lead</td>
+<td>SCR-04/05/11/14</td>
+<td>VT-DATA-05 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#data-06">DATA-06</a></td>
+<td>M</td>
+<td>G1/G5</td>
+<td>v0.2 data + audit JSON/review transaksi</td>
+<td>Data/engineering lead</td>
+<td>SCR-04/05/11/14</td>
+<td>VT-DATA-06 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#data-07">DATA-07</a></td>
+<td>M</td>
+<td>G1/G5</td>
+<td>v0.2 data + audit JSON/review transaksi</td>
+<td>Data/engineering lead</td>
+<td>SCR-04/05/11/14</td>
+<td>VT-DATA-07 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#data-08">DATA-08</a></td>
+<td>M</td>
+<td>G1/G5</td>
+<td>v0.2 data + audit JSON/review transaksi</td>
+<td>Data/engineering lead</td>
+<td>SCR-04/05/11/14</td>
+<td>VT-DATA-08 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#data-09">DATA-09</a></td>
+<td>M</td>
+<td>G1/G5</td>
+<td>v0.2 data + audit JSON/review transaksi</td>
+<td>Data/engineering lead</td>
+<td>SCR-04/05/11/14</td>
+<td>VT-DATA-09 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#data-10">DATA-10</a></td>
+<td>M</td>
+<td>G1/G5</td>
+<td>v0.2 data + audit JSON/review transaksi</td>
+<td>Data/engineering lead</td>
+<td>SCR-04/05/11/14</td>
+<td>VT-DATA-10 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#nfr-01">NFR-01</a></td>
+<td>M</td>
+<td>G4/G5</td>
+<td>v0.2 NFR + target produk/WebVitals/PHP</td>
+<td>Operator/QA</td>
+<td>Seluruh SCR</td>
+<td>VT-NFR-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#nfr-02">NFR-02</a></td>
+<td>M</td>
+<td>G4/G5</td>
+<td>v0.2 NFR + target produk/WebVitals/PHP</td>
+<td>Operator/QA</td>
+<td>Seluruh SCR</td>
+<td>VT-NFR-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#nfr-03">NFR-03</a></td>
+<td>M</td>
+<td>G4/G5</td>
+<td>v0.2 NFR + target produk/WebVitals/PHP</td>
+<td>Operator/QA</td>
+<td>Seluruh SCR</td>
+<td>VT-NFR-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#nfr-04">NFR-04</a></td>
+<td>M</td>
+<td>G4/G5</td>
+<td>v0.2 NFR + target produk/WebVitals/PHP</td>
+<td>Operator/QA</td>
+<td>Seluruh SCR</td>
+<td>VT-NFR-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#nfr-05">NFR-05</a></td>
+<td>M</td>
+<td>G4/G5</td>
+<td>v0.2 NFR + target produk/WebVitals/PHP</td>
+<td>Operator/QA</td>
+<td>Seluruh SCR</td>
+<td>VT-NFR-05 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#nfr-06">NFR-06</a></td>
+<td>M</td>
+<td>G4/G5</td>
+<td>v0.2 NFR + target produk/WebVitals/PHP</td>
+<td>Operator/QA</td>
+<td>Seluruh SCR</td>
+<td>VT-NFR-06 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#nfr-07">NFR-07</a></td>
+<td>S</td>
+<td>G4/G5</td>
+<td>v0.2 NFR + target produk/WebVitals/PHP</td>
+<td>Operator/QA</td>
+<td>Seluruh SCR</td>
+<td>VT-NFR-07 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#secur-01">SECUR-01</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 STRIDE + ASVS/review</td>
+<td>Security lead</td>
+<td>Seluruh SCR</td>
+<td>VT-SECUR-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#secur-02">SECUR-02</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 STRIDE + ASVS/review</td>
+<td>Security lead</td>
+<td>Seluruh SCR</td>
+<td>VT-SECUR-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#secur-03">SECUR-03</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 STRIDE + ASVS/review</td>
+<td>Security lead</td>
+<td>Seluruh SCR</td>
+<td>VT-SECUR-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#secur-04">SECUR-04</a></td>
+<td>M</td>
+<td>G3</td>
+<td>v0.2 STRIDE + ASVS/review</td>
+<td>Security lead</td>
+<td>Seluruh SCR</td>
+<td>VT-SECUR-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#priv-01">PRIV-01</a></td>
+<td>M</td>
+<td>G3/G5</td>
+<td>v0.2 privasi + UU PDP/review retensi</td>
+<td>Owner/privacy</td>
+<td>Onboarding/operasi</td>
+<td>VT-PRIV-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#priv-02">PRIV-02</a></td>
+<td>M</td>
+<td>G3/G5</td>
+<td>v0.2 privasi + UU PDP/review retensi</td>
+<td>Owner/privacy</td>
+<td>Onboarding/operasi</td>
+<td>VT-PRIV-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#priv-03">PRIV-03</a></td>
+<td>M</td>
+<td>G3/G5</td>
+<td>v0.2 privasi + UU PDP/review retensi</td>
+<td>Owner/privacy</td>
+<td>Onboarding/operasi</td>
+<td>VT-PRIV-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#priv-04">PRIV-04</a></td>
+<td>M</td>
+<td>G3/G5</td>
+<td>v0.2 privasi + UU PDP/review retensi</td>
+<td>Owner/privacy</td>
+<td>Onboarding/operasi</td>
+<td>VT-PRIV-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ops-01">OPS-01</a></td>
+<td>M</td>
+<td>G5</td>
+<td>v0.2 operasi + review restore/monitor</td>
+<td>Operator/Owner</td>
+<td>SCR-14/operasi</td>
+<td>VT-OPS-01 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ops-02">OPS-02</a></td>
+<td>M</td>
+<td>G5</td>
+<td>v0.2 operasi + review restore/monitor</td>
+<td>Operator/Owner</td>
+<td>SCR-14/operasi</td>
+<td>VT-OPS-02 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ops-03">OPS-03</a></td>
+<td>M</td>
+<td>G5</td>
+<td>v0.2 operasi + review restore/monitor</td>
+<td>Operator/Owner</td>
+<td>SCR-14/operasi</td>
+<td>VT-OPS-03 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ops-04">OPS-04</a></td>
+<td>M</td>
+<td>G5</td>
+<td>v0.2 operasi + review restore/monitor</td>
+<td>Operator/Owner</td>
+<td>SCR-14/operasi</td>
+<td>VT-OPS-04 · belum dijalankan</td>
+</tr>
+<tr>
+<td><a href="#ops-05">OPS-05</a></td>
+<td>S</td>
+<td>G5</td>
+<td>v0.2 operasi + review restore/monitor</td>
+<td>Operator/Owner</td>
+<td>SCR-14/operasi</td>
+<td>VT-OPS-05 · belum dijalankan</td>
+</tr>
+</tbody></table></div>
+<p><strong>Handoff v0.5:</strong> dokumen02–08 melengkapi sitemap, model data/schema, rules/fixtures, UX/wireframe, kontrak teknis, verifikasi, dan runbook. SRS ini menetapkan requirement; artifacts pendamping memberi kontrak implementasi. Tidak ada klaim website telah dibangun, diuji, atau dirilis.</p>
+<h3>18.1 Referensi domain tambahan dan batas pembuktian</h3>
+<p>Dokumentasi primer engine: <a href="https://6tail.cn/calendar/lunar.yiji.html">Yi/Ji dan sect</a>, <a href="https://6tail.cn/calendar/lunar.chongsha.html">Clash</a>, <a href="https://6tail.cn/calendar/lunar.xun.html">Xun/Kong Wang</a>. Dokumentasi Yi/Ji menyebut pendekatan tabel hasil riset data kalender serta kemungkinan perbedaan dengan sumber lain. Sect 1 mengganti bulan Tongshu berdasarkan tanggal Jie, sect 2 berdasarkan instant; dataset memakai sect 1. Sentinel 无 dikembalikan ketika tidak ada entries. Konvensi ini dibekukan pada metadata dan diverifikasi validator; kesesuaian engine tidak membuktikan efek hari baik terhadap bisnis.</p>
+<h3>18.2 Pemeriksaan dokumen yang dilakukan pada revisi ini</h3>
+<div class="table-wrap"><table><thead><tr><th>Pemeriksaan</th><th>Status v0.5</th></tr></thead><tbody>
+<tr><td>Register</td><td>109 ID requirement dipertahankan; prioritas 100 M dan9 S. Pemeriksaan struktur/trace dilakukan terhadap file final.</td></tr>
+<tr><td>Source/field</td><td>Enam JSON aktual tersedia; officer/deity dan month/year segmented source ditemukan. Audit subset di §14.4 dan paket04; tidak disebut full astronomical validation.</td></tr>
+<tr><td>Retrocheck</td><td>Reviewer system analyst mencari counterexample, race, dependency dan stale expected. Rating/rubric dan bukti koreksi pada dokumen07.</td></tr>
+<tr><td>UX</td><td>Review heuristik dokumen oleh agen perspektif NN/G; kritik/rating/dampak perbaikan pada dokumen05. Tidak ada usability test manusia atau audit resmi.</td></tr>
+<tr><td>Produk/hosting</td><td>Belum ada implementasi; VT/Q3–Q8 produk tetap pending. Snapshot/oracle test tidak membuktikan performa atau keamanan produksi.</td></tr>
+</tbody></table></div><p>Dokumen diperiksa untuk duplicate ID, internal anchor, register requirement, field collision, gate count, dan stale assertions. Hasil pemeriksaan final tercatat pada paket07; screenshot dokumen, bila dihasilkan, hanya QA layout dokumen.</p><footer>Portal Member BaZi Life Path · SRS Interaction v0.5 · 3 Oktober 2026 · Baseline rancangan handoff · Dokumen spesifikasi, bukan produk teruji.</footer></main></body></html>

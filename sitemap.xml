@@ -12,7 +12,13 @@
   <!-- ── HALAMAN LAYANAN & UTAMA ── -->
   <url>
     <loc>https://bazilifepath.com/kalkulator-bazi.html</loc>
-    <lastmod>2026-08-25</lastmod>
+    <lastmod>2026-08-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bazilifepath.com/artikel/psikologi-keputusan/cek-hoki-2027.html</loc>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -48,7 +54,7 @@
   </url>
   <url>
     <loc>https://bazilifepath.com/faq.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -68,7 +74,7 @@
   <!-- ── HALAMAN ARTIKEL (INDEX) ── -->
   <url>
     <loc>https://bazilifepath.com/artikel.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -98,7 +104,7 @@
   </url>
   <url>
     <loc>https://bazilifepath.com/artikel/pertanyaan-kritis/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -140,14 +146,14 @@
 
   <url>
     <loc>https://bazilifepath.com/artikel/love-path/red-matchmaker-bazi.html</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://bazilifepath.com/artikel/love-path/hong-yan-bazi.html</loc>
-    <lastmod>2026-08-29</lastmod>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -174,6 +180,13 @@
   <url>
     <loc>https://bazilifepath.com/artikel/bisnis-usaha/trader-atau-investor-bazi.html</loc>
     <lastmod>2026-08-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://bazilifepath.com/artikel/love-path/gu-chen-gua-su-bazi.html</loc>
+    <lastmod>2026-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

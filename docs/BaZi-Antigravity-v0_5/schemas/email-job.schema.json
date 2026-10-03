@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.bazilifepath.invalid/v0.5/email-job.schema.json",
+  "title": "email-job v0.5",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "updated_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "last_tx_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "challenge_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "state": {
+      "enum": [
+        "queued",
+        "sending",
+        "delivered",
+        "failed",
+        "expired"
+      ]
+    },
+    "encrypted_payload": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "key_version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "algorithm": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "nonce_base64": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "ciphertext_base64": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "tag_base64": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "key_version",
+            "algorithm",
+            "nonce_base64",
+            "ciphertext_base64",
+            "tag_base64"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expires_at": {
+      "$ref": "common.schema.json#/$defs/utc"
+    },
+    "attempts": {
+      "$ref": "common.schema.json#/$defs/count"
+    },
+    "last_error_code": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/key"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "delivered_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "record_version": {
+      "$ref": "common.schema.json#/$defs/version"
+    }
+  },
+  "required": [
+    "schema_version",
+    "created_at",
+    "updated_at",
+    "last_tx_id",
+    "id",
+    "challenge_id",
+    "state",
+    "encrypted_payload",
+    "expires_at",
+    "attempts",
+    "last_error_code",
+    "delivered_at",
+    "record_version"
+  ],
+  "additionalProperties": false
+}

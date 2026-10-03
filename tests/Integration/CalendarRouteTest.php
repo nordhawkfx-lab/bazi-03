@@ -1,0 +1,388 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Integration;
+
+use App\Admin\MemberAdminService;
+use App\Audit\AuditLogger;
+use App\Auth\OtpChallengeService;
+use App\Auth\SessionService;
+use App\Calendar\CalendarAdapter;
+use App\Calendar\CalendarController;
+use App\Calendar\CalendarPresenter;
+use App\Core\Config;
+use App\Core\FrozenClock;
+use App\RuleEngine\RuleEvaluator;
+use App\Storage\AdminRepository;
+use App\Storage\AuthIndexRepository;
+use App\Storage\FlockMutex;
+use App\Storage\MemberRepository;
+use App\Storage\TransactionContext;
+use App\Storage\TransactionManager;
+use RuntimeException;
+
+final class CalendarRouteTest
+{
+    private string $tempStorage;
+    private FrozenClock $clock;
+    private FlockMutex $mutex;
+    private TransactionManager $txManager;
+    private MemberRepository $memberRepo;
+    private AdminRepository $adminRepo;
+    private AuthIndexRepository $authIndex;
+    private SessionService $sessionService;
+    private OtpChallengeService $otpService;
+    private AuditLogger $auditLogger;
+    private MemberAdminService $adminService;
+    private CalendarPresenter $presenter;
+    private CalendarController $calendarController;
+    private Config $config;
+
+    private function assertTrue(bool $condition, string $msg = 'Assertion failed'): void
+    {
+        if (!$condition) {
+            throw new RuntimeException($msg);
+        }
+    }
+
+    private function assertEquals(mixed $expected, mixed $actual, string $msg = ''): void
+    {
+        if ($expected !== $actual) {
+            throw new RuntimeException(
+                ($msg ? $msg . ': ' : '') . "Expected " . var_export($expected, true) . ", got " . var_export($actual, true)
+            );
+        }
+    }
+
+    public function setUp(): void
+    {
+        $this->tempStorage = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'bazi_calroute_test_' . bin2hex(random_bytes(6));
+        mkdir($this->tempStorage . '/locks', 0750, true);
+        mkdir($this->tempStorage . '/subjects/members', 0750, true);
+        mkdir($this->tempStorage . '/subjects/admins', 0750, true);
+        mkdir($this->tempStorage . '/index', 0750, true);
+        mkdir($this->tempStorage . '/transactions', 0750, true);
+        mkdir($this->tempStorage . '/security/sessions', 0750, true);
+        mkdir($this->tempStorage . '/security/otp', 0750, true);
+        mkdir($this->tempStorage . '/audit', 0750, true);
+
+        // Fixed clock: 2026-10-03 -> Horizon: 2026-10, 2026-11, 2026-12
+        $this->clock = new FrozenClock('2026-10-03T10:00:00Z');
+        $this->mutex = new FlockMutex($this->tempStorage . '/locks');
+        $this->txManager = new TransactionManager($this->tempStorage, $this->mutex, $this->clock);
+        $this->memberRepo = new MemberRepository($this->tempStorage, $this->clock);
+        $this->adminRepo = new AdminRepository($this->tempStorage, $this->clock);
+        $this->authIndex = new AuthIndexRepository($this->tempStorage, $this->clock);
+        $this->sessionService = new SessionService($this->tempStorage, $this->clock, $this->authIndex);
+        $this->otpService = new OtpChallengeService($this->tempStorage, $this->clock, 'test-pepper-secret-32-chars-long!');
+        $this->auditLogger = new AuditLogger($this->tempStorage, $this->clock);
+
+        $baseConfig = require dirname(__DIR__, 2) . '/app/config/app.php';
+        $baseConfig['PRIVATE_STORAGE_ROOT'] = $this->tempStorage;
+        $this->config = new Config($baseConfig);
+
+        $this->adminService = new MemberAdminService(
+            $this->txManager,
+            $this->memberRepo,
+            $this->adminRepo,
+            $this->authIndex,
+            $this->sessionService,
+            $this->otpService,
+            $this->auditLogger,
+            $this->clock
+        );
+
+        $calendarSourceDir = dirname(__DIR__, 2) . '/docs/BaZi-Antigravity-v0_5/source-calendar';
+        $adapter = new CalendarAdapter();
+        $evaluator = new RuleEvaluator();
+        $this->presenter = new CalendarPresenter($adapter, $evaluator, $this->clock, $calendarSourceDir);
+
+        $this->calendarController = new CalendarController(
+            $this->presenter,
+            $this->memberRepo,
+            $this->authIndex,
+            $this->sessionService,
+            $this->txManager,
+            $this->clock,
+            $this->config
+        );
+    }
+
+    public function tearDown(): void
+    {
+        $this->mutex->releaseAll();
+        $it = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($this->tempStorage, \FilesystemIterator::SKIP_DOTS),
+            \RecursiveIteratorIterator::CHILD_FIRST
+        );
+        foreach ($it as $file) {
+            if ($file->isDir()) {
+                @rmdir($file->getRealPath());
+            } else {
+                @unlink($file->getRealPath());
+            }
+        }
+        @rmdir($this->tempStorage);
+    }
+
+    public function testMemberLoginFlowAndLandingRedirect(): void
+    {
+        // 1. Buat member dengan password 'RahasiaMember#123'
+        $memberId = 'member-rt-001';
+        $username = 'budi.santoso';
+        $plainPassword = 'RahasiaMember#123';
+        $passwordHash = password_hash($plainPassword, PASSWORD_BCRYPT);
+
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username, $passwordHash) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Budi Santoso',
+                'email' => 'budi@example.com',
+                'password_hash' => $passwordHash,
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['metal'],
+                'ji_shen' => ['fire'],
+                'verification' => [
+                    'status' => 'verified',
+                    'analyzed_by' => 'DJ Nordhawk',
+                    'verified_at' => '2026-10-01T00:00:00Z',
+                ],
+                'sections' => ['hari_bisnis', 'beramal'],
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+
+        // 2. GET /login -> ambil CSRF token
+        $loginPageResp = $this->calendarController->handle('GET', '/login');
+        $this->assertEquals(200, $loginPageResp->getStatusCode());
+        $csrfCookie = $loginPageResp->getCookie(CalendarController::COOKIE_CSRF_NAME);
+        $this->assertTrue(!empty($csrfCookie), 'CSRF cookie must be emitted on GET /login');
+
+        // 3. POST /actions/member/login dengan kredensial sah
+        $loginPostResp = $this->calendarController->handle(
+            'POST',
+            '/actions/member/login',
+            [],
+            [
+                'csrf_token' => $csrfCookie,
+                'username' => $username,
+                'password' => $plainPassword,
+            ],
+            [
+                CalendarController::COOKIE_CSRF_NAME => $csrfCookie,
+            ]
+        );
+
+        $this->assertEquals(303, $loginPostResp->getStatusCode());
+        $this->assertEquals('/', $loginPostResp->getHeader('Location'));
+        $memberSessionToken = $loginPostResp->getCookie(CalendarController::COOKIE_MEMBER_SESSION);
+        $this->assertTrue(!empty($memberSessionToken), 'Member session cookie must be emitted on login');
+
+        // 4. GET / dengan sesi member -> Landing redirect ke mode Beramal
+        $landingResp = $this->calendarController->handle(
+            'GET',
+            '/',
+            [],
+            [],
+            [CalendarController::COOKIE_MEMBER_SESSION => $memberSessionToken]
+        );
+        $this->assertEquals(303, $landingResp->getStatusCode());
+        $this->assertEquals('/kalender?mode=beramal', $landingResp->getHeader('Location'));
+
+        // 5. GET /kalender?mode=bisnis dengan sesi member -> Menampilkan kalender bisnis 200
+        $calResp = $this->calendarController->handle(
+            'GET',
+            '/kalender',
+            ['mode' => 'bisnis', 'bulan' => '2026-10'],
+            [],
+            [CalendarController::COOKIE_MEMBER_SESSION => $memberSessionToken]
+        );
+        $this->assertEquals(200, $calResp->getStatusCode());
+        $body = $calResp->getBody();
+        $this->assertTrue(str_contains($body, 'Buka Bisnis'), 'Page must contain title Buka Bisnis');
+        $this->assertTrue(str_contains($body, 'Budi Santoso'), 'Page must contain member name');
+        $this->assertTrue(str_contains($body, 'Pemeriksaan 4 Syarat Buka Bisnis'), 'Page must contain 4 gates checklist');
+    }
+
+    public function testUnauthenticatedAccessRedirectsToLogin(): void
+    {
+        $resp = $this->calendarController->handle('GET', '/kalender');
+        $this->assertEquals(303, $resp->getStatusCode());
+        $this->assertEquals('/login', $resp->getHeader('Location'));
+    }
+
+    public function testHorizonOutOfRangeReturns403(): void
+    {
+        // Setup session
+        $memberId = 'member-rt-002';
+        $username = 'citra.kirana';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Citra Kirana',
+                'email' => 'citra@example.com',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['fire'],
+                'ji_shen' => ['water'],
+                'sections' => ['hari_bisnis'],
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+
+        $sessionToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId) {
+            return $this->sessionService->createMemberSession($ctx, $memberId, 1);
+        });
+
+        // Bulan di luar horizon (2025-01)
+        $resp = $this->calendarController->handle(
+            'GET',
+            '/kalender',
+            ['bulan' => '2025-01'],
+            [],
+            [CalendarController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+
+        $this->assertEquals(403, $resp->getStatusCode());
+        $this->assertTrue(str_contains($resp->getBody(), '403 Akses Ditolak'), 'Must return 403 message');
+    }
+
+    public function testForbiddenModeReturns404(): void
+    {
+        $memberId = 'member-rt-003';
+        $username = 'dani.pedrosa';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Dani Pedrosa',
+                'email' => 'dani@example.com',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['fire'],
+                'ji_shen' => ['water'],
+                'sections' => ['hari_bisnis'], // Tidak punya section 'beramal'
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+
+        $sessionToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId) {
+            return $this->sessionService->createMemberSession($ctx, $memberId, 1);
+        });
+
+        // Mencoba akses mode beramal padahal tidak berhak
+        $resp = $this->calendarController->handle(
+            'GET',
+            '/kalender',
+            ['mode' => 'beramal'],
+            [],
+            [CalendarController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+
+        $this->assertEquals(404, $resp->getStatusCode());
+        $this->assertTrue(str_contains($resp->getBody(), '404 Mode Tidak Ditemukan'), 'Must return 404 error');
+    }
+
+    public function testAdminPreviewCalendarAccess(): void
+    {
+        // 1. Buat admin
+        $adminId = 'admin-rt-001';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($adminId) {
+            $this->adminRepo->create($ctx, [
+                'id' => $adminId,
+                'username' => 'owner.admin',
+                'name' => 'DJ Nordhawk',
+                'email' => 'owner@example.com',
+                'role' => 'owner',
+                'password_hash' => 'hash',
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $adminId, 'admin', 'owner.admin', 1, true);
+        });
+
+        $adminToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($adminId) {
+            return $this->sessionService->createAdminSession($ctx, $adminId, 'owner', 1);
+        });
+
+        // 2. Buat member
+        $memberId = 'member-rt-004';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => 'elena.rodriguez',
+                'name' => 'Elena Rodriguez',
+                'email' => 'elena@example.com',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['fire'],
+                'ji_shen' => ['water'],
+                'sections' => ['hari_bisnis'],
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', 'elena.rodriguez', 1, true);
+        });
+
+        // 3. Akses /kalender dengan cookie admin + query preview_member_id
+        $resp = $this->calendarController->handle(
+            'GET',
+            '/kalender',
+            ['preview_member_id' => $memberId, 'mode' => 'bisnis'],
+            [],
+            [CalendarController::COOKIE_ADMIN_SESSION => $adminToken]
+        );
+
+        $this->assertEquals(200, $resp->getStatusCode());
+        $body = $resp->getBody();
+        $this->assertTrue(str_contains($body, 'PRATINJAU ADMINISTRATOR'), 'Admin preview banner must be visible');
+        $this->assertTrue(str_contains($body, 'Elena Rodriguez'), 'Must display target member name');
+    }
+
+    public function testMemberLogoutRevokesSession(): void
+    {
+        $memberId = 'member-rt-005';
+        $username = 'fani.rahma';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Fani Rahma',
+                'email' => 'fani@example.com',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['fire'],
+                'ji_shen' => ['water'],
+                'sections' => ['hari_bisnis'],
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+
+        $sessionToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId) {
+            return $this->sessionService->createMemberSession($ctx, $memberId, 1);
+        });
+
+        // Validasi sesi aktif
+        $this->assertTrue($this->sessionService->validateSession($sessionToken, 'member') !== null);
+
+        // POST /actions/logout
+        $resp = $this->calendarController->handle(
+            'POST',
+            '/actions/logout',
+            [],
+            [],
+            [CalendarController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+
+        $this->assertEquals(303, $resp->getStatusCode());
+        $this->assertEquals('/login', $resp->getHeader('Location'));
+
+        // Sesi sudah dibatalkan
+        $this->assertTrue($this->sessionService->validateSession($sessionToken, 'member') === null);
+    }
+}

@@ -6,8 +6,23 @@
 (function () {
   'use strict';
 
+  // ── Google Analytics 4 ──────────────────────────────────────────
+  (function injectGA() {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2FP8F0LML6';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', 'G-2FP8F0LML6');
+  })();
+  // ────────────────────────────────────────────────────────────────
+
   var PAGE_MAP = {
     'index.html':              '.nav-logo',
+    'kalkulator-bazi.html':    '.footer-link-kalkulator',
     'pendekatan.html':         '.nav-link-pendekatan',
     'remedy.html':             '.nav-link-remedy',
     'yang-anda-dapatkan.html': '.nav-link-layanan',
@@ -23,18 +38,23 @@
     header: `
 <!-- Global Navigation Bar -->
 <nav class="nav">
-  <a href="index.html" class="nav-logo">
+  <a href="/index.html" class="nav-logo">
     Life Path
     <small>by DJ Nordhawk</small>
   </a>
+  <button class="nav-toggle" aria-label="Buka navigasi menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
   <div class="nav-links">
-    <a href="pendekatan.html" class="nav-link nav-link-pendekatan">Pendekatan</a>
-    <a href="remedy.html" class="nav-link nav-link-remedy">Remedy</a>
-    <a href="yang-anda-dapatkan.html" class="nav-link nav-link-layanan">Layanan</a>
-    <a href="artikel.html" class="nav-link nav-link-artikel">Artikel</a>
-    <a href="faq.html" class="nav-link nav-link-faq">FAQ</a>
-    <a href="about.html" class="nav-link nav-link-about">Tentang</a>
-    <a href="https://wa.me/6282117175544?text=Halo%2C+saya+ingin+ngobrol+santai+dulu+soal+situasi+saya." class="btn-nav">
+    <a href="/pendekatan.html" class="nav-link nav-link-pendekatan">Pendekatan</a>
+    <a href="/remedy.html" class="nav-link nav-link-remedy">Remedy</a>
+    <a href="/yang-anda-dapatkan.html" class="nav-link nav-link-layanan">Layanan</a>
+    <a href="/artikel.html" class="nav-link nav-link-artikel">Artikel</a>
+    <a href="/faq.html" class="nav-link nav-link-faq">FAQ</a>
+    <a href="/about.html" class="nav-link nav-link-about">Tentang</a>
+    <a href="https://wa.me/62895366140330?text=Halo%2C+saya+ingin+ngobrol+santai+dulu+soal+situasi+saya." class="btn-nav">
       <svg><use href="#wa"/></svg> <span class="btn-nav-text">Konsultasi</span>
     </a>
   </div>
@@ -59,13 +79,14 @@
     <div>
       <p class="footer-label">Halaman</p>
       <ul class="footer-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="pendekatan.html" class="footer-link-pendekatan">Pendekatan</a></li>
-        <li><a href="remedy.html" class="footer-link-remedy">Remedy</a></li>
-        <li><a href="yang-anda-dapatkan.html" class="footer-link-layanan">Layanan</a></li>
-        <li><a href="artikel.html" class="footer-link-artikel">Artikel</a></li>
-        <li><a href="faq.html" class="footer-link-faq">FAQ</a></li>
-        <li><a href="about.html" class="footer-link-about">Tentang</a></li>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/kalkulator-bazi.html" class="footer-link-kalkulator">Kalkulator BaZi</a></li>
+        <li><a href="/pendekatan.html" class="footer-link-pendekatan">Pendekatan</a></li>
+        <li><a href="/remedy.html" class="footer-link-remedy">Remedy</a></li>
+        <li><a href="/yang-anda-dapatkan.html" class="footer-link-layanan">Layanan</a></li>
+        <li><a href="/artikel.html" class="footer-link-artikel">Artikel</a></li>
+        <li><a href="/faq.html" class="footer-link-faq">FAQ</a></li>
+        <li><a href="/about.html" class="footer-link-about">Tentang</a></li>
       </ul>
     </div>
 
@@ -73,18 +94,25 @@
     <div>
       <p class="footer-label">Masuk via</p>
       <ul class="footer-links">
-        <li><a href="wealth-path.html">Wealth Path</a></li>
-        <li><a href="love-path.html">Love Path</a></li>
-        <li><a href="yang-anda-dapatkan.html">Apa yang Anda Dapatkan</a></li>
+        <li><a href="/wealth-path.html">Wealth Path</a></li>
+        <li><a href="/love-path.html">Love Path</a></li>
+        <li><a href="/yang-anda-dapatkan.html">Apa yang Anda Dapatkan</a></li>
       </ul>
     </div>
 
-    <!-- Kolom 4: Kontak -->
+    <!-- Kolom 4: Kontak & Sosial -->
     <div>
       <p class="footer-label">Kontak</p>
       <ul class="footer-links">
-        <li><a href="https://wa.me/6282117175544">Chat via WhatsApp</a></li>
-        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="https://wa.me/62895366140330">Chat via WhatsApp</a></li>
+        <li><a href="/faq.html">FAQ</a></li>
+      </ul>
+      <p class="footer-label" style="margin-top: 1.5rem;">Ikuti Kami</p>
+      <ul class="footer-links">
+        <li><a href="https://www.youtube.com/@DJNORDHAWK" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.instagram.com/djnordhawk/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.threads.net/@djnordhawk" target="_blank" rel="noopener">Threads</a></li>
+        <li><a href="https://www.tiktok.com/@djnordhawk" target="_blank" rel="noopener">TikTok</a></li>
       </ul>
     </div>
   </div>
@@ -184,45 +212,95 @@
     });
   }
 
+  function initMobileNav() {
+    var toggleBtn = document.querySelector('.nav-toggle');
+    var navLinks = document.querySelector('.nav-links');
+    if (!toggleBtn || !navLinks) return;
+
+    if (toggleBtn.dataset.bound) return;
+    toggleBtn.dataset.bound = 'true';
+
+    toggleBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var isOpen = navLinks.classList.toggle('is-open');
+      toggleBtn.classList.toggle('is-active', isOpen);
+      toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    var links = navLinks.querySelectorAll('a');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function () {
+        navLinks.classList.remove('is-open');
+        toggleBtn.classList.remove('is-active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.nav')) {
+        navLinks.classList.remove('is-open');
+        toggleBtn.classList.remove('is-active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  function getBasePath() {
+    var scripts = document.getElementsByTagName('script');
+    for (var i = 0; i < scripts.length; i++) {
+      if (scripts[i].src && scripts[i].src.indexOf('js/includes.js') !== -1) {
+        return scripts[i].src.split('js/includes.js')[0];
+      }
+    }
+    return '/'; // fallback
+  }
+
   function loadIncludes() {
     var elements = Array.prototype.slice.call(
       document.querySelectorAll('[data-include]')
     );
     if (!elements.length) {
       initAnimations();
+      initMobileNav();
       return;
     }
 
     var pending = elements.length;
+    var BASE_URL = getBasePath();
 
     elements.forEach(function (placeholder) {
-      var name = placeholder.getAttribute('data-include');
+      var rawName = placeholder.getAttribute('data-include') || '';
+      var name = rawName.replace(/^(\.\.\/)+/, '').replace(/^(includes\/)/, '').replace(/\.html$/, '');
       var html = INLINE_INCLUDES[name];
       if (html) {
+        html = html.replace(/href="\//g, 'href="' + BASE_URL);
+        
         var tmp = document.createElement('div');
         tmp.innerHTML = html;
         var nodes = Array.prototype.slice.call(tmp.childNodes);
         placeholder.replaceWith.apply(placeholder, nodes);
         pending--;
-        if (pending === 0) { setActiveNav(); initAnimations(); }
+        if (pending === 0) { setActiveNav(); initAnimations(); initMobileNav(); }
       } else {
         // Fallback to fetch if not found in inline
-        fetch('./includes/' + name + '.html')
+        fetch(BASE_URL + 'includes/' + name + '.html')
           .then(function (r) {
             if (!r.ok) throw new Error('Include not found: ' + name);
             return r.text();
           })
           .then(function (fetchedHtml) {
+            fetchedHtml = fetchedHtml.replace(/href="\//g, 'href="' + BASE_URL);
             var tmp = document.createElement('div');
             tmp.innerHTML = fetchedHtml;
             var nodes = Array.prototype.slice.call(tmp.childNodes);
             placeholder.replaceWith.apply(placeholder, nodes);
             pending--;
-            if (pending === 0) { setActiveNav(); initAnimations(); }
+            if (pending === 0) { setActiveNav(); initAnimations(); initMobileNav(); }
           })
           .catch(function (err) {
             console.warn('[includes.js]', err);
             pending--;
+            if (pending === 0) { setActiveNav(); initAnimations(); initMobileNav(); }
           });
       }
     });
