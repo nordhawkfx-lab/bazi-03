@@ -365,7 +365,7 @@ details p, details table { font-size: .86rem; }
 }
 
 @media print {
-  .portal-sidebar, .portal-topbar, .portal-scrim, .preview-banner, .no-print { display: none !important; }
+  .skip-link, .portal-sidebar, .portal-topbar, .portal-scrim, .preview-banner, .no-print { display: none !important; }
   .portal-shell { display: block; }
   .portal-page { max-width: none; padding: 0; }
   body { background: #fff; font-size: 11pt; }
