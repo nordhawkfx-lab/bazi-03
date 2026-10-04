@@ -130,7 +130,8 @@ final class AuthIndexRepository
         int $authVersion,
         bool $active,
         bool $deleted,
-        ?string $sessionTokenHash = null
+        ?string $sessionTokenHash = null,
+        ?string $username = null
     ): void {
         $index = $ctx->readJson(self::FILE_PATH) ?? $this->getIndex();
         if (!isset($index['subjects'][$id])) {
@@ -139,6 +140,23 @@ final class AuthIndexRepository
 
         $index['generation'] = ($index['generation'] ?? 0) + 1;
         $index['updated_at'] = $this->clock->utcIso();
+
+        if ($username !== null) {
+            $normalized = $this->normalizeUsername($username);
+            $oldUsername = $index['subjects'][$id]['username_normalized'];
+            if ($normalized !== $oldUsername) {
+                $owner = $index['subjects_by_username'][$normalized]['subject_id'] ?? null;
+                if ($owner !== null && $owner !== $id) {
+                    throw new InvalidArgumentException("Username '{$normalized}' sudah digunakan.", 400);
+                }
+                unset($index['subjects_by_username'][$oldUsername]);
+                $index['subjects_by_username'][$normalized] = [
+                    'subject_id' => $id,
+                    'subject_kind' => $index['subjects'][$id]['subject_kind'],
+                ];
+                $index['subjects'][$id]['username_normalized'] = $normalized;
+            }
+        }
 
         $index['subjects'][$id]['auth_version'] = $authVersion;
         $index['subjects'][$id]['active'] = $active;

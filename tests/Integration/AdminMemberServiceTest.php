@@ -18,6 +18,7 @@ use App\Storage\MemberRepository;
 use App\Storage\TransactionContext;
 use App\Storage\TransactionManager;
 use App\Storage\VersionConflictException;
+use InvalidArgumentException;
 use RuntimeException;
 
 final class AdminMemberServiceTest
@@ -408,5 +409,73 @@ final class AdminMemberServiceTest
         $this->assertEquals('admin-asst-001', $preview['previewed_by']['admin_id']);
         $this->assertEquals('Ferry Gunawan', $preview['member']['identity']['name']);
         $this->assertTrue(!isset($preview['member']['password_hash']));
+    }
+
+    public function testChangingUsernameAndEmailRevokesOldLoginSession(): void
+    {
+        $created = $this->adminService->createMember($this->assistantSession, [
+            'name' => 'Sari Wulandari',
+            'email' => 'sari@example.com',
+            'username' => 'sari.lama',
+            'natal_day_pillar' => '甲子',
+            'yong_shen' => ['fire'],
+            'ji_shen' => ['water'],
+        ]);
+        $memberId = $created['member']['id'];
+        $token = $this->txManager->transactional(fn (TransactionContext $ctx) =>
+            $this->sessionService->createMemberSession($ctx, $memberId, 1)
+        );
+        $this->assertTrue($this->sessionService->validateSession($token, SessionService::PRINCIPAL_MEMBER) !== null);
+
+        $updated = $this->adminService->updateMember($this->assistantSession, $memberId, [
+            'username' => 'SARI.BARU',
+            'email' => 'SARI.BARU@example.com',
+        ], 1);
+
+        $this->assertEquals('sari.baru', $updated['username_normalized']);
+        $this->assertEquals('sari.baru@example.com', $updated['identity']['email']);
+        $this->assertEquals(3, $updated['auth_version']);
+        $this->assertEquals(null, $this->authIndex->findByUsername('sari.lama'));
+        $this->assertEquals($memberId, $this->authIndex->findByUsername('sari.baru')['subject_id']);
+        $this->assertEquals(null, $this->sessionService->validateSession($token, SessionService::PRINCIPAL_MEMBER));
+    }
+
+    public function testDuplicateUsernameLeavesMemberAndLoginIndexUnchanged(): void
+    {
+        $first = $this->adminService->createMember($this->assistantSession, [
+            'name' => 'Member Pertama',
+            'email' => 'pertama@example.com',
+            'username' => 'member.pertama',
+            'natal_day_pillar' => '甲子',
+            'yong_shen' => ['fire'],
+            'ji_shen' => ['water'],
+        ]);
+        $second = $this->adminService->createMember($this->assistantSession, [
+            'name' => 'Member Kedua',
+            'email' => 'kedua@example.com',
+            'username' => 'member.kedua',
+            'natal_day_pillar' => '甲子',
+            'yong_shen' => ['fire'],
+            'ji_shen' => ['water'],
+        ]);
+
+        $rejected = false;
+        try {
+            $this->adminService->updateMember($this->assistantSession, $second['member']['id'], [
+                'username' => 'MEMBER.PERTAMA',
+                'email' => 'gagal@example.com',
+            ], 1);
+        } catch (InvalidArgumentException $e) {
+            $rejected = true;
+            $this->assertEquals(400, $e->getCode());
+        }
+
+        $this->assertTrue($rejected, 'Username milik akun lain harus ditolak');
+        $unchanged = $this->memberRepo->findById($second['member']['id']);
+        $this->assertEquals('member.kedua', $unchanged['username_normalized']);
+        $this->assertEquals('kedua@example.com', $unchanged['identity']['email']);
+        $this->assertEquals(1, $unchanged['profile_version']);
+        $this->assertEquals($first['member']['id'], $this->authIndex->findByUsername('member.pertama')['subject_id']);
+        $this->assertEquals($second['member']['id'], $this->authIndex->findByUsername('member.kedua')['subject_id']);
     }
 }

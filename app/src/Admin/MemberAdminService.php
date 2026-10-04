@@ -171,10 +171,7 @@ final class MemberAdminService
             throw new InvalidArgumentException("Format email tidak sah.", 400);
         }
 
-        $username = strtolower(trim($payload['username'] ?? ''));
-        if (!preg_match('/^[a-z0-9._-]{3,50}$/', $username)) {
-            throw new InvalidArgumentException("Username harus 3-50 karakter alfanumerik, titik, strip atau underscore.", 400);
-        }
+        $username = $this->authIndex->normalizeUsername((string)($payload['username'] ?? ''));
 
         // Cek keunikan username di auth index
         $existing = $this->authIndex->findByUsername($username);
@@ -303,6 +300,10 @@ final class MemberAdminService
             throw new AccessDeniedException("Akses ditolak: role tidak memiliki wewenang untuk mengubah profil member.", 403);
         }
 
+        if (isset($updates['username'])) {
+            $updates['username'] = $this->authIndex->normalizeUsername((string)$updates['username']);
+        }
+
         // Validasi format jika ada email
         if (isset($updates['email'])) {
             $email = strtolower(trim($updates['email']));
@@ -353,13 +354,15 @@ final class MemberAdminService
         ) {
             $updated = $this->memberRepo->update($ctx, $memberId, $updates, $expectedProfileVersion);
 
-            // Perbarui auth index jika auth_version berubah (misal email / status active / sections berubah)
+            // Simpan perubahan kredensial dan pemetaan login dalam transaksi yang sama.
             $this->authIndex->updateSubject(
                 $ctx,
                 $memberId,
                 $updated['auth_version'],
                 $updated['active'],
-                !empty($updated['deleted_at'])
+                !empty($updated['deleted_at']),
+                null,
+                $updated['username_normalized']
             );
 
             $this->auditLogger->log(

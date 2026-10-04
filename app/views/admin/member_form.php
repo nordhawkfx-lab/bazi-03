@@ -73,8 +73,8 @@ $currentNatalBranch = mb_substr($currentNatalDayPillar, 1, 1);
 
       <div class="field">
         <label for="username">Username *</label>
-        <input type="text" id="username" name="username" required <?= $isEdit ? 'readonly style="opacity:0.7;"' : '' ?> value="<?= htmlspecialchars($member['username_normalized'] ?? $member['username'] ?? '') ?>" placeholder="username.member">
-        <small style="color: var(--text-muted); display: block; margin-top: 4px;">Huruf kecil, angka, titik atau strip. <?= $isEdit ? '(Username tidak dapat diubah)' : '' ?></small>
+        <input type="text" id="username" name="username" required minlength="4" maxlength="30" pattern="[A-Za-z0-9._-]{4,30}" autocomplete="username" value="<?= htmlspecialchars($member['username_normalized'] ?? $member['username'] ?? '') ?>" placeholder="username.member">
+        <small style="color: var(--text-muted); display: block; margin-top: 4px;">4–30 karakter: huruf, angka, titik, underscore, atau strip. Huruf besar otomatis menjadi kecil.</small>
       </div>
 
       <div class="field">

@@ -141,9 +141,17 @@ final class MemberRepository
             $current['identity']['name'] = trim($updates['name']);
         }
 
-        if (isset($updates['email'])) {
-            $current['identity']['email'] = strtolower(trim($updates['email']));
+        if (isset($updates['username']) && $updates['username'] !== $current['username_normalized']) {
+            $current['username_normalized'] = $updates['username'];
             $current['auth_version'] = ($current['auth_version'] ?? 1) + 1;
+        }
+
+        if (isset($updates['email'])) {
+            $email = strtolower(trim($updates['email']));
+            if ($email !== $current['identity']['email']) {
+                $current['identity']['email'] = $email;
+                $current['auth_version'] = ($current['auth_version'] ?? 1) + 1;
+            }
         }
 
         if (isset($updates['password_hash'])) {

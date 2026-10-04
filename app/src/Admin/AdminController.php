@@ -494,6 +494,9 @@ final class AdminController
             'sections' => (array)($body['sections'] ?? []),
             'active' => isset($body['active']),
         ];
+        if (array_key_exists('username', $body)) {
+            $updates['username'] = $body['username'];
+        }
 
         try {
             $this->adminService->updateMember($adminSession, $memberId, $updates, $expectedVersion);
@@ -505,9 +508,7 @@ final class AdminController
                 'title' => 'Konflik Versi - Edit Member',
                 'activeNav' => 'members',
                 'currentAdmin' => $adminSession,
-                'member' => array_merge($currentMember ?: [], $updates, [
-                    'profile_version' => $e->getCurrentVersion(),
-                ]),
+                'member' => $this->memberFormDraft($currentMember ?: [], $updates, $memberId),
                 'conflict' => [
                     'expected_version' => $e->getExpectedVersion(),
                     'current_version' => $e->getCurrentVersion(),
@@ -516,11 +517,12 @@ final class AdminController
             ]);
             return Response::html($html, 409);
         } catch (InvalidArgumentException $e) {
+            $currentMember = $this->adminService->getMember($adminSession, $memberId);
             $html = $this->renderView('member_form.php', [
                 'title' => 'Edit Member',
                 'activeNav' => 'members',
                 'currentAdmin' => $adminSession,
-                'member' => array_merge($body, ['id' => $memberId]),
+                'member' => $this->memberFormDraft($currentMember ?: [], $updates, $memberId),
                 'flashError' => $e->getMessage(),
                 'csrfToken' => $this->getCsrfToken(),
             ]);
@@ -529,6 +531,18 @@ final class AdminController
             $reference = ErrorReporter::report($error, 'admin.member_save');
             return Response::html("<h1>Permintaan tidak dapat diproses</h1><p>Terjadi kesalahan internal. Referensi: {$reference}</p>", 500);
         }
+    }
+
+    private function memberFormDraft(array $currentMember, array $updates, string $memberId): array
+    {
+        $draft = array_merge($currentMember, $updates);
+        $draft['id'] = $memberId;
+        $draft['username_normalized'] = $updates['username'] ?? ($currentMember['username_normalized'] ?? '');
+        $draft['identity'] = array_merge($currentMember['identity'] ?? [], [
+            'name' => $updates['name'] ?? ($currentMember['identity']['name'] ?? ''),
+            'email' => $updates['email'] ?? ($currentMember['identity']['email'] ?? ''),
+        ]);
+        return $draft;
     }
 
     private function showMemberPreview(array $adminSession, string $memberId): Response

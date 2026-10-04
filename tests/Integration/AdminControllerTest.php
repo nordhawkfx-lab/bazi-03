@@ -303,12 +303,14 @@ final class AdminControllerTest
         $respEdit = $this->controller->handle('GET', "/admin/members/{$memberId}/edit", [], [], $cookies);
         $this->assertEquals(200, $respEdit->getStatusCode());
         $this->assertTrue(str_contains($respEdit->getBody(), 'Bambang Pamungkas'));
+        $this->assertTrue(!str_contains($respEdit->getBody(), 'readonly'), 'Username harus dapat diedit');
 
         // 5. POST /actions/admin/members/{id}/save (sukses, version 1 -> 2)
         $respSave = $this->controller->handle('POST', "/actions/admin/members/{$memberId}/save", [], [
             'expected_profile_version' => '1',
             'name' => 'Bambang P.',
-            'email' => 'bambang@example.com',
+            'username' => 'Bambang.Baru',
+            'email' => 'bambang.baru@example.com',
             'natal_day_pillar' => '甲子',
             'yong_shen' => ['fire'],
             'ji_shen' => ['water'],
@@ -317,11 +319,15 @@ final class AdminControllerTest
             'csrf_token' => $csrf,
         ], $cookies);
         $this->assertEquals(303, $respSave->getStatusCode());
+        $this->assertEquals(null, $this->authIndex->findByUsername('bambang.pamungkas'));
+        $this->assertEquals($memberId, $this->authIndex->findByUsername('bambang.baru')['subject_id']);
+        $this->assertEquals('bambang.baru@example.com', $this->memberRepo->findById($memberId)['identity']['email']);
 
         // 6. POST /actions/admin/members/{id}/save dengan versi basi (version 1) -> 409 Conflict
         $respConflict = $this->controller->handle('POST', "/actions/admin/members/{$memberId}/save", [], [
             'expected_profile_version' => '1', // Versi basi! Sekarang versi 2
             'name' => 'Bambang Stale',
+            'username' => 'bambang.stale',
             'email' => 'bambang@example.com',
             'natal_day_pillar' => '甲子',
             'yong_shen' => ['fire'],
@@ -330,6 +336,7 @@ final class AdminControllerTest
         ], $cookies);
         $this->assertEquals(409, $respConflict->getStatusCode());
         $this->assertTrue(str_contains($respConflict->getBody(), 'KONFLIK VERSI (HTTP 409)'));
+        $this->assertTrue(str_contains($respConflict->getBody(), 'value="bambang.stale"'));
 
         // 7. GET /admin/members/{id}/preview
         $respPreview = $this->controller->handle('GET', "/admin/members/{$memberId}/preview", [], [], $cookies);
