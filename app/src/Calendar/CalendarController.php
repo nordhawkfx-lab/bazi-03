@@ -7,6 +7,7 @@ namespace App\Calendar;
 use App\Auth\SessionService;
 use App\Core\ClockInterface;
 use App\Core\Config;
+use App\FengShui\FengShuiWorkService;
 use App\Http\Response;
 use App\RuleEngine\RuleEvaluator;
 use App\Security\CsrfService;
@@ -30,6 +31,7 @@ final class CalendarController
     private Config $config;
     private CsrfService $csrf;
     private LoginThrottleService $throttle;
+    private FengShuiWorkService $fengShuiService;
     private string $clientIp = 'unknown';
     private string $viewsDir;
 
@@ -46,7 +48,8 @@ final class CalendarController
         ClockInterface $clock,
         Config $config,
         ?CsrfService $csrf = null,
-        ?LoginThrottleService $throttle = null
+        ?LoginThrottleService $throttle = null,
+        ?FengShuiWorkService $fengShuiService = null
     ) {
         $this->presenter = $presenter;
         $this->memberRepo = $memberRepo;
@@ -57,6 +60,7 @@ final class CalendarController
         $this->config = $config;
         $this->csrf = $csrf ?? new CsrfService((string)$config->get('OTP_HMAC_KEY'));
         $this->throttle = $throttle ?? new LoginThrottleService((string)$config->get('PRIVATE_STORAGE_ROOT'), $clock);
+        $this->fengShuiService = $fengShuiService ?? new FengShuiWorkService();
         $this->viewsDir = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . 'member';
     }
 
@@ -85,6 +89,7 @@ final class CalendarController
             $path === '/actions/logout' && $method === 'POST' => $this->handleLogout($body, $cookies),
             $path === '/kalender/ringkasan' && $method === 'GET' => $this->showCalendarSummary($query, $cookies),
             $path === '/kalender' && $method === 'GET' => $this->showCalendar($query, $cookies),
+            $path === '/arah-personal' && $method === 'GET' => $this->showPersonalDirections($query, $cookies),
             $path === '/dokumen' && $method === 'GET' => $this->showDocuments($query, $cookies),
             $path === '/bantuan' && $method === 'GET' => $this->showBantuan($cookies),
             $path === '/privasi' && $method === 'GET' => $this->showPrivasi($cookies),
@@ -304,7 +309,6 @@ final class CalendarController
         }
 
         $csrfToken = $this->getOrCreateCsrfToken($cookies);
-
         $html = $this->renderView('calendar.php', [
             'title' => ($dto['mode'] === 'bisnis' ? 'Buka Bisnis' : 'Beramal') . ' - Kalender Pribadi',
             'activeNav' => 'kalender',
@@ -314,6 +318,37 @@ final class CalendarController
             'viewMode' => $viewMode,
             'previewBanner' => $previewBanner,
             'csrfToken' => $csrfToken,
+        ]);
+
+        return Response::html($html);
+    }
+
+    private function showPersonalDirections(array $query, array $cookies): Response
+    {
+        $previewData = $this->resolveAdminPreview($query, $cookies);
+        $member = $previewData['member'] ?? null;
+        $previewBanner = $previewData
+            ? "Mode Pratinjau Member: " . ($member['identity']['name'] ?? '') . " (" . ($member['username_normalized'] ?? '') . ")"
+            : null;
+
+        if (!$member) {
+            $session = $this->resolveMemberSession($cookies);
+            if (!$session) {
+                return Response::redirect('/login', 303);
+            }
+            $member = $this->memberRepo->findById($session['subject_id']);
+            if (!$member || empty($member['active'])) {
+                return Response::redirect('/login', 303);
+            }
+        }
+
+        $html = $this->renderView('arah_personal.php', [
+            'title' => 'Arah Personal',
+            'activeNav' => 'arah-personal',
+            'currentMember' => $member,
+            'fengShui' => $this->fengShuiService->buildForMember($member),
+            'previewBanner' => $previewBanner,
+            'csrfToken' => $this->getOrCreateCsrfToken($cookies),
         ]);
 
         return Response::html($html);

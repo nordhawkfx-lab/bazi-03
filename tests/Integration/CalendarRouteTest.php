@@ -145,12 +145,13 @@ final class CalendarRouteTest
                 'natal_day_pillar' => '甲子',
                 'yong_shen' => ['metal'],
                 'ji_shen' => ['fire'],
+                'ming_gua' => 6,
                 'verification' => [
                     'status' => 'verified',
                     'analyzed_by' => 'DJ Nordhawk',
                     'verified_at' => '2026-10-01T00:00:00Z',
                 ],
-                'sections' => ['hari_bisnis', 'beramal'],
+                'sections' => ['hari_bisnis', 'beramal', 'feng_shui_kerja'],
                 'active' => true,
             ]);
             $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
@@ -206,6 +207,21 @@ final class CalendarRouteTest
         $this->assertTrue(str_contains($body, 'Buka Bisnis'), 'Page must contain title Buka Bisnis');
         $this->assertTrue(str_contains($body, 'Budi Santoso'), 'Page must contain member name');
         $this->assertTrue(str_contains($body, 'Pemeriksaan 4 Syarat Buka Bisnis'), 'Page must contain 4 gates checklist');
+        $this->assertTrue(str_contains($body, 'href="/arah-personal"'), 'Menu Arah Personal harus muncul di navigasi kiri');
+        $this->assertTrue(!str_contains($body, 'class="personal-directions"'), 'Matriks arah personal tidak boleh memenuhi halaman kalender');
+
+        $directionsResp = $this->calendarController->handle(
+            'GET',
+            '/arah-personal',
+            [],
+            [],
+            [CalendarController::COOKIE_MEMBER_SESSION => $memberSessionToken]
+        );
+        $this->assertEquals(200, $directionsResp->getStatusCode());
+        $directionsBody = $directionsResp->getBody();
+        $this->assertTrue(str_contains($directionsBody, 'portal-nav-link active') && str_contains($directionsBody, 'href="/arah-personal"'), 'Menu Arah Personal harus aktif pada halamannya');
+        $this->assertTrue(str_contains($directionsBody, 'class="personal-directions"'), 'Matriks arah personal harus muncul pada halaman khusus');
+        $this->assertTrue(str_contains($directionsBody, 'Sheng Qi') && str_contains($directionsBody, 'Yong Shen') && str_contains($directionsBody, 'Gui Ren') && str_contains($directionsBody, 'Ji Shen'), 'Halaman arah harus memuat Ba Zhai, BaZi, dan pantangan');
     }
 
     public function testUnauthenticatedAccessRedirectsToLogin(): void

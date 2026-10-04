@@ -140,6 +140,30 @@ small { font-size: .875rem; }
 .profile-signal-grid dd { margin: 20px 0 4px; font-family: var(--font-display); font-size: 1.35rem; font-weight: 560; line-height: 1.1; overflow-wrap: anywhere; }
 .profile-signal-grid small { color: var(--muted); font-size: .78rem; }
 
+.personal-directions { margin: 0 0 28px; border: 1px solid var(--line-strong); background: var(--surface); }
+.personal-directions-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 22px; border-bottom: 1px solid var(--line); }
+.personal-directions-heading h2 { margin: 4px 0; font-size: 1.55rem; }
+.personal-directions-heading > div > span { color: var(--muted); font-size: .82rem; }
+.primary-direction { min-width: 150px; padding: 12px 16px; border-left: 3px solid var(--gold-500); background: #fff8eb; text-align: right; }
+.primary-direction small { display: block; color: var(--muted); font-family: var(--font-data); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+.primary-direction strong { display: block; margin-top: 3px; color: #785219; font-family: var(--font-display); font-size: 1.45rem; }
+.personal-directions-body { display: grid; grid-template-columns: 1.25fr .75fr; }
+.personal-directions-body > section { padding: 20px 22px; }
+.personal-directions-body > section + section { border-left: 1px solid var(--line); }
+.personal-directions-body h3 { margin: 0 0 14px; font-size: .86rem; letter-spacing: .03em; }
+.personal-directions-body dl { margin: 0; }
+.personal-directions-body dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.personal-directions-body dt { min-width: 0; font-weight: 650; overflow-wrap: anywhere; }
+.personal-directions-body dt small { display: block; margin-top: 2px; color: var(--muted); font-size: .72rem; font-weight: 400; }
+.personal-directions-body dd { min-width: 0; margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 560; text-align: right; overflow-wrap: anywhere; }
+.personal-directions-body dd span { display: block; margin-top: 3px; color: var(--positive); font-family: var(--font-data); font-size: .65rem; letter-spacing: .04em; text-transform: uppercase; }
+.personal-directions-body dd span.warning, .ji-shen-direction dd, .ji-shen-direction dd span { color: var(--negative); }
+.direction-conflict { background: #fff8eb; }
+.personal-directions-note { margin: 0; padding: 12px 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+.personal-directions-note a { color: var(--jade-700); font-weight: 600; }
+.personal-directions.unavailable { display: flex; gap: 8px; padding: 16px 20px; border-left: 3px solid var(--gold-500); color: var(--muted); }
+.personal-directions.unavailable strong { color: var(--text); }
+
 .btn, button.btn { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-size: .92rem; font-weight: 600; text-decoration: none; transition: background 170ms ease, border-color 170ms ease, color 170ms ease; }
 .btn:hover { border-color: var(--jade-700); background: var(--jade-100); }
 .btn.primary { border-color: var(--ink-950); background: var(--ink-950); color: #fff; }
@@ -348,6 +372,12 @@ details p, details table { font-size: .86rem; }
   .content-grid { grid-template-columns: 1fr; }
   .profile-signal-grid, .activity-columns, .dossier-grid { grid-template-columns: 1fr; }
   .profile-signal-grid > div { border-left: 0; border-top: 1px solid var(--line); }
+  .personal-directions-heading { align-items: stretch; flex-direction: column; }
+  .primary-direction { text-align: left; }
+  .personal-directions-body { grid-template-columns: 1fr; }
+  .personal-directions-body > section + section { border-top: 1px solid var(--line); border-left: 0; }
+  .personal-directions-body dl > div { align-items: start; }
+  .personal-directions.unavailable { flex-direction: column; }
   .data-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .document-row { grid-template-columns: 54px minmax(0, 1fr); }
   .document-meta, .document-row .btn { grid-column: 2; }

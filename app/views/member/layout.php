@@ -44,6 +44,10 @@ $activeNav = ($activeNav ?? '') === 'panduan' ? 'insight' : ($activeNav ?? '');
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
             <span>Kalender Hoki</span>
           </a>
+          <a class="portal-nav-link <?= $activeNav === 'arah-personal' ? 'active' : '' ?>" href="/arah-personal" <?= $activeNav === 'arah-personal' ? 'aria-current="page"' : '' ?>>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+            <span>Arah Personal</span>
+          </a>
           <a class="portal-nav-link <?= $activeNav === 'insight' ? 'active' : '' ?>" href="/insight" <?= $activeNav === 'insight' ? 'aria-current="page"' : '' ?>>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
             <span>Insight</span>
