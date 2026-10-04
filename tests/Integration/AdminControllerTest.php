@@ -11,6 +11,9 @@ use App\Auth\OtpChallengeService;
 use App\Auth\SessionService;
 use App\Core\Config;
 use App\Core\FrozenClock;
+use App\Email\EmailLogRepository;
+use App\Email\EmailTransportInterface;
+use App\Email\OtpEmailService;
 use App\Security\CsrfService;
 use App\Storage\AdminRepository;
 use App\Storage\AuthIndexRepository;
@@ -19,6 +22,30 @@ use App\Storage\MemberRepository;
 use App\Storage\TransactionContext;
 use App\Storage\TransactionManager;
 use RuntimeException;
+
+final class CapturingInvitationTransport implements EmailTransportInterface
+{
+    public bool $fail = false;
+    public int $calls = 0;
+    /** @var array<string,mixed> */
+    public array $lastMessage = [];
+
+    public function send(
+        string $to,
+        string $subject,
+        string $html,
+        string $text,
+        array $tags,
+        string $idempotencyKey
+    ): string {
+        $this->calls++;
+        $this->lastMessage = compact('to', 'subject', 'html', 'text', 'tags', 'idempotencyKey');
+        if ($this->fail) {
+            throw new RuntimeException('Simulated invitation delivery failure');
+        }
+        return 'invitation-provider-' . $this->calls;
+    }
+}
 
 final class AdminControllerTest
 {
@@ -260,7 +287,7 @@ final class AdminControllerTest
             'csrf_token' => $csrf,
         ], $cookies);
         $this->assertEquals(303, $respCreate->getStatusCode());
-        $this->assertEquals('/admin/members', $respCreate->getHeader('Location'));
+        $this->assertEquals('/admin/members?invite=disabled', $respCreate->getHeader('Location'));
 
         // Ambil display password dari flash cookie
         $setCookie = $respCreate->getHeader('Set-Cookie') ?? '';
@@ -454,5 +481,62 @@ final class AdminControllerTest
             'POST', '/actions/admin/login', [], $body, $cookies, '203.0.113.25'
         );
         $this->assertEquals(401, $unlocked->getStatusCode());
+    }
+
+    public function testMemberCreationSendsInvitationAndKeepsAccountOnDeliveryFailure(): void
+    {
+        $configData = require dirname(__DIR__, 2) . '/app/config/app.php';
+        $configData['PRIVATE_STORAGE_ROOT'] = $this->tempStorage;
+        $configData['EMAIL_DELIVERY_ENABLED'] = true;
+        $emailConfig = new Config($configData);
+        $transport = new CapturingInvitationTransport();
+        $logs = new EmailLogRepository($this->tempStorage, $this->clock);
+        $emailService = new OtpEmailService($transport, $logs);
+        $controller = new AdminController(
+            $this->adminService,
+            $this->sessionService,
+            $emailConfig,
+            $this->clock,
+            $emailService,
+            $logs,
+            txManager: $this->txManager
+        );
+
+        $ownerToken = $this->txManager->transactional(function (TransactionContext $ctx): string {
+            return $this->sessionService->createAdminSession($ctx, 'admin-owner-001', 'owner', 1);
+        });
+        $cookies = [AdminController::COOKIE_SESSION_NAME => $ownerToken];
+        $csrf = (new CsrfService((string)$emailConfig->get('OTP_HMAC_KEY')))->forSession($ownerToken, 'admin');
+        $payload = [
+            'name' => 'Klien Undangan',
+            'username' => 'klien.undangan',
+            'email' => 'klien@example.com',
+            'natal_day_pillar' => '甲子',
+            'yong_shen' => ['fire'],
+            'ji_shen' => ['water'],
+            'sections' => ['hari_bisnis'],
+            'active' => '1',
+            'csrf_token' => $csrf,
+        ];
+
+        $sent = $controller->handle('POST', '/actions/admin/members/create', [], $payload, $cookies);
+        $this->assertEquals(303, $sent->getStatusCode());
+        $this->assertEquals('/admin/members?invite=sent', $sent->getHeader('Location'));
+        $this->assertEquals('klien@example.com', $transport->lastMessage['to'] ?? null);
+        $this->assertTrue(str_contains((string)($transport->lastMessage['html'] ?? ''), 'klien.undangan'));
+        $this->assertTrue($this->authIndex->findByUsername('klien.undangan') !== null);
+
+        $transport->fail = true;
+        $payload['name'] = 'Klien Email Gagal';
+        $payload['username'] = 'klien.email.gagal';
+        $payload['email'] = 'gagal@example.com';
+        $failed = $controller->handle('POST', '/actions/admin/members/create', [], $payload, $cookies);
+        $this->assertEquals(303, $failed->getStatusCode());
+        $this->assertEquals('/admin/members?invite=failed', $failed->getHeader('Location'));
+        $this->assertTrue(
+            $this->authIndex->findByUsername('klien.email.gagal') !== null,
+            'Akun harus tetap tersimpan ketika pengiriman undangan gagal'
+        );
+        $this->assertTrue((string)$failed->getCookie(AdminController::COOKIE_FLASH_REFERENCE) !== '');
     }
 }

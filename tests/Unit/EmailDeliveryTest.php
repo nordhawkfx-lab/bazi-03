@@ -135,6 +135,32 @@ final class EmailDeliveryTest
         ));
     }
 
+    public function testMemberInvitationSendsCredentialsButNeverStoresPasswordInLog(): void
+    {
+        $password = 'InitialMember#7391';
+        $this->service->sendMemberInvitation(
+            'member@example.com',
+            'Budi & Keluarga',
+            'budi.member',
+            $password,
+            'https://portal.example.com/login',
+            'member-001'
+        );
+
+        $message = $this->transport->lastMessage;
+        $this->assertSame('member@example.com', $message['to']);
+        $this->assertTrue(str_contains((string)$message['html'], 'budi.member'));
+        $this->assertTrue(str_contains((string)$message['html'], $password));
+        $this->assertTrue(str_contains((string)$message['html'], 'Budi &amp; Keluarga'));
+        $this->assertTrue(str_contains((string)$message['text'], 'https://portal.example.com/login'));
+
+        $records = $this->logs->listRecent();
+        $this->assertSame('member_invitation', $records[0]['purpose']);
+        $this->assertSame('accepted', $records[0]['status']);
+        $serialized = (string)json_encode($records, JSON_UNESCAPED_SLASHES);
+        $this->assertTrue(!str_contains($serialized, $password), 'Password awal tidak boleh masuk log email.');
+    }
+
     public function testSignedWebhookUpdatesDeliveryStatusAndRejectsBadSignature(): void
     {
         $this->service->sendAdminLoginOtp(

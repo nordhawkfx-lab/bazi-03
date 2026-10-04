@@ -53,6 +53,57 @@ final class OtpEmailService
         );
     }
 
+    public function sendMemberInvitation(
+        string $recipient,
+        string $recipientName,
+        string $username,
+        string $initialPassword,
+        string $loginUrl,
+        string $memberId
+    ): string {
+        $subject = 'Akses portal Life Path Private Anda';
+        $logId = $this->logs->begin(
+            $recipient,
+            'member_invitation',
+            $subject,
+            'Undangan akses portal member beserta kredensial awal. Password tidak disimpan di log.',
+            ['member_id' => $memberId]
+        );
+
+        $safeName = htmlspecialchars(trim($recipientName) !== '' ? $recipientName : 'Klien', ENT_QUOTES, 'UTF-8');
+        $safeUsername = htmlspecialchars($username, ENT_QUOTES, 'UTF-8');
+        $safePassword = htmlspecialchars($initialPassword, ENT_QUOTES, 'UTF-8');
+        $safeLoginUrl = htmlspecialchars($loginUrl, ENT_QUOTES, 'UTF-8');
+        $html = <<<HTML
+<!doctype html>
+<html lang="id">
+<body style="margin:0;background:#f4f0e8;color:#181714;font-family:Arial,sans-serif">
+  <div style="max-width:560px;margin:0 auto;padding:40px 24px">
+    <p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#746b5c">Life Path Private</p>
+    <h1 style="font-size:26px;line-height:1.25;margin:20px 0 12px">Ruang privat Anda sudah tersedia</h1>
+    <p style="font-size:16px;line-height:1.6">Halo {$safeName}, akun portal pribadi Anda telah dibuat.</p>
+    <div style="background:#fff;border:1px solid #d8d0c1;padding:20px;margin:24px 0">
+      <p style="margin:0 0 10px"><strong>Username</strong><br>{$safeUsername}</p>
+      <p style="margin:0"><strong>Password awal</strong><br><span style="font-family:monospace;font-size:18px">{$safePassword}</span></p>
+    </div>
+    <p style="font-size:15px;line-height:1.6"><a href="{$safeLoginUrl}">Masuk ke Life Path Private</a></p>
+    <p style="font-size:14px;line-height:1.6;color:#746b5c">Simpan email ini secara privat. Jika Anda tidak mengenali undangan ini, jangan gunakan kredensial tersebut dan hubungi advisor Anda.</p>
+  </div>
+</body>
+</html>
+HTML;
+        $text = "Life Path Private\n\nHalo {$recipientName},\n\nAkun portal pribadi Anda telah dibuat.\nUsername: {$username}\nPassword awal: {$initialPassword}\nLogin: {$loginUrl}\n\nSimpan email ini secara privat. Jika Anda tidak mengenali undangan ini, hubungi advisor Anda.";
+
+        return $this->deliver(
+            $logId,
+            $recipient,
+            $subject,
+            $html,
+            $text,
+            ['category' => 'member_invitation']
+        );
+    }
+
     private function sendOtp(
         string $recipient,
         string $recipientName,
@@ -87,6 +138,25 @@ final class OtpEmailService
 HTML;
         $text = "Life Path Private\n\nHalo {$recipientName},\n\nKode verifikasi Anda: {$code}\nKode berlaku 10 menit dan hanya dapat digunakan satu kali.\n\nJika Anda tidak meminta kode ini, abaikan email dan segera ganti password admin.";
 
+        return $this->deliver(
+            $logId,
+            $recipient,
+            $subject,
+            $html,
+            $text,
+            ['category' => $purpose]
+        );
+    }
+
+    /** @param array<string,string> $tags */
+    private function deliver(
+        string $logId,
+        string $recipient,
+        string $subject,
+        string $html,
+        string $text,
+        array $tags
+    ): string {
         $lastError = null;
         for ($attempt = 1; $attempt <= max(1, min(3, $this->maxAttempts)); $attempt++) {
             try {
@@ -95,7 +165,7 @@ HTML;
                     $subject,
                     $html,
                     $text,
-                    ['category' => $purpose],
+                    $tags,
                     $logId // idempotency key tetap sama pada seluruh retry
                 );
                 $this->logs->markAccepted($logId, $providerId);
@@ -105,7 +175,7 @@ HTML;
             }
         }
 
-        $this->logs->markFailed($logId, 'Resend menolak atau gagal menerima permintaan email setelah retry terbatas.');
+        $this->logs->markFailed($logId, 'Layanan email menolak atau gagal menerima permintaan setelah retry terbatas.');
         throw $lastError ?? new \RuntimeException('Pengiriman email gagal.');
     }
 }

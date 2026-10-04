@@ -12,6 +12,16 @@
   </div>
 <?php endif; ?>
 
+<?php if (($invitationStatus ?? null) === 'sent'): ?>
+  <div class="alert alert-success">Akun berhasil dibuat. Email undangan sudah diterima oleh layanan pengiriman.</div>
+<?php elseif (($invitationStatus ?? null) === 'failed'): ?>
+  <div class="alert alert-error">Akun berhasil dibuat, tetapi email undangan gagal dikirim. Salin kredensial sekali-tampil di atas dan kirim melalui kanal privat.</div>
+<?php elseif (($invitationStatus ?? null) === 'disabled'): ?>
+  <div class="alert">Akun berhasil dibuat. Pengiriman email sedang nonaktif; kirim kredensial melalui kanal privat.</div>
+<?php elseif (($invitationStatus ?? null) === 'credential_error'): ?>
+  <div class="alert alert-error">Akun berhasil dibuat, tetapi password awal tidak dapat ditampilkan. Jangan membuat akun ulang; gunakan aksi Reset Password.</div>
+<?php endif; ?>
+
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
   <div>
     <h1 style="margin: 0;">Manajemen Member</h1>

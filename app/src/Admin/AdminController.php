@@ -373,6 +373,9 @@ final class AdminController
             'members' => $members,
             'filters' => $filters,
             'displayPassword' => $displayPassword,
+            'invitationStatus' => in_array(($query['invite'] ?? ''), ['sent', 'failed', 'disabled', 'credential_error'], true)
+                ? (string)$query['invite']
+                : null,
             'csrfToken' => $this->getCsrfToken(),
         ]);
 
@@ -411,13 +414,39 @@ final class AdminController
             ];
 
             $result = $this->adminService->createMember($adminSession, $payload);
-            $reference = $this->secretFlash->issue(
-                (string)($this->requestCookies[self::COOKIE_SESSION_NAME] ?? ''),
-                (string)($result['member']['id'] ?? ''),
-                (string)$result['display_password']
-            );
+            try {
+                $reference = $this->secretFlash->issue(
+                    (string)($this->requestCookies[self::COOKIE_SESSION_NAME] ?? ''),
+                    (string)($result['member']['id'] ?? ''),
+                    (string)$result['display_password']
+                );
+            } catch (Throwable $error) {
+                ErrorReporter::report($error, 'admin.member_create_secret_flash');
+                return Response::redirect('/admin/members?invite=credential_error', 303);
+            }
 
-            return Response::redirect('/admin/members', 303)
+            $invitationStatus = 'disabled';
+            if ((bool)$this->config->get('EMAIL_DELIVERY_ENABLED', false)) {
+                try {
+                    if ($this->otpEmailService === null) {
+                        throw new \RuntimeException('Layanan email belum tersedia.');
+                    }
+                    $this->otpEmailService->sendMemberInvitation(
+                        (string)($result['member']['identity']['email'] ?? $payload['email']),
+                        (string)($result['member']['identity']['name'] ?? $payload['name']),
+                        (string)($result['member']['username_normalized'] ?? $payload['username']),
+                        (string)$result['display_password'],
+                        rtrim((string)$this->config->get('APP_BASE_URL'), '/') . '/login',
+                        (string)($result['member']['id'] ?? '')
+                    );
+                    $invitationStatus = 'sent';
+                } catch (Throwable $error) {
+                    ErrorReporter::report($error, 'admin.member_invitation');
+                    $invitationStatus = 'failed';
+                }
+            }
+
+            return Response::redirect('/admin/members?invite=' . $invitationStatus, 303)
                 ->withCookie(self::COOKIE_FLASH_REFERENCE, $reference, time() + 300, '/', '', true, true, 'Strict');
         } catch (InvalidArgumentException $e) {
             $html = $this->renderView('member_form.php', [

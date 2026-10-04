@@ -1,5 +1,31 @@
 # Deploy cPanel — Life Path Private
 
+## Kemampuan admin saat ini
+
+| Kebutuhan | Status |
+|---|---|
+| Membuat akun member dari nol | Sudah |
+| Mengisi nama, username, alamat email klien, status aktif, profil BaZi, Ming Gua, dan hak akses | Sudah |
+| Membuat password awal yang acak | Sudah; password tampil satu kali |
+| Reset password member | Sudah; hanya Owner dengan step-up OTP yang masih berlaku |
+| Membuat mailbox email baru untuk klien | Belum; portal hanya menyimpan alamat email yang sudah ada |
+| Mengirim email undangan/password awal kepada member | Sudah; otomatis ketika email delivery aktif |
+| Password recovery mandiri oleh member | Belum |
+| Mengirim OTP login dan step-up admin | Sudah melalui Resend API |
+
+### SOP membuat member
+
+1. Login sebagai Owner atau Asisten melalui `/admin/login`. Login admin memerlukan password dan OTP.
+2. Buka **Member → Tambah Member**.
+3. Isi nama, username, alamat email klien yang sudah aktif, Pilar Hari Natal, Yong Shen, Ji Shen, Ming Gua bila tersedia, serta modul yang boleh dibuka.
+4. Pastikan **Status Akun Aktif** sesuai kebutuhan, lalu pilih **Buat Member Sekarang**.
+5. Password awal tetap ditampilkan sekali kepada admin sebagai jalur pemulihan operasional. Password tidak dapat ditampilkan ulang.
+6. Sistem mengirim undangan berisi username, password awal, dan tautan login ke alamat email member. Pastikan status email minimal `accepted`, lalu pantau sampai `delivered` pada halaman Email.
+7. Jika email gagal, kirim kredensial sekali-tampil melalui kanal privat. Jangan membuat akun member kedua.
+8. Bila password terlewat, Owner harus melakukan step-up OTP lalu memakai aksi **Reset Password**. Password lama langsung tidak berlaku.
+
+Catatan: perubahan password oleh member dan recovery mandiri belum tersedia. Jangan menjanjikan dua fitur ini kepada klien sebelum implementasinya selesai.
+
 ## Struktur server
 
 - Extract artifact di direktori akun yang **bukan** document root.
@@ -35,6 +61,14 @@ Set permission direktori `0750` dan file privat/config `0640`. User PHP harus da
 4. Atur webhook Resend ke `https://DOMAIN/webhooks/resend` dan lakukan login OTP ke mailbox nyata.
 5. Uji `/login`, `/admin/login`, `/kalender`, logout, revoke sesi, dan role Asisten.
 6. Setelah HTTPS terbukti, cek HSTS, CSP, cookie Secure/HttpOnly/SameSite, dan jalankan OWASP ZAP staging.
+7. Buat satu member UAT dari panel admin, uji login, hak akses kalender/insight/dokumen, reset password, dan pencabutan sesi.
+
+## Email dan fallback SMTP
+
+- Jalur aktif saat ini hanya **Resend API** untuk OTP admin.
+- SMTP Biznet Gio belum aktif di kode production. Jangan mengisi variabel SMTP lalu menganggap fallback otomatis sudah bekerja.
+- Rencana implementasi dan runbook perpindahan provider ada di [EMAIL-FAILOVER-BIZNET-GIO.md](EMAIL-FAILOVER-BIZNET-GIO.md).
+- Sebelum go-live, ambil konfigurasi SMTP yang sebenarnya dari **cPanel → Email Accounts → Connect Devices → Manual Settings**. Jangan menebak hostname.
 
 ## Cron dan backup
 
@@ -72,3 +106,4 @@ Gunakan lock anti-overlap (`flock`) dan arahkan output ke log privat dengan rota
 - ZAP/TLS scan harus dilakukan pada staging HTTPS; hasil lokal tidak menggantikannya.
 - Backup belum dianggap aman sebelum off-server copy dan restore drill berhasil.
 - Password awal member tetap harus diberikan lewat kanal privat terpisah dan ditampilkan hanya sekali.
+- SMTP Biznet Gio masih cold-standby secara operasional; kode transport SMTP harus diimplementasikan dan diuji sebelum dapat dipakai sebagai fallback.

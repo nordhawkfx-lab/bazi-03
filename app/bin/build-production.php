@@ -103,6 +103,7 @@ try {
         'composer.json' => 'composer.json',
         'composer.lock' => 'composer.lock',
         'deployment/CPANEL-DEPLOY.md' => 'DEPLOYMENT.md',
+        'deployment/EMAIL-FAILOVER-BIZNET-GIO.md' => 'EMAIL-FAILOVER-BIZNET-GIO.md',
     ];
     foreach ($files as $source => $destination) {
         $copyFile(

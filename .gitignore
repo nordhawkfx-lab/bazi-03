@@ -8,6 +8,7 @@ report/
 llms.txt
 *.md
 !README.md
+!deployment/*.md
 
 # Python Scripts (Automation & Tools)
 *.py
