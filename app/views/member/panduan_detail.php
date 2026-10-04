@@ -12,6 +12,7 @@ $isEmpty = !empty($contentData['is_empty']);
 $emptyReason = $contentData['empty_reason'] ?? 'Konten sedang disiapkan.';
 $groupLabel = $contentData['group_label'] ?? 'Panduan';
 $version = $contentData['content_version'] ?? '1.0.0';
+$routeBase = $routeBase ?? '/panduan';
 ?>
 
 <style>
@@ -104,9 +105,9 @@ $version = $contentData['content_version'] ?? '1.0.0';
   }
 </style>
 
-<div class="panduan-container">
+<div class="panduan-container" data-panduan-section="<?= htmlspecialchars($sectionKey) ?>">
   <div class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/panduan">&larr; Kembali ke Panduan Saya</a>
+    <a href="<?= htmlspecialchars($routeBase) ?>">&larr; Kembali ke <?= $routeBase === '/insight' ? 'Insight' : 'Panduan Saya' ?></a>
     <span>&middot;</span>
     <span><?= htmlspecialchars($groupLabel) ?></span>
   </div>
@@ -143,86 +144,3 @@ $version = $contentData['content_version'] ?? '1.0.0';
     </p>
   </div>
 </div>
-
-<script>
-  (function() {
-    const currentSectionKey = <?= json_encode($sectionKey) ?>;
-
-    // 1. Handle Click-to-Load Video (CON-03)
-    document.querySelectorAll('.click-to-load-video').forEach(container => {
-      const btn = container.querySelector('.btn-load-video');
-      if (!btn) return;
-
-      btn.addEventListener('click', () => {
-        const videoSrc = container.getAttribute('data-video-src');
-        if (!videoSrc) return;
-
-        const iframe = document.createElement('iframe');
-        iframe.setAttribute('src', videoSrc);
-        iframe.setAttribute('class', 'loaded-iframe');
-        iframe.setAttribute('title', 'Video Panduan');
-        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
-        iframe.setAttribute('allowfullscreen', 'true');
-
-        // Ganti placeholder dengan iframe
-        container.innerHTML = '';
-        container.appendChild(iframe);
-      });
-    });
-
-    // 2. Live Revocation Polling (Setiap 60s & saat visibilitychange / focus)
-    async function verifyEntitlement() {
-      try {
-        const res = await fetch('/api/me/entitlements', {
-          headers: { 'Accept': 'application/json' },
-          cache: 'no-store'
-        });
-
-        if (res.status === 401 || res.status === 403) {
-          triggerRevocation();
-          return;
-        }
-
-        if (res.ok) {
-          const data = await res.json();
-          const allowedSections = Array.isArray(data.sections) ? data.sections : [];
-
-          // Jika sectionKey ini tidak lagi ada di daftar izin aktif, hapus dari DOM
-          if (!allowedSections.includes(currentSectionKey) || data.active !== true) {
-            triggerRevocation();
-          }
-        }
-      } catch (err) {
-        // Abaikan error jaringan sementara agar tidak mengganggu pembacaan
-      }
-    }
-
-    function triggerRevocation() {
-      const article = document.getElementById('panduan-article-body');
-      const banner = document.getElementById('revocation-banner');
-
-      // Segera bersihkan isi personal dari DOM untuk keamanan
-      if (article) {
-        article.innerHTML = '';
-      }
-      if (banner) {
-        banner.style.display = 'block';
-      }
-
-      // Alihkan setelah 2 detik
-      setTimeout(() => {
-        window.location.href = '/';
-      }, 2000);
-    }
-
-    // Jalankan interval polling setiap 60 detik
-    setInterval(verifyEntitlement, 60000);
-
-    // Jalankan juga saat tab kembali aktif/fokus
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        verifyEntitlement();
-      }
-    });
-  })();
-</script>

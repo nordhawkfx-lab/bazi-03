@@ -6,7 +6,9 @@ namespace App\Content;
 
 use App\Auth\SessionService;
 use App\Core\Config;
+use App\FengShui\FengShuiWorkService;
 use App\Http\Response;
+use App\Security\CsrfService;
 use App\Storage\MemberRepository;
 use Throwable;
 
@@ -16,6 +18,10 @@ final class ContentController
     private MemberRepository $memberRepo;
     private SessionService $sessionService;
     private Config $config;
+    private FengShuiWorkService $fengShuiService;
+    private CsrfService $csrf;
+    /** @var array<string,string> */
+    private array $requestCookies = [];
     private string $viewsDir;
 
     public const COOKIE_MEMBER_SESSION = 'blp_member_sess';
@@ -26,12 +32,16 @@ final class ContentController
         ContentService $contentService,
         MemberRepository $memberRepo,
         SessionService $sessionService,
-        Config $config
+        Config $config,
+        ?FengShuiWorkService $fengShuiService = null,
+        ?CsrfService $csrf = null
     ) {
         $this->contentService = $contentService;
         $this->memberRepo = $memberRepo;
         $this->sessionService = $sessionService;
         $this->config = $config;
+        $this->fengShuiService = $fengShuiService ?? new FengShuiWorkService();
+        $this->csrf = $csrf ?? new CsrfService((string)$config->get('OTP_HMAC_KEY'));
         $this->viewsDir = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . 'member';
     }
 
@@ -45,6 +55,7 @@ final class ContentController
         array $body = [],
         array $cookies = []
     ): Response {
+        $this->requestCookies = $cookies;
         $path = parse_url($uri, PHP_URL_PATH) ?: '/';
         $path = rtrim($path, '/');
 
@@ -55,13 +66,23 @@ final class ContentController
 
         // 2. Index Panduan: GET /panduan
         if ($path === '/panduan' && $method === 'GET') {
-            return $this->showPanduanIndex($query, $cookies);
+            return $this->showPanduanIndex($query, $cookies, '/panduan');
+        }
+
+        // Alias produk: modul panduan tampil sebagai Insight di portal klien.
+        if ($path === '/insight' && $method === 'GET') {
+            return $this->showPanduanIndex($query, $cookies, '/insight');
         }
 
         // 3. Detail Artikel Panduan: GET /panduan/{section_key}
         if (str_starts_with($path, '/panduan/') && $method === 'GET') {
             $sectionKey = substr($path, strlen('/panduan/'));
-            return $this->showPanduanDetail($sectionKey, $query, $cookies);
+            return $this->showPanduanDetail($sectionKey, $query, $cookies, '/panduan');
+        }
+
+        if (str_starts_with($path, '/insight/') && $method === 'GET') {
+            $sectionKey = substr($path, strlen('/insight/'));
+            return $this->showPanduanDetail($sectionKey, $query, $cookies, '/insight');
         }
 
         return Response::html("<h1>404 Halaman Tidak Ditemukan</h1><p>Halaman panduan yang Anda tuju tidak tersedia.</p><a href='/panduan'>Kembali ke Panduan</a>", 404);
@@ -70,7 +91,7 @@ final class ContentController
     /**
      * Menampilkan daftar modul panduan yang diizinkan untuk member (SCR-06).
      */
-    private function showPanduanIndex(array $query, array $cookies): Response
+    private function showPanduanIndex(array $query, array $cookies, string $routeBase): Response
     {
         $previewData = $this->resolveAdminPreview($query, $cookies);
         $member = null;
@@ -94,11 +115,13 @@ final class ContentController
         $groupedSections = $this->contentService->getGroupedContentSections($member);
 
         $html = $this->renderView('panduan_index.php', [
-            'title' => 'Panduan Saya',
-            'activeNav' => 'panduan',
+            'title' => $routeBase === '/insight' ? 'Insight' : 'Panduan Saya',
+            'activeNav' => $routeBase === '/insight' ? 'insight' : 'panduan',
             'currentMember' => $member,
             'groupedSections' => $groupedSections,
             'previewBanner' => $previewBanner,
+            'routeBase' => $routeBase,
+            'csrfToken' => $this->getCsrfToken(),
         ]);
 
         return Response::html($html);
@@ -107,7 +130,7 @@ final class ContentController
     /**
      * Menampilkan isi artikel panduan yang diizinkan untuk member.
      */
-    private function showPanduanDetail(string $sectionKey, array $query, array $cookies): Response
+    private function showPanduanDetail(string $sectionKey, array $query, array $cookies, string $routeBase): Response
     {
         // Validasi karakter aman pada sectionKey
         if (!preg_match('/^[a-zA-Z0-9_.-]+$/', $sectionKey)) {
@@ -133,6 +156,37 @@ final class ContentController
             }
         }
 
+        // Validasi section terdaftar dan aktif
+        $section = $this->contentService->findSection($sectionKey);
+        if (!$section || empty($section['active'])) {
+            return Response::html("<h1>404 Panduan Tidak Ditemukan</h1><p>Panduan yang diminta tidak tersedia.</p><a href='/panduan'>Kembali</a>", 404);
+        }
+
+        // Entitlement guard: jika member tidak memiliki section ini -> 404 generik
+        $memberSections = $member['sections'] ?? [];
+        if (!in_array($sectionKey, $memberSections, true)) {
+            return Response::html("<h1>404 Panduan Tidak Ditemukan</h1><p>Panduan ini tidak tersedia untuk akun Anda.</p><a href='/panduan'>Kembali ke Panduan Saya</a>", 404);
+        }
+
+        // Jika section adalah computed (dinamis)
+        if (($section['type'] ?? '') === 'computed') {
+            if (($section['renderer'] ?? '') === 'feng_shui_kerja') {
+                $dto = $this->fengShuiService->buildForMember($member);
+                $html = $this->renderView('feng_shui_kerja.php', [
+                    'title' => $section['title'] . ($routeBase === '/insight' ? ' - Insight' : ' - Panduan Saya'),
+                    'activeNav' => $routeBase === '/insight' ? 'insight' : 'panduan',
+                    'currentMember' => $member,
+                    'section' => $section,
+                    'dto' => $dto,
+                    'previewBanner' => $previewBanner,
+                    'routeBase' => $routeBase,
+                    'csrfToken' => $this->getCsrfToken(),
+                ]);
+                return Response::html($html);
+            }
+            return Response::html("<h1>404 Panduan Tidak Ditemukan</h1><p>Renderer panduan belum tersedia.</p><a href='/panduan'>Kembali</a>", 404);
+        }
+
         // Muat isi konten melalui ContentService (akan memeriksa entitlement)
         try {
             $contentData = $this->contentService->loadSectionContent($member, $sectionKey);
@@ -146,11 +200,13 @@ final class ContentController
         }
 
         $html = $this->renderView('panduan_detail.php', [
-            'title' => $contentData['title'] . ' - Panduan Saya',
-            'activeNav' => 'panduan',
+            'title' => $contentData['title'] . ($routeBase === '/insight' ? ' - Insight' : ' - Panduan Saya'),
+            'activeNav' => $routeBase === '/insight' ? 'insight' : 'panduan',
             'currentMember' => $member,
             'contentData' => $contentData,
             'previewBanner' => $previewBanner,
+            'routeBase' => $routeBase,
+            'csrfToken' => $this->getCsrfToken(),
         ]);
 
         return Response::html($html);
@@ -186,6 +242,16 @@ final class ContentController
         }
 
         return $this->sessionService->validateSession($rawToken, SessionService::PRINCIPAL_MEMBER);
+    }
+
+    private function getCsrfToken(): string
+    {
+        $rawMember = (string)($this->requestCookies[self::COOKIE_MEMBER_SESSION] ?? '');
+        if ($rawMember !== '') {
+            return $this->csrf->forSession($rawMember, 'member');
+        }
+        $rawAdmin = (string)($this->requestCookies[self::COOKIE_ADMIN_SESSION] ?? '');
+        return $rawAdmin !== '' ? $this->csrf->forSession($rawAdmin, 'admin') : '';
     }
 
     private function resolveAdminPreview(array $query, array $cookies): ?array

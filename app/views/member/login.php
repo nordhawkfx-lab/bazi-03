@@ -1,60 +1,48 @@
-<?php
-/**
- * View Login Member (SCR-01)
- */
-?>
-<div style="max-width: 440px; margin: 40px auto;">
-  <div class="card">
-    <div class="kicker">Portal Member</div>
-    <h2 style="margin-bottom: 8px;">Masuk ke Portal</h2>
-    <p class="muted" style="margin-bottom: 24px;">
-      Gunakan username dan password yang diberikan oleh DJ Nordhawk Advisory.
-    </p>
+<div class="auth-shell">
+  <section class="auth-form">
+    <a class="auth-brand" href="/login">
+      <span class="portal-brand-mark" aria-hidden="true">LP</span>
+      <span><strong>Life Path</strong><small>Private Office</small></span>
+    </a>
 
-    <?php if (!empty($flashError)): ?>
-      <div class="error-box" role="alert">
-        <strong>Gagal Masuk:</strong> <?= htmlspecialchars($flashError) ?>
-      </div>
-    <?php endif; ?>
+    <div class="auth-box">
+      <p class="page-kicker">Khusus klien</p>
+      <h1>Masuk ke<br>ruang Anda.</h1>
+      <p>Kalender hoki personal, insight, dan dokumen konsultasi dalam satu ruang privat.</p>
 
-    <form action="/actions/member/login" method="POST">
-      <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
+      <?php if (!empty($flashError)): ?>
+        <div class="error-box" role="alert">
+          <strong>Belum berhasil masuk</strong>
+          <p><?= htmlspecialchars($flashError) ?></p>
+        </div>
+      <?php endif; ?>
 
-      <div style="margin-bottom: 18px;">
-        <label for="username" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px;">Username</label>
-        <input 
-          type="text" 
-          id="username" 
-          name="username" 
-          value="<?= htmlspecialchars($username ?? '') ?>" 
-          required 
-          autocomplete="username"
-          style="width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); font: inherit;"
-        >
-      </div>
+      <form action="/actions/member/login" method="POST">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
+        <div class="auth-field">
+          <label for="username">Username</label>
+          <input class="auth-input" id="username" name="username" type="text" value="<?= htmlspecialchars($username ?? '') ?>" autocomplete="username" required autofocus>
+        </div>
+        <div class="auth-field">
+          <label for="password">Kata sandi</label>
+          <input class="auth-input" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn primary" type="submit" style="width:100%;margin-top:24px">Masuk ke ruang klien</button>
+      </form>
 
-      <div style="margin-bottom: 24px;">
-        <label for="password" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px;">Password</label>
-        <input 
-          type="password" 
-          id="password" 
-          name="password" 
-          required 
-          autocomplete="current-password"
-          style="width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); font: inherit;"
-        >
-      </div>
-
-      <button type="submit" class="btn primary" style="width: 100%;">Masuk ke Portal</button>
-    </form>
-
-    <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px;">
-      <p style="margin: 0;">
-        <a href="/bantuan">Butuh bantuan atau lupa akses?</a>
-      </p>
-      <p style="margin: 6px 0 0; color: var(--muted); font-size: 13px;">
-        Admin pengelola? <a href="/admin/login">Masuk ke Portal Admin</a>
-      </p>
+      <p style="margin-top:20px;font-size:.9rem"><a href="/bantuan">Butuh bantuan untuk akses?</a></p>
     </div>
-  </div>
+
+    <footer class="muted" style="font-family:var(--font-data);font-size:.72rem">© <?= date('Y') ?> Life Path Private Office</footer>
+  </section>
+
+  <aside class="auth-visual">
+    <p class="page-kicker" style="color:var(--gold-300)">Private client experience · Jakarta</p>
+    <h2>Quiet signal.<span>Clear action.</span></h2>
+    <div class="auth-evidence">
+      <div><span>CALENDAR</span><strong>Personal</strong></div>
+      <div><span>ACCESS</span><strong>Private</strong></div>
+      <div><span>TIMEZONE</span><strong>WIB</strong></div>
+    </div>
+  </aside>
 </div>

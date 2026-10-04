@@ -37,7 +37,7 @@ $checks[] = [
 ];
 
 // 2. Ekstensi PHP Wajib
-$requiredExtensions = ['json', 'mbstring', 'openssl', 'fileinfo'];
+$requiredExtensions = ['json', 'mbstring', 'openssl', 'fileinfo', 'curl', 'dom'];
 foreach ($requiredExtensions as $ext) {
     $loaded = extension_loaded($ext);
     $checks[] = [

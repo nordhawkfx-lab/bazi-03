@@ -9,7 +9,15 @@ use App\Auth\OtpChallengeService;
 use App\Auth\SessionService;
 use App\Core\ClockInterface;
 use App\Core\Config;
+use App\Email\EmailLogRepository;
+use App\Email\OtpEmailService;
 use App\Http\Response;
+use App\Security\CsrfService;
+use App\Security\ErrorReporter;
+use App\Security\LoginThrottleService;
+use App\Security\SecretFlashService;
+use App\Storage\TransactionContext;
+use App\Storage\TransactionManager;
 use App\Storage\VersionConflictException;
 use InvalidArgumentException;
 use Throwable;
@@ -20,22 +28,46 @@ final class AdminController
     private SessionService $sessionService;
     private Config $config;
     private ClockInterface $clock;
+    private ?OtpEmailService $otpEmailService;
+    private ?EmailLogRepository $emailLogs;
+    private CsrfService $csrf;
+    private SecretFlashService $secretFlash;
+    private LoginThrottleService $throttle;
+    private ?TransactionManager $txManager;
+    /** @var array<string,string> */
+    private array $requestCookies = [];
+    private string $clientIp = 'unknown';
     private string $viewsDir;
 
     public const COOKIE_SESSION_NAME = 'blp_admin_sess';
     public const COOKIE_CHALLENGE_NAME = 'blp_admin_challenge';
-    public const COOKIE_FLASH_PASSWORD = 'blp_display_pwd';
+    public const COOKIE_PREAUTH_CSRF = 'blp_admin_csrf';
+    public const COOKIE_FLASH_REFERENCE = 'blp_display_ref';
 
     public function __construct(
         MemberAdminService $adminService,
         SessionService $sessionService,
         Config $config,
-        ClockInterface $clock
+        ClockInterface $clock,
+        ?OtpEmailService $otpEmailService = null,
+        ?EmailLogRepository $emailLogs = null,
+        ?CsrfService $csrf = null,
+        ?SecretFlashService $secretFlash = null,
+        ?LoginThrottleService $throttle = null,
+        ?TransactionManager $txManager = null
     ) {
         $this->adminService = $adminService;
         $this->sessionService = $sessionService;
         $this->config = $config;
         $this->clock = $clock;
+        $this->otpEmailService = $otpEmailService;
+        $this->emailLogs = $emailLogs;
+        $storageRoot = (string)$config->get('PRIVATE_STORAGE_ROOT');
+        $masterSecret = (string)$config->get('OTP_HMAC_KEY');
+        $this->csrf = $csrf ?? new CsrfService($masterSecret);
+        $this->secretFlash = $secretFlash ?? new SecretFlashService($storageRoot, $masterSecret, $clock);
+        $this->throttle = $throttle ?? new LoginThrottleService($storageRoot, $clock);
+        $this->txManager = $txManager;
         $this->viewsDir = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . 'admin';
     }
 
@@ -53,8 +85,11 @@ final class AdminController
         string $uri,
         array $query = [],
         array $body = [],
-        array $cookies = []
+        array $cookies = [],
+        string $clientIp = 'unknown'
     ): Response {
+        $this->requestCookies = $cookies;
+        $this->clientIp = $clientIp !== '' ? $clientIp : 'unknown';
         $path = parse_url($uri, PHP_URL_PATH) ?: '/';
         $path = rtrim($path, '/');
         if ($path === '') {
@@ -66,15 +101,24 @@ final class AdminController
             return $this->showLogin($cookies);
         }
         if ($method === 'POST' && $path === '/actions/admin/login') {
+            if (!$this->validPreAuthCsrf($body, $cookies)) {
+                return $this->csrfFailure();
+            }
             return $this->handleLogin($body);
         }
         if ($method === 'GET' && $path === '/admin/verifikasi') {
             return $this->showVerify($cookies);
         }
         if ($method === 'POST' && $path === '/actions/admin/otp/verify') {
+            if (!$this->validPreAuthCsrf($body, $cookies)) {
+                return $this->csrfFailure();
+            }
             return $this->handleVerify($body, $cookies);
         }
         if ($method === 'POST' && $path === '/actions/logout') {
+            if (!$this->validSessionCsrf($body, $cookies)) {
+                return $this->csrfFailure();
+            }
             return $this->handleLogout($cookies);
         }
 
@@ -82,6 +126,9 @@ final class AdminController
         $adminSession = $this->resolveAdminSession($cookies);
         if (!$adminSession) {
             return Response::redirect('/admin/login', 303);
+        }
+        if ($method === 'POST' && !$this->validSessionCsrf($body, $cookies)) {
+            return $this->csrfFailure();
         }
 
         // Rute Literal Member didahulukan sebelum regex parameter
@@ -96,6 +143,9 @@ final class AdminController
         }
         if ($method === 'GET' && $path === '/admin/members/deleted') {
             return $this->showDeletedMembers($adminSession);
+        }
+        if ($method === 'GET' && $path === '/admin/email') {
+            return $this->showEmailLog($adminSession);
         }
 
         // Rute Step-Up Owner
@@ -154,31 +204,34 @@ final class AdminController
             return Response::redirect('/admin/members', 303);
         }
 
+        $csrfToken = (string)($cookies[self::COOKIE_PREAUTH_CSRF] ?? '');
+        if (!$this->csrf->isWellFormed($csrfToken)) {
+            $csrfToken = $this->csrf->newToken();
+        }
         $html = $this->renderView('login.php', [
             'title' => 'Login Admin',
-            'csrfToken' => $this->getCsrfToken(),
+            'csrfToken' => $csrfToken,
         ]);
-        return Response::html($html);
+        return Response::html($html)
+            ->withCookie(self::COOKIE_PREAUTH_CSRF, $csrfToken, time() + 900, '/', '', true, true, 'Strict');
     }
 
     private function handleLogin(array $body): Response
     {
         $username = trim($body['username'] ?? '');
         $password = $body['password'] ?? '';
+        $throttleKey = 'admin-password:' . mb_strtolower($username);
+        $retryAfter = $this->throttle->retryAfter($throttleKey, $this->clientIp);
+        if ($retryAfter > 0) {
+            return Response::html('<h1>Terlalu banyak percobaan</h1><p>Silakan tunggu sebelum mencoba kembali.</p>', 429)
+                ->withHeader('Retry-After', (string)$retryAfter);
+        }
 
         try {
             $result = $this->adminService->authenticateAdmin($username, $password);
-
-            // Simpan challenge_id di cookie sementara (pre-auth)
-            $response = Response::redirect('/admin/verifikasi', 303)
-                ->withCookie(self::COOKIE_CHALLENGE_NAME, $result['challenge_id'], time() + 600);
-
-            if ($this->config->get('APP_ENV') !== 'production' && !empty($result['code'])) {
-                $response = $response->withCookie('blp_dev_otp', $result['code'], time() + 600);
-            }
-
-            return $response;
-        } catch (Throwable $e) {
+            $this->throttle->clear($throttleKey, $this->clientIp);
+        } catch (Throwable) {
+            $this->throttle->recordFailure($throttleKey, $this->clientIp);
             $html = $this->renderView('login.php', [
                 'title' => 'Login Admin',
                 'csrfToken' => $this->getCsrfToken(),
@@ -186,6 +239,40 @@ final class AdminController
             ]);
             return Response::html($html, 401);
         }
+
+        if ((bool)$this->config->get('EMAIL_DELIVERY_ENABLED', false)) {
+            try {
+                if ($this->otpEmailService === null) {
+                    throw new \RuntimeException('Layanan email belum tersedia.');
+                }
+                $this->otpEmailService->sendAdminLoginOtp(
+                    (string)($result['email'] ?? ''),
+                    (string)($result['admin_name'] ?? ''),
+                    (string)$result['code'],
+                    (string)$result['expires_at'],
+                    (string)$result['admin_id']
+                );
+            } catch (Throwable) {
+                $html = $this->renderView('login.php', [
+                    'title' => 'Login Admin',
+                    'csrfToken' => $this->getCsrfToken(),
+                    'flashError' => 'Kode OTP belum dapat dikirim. Silakan coba lagi beberapa saat.',
+                ]);
+                return Response::html($html, 503);
+            }
+        }
+
+        // Simpan challenge_id di cookie sementara (pre-auth)
+        $nextCsrf = $this->csrf->newToken();
+        $response = Response::redirect('/admin/verifikasi', 303)
+            ->withCookie(self::COOKIE_CHALLENGE_NAME, $result['challenge_id'], time() + 600, '/', '', true, true, 'Strict')
+            ->withCookie(self::COOKIE_PREAUTH_CSRF, $nextCsrf, time() + 600, '/', '', true, true, 'Strict');
+
+        if ($this->config->get('APP_ENV') !== 'production' && !empty($result['code'])) {
+            $response = $response->withCookie('blp_dev_otp', $result['code'], time() + 600);
+        }
+
+        return $response;
     }
 
     private function showVerify(array $cookies): Response
@@ -210,16 +297,25 @@ final class AdminController
     {
         $challengeId = $body['challenge_id'] ?? $cookies[self::COOKIE_CHALLENGE_NAME] ?? '';
         $code = trim($body['code'] ?? '');
+        $throttleKey = 'admin-otp:' . $challengeId;
+        $retryAfter = $this->throttle->retryAfter($throttleKey, $this->clientIp);
+        if ($retryAfter > 0) {
+            return Response::html('<h1>Terlalu banyak percobaan</h1><p>Silakan tunggu sebelum mencoba kembali.</p>', 429)
+                ->withHeader('Retry-After', (string)$retryAfter);
+        }
 
         try {
             $sessionResult = $this->adminService->verifyAdminOtp($challengeId, $code);
             $token = $sessionResult['token'];
+            $this->throttle->clear($throttleKey, $this->clientIp);
 
             return Response::redirect('/admin/members', 303)
                 ->withCookie(self::COOKIE_SESSION_NAME, $token, time() + SessionService::ADMIN_ABSOLUTE_TTL)
                 ->withCookie(self::COOKIE_CHALLENGE_NAME, '', time() - 3600)
+                ->withCookie(self::COOKIE_PREAUTH_CSRF, '', time() - 3600)
                 ->withCookie('blp_dev_otp', '', time() - 3600); // Bersihkan challenge & dev OTP
-        } catch (Throwable $e) {
+        } catch (Throwable) {
+            $this->throttle->recordFailure($throttleKey, $this->clientIp);
             $html = $this->renderView('verify.php', [
                 'title' => 'Verifikasi OTP Admin',
                 'challengeId' => $challengeId,
@@ -232,9 +328,20 @@ final class AdminController
 
     private function handleLogout(array $cookies): Response
     {
+        $rawToken = (string)($cookies[self::COOKIE_SESSION_NAME] ?? '');
+        if ($rawToken !== '' && $this->txManager !== null) {
+            try {
+                $this->txManager->transactional(function (TransactionContext $ctx) use ($rawToken): void {
+                    $this->sessionService->revokeSession($ctx, $rawToken);
+                });
+            } catch (Throwable) {
+                // Cookie tetap dibersihkan; sesi akan kedaluwarsa bila storage sedang bermasalah.
+            }
+        }
         return Response::redirect('/admin/login', 303)
             ->withCookie(self::COOKIE_SESSION_NAME, '', time() - 3600)
-            ->withCookie(self::COOKIE_CHALLENGE_NAME, '', time() - 3600);
+            ->withCookie(self::COOKIE_CHALLENGE_NAME, '', time() - 3600)
+            ->withCookie(self::COOKIE_PREAUTH_CSRF, '', time() - 3600);
     }
 
     private function showMembersList(array $adminSession, array $query, array $cookies): Response
@@ -248,8 +355,16 @@ final class AdminController
 
         $members = $this->adminService->listMembers($adminSession, $filters);
 
-        // Ambil display password flash jika ada (dan langsung bersihkan)
-        $displayPassword = $cookies[self::COOKIE_FLASH_PASSWORD] ?? null;
+        // Cookie hanya berisi reference acak. Secret terenkripsi di server dan langsung dihapus saat dibaca.
+        $flashReference = (string)($cookies[self::COOKIE_FLASH_REFERENCE] ?? '');
+        $displayPassword = null;
+        if ($flashReference !== '') {
+            $flash = $this->secretFlash->consume(
+                $flashReference,
+                (string)($cookies[self::COOKIE_SESSION_NAME] ?? '')
+            );
+            $displayPassword = $flash['secret'] ?? null;
+        }
 
         $html = $this->renderView('members_list.php', [
             'title' => 'Daftar Member',
@@ -262,9 +377,8 @@ final class AdminController
         ]);
 
         $response = Response::html($html);
-        if ($displayPassword !== null) {
-            // Hapus flash cookie
-            $response = $response->withCookie(self::COOKIE_FLASH_PASSWORD, '', time() - 3600);
+        if ($flashReference !== '') {
+            $response = $response->withCookie(self::COOKIE_FLASH_REFERENCE, '', time() - 3600);
         }
         return $response;
     }
@@ -291,16 +405,21 @@ final class AdminController
                 'natal_day_pillar' => $body['natal_day_pillar'] ?? '',
                 'yong_shen' => (array)($body['yong_shen'] ?? []),
                 'ji_shen' => (array)($body['ji_shen'] ?? []),
+                'ming_gua' => isset($body['ming_gua']) && $body['ming_gua'] !== '' ? $body['ming_gua'] : null,
                 'sections' => (array)($body['sections'] ?? []),
                 'active' => isset($body['active']),
             ];
 
             $result = $this->adminService->createMember($adminSession, $payload);
-            $displayPassword = $result['display_password'];
+            $reference = $this->secretFlash->issue(
+                (string)($this->requestCookies[self::COOKIE_SESSION_NAME] ?? ''),
+                (string)($result['member']['id'] ?? ''),
+                (string)$result['display_password']
+            );
 
             return Response::redirect('/admin/members', 303)
-                ->withCookie(self::COOKIE_FLASH_PASSWORD, $displayPassword, time() + 300);
-        } catch (Throwable $e) {
+                ->withCookie(self::COOKIE_FLASH_REFERENCE, $reference, time() + 300, '/', '', true, true, 'Strict');
+        } catch (InvalidArgumentException $e) {
             $html = $this->renderView('member_form.php', [
                 'title' => 'Tambah Member Baru',
                 'activeNav' => 'members',
@@ -310,6 +429,9 @@ final class AdminController
                 'csrfToken' => $this->getCsrfToken(),
             ]);
             return Response::html($html, 400);
+        } catch (Throwable $error) {
+            $reference = ErrorReporter::report($error, 'admin.member_create');
+            return Response::html("<h1>Permintaan tidak dapat diproses</h1><p>Terjadi kesalahan internal. Referensi: {$reference}</p>", 500);
         }
     }
 
@@ -339,6 +461,7 @@ final class AdminController
             'natal_day_pillar' => $body['natal_day_pillar'] ?? '',
             'yong_shen' => (array)($body['yong_shen'] ?? []),
             'ji_shen' => (array)($body['ji_shen'] ?? []),
+            'ming_gua' => isset($body['ming_gua']) && $body['ming_gua'] !== '' ? $body['ming_gua'] : null,
             'sections' => (array)($body['sections'] ?? []),
             'active' => isset($body['active']),
         ];
@@ -363,7 +486,7 @@ final class AdminController
                 'csrfToken' => $this->getCsrfToken(),
             ]);
             return Response::html($html, 409);
-        } catch (Throwable $e) {
+        } catch (InvalidArgumentException $e) {
             $html = $this->renderView('member_form.php', [
                 'title' => 'Edit Member',
                 'activeNav' => 'members',
@@ -373,6 +496,9 @@ final class AdminController
                 'csrfToken' => $this->getCsrfToken(),
             ]);
             return Response::html($html, 400);
+        } catch (Throwable $error) {
+            $reference = ErrorReporter::report($error, 'admin.member_save');
+            return Response::html("<h1>Permintaan tidak dapat diproses</h1><p>Terjadi kesalahan internal. Referensi: {$reference}</p>", 500);
         }
     }
 
@@ -387,6 +513,7 @@ final class AdminController
                 'currentAdmin' => $adminSession,
                 'preview' => $preview,
                 'member' => $preview['member'],
+                'csrfToken' => $this->getCsrfToken(),
             ]);
             return Response::html($html);
         } catch (Throwable $e) {
@@ -402,7 +529,8 @@ final class AdminController
         try {
             $this->adminService->toggleActivation($adminSession, $memberId, $active, $expectedVersion);
             return Response::redirect('/admin/members', 303);
-        } catch (Throwable $e) {
+        } catch (Throwable $error) {
+            ErrorReporter::report($error, 'admin.member_activation');
             return Response::redirect('/admin/members', 303);
         }
     }
@@ -413,15 +541,20 @@ final class AdminController
 
         try {
             $result = $this->adminService->resetPassword($adminSession, $memberId, $expectedVersion);
-            $displayPassword = $result['display_password'];
+            $reference = $this->secretFlash->issue(
+                (string)($this->requestCookies[self::COOKIE_SESSION_NAME] ?? ''),
+                $memberId,
+                (string)$result['display_password']
+            );
 
             return Response::redirect('/admin/members', 303)
-                ->withCookie(self::COOKIE_FLASH_PASSWORD, $displayPassword, time() + 300);
+                ->withCookie(self::COOKIE_FLASH_REFERENCE, $reference, time() + 300, '/', '', true, true, 'Strict');
         } catch (StepUpRequiredException $e) {
             return Response::html("<h1>Otentikasi Ulang Diperlukan (Step-Up)</h1><p>Aksi reset password memerlukan otentikasi ulang Owner ≤ 5 menit.</p><a href='/admin/members'>Kembali</a>", 403);
         } catch (AccessDeniedException $e) {
-            return Response::html("<h1>403 Akses Ditolak</h1><p>{$e->getMessage()}</p>", 403);
-        } catch (Throwable $e) {
+            return Response::html('<h1>403 Akses Ditolak</h1><p>Aksi ini tidak diizinkan.</p>', 403);
+        } catch (Throwable $error) {
+            ErrorReporter::report($error, 'admin.member_password_reset');
             return Response::redirect('/admin/members', 303);
         }
     }
@@ -436,8 +569,9 @@ final class AdminController
         } catch (StepUpRequiredException $e) {
             return Response::html("<h1>Otentikasi Ulang Diperlukan (Step-Up)</h1><p>Penghapusan akun memerlukan otentikasi ulang Owner ≤ 5 menit.</p><a href='/admin/members'>Kembali</a>", 403);
         } catch (AccessDeniedException $e) {
-            return Response::html("<h1>403 Akses Ditolak</h1><p>{$e->getMessage()}</p>", 403);
-        } catch (Throwable $e) {
+            return Response::html('<h1>403 Akses Ditolak</h1><p>Aksi ini tidak diizinkan.</p>', 403);
+        } catch (Throwable $error) {
+            ErrorReporter::report($error, 'admin.member_delete');
             return Response::redirect('/admin/members', 303);
         }
     }
@@ -459,6 +593,22 @@ final class AdminController
         }
     }
 
+    private function showEmailLog(array $adminSession): Response
+    {
+        if (($adminSession['role'] ?? '') !== 'owner') {
+            return Response::html('<h1>403 Akses Ditolak</h1><p>Hanya Owner yang dapat melihat riwayat email.</p>', 403);
+        }
+
+        $html = $this->renderView('email_log.php', [
+            'title' => 'Riwayat Email',
+            'activeNav' => 'email',
+            'currentAdmin' => $adminSession,
+            'emailLogs' => $this->emailLogs?->listRecent(100) ?? [],
+            'csrfToken' => $this->getCsrfToken(),
+        ]);
+        return Response::html($html);
+    }
+
     private function handleMemberRestore(array $adminSession, string $memberId, array $body): Response
     {
         $expectedVersion = (int)($body['expected_profile_version'] ?? 1);
@@ -467,8 +617,9 @@ final class AdminController
             $this->adminService->restoreMember($adminSession, $memberId, $expectedVersion);
             return Response::redirect('/admin/members/deleted', 303);
         } catch (AccessDeniedException $e) {
-            return Response::html("<h1>403 Akses Ditolak</h1><p>{$e->getMessage()}</p>", 403);
-        } catch (Throwable $e) {
+            return Response::html('<h1>403 Akses Ditolak</h1><p>Aksi ini tidak diizinkan.</p>', 403);
+        } catch (Throwable $error) {
+            ErrorReporter::report($error, 'admin.member_restore');
             return Response::redirect('/admin/members/deleted', 303);
         }
     }
@@ -478,9 +629,25 @@ final class AdminController
         $password = $body['password'] ?? '';
         try {
             $res = $this->adminService->startStepUp($adminSession, $password);
-            return Response::json($res);
-        } catch (Throwable $e) {
-            return Response::json(['error' => $e->getMessage()], 400);
+            if ((bool)$this->config->get('EMAIL_DELIVERY_ENABLED', false)) {
+                if ($this->otpEmailService === null) {
+                    throw new \RuntimeException('Layanan email belum tersedia.');
+                }
+                $this->otpEmailService->sendAdminStepUpOtp(
+                    (string)($res['email'] ?? ''),
+                    (string)($res['admin_name'] ?? ''),
+                    (string)$res['code'],
+                    (string)$res['expires_at'],
+                    (string)$res['admin_id']
+                );
+            }
+            // Kode OTP tidak boleh keluar lewat respons JSON.
+            return Response::json([
+                'challenge_id' => $res['challenge_id'],
+                'expires_at' => $res['expires_at'],
+            ]);
+        } catch (Throwable) {
+            return Response::json(['error' => 'Kode konfirmasi belum dapat dikirim.'], 503);
         }
     }
 
@@ -496,14 +663,41 @@ final class AdminController
                 return Response::json(['status' => 'success']);
             }
             return Response::json(['error' => 'Kode OTP salah atau kadaluarsa.'], 400);
-        } catch (Throwable $e) {
-            return Response::json(['error' => $e->getMessage()], 400);
+        } catch (Throwable) {
+            return Response::json(['error' => 'Kode OTP salah atau kadaluarsa.'], 400);
         }
     }
 
     private function getCsrfToken(): string
     {
-        return hash_hmac('sha256', 'blp_admin_csrf', (string)$this->config->get('OTP_HMAC_KEY'));
+        $rawSession = (string)($this->requestCookies[self::COOKIE_SESSION_NAME] ?? '');
+        if ($rawSession !== '') {
+            return $this->csrf->forSession($rawSession, 'admin');
+        }
+        $preAuth = (string)($this->requestCookies[self::COOKIE_PREAUTH_CSRF] ?? '');
+        return $this->csrf->isWellFormed($preAuth) ? $preAuth : $this->csrf->newToken();
+    }
+
+    private function validPreAuthCsrf(array $body, array $cookies): bool
+    {
+        return $this->csrf->verifyDoubleSubmit(
+            (string)($body['csrf_token'] ?? ''),
+            (string)($cookies[self::COOKIE_PREAUTH_CSRF] ?? '')
+        );
+    }
+
+    private function validSessionCsrf(array $body, array $cookies): bool
+    {
+        return $this->csrf->verifySession(
+            (string)($body['csrf_token'] ?? ''),
+            (string)($cookies[self::COOKIE_SESSION_NAME] ?? ''),
+            'admin'
+        );
+    }
+
+    private function csrfFailure(): Response
+    {
+        return Response::html('<h1>403 Permintaan Ditolak</h1><p>Sesi keamanan form tidak valid.</p>', 403);
     }
 
     private function renderView(string $viewFile, array $data = []): string

@@ -1,6 +1,36 @@
 <?php
 $isEdit = !empty($member['id']);
 $formAction = $isEdit ? "/actions/admin/members/" . urlencode($member['id']) . "/save" : "/actions/admin/members/create";
+
+$heavenlyStems = [
+  ['hanzi' => '甲', 'pinyin' => 'Jia', 'indonesian' => 'Kayu Yang'],
+  ['hanzi' => '乙', 'pinyin' => 'Yi', 'indonesian' => 'Kayu Yin'],
+  ['hanzi' => '丙', 'pinyin' => 'Bing', 'indonesian' => 'Api Yang'],
+  ['hanzi' => '丁', 'pinyin' => 'Ding', 'indonesian' => 'Api Yin'],
+  ['hanzi' => '戊', 'pinyin' => 'Wu', 'indonesian' => 'Tanah Yang'],
+  ['hanzi' => '己', 'pinyin' => 'Ji', 'indonesian' => 'Tanah Yin'],
+  ['hanzi' => '庚', 'pinyin' => 'Geng', 'indonesian' => 'Logam Yang'],
+  ['hanzi' => '辛', 'pinyin' => 'Xin', 'indonesian' => 'Logam Yin'],
+  ['hanzi' => '壬', 'pinyin' => 'Ren', 'indonesian' => 'Air Yang'],
+  ['hanzi' => '癸', 'pinyin' => 'Gui', 'indonesian' => 'Air Yin'],
+];
+$earthlyBranches = [
+  ['hanzi' => '子', 'pinyin' => 'Zi', 'indonesian' => 'Tikus'],
+  ['hanzi' => '丑', 'pinyin' => 'Chou', 'indonesian' => 'Kerbau'],
+  ['hanzi' => '寅', 'pinyin' => 'Yin', 'indonesian' => 'Macan'],
+  ['hanzi' => '卯', 'pinyin' => 'Mao', 'indonesian' => 'Kelinci'],
+  ['hanzi' => '辰', 'pinyin' => 'Chen', 'indonesian' => 'Naga'],
+  ['hanzi' => '巳', 'pinyin' => 'Si', 'indonesian' => 'Ular'],
+  ['hanzi' => '午', 'pinyin' => 'Wu', 'indonesian' => 'Kuda'],
+  ['hanzi' => '未', 'pinyin' => 'Wei', 'indonesian' => 'Kambing'],
+  ['hanzi' => '申', 'pinyin' => 'Shen', 'indonesian' => 'Monyet'],
+  ['hanzi' => '酉', 'pinyin' => 'You', 'indonesian' => 'Ayam'],
+  ['hanzi' => '戌', 'pinyin' => 'Xu', 'indonesian' => 'Anjing'],
+  ['hanzi' => '亥', 'pinyin' => 'Hai', 'indonesian' => 'Babi'],
+];
+$currentNatalDayPillar = $member['natal_day_pillar'] ?? '';
+$currentNatalStem = mb_substr($currentNatalDayPillar, 0, 1);
+$currentNatalBranch = mb_substr($currentNatalDayPillar, 1, 1);
 ?>
 
 <div style="margin-bottom: 20px;">
@@ -64,9 +94,38 @@ $formAction = $isEdit ? "/actions/admin/members/" . urlencode($member['id']) . "
       <h3>2. Konfigurasi BaZi</h3>
 
       <div class="field">
-        <label for="natal_day_pillar">Pilar Hari Natal (Natal Day Pillar) *</label>
-        <input type="text" id="natal_day_pillar" name="natal_day_pillar" required value="<?= htmlspecialchars($member['natal_day_pillar'] ?? '') ?>" placeholder="Contoh: 甲子">
-        <small style="color: var(--text-muted); display: block; margin-top: 4px;">Dua karakter GanZhi (Batang + Cabang hari lahir).</small>
+        <label>Pilar Hari Natal *</label>
+        <input type="hidden" id="natal_day_pillar" name="natal_day_pillar" value="<?= htmlspecialchars($currentNatalDayPillar) ?>">
+        <div class="two-col" style="gap: 12px;">
+          <div>
+            <label for="natal_heavenly_stem" style="color: var(--text);">Batang Langit</label>
+            <select id="natal_heavenly_stem" required>
+              <option value="" disabled <?= $currentNatalStem === '' ? 'selected' : '' ?>>Pilih batang...</option>
+              <?php foreach ($heavenlyStems as $index => $stem): ?>
+                <option
+                  value="<?= htmlspecialchars($stem['hanzi']) ?>"
+                  data-polarity="<?= $index % 2 === 0 ? 'yang' : 'yin' ?>"
+                  <?= $currentNatalStem === $stem['hanzi'] ? 'selected' : '' ?>
+                ><?= htmlspecialchars(sprintf('%s (%s) — %s', $stem['hanzi'], $stem['pinyin'], $stem['indonesian'])) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+
+          <div>
+            <label for="natal_earthly_branch" style="color: var(--text);">Cabang Bumi</label>
+            <select id="natal_earthly_branch" required <?= $currentNatalStem === '' ? 'disabled' : '' ?>>
+              <option value="" disabled <?= $currentNatalBranch === '' ? 'selected' : '' ?>>Pilih cabang...</option>
+              <?php foreach ($earthlyBranches as $index => $branch): ?>
+                <option
+                  value="<?= htmlspecialchars($branch['hanzi']) ?>"
+                  data-polarity="<?= $index % 2 === 0 ? 'yang' : 'yin' ?>"
+                  <?= $currentNatalBranch === $branch['hanzi'] ? 'selected' : '' ?>
+                ><?= htmlspecialchars(sprintf('%s (%s) — %s', $branch['hanzi'], $branch['pinyin'], $branch['indonesian'])) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+        </div>
+        <small style="color: var(--text-muted); display: block; margin-top: 6px;">Cabang Bumi otomatis disaring sesuai polaritas Yin/Yang Batang Langit, sehingga hanya 60 pasangan GanZhi yang valid.</small>
       </div>
 
       <div class="two-col" style="gap: 12px;">
@@ -94,9 +153,25 @@ $formAction = $isEdit ? "/actions/admin/members/" . urlencode($member['id']) . "
         </div>
       </div>
 
-      <div class="alert alert-warning" style="margin-top: 12px; font-size: 0.85rem;">
-        <strong>Perhatian:</strong> Perubahan pilar natal atau Yong/Ji akan secara otomatis mereset status verifikasi menjadi <em>unverified</em>.
+      <div class="field" style="margin-top: 12px;">
+        <label for="ming_gua">Ming Gua / Kua (Ba Zhai Meja Kerja)</label>
+        <?php
+        $currentMingGua = $member['feng_shui_profile']['ming_gua'] ?? ($member['ming_gua'] ?? null);
+        ?>
+        <select id="ming_gua" name="ming_gua">
+          <option value="" <?= ($currentMingGua === null || $currentMingGua === '') ? 'selected' : '' ?>>-- Belum Ditetapkan (Manual Admin) --</option>
+          <option value="1" <?= (string)$currentMingGua === '1' ? 'selected' : '' ?>>1 — Kan — Grup Timur</option>
+          <option value="2" <?= (string)$currentMingGua === '2' ? 'selected' : '' ?>>2 — Kun — Grup Barat</option>
+          <option value="3" <?= (string)$currentMingGua === '3' ? 'selected' : '' ?>>3 — Zhen — Grup Timur</option>
+          <option value="4" <?= (string)$currentMingGua === '4' ? 'selected' : '' ?>>4 — Xun — Grup Timur</option>
+          <option value="6" <?= (string)$currentMingGua === '6' ? 'selected' : '' ?>>6 — Qian — Grup Barat</option>
+          <option value="7" <?= (string)$currentMingGua === '7' ? 'selected' : '' ?>>7 — Dui — Grup Barat</option>
+          <option value="8" <?= (string)$currentMingGua === '8' ? 'selected' : '' ?>>8 — Gen — Grup Barat</option>
+          <option value="9" <?= (string)$currentMingGua === '9' ? 'selected' : '' ?>>9 — Li — Grup Timur</option>
+        </select>
+        <small style="color: var(--text-muted); display: block; margin-top: 4px;">Ditetapkan manual oleh admin berdasarkan perhitungan Ming Gua. Jika kosong, portal menampilkan empty state.</small>
       </div>
+
     </div>
   </div>
 
@@ -120,6 +195,7 @@ $formAction = $isEdit ? "/actions/admin/members/" . urlencode($member['id']) . "
         'hong_yan' => 'Bintang Hong Yan',
         'remedy_bisnis' => 'Panduan Remedy Bisnis',
         'remedy_relasi' => 'Panduan Remedy Relasi',
+        'feng_shui_kerja' => 'Feng Shui Kerja & Lingkungan Fisik',
       ];
       foreach ($availableSections as $secKey => $secTitle): ?>
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; background:#0d1117; padding:8px 12px; border-radius:6px; border:1px solid var(--border);">

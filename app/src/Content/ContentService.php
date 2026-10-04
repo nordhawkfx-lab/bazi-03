@@ -106,7 +106,7 @@ final class ContentService
     public function getContentSections(array $member): array
     {
         $allowed = $this->getAllowedSections($member);
-        return array_values(array_filter($allowed, fn(array $s): bool => ($s['type'] ?? '') === 'content'));
+        return array_values(array_filter($allowed, fn(array $s): bool => in_array($s['type'] ?? '', ['content', 'computed'], true)));
     }
 
     /**

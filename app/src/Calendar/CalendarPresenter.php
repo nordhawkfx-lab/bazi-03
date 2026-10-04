@@ -134,7 +134,8 @@ final class CalendarPresenter
         $monthData = $this->adapter->loadMonthFile($filePath);
 
         // 5. Bangun Vektor Profil Member
-        $isVerified = ($member['verification']['status'] ?? '') === 'verified';
+        // Profil yang disimpan admin langsung aktif untuk perhitungan kalender.
+        $isVerified = true;
         $natalDayPillar = $member['natal_day_pillar'] ?? null;
         $yongElement = is_array($member['yong_shen'] ?? null) ? ($member['yong_shen'][0] ?? null) : ($member['yong_element'] ?? null);
         $jiElement = is_array($member['ji_shen'] ?? null) ? ($member['ji_shen'][0] ?? null) : ($member['ji_element'] ?? null);
@@ -212,6 +213,25 @@ final class CalendarPresenter
             // Human-readable checklists untuk 4 Gate Bisnis
             $checklist = $this->buildGatesChecklist($member, $rawDay, $evalResult);
 
+            $directions = [];
+            foreach (($rawDay['directions'] ?? []) as $directionKey => $directionData) {
+                if (!is_array($directionData)) {
+                    continue;
+                }
+                $directions[$directionKey] = [
+                    'trigram' => $directionData['trigram'] ?? null,
+                    'hanzi' => $directionData['raw_zh'] ?? null,
+                    'direction' => $directionData['direction'] ?? null,
+                    'direction_label' => TongshuTranslator::direction($directionData['direction'] ?? null),
+                ];
+            }
+
+            $clashBranch = (string)($rawDay['clash']['branch'] ?? '');
+            $emptyBranches = array_map(
+                static fn(string $branch): array => TongshuTranslator::branch($branch),
+                array_values($rawDay['xun_kong']['empty_branches'] ?? [])
+            );
+
             $dayDto = [
                 'calendar_date' => $calDate,
                 'day_number' => $dayNum,
@@ -220,9 +240,51 @@ final class CalendarPresenter
                 'month_full' => $monthFull,
                 'year' => $dt->format('Y'),
                 'day_pillar' => $rawDay['day_pillar'],
+                'day_pillar_translation' => TongshuTranslator::pillar($rawDay['day_pillar_detail'] ?? []),
+                'lunar_year_pillar_translation' => TongshuTranslator::pillar($rawDay['lunar_year_pillar'] ?? []),
+                'bazi_year_pillar_translation' => TongshuTranslator::pillar($rawDay['bazi_year_pillar'] ?? []),
+                'solar_month_pillar_translation' => TongshuTranslator::pillar($rawDay['solar_month_pillar'] ?? []),
                 'officer_code' => $rawDay['officer_code'],
+                'officer' => TongshuTranslator::officer(
+                    (string)$rawDay['officer_code'],
+                    isset($rawDay['officer_name_id']) ? (string)$rawDay['officer_name_id'] : null
+                ),
                 'path' => $rawDay['path'],
                 'deity_name' => $rawDay['deity_name'],
+                'deity' => TongshuTranslator::deity(
+                    $rawDay['deity_name'] ?? null,
+                    $rawDay['path'] ?? null,
+                    $rawDay['deity_luck'] ?? null
+                ),
+                'lunar' => $rawDay['lunar'] ?? [],
+                'zodiac' => $rawDay['zodiac'] ?? [],
+                'elements' => $rawDay['elements'] ?? [],
+                'tian_yi_gui_ren' => $rawDay['tian_yi_gui_ren'] ?? [],
+                'solar_terms' => $rawDay['solar_terms'] ?? [],
+                'yi_activities' => TongshuTranslator::activities($rawDay['yi_ids'] ?? [], $rawDay['yi_raw'] ?? []),
+                'ji_activities' => TongshuTranslator::activities($rawDay['ji_ids'] ?? [], $rawDay['ji_raw'] ?? []),
+                'yi_flags' => $rawDay['yi_flags'] ?? [],
+                'ji_flags' => $rawDay['ji_flags'] ?? [],
+                'auspicious_spirits' => $rawDay['auspicious_spirits'] ?? [],
+                'inauspicious_spirits' => $rawDay['inauspicious_spirits'] ?? [],
+                'clash' => [
+                    'ganzhi' => $rawDay['clash']['ganzhi'] ?? null,
+                    'branch' => $clashBranch,
+                    'branch_translation' => $clashBranch !== '' ? TongshuTranslator::branch($clashBranch) : [],
+                    'zodiac_name' => $rawDay['clash']['zodiac']['name_id'] ?? null,
+                ],
+                'sha_direction' => $rawDay['sha_direction'] ?? null,
+                'sha_direction_label' => TongshuTranslator::direction($rawDay['sha_direction'] ?? null),
+                'pengzu_taboos' => $rawDay['pengzu_taboos'] ?? [],
+                'fetal_spirit_position' => $rawDay['fetal_spirit_position'] ?? null,
+                'directions' => $directions,
+                'mansion_28' => $rawDay['mansion_28'] ?? [],
+                'xun_kong' => [
+                    'xun' => $rawDay['xun_kong']['xun'] ?? null,
+                    'empty_branches' => $emptyBranches,
+                ],
+                'month_ganzhi_by_jie_date' => $rawDay['month_ganzhi_by_jie_date'] ?? null,
+                'late_zi_alternative' => $rawDay['late_zi_alternative'] ?? [],
                 'wib_interval_label' => $wibInterval,
                 'business_eligibility' => $bizElig,
                 'general_status' => $evalResult['general_status'],
@@ -255,9 +317,12 @@ final class CalendarPresenter
             }
         }
         if ($selectedDay === null && !empty($daysList)) {
-            // Pilih tanggal eligible pertama, atau tanggal pertama jika tidak ada yang eligible
+            // Pilih rekomendasi pertama sesuai mode, atau tanggal pertama bila tidak ada.
             foreach ($daysList as $d) {
-                if ($d['business_eligibility'] === 'ELIGIBLE') {
+                $isRecommended = $mode === 'bisnis'
+                    ? $d['business_eligibility'] === 'ELIGIBLE'
+                    : in_array($d['general_status'], ['SANGAT_BAIK', 'BAIK'], true);
+                if ($isRecommended) {
                     $selectedDay = $d;
                     break;
                 }
@@ -307,8 +372,16 @@ final class CalendarPresenter
                 'name' => $member['identity']['name'] ?? '',
                 'natal_day_pillar' => $natalDayPillar,
                 'yong_shen' => $yongElement,
+                'yong_shen_label' => TongshuTranslator::element((string)$yongElement),
                 'ji_shen' => $jiElement,
+                'ji_shen_label' => TongshuTranslator::element((string)$jiElement),
+                'tian_yi' => TongshuTranslator::tianYiForNatalPillar($natalDayPillar),
                 'is_verified' => $isVerified,
+                'verification' => $member['verification'] ?? [],
+            ],
+            'source' => [
+                'sha256' => $monthData['source_sha256'] ?? null,
+                'metadata' => $monthData['metadata'] ?? [],
             ],
         ];
     }

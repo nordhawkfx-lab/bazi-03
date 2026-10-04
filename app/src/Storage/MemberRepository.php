@@ -59,11 +59,16 @@ final class MemberRepository
             'natal_day_pillar' => $data['natal_day_pillar'],
             'yong_shen' => $data['yong_shen'],
             'ji_shen' => $data['ji_shen'],
+            'feng_shui_profile' => isset($data['feng_shui_profile']) && is_array($data['feng_shui_profile'])
+                ? $data['feng_shui_profile']
+                : (isset($data['ming_gua']) && $data['ming_gua'] !== null && $data['ming_gua'] !== ''
+                    ? ['ming_gua' => (int)$data['ming_gua'], 'source' => 'admin_manual']
+                    : null),
             'verification' => $data['verification'] ?? [
-                'status' => 'unverified',
+                'status' => 'verified',
                 'analyzed_by' => null,
-                'verified_at' => null,
-                'method_note' => null,
+                'verified_at' => $now,
+                'method_note' => 'Aktif otomatis saat profil dibuat',
                 'evidence_ref' => null,
             ],
             'sections' => array_values(array_unique($data['sections'] ?? [])),
@@ -99,9 +104,7 @@ final class MemberRepository
             throw new VersionConflictException($expectedProfileVersion, $currentVersion);
         }
 
-        $natalChanged = false;
         if (isset($updates['natal_day_pillar']) && $updates['natal_day_pillar'] !== $current['natal_day_pillar']) {
-            $natalChanged = true;
             $current['natal_day_pillar'] = $updates['natal_day_pillar'];
         }
 
@@ -111,26 +114,26 @@ final class MemberRepository
             $this->validateElements($newYong, $newJi);
 
             if ($newYong !== $current['yong_shen'] || $newJi !== $current['ji_shen']) {
-                $natalChanged = true;
                 $current['yong_shen'] = $newYong;
                 $current['ji_shen'] = $newJi;
             }
         }
 
-        // Jika pilar natal/Yong/Ji berubah dan tidak ada reverifikasi eksplisit di updates, batalkan verifikasi
-        if ($natalChanged) {
-            if (isset($updates['verification'])) {
-                $current['verification'] = $updates['verification'];
-            } else {
-                $current['verification'] = [
-                    'status' => 'unverified',
-                    'analyzed_by' => null,
-                    'verified_at' => null,
-                    'method_note' => 'Otomatis direset karena pilar natal atau Yong/Ji berubah',
-                    'evidence_ref' => null,
+        if (array_key_exists('feng_shui_profile', $updates)) {
+            $current['feng_shui_profile'] = $updates['feng_shui_profile'];
+        } elseif (array_key_exists('ming_gua', $updates)) {
+            $mingGua = $updates['ming_gua'];
+            if ($mingGua !== null && $mingGua !== '') {
+                $current['feng_shui_profile'] = [
+                    'ming_gua' => (int)$mingGua,
+                    'source' => 'admin_manual',
                 ];
+            } else {
+                $current['feng_shui_profile'] = null;
             }
-        } elseif (isset($updates['verification'])) {
+        }
+
+        if (isset($updates['verification'])) {
             $current['verification'] = $updates['verification'];
         }
 

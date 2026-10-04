@@ -1,5 +1,8 @@
 {
   "devDependencies": {
     "playwright": "^1.63.0"
+  },
+  "scripts": {
+    "test:e2e": "node tests/e2e/security-smoke.mjs"
   }
 }

@@ -103,7 +103,9 @@ final class ContentAccessTest
         <h2>Judul Remedy Sah</h2>
         <script>alert('pwned');</script>
         <p onclick="stealCookies()" style="color:red; position:fixed; top:0;">Paragraf Berbahaya</p>
-        <img src="https://example.com/safe.jpg" onerror="evil()" alt="Contoh">
+        <img src="https://example.com/tracking.jpg" onerror="evil()" alt="Contoh">
+        <img src="/assets/safe.jpg" alt="Lokal">
+        <a href="http://example.com/insecure">HTTP</a>
         <a href="javascript:alert(1)">Klik saya</a>
         <a href="https://example.com/ok">Tautan Aman</a>
         <svg><text>SVG Text</text></svg>
@@ -121,6 +123,9 @@ HTML;
         $this->assertTrue(!str_contains($clean, 'javascript:'), 'Must not contain javascript: URLs');
         $this->assertTrue(!str_contains($clean, '<svg>'), 'Must not contain svg tags');
         $this->assertTrue(!str_contains($clean, 'attacker-domain.invalid'), 'Must not allow untrusted iframes');
+        $this->assertTrue(!str_contains($clean, 'tracking.jpg'), 'Remote tracking image must be removed');
+        $this->assertTrue(!str_contains($clean, 'http://example.com'), 'Plain HTTP URL must be removed');
+        $this->assertTrue(str_contains($clean, 'src="/assets/safe.jpg"'), 'Self-hosted image must remain');
 
         // Pastikan elemen sah dipertahankan
         $this->assertTrue(str_contains($clean, '<h2>Judul Remedy Sah</h2>'), 'Must keep valid h2');
@@ -142,8 +147,9 @@ HTML;
         // Iframe harus digantikan komponen click-to-load
         $this->assertTrue(!str_contains($clean, '<iframe'), 'Must not directly render iframe on initial view');
         $this->assertTrue(str_contains($clean, 'class="click-to-load-video"'), 'Must have click-to-load wrapper');
-        $this->assertTrue(str_contains($clean, 'data-video-src="https://www.youtube.com/embed/dQw4w9WgXcQ"'), 'Must preserve video source in data attribute');
+        $this->assertTrue(str_contains($clean, 'data-video-src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"'), 'Must normalize video to privacy-enhanced YouTube');
         $this->assertTrue(str_contains($clean, 'Muat &amp; Putar Video'), 'Must have load button');
+        $this->assertTrue(str_contains($clean, 'class="btn primary btn-load-video"'), 'Generated load button must survive sanitization');
     }
 
     public function testMemberWithoutSectionRemedyBisnisReceives404(): void

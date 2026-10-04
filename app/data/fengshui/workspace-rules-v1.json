@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0.0",
+  "rulepack_id": "workspace-rules-v1",
+  "kua_definitions": {
+    "1": {
+      "number": 1,
+      "trigram": "Kan",
+      "hanzi": "坎",
+      "group": "east",
+      "group_label": "Grup Timur",
+      "palace_direction": "north",
+      "directions": {
+        "north": "fu_wei",
+        "northeast": "wu_gui",
+        "east": "tian_yi",
+        "southeast": "sheng_qi",
+        "south": "yan_nian",
+        "southwest": "jue_ming",
+        "west": "huo_hai",
+        "northwest": "liu_sha"
+      }
+    },
+    "2": {
+      "number": 2,
+      "trigram": "Kun",
+      "hanzi": "坤",
+      "group": "west",
+      "group_label": "Grup Barat",
+      "palace_direction": "southwest",
+      "directions": {
+        "north": "jue_ming",
+        "northeast": "sheng_qi",
+        "east": "huo_hai",
+        "southeast": "wu_gui",
+        "south": "liu_sha",
+        "southwest": "fu_wei",
+        "west": "tian_yi",
+        "northwest": "yan_nian"
+      }
+    },
+    "3": {
+      "number": 3,
+      "trigram": "Zhen",
+      "hanzi": "震",
+      "group": "east",
+      "group_label": "Grup Timur",
+      "palace_direction": "east",
+      "directions": {
+        "north": "tian_yi",
+        "northeast": "liu_sha",
+        "east": "fu_wei",
+        "southeast": "yan_nian",
+        "south": "sheng_qi",
+        "southwest": "huo_hai",
+        "west": "jue_ming",
+        "northwest": "wu_gui"
+      }
+    },
+    "4": {
+      "number": 4,
+      "trigram": "Xun",
+      "hanzi": "巽",
+      "group": "east",
+      "group_label": "Grup Timur",
+      "palace_direction": "southeast",
+      "directions": {
+        "north": "sheng_qi",
+        "northeast": "jue_ming",
+        "east": "yan_nian",
+        "southeast": "fu_wei",
+        "south": "tian_yi",
+        "southwest": "wu_gui",
+        "west": "liu_sha",
+        "northwest": "huo_hai"
+      }
+    },
+    "6": {
+      "number": 6,
+      "trigram": "Qian",
+      "hanzi": "乾",
+      "group": "west",
+      "group_label": "Grup Barat",
+      "palace_direction": "northwest",
+      "directions": {
+        "north": "liu_sha",
+        "northeast": "tian_yi",
+        "east": "wu_gui",
+        "southeast": "huo_hai",
+        "south": "jue_ming",
+        "southwest": "yan_nian",
+        "west": "sheng_qi",
+        "northwest": "fu_wei"
+      }
+    },
+    "7": {
+      "number": 7,
+      "trigram": "Dui",
+      "hanzi": "兌",
+      "group": "west",
+      "group_label": "Grup Barat",
+      "palace_direction": "west",
+      "directions": {
+        "north": "huo_hai",
+        "northeast": "yan_nian",
+        "east": "jue_ming",
+        "southeast": "liu_sha",
+        "south": "wu_gui",
+        "southwest": "tian_yi",
+        "west": "fu_wei",
+        "northwest": "sheng_qi"
+      }
+    },
+    "8": {
+      "number": 8,
+      "trigram": "Gen",
+      "hanzi": "艮",
+      "group": "west",
+      "group_label": "Grup Barat",
+      "palace_direction": "northeast",
+      "directions": {
+        "north": "wu_gui",
+        "northeast": "fu_wei",
+        "east": "liu_sha",
+        "southeast": "jue_ming",
+        "south": "huo_hai",
+        "southwest": "sheng_qi",
+        "west": "yan_nian",
+        "northwest": "tian_yi"
+      }
+    },
+    "9": {
+      "number": 9,
+      "trigram": "Li",
+      "hanzi": "離",
+      "group": "east",
+      "group_label": "Grup Timur",
+      "palace_direction": "south",
+      "directions": {
+        "north": "yan_nian",
+        "northeast": "huo_hai",
+        "east": "sheng_qi",
+        "southeast": "tian_yi",
+        "south": "fu_wei",
+        "southwest": "liu_sha",
+        "west": "wu_gui",
+        "northwest": "jue_ming"
+      }
+    }
+  },
+  "stars": {
+    "sheng_qi": {
+      "name": "Sheng Qi",
+      "hanzi": "生氣",
+      "meaning": "Kemajuan / Makmur",
+      "description": "Energi vitalitas tertinggi, pendorong momentum usaha, ekspansi, dan pencapaian target kerja.",
+      "rank": 1,
+      "quality": "favorable"
+    },
+    "tian_yi": {
+      "name": "Tian Yi",
+      "hanzi": "天醫",
+      "meaning": "Kesehatan / Dukungan",
+      "description": "Energi kejernihan mental, daya tahan fisik, serta kelancaran mendapatkan bantuan berharga.",
+      "rank": 2,
+      "quality": "favorable"
+    },
+    "yan_nian": {
+      "name": "Yan Nian",
+      "hanzi": "延年",
+      "meaning": "Relasi / Ketahanan",
+      "description": "Energi keharmonisan relasi kerja, kemudahan negosiasi, dan ketahanan dalam kerja sama tim.",
+      "rank": 3,
+      "quality": "favorable"
+    },
+    "fu_wei": {
+      "name": "Fu Wei",
+      "hanzi": "伏位",
+      "meaning": "Fokus / Stabilitas",
+      "description": "Energi ketenangan batin, ketelitian eksekusi detail, serta stabilitas konsentrasi saat bekerja.",
+      "rank": 4,
+      "quality": "favorable"
+    },
+    "huo_hai": {
+      "name": "Huo Hai",
+      "hanzi": "禍害",
+      "meaning": "Rintangan / Friksi",
+      "description": "Potensi friksi komunikasi kecil, penundaan minor, atau gangguan ritme fokus.",
+      "quality": "unfavorable"
+    },
+    "wu_gui": {
+      "name": "Wu Gui",
+      "hanzi": "五鬼",
+      "meaning": "Lima Hantu / Konflik",
+      "description": "Potensi intrik politik kantor, rumor yang menguras energi, atau kegelisahan pikiran.",
+      "quality": "unfavorable"
+    },
+    "liu_sha": {
+      "name": "Liu Sha",
+      "hanzi": "六煞",
+      "meaning": "Enam Pembunuh / Kerugian Relasi",
+      "description": "Potensi benturan interpersonal, stres emosional, atau kebocoran produktivitas.",
+      "quality": "unfavorable"
+    },
+    "jue_ming": {
+      "name": "Jue Ming",
+      "hanzi": "絕命",
+      "meaning": "Krisis / Total Kerugian",
+      "description": "Orientasi energi yang paling menguras stamina dan berisiko memicu keputusan tergesa-gesa.",
+      "quality": "unfavorable"
+    }
+  },
+  "elements": {
+    "wood": {
+      "label": "Kayu",
+      "directions": ["east", "southeast"],
+      "activations": [
+        "Tanaman hidup berdaun segar dan sehat di meja",
+        "Material atau aksesori bernuansa kayu alami",
+        "Aksen warna hijau alami atau turkois lembut"
+      ],
+      "reduce": [
+        "Kurangi dekorasi tanaman besar yang menutupi ruang pandang",
+        "Kurangi dominasi warna hijau tua pekat yang berat di meja kerja"
+      ]
+    },
+    "fire": {
+      "label": "Api",
+      "directions": ["south"],
+      "activations": [
+        "Pencahayaan meja yang hangat dan terarah jelas",
+        "Aksen warna merah, oranye, atau ungu secukupnya",
+        "Bentuk bidang bersudut segitiga proporsional"
+      ],
+      "reduce": [
+        "Kurangi lampu meja yang terlalu panas atau menyilaukan mata",
+        "Kurangi dominasi warna merah terang menyala atau oranye pekat"
+      ]
+    },
+    "earth": {
+      "label": "Tanah",
+      "directions": ["northeast", "southwest"],
+      "sector_placement": "center",
+      "sector_note": "Sektor Tengah (Center) hanya untuk pusat penataan ruangan, bukan arah hadap meja.",
+      "activations": [
+        "Aksesori keramik, tembikar, atau batu kristal alam",
+        "Warna kuning tanah, krem (beige), atau cokelat hangat",
+        "Bentuk bidang persegi datar yang stabil dan kokoh"
+      ],
+      "reduce": [
+        "Kurangi pajangan keramik atau kristal batu berbobot masif yang memenuhi meja",
+        "Kurangi dominasi warna cokelat tua atau kuning gelap yang kaku"
+      ]
+    },
+    "metal": {
+      "label": "Logam",
+      "directions": ["west", "northwest"],
+      "activations": [
+        "Aksesori meja berbahan logam berkualitas (kuningan, perak, atau baja tahan karat)",
+        "Warna putih, perak, atau aksen emas elegan",
+        "Bentuk lingkaran, lengkung rapi, atau silinder teratur"
+      ],
+      "reduce": [
+        "Kurangi aksesori berbahan logam tajam atau permukaan metalik dingin berlebih",
+        "Kurangi dominasi warna putih pucat atau abu-abu kaku"
+      ]
+    },
+    "water": {
+      "label": "Air",
+      "directions": ["north"],
+      "activations": [
+        "Wadah kaca bersih berisi air tenang atau ornamen kaca bening",
+        "Aksen warna biru tua atau hitam berkelas",
+        "Bentuk siluet bergelombang atau dinamis mengalir"
+      ],
+      "reduce": [
+        "Kurangi wadah air terbuka berukuran besar di dekat perangkat kerja",
+        "Kurangi dominasi warna hitam pekat atau biru gelap yang murung"
+      ]
+    }
+  },
+  "branch_directions": {
+    "子": "north",
+    "丑": "northeast",
+    "寅": "northeast",
+    "卯": "east",
+    "辰": "southeast",
+    "巳": "southeast",
+    "午": "south",
+    "未": "southwest",
+    "申": "southwest",
+    "酉": "west",
+    "戌": "northwest",
+    "亥": "northwest"
+  },
+  "general_practices": [
+    "Jaga permukaan meja tetap rapi, bersih, dan jalur bergerak tubuh leluasa tanpa hambatan.",
+    "Pastikan posisi duduk memiliki sandaran kokoh di belakang punggung.",
+    "Hindari duduk tepat di bawah balok gantung terbuka atau lampu sorot vertikal langsung.",
+    "Sediakan pencahayaan seimbang dan sirkulasi udara bersih untuk menjaga ketajaman konsentrasi."
+  ]
+}

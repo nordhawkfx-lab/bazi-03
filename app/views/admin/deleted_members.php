@@ -40,7 +40,7 @@
               </span>
             </td>
             <td style="text-align: right;">
-              <form action="/actions/admin/members/<?= urlencode($m['id']) ?>/restore" method="POST" style="display:inline;" onsubmit="return confirm('Pulihkan akun member ini sekarang?');">
+              <form action="/actions/admin/members/<?= urlencode($m['id']) ?>/restore" method="POST" style="display:inline;" data-confirm="Pulihkan akun member ini sekarang?">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
                 <input type="hidden" name="expected_profile_version" value="<?= (int)($m['profile_version'] ?? 1) ?>">
                 <button type="submit" class="btn btn-sm btn-primary">Pulihkan Akun</button>

@@ -43,6 +43,17 @@
       "content_version": "1.0.0"
     },
     {
+      "key": "feng_shui_kerja",
+      "title": "Feng Shui Kerja & Lingkungan Fisik",
+      "group": "cina",
+      "order": 12,
+      "type": "computed",
+      "renderer": "feng_shui_kerja",
+      "file_locator": null,
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
       "key": "vedic_jupiter",
       "title": "Penyelarasan Guru (Jupiter) untuk Kemakmuran",
       "group": "vedic",

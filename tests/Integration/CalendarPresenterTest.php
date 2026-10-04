@@ -41,7 +41,7 @@ final class CalendarPresenterTest
         $this->clock = new FrozenClock('2026-10-03T10:00:00Z');
         $this->adapter = new CalendarAdapter(methodsApproved: true);
         $this->evaluator = new RuleEvaluator();
-        $this->sourceDir = dirname(__DIR__, 2) . '/docs/BaZi-Antigravity-v0_5/source-calendar';
+        $this->sourceDir = dirname(__DIR__, 2) . '/app/data/calendar';
 
         $this->presenter = new CalendarPresenter(
             $this->adapter,
@@ -176,25 +176,23 @@ final class CalendarPresenterTest
     }
 
     /**
-     * 4. Profil unverified menghasilkan UNKNOWN state dan tier null.
+     * 4. Status verifikasi lama tidak lagi menghambat perhitungan kalender.
      */
-    public function testUnverifiedMemberProducesUnknownState(): void
+    public function testLegacyUnverifiedStatusDoesNotBlockCalendar(): void
     {
         $member = [
             'natal_day_pillar' => '甲子',
             'yong_shen' => ['fire'],
             'ji_shen' => ['water'],
             'sections' => ['hari_bisnis'],
-            'verification' => ['status' => 'unverified'], // Unverified!
+            'verification' => ['status' => 'unverified'],
         ];
 
         $dto = $this->presenter->buildCalendarDto($member, 'bisnis', '2026-10');
 
-        $this->assertTrue($dto['is_unverified'], 'Flag is_unverified harus bernilai true');
-        $this->assertEquals(0, $dto['summary']['eligible']);
-        $this->assertEquals(31, $dto['summary']['unknown'], 'Semua tanggal harus UNKNOWN karena unverified');
-        $this->assertEquals('Belum dapat dinilai', $dto['days'][0]['status_label']);
-        $this->assertEquals(null, $dto['days'][0]['business_quality_tier']);
+        $this->assertTrue(!$dto['is_unverified'], 'Status verifikasi lama tidak boleh menghambat profil');
+        $this->assertEquals(0, $dto['summary']['unknown'], 'Semua tanggal harus langsung dinilai');
+        $this->assertEquals(31, $dto['summary']['eligible'] + $dto['summary']['ineligible']);
     }
 
     /**

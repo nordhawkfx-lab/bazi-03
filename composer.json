@@ -6,9 +6,12 @@
   "require": {
     "php": ">=8.3.0",
     "ext-json": "*",
-    "ext-mbstring": "*"
+    "ext-mbstring": "*",
+    "ext-openssl": "*",
+    "resend/resend-php": "^0.21",
+    "ext-curl": "*",
+    "ext-dom": "*"
   },
-  "require-dev": {},
   "autoload": {
     "psr-4": {
       "App\\": "app/src/"

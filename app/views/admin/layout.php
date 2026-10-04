@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= htmlspecialchars($title ?? 'Admin Portal') ?> | Bazi Life Path</title>
   <meta name="robots" content="noindex, nofollow">
+  <script src="/assets/admin-portal.js" defer></script>
   <style>
     :root {
       --bg: #0d1117;
@@ -170,6 +171,7 @@
       <a href="/admin/members" <?= ($activeNav ?? '') === 'members' ? 'class="active"' : '' ?>>Member</a>
       <?php if (($currentAdmin['role'] ?? '') === 'owner'): ?>
         <a href="/admin/members/deleted" <?= ($activeNav ?? '') === 'deleted' ? 'class="active"' : '' ?>>Member Terhapus</a>
+        <a href="/admin/email" <?= ($activeNav ?? '') === 'email' ? 'class="active"' : '' ?>>Email</a>
       <?php endif; ?>
       <span style="color:var(--text-muted); font-size:0.85rem; margin-left:12px;">
         <?= htmlspecialchars($currentAdmin['name'] ?? $currentAdmin['username'] ?? '') ?>

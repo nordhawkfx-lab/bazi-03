@@ -19,6 +19,10 @@ use App\Storage\TransactionContext;
 use App\Storage\TransactionManager;
 
 $config = Config::load(dirname(__DIR__) . '/config/app.php');
+if ($config->isProduction() || getenv('ALLOW_DEV_SEED') !== 'I_UNDERSTAND_DEV_ONLY') {
+    fwrite(STDERR, "Seeder ditolak. Hanya dev/test dengan ALLOW_DEV_SEED=I_UNDERSTAND_DEV_ONLY.\n");
+    exit(2);
+}
 $storageRoot = (string)$config->get('PRIVATE_STORAGE_ROOT');
 $clock = new SystemClock();
 
@@ -38,6 +42,7 @@ $dirs = [
     $storageRoot . '/security/sessions',
     $storageRoot . '/security/otp',
     $storageRoot . '/audit',
+    $storageRoot . '/member-content/documents',
 ];
 foreach ($dirs as $dir) {
     if (!is_dir($dir)) {
@@ -50,10 +55,23 @@ echo "   BAZI LIFE PATH - DATABASE SEEDER (DEV/TEST)\n";
 echo "========================================================\n";
 echo "Storage Root: {$storageRoot}\n\n";
 
-$txManager->transactional(function (TransactionContext $ctx) use ($adminRepo, $memberRepo, $authIndex) {
+$randomPassword = static fn(): string => bin2hex(random_bytes(12)) . 'Aa1!';
+$ownerPass = getenv('SEED_OWNER_PASSWORD') ?: $randomPassword();
+$asstPass = getenv('SEED_ASSISTANT_PASSWORD') ?: $randomPassword();
+$mBeramalPass = getenv('SEED_MEMBER_BERAMAL_PASSWORD') ?: $randomPassword();
+$mBisnisPass = getenv('SEED_MEMBER_BISNIS_PASSWORD') ?: $randomPassword();
+
+$txManager->transactional(function (TransactionContext $ctx) use (
+    $adminRepo,
+    $memberRepo,
+    $authIndex,
+    $ownerPass,
+    $asstPass,
+    $mBeramalPass,
+    $mBisnisPass
+) {
     // 1. Akun Owner Admin
     $ownerUsername = 'dj.nordhawk';
-    $ownerPass = 'Nordhawk#Admin2026!';
     if ($authIndex->isUsernameAvailable($ownerUsername)) {
         $ownerId = 'admin-owner-001';
         $adminRepo->create($ctx, [
@@ -72,7 +90,6 @@ $txManager->transactional(function (TransactionContext $ctx) use ($adminRepo, $m
 
     // 2. Akun Asisten Admin
     $asstUsername = 'asisten.bazi';
-    $asstPass = 'Asisten#Bazi2026!';
     if ($authIndex->isUsernameAvailable($asstUsername)) {
         $asstId = 'admin-asst-001';
         $adminRepo->create($ctx, [
@@ -91,7 +108,6 @@ $txManager->transactional(function (TransactionContext $ctx) use ($adminRepo, $m
 
     // 3. Akun Member: Beramal
     $mBeramalUser = 'member.beramal';
-    $mBeramalPass = 'Member#Beramal2026!';
     if ($authIndex->isUsernameAvailable($mBeramalUser)) {
         $mBeramalId = 'member-beramal-001';
         $created = $memberRepo->create($ctx, [
@@ -105,12 +121,6 @@ $txManager->transactional(function (TransactionContext $ctx) use ($adminRepo, $m
             'ji_shen' => ['water'],
             'sections' => ['beramal'],
         ]);
-        // Set verification verified
-        $mFile = "subjects/members/{$mBeramalId}.json";
-        $mData = $ctx->readJson($mFile);
-        $mData['verification']['status'] = 'verified';
-        $ctx->writeJson($mFile, $mData);
-
         $authIndex->registerSubject($ctx, $mBeramalId, 'member', $mBeramalUser, $created['auth_version'], true);
         echo "[CREATED] Member Beramal  : {$mBeramalUser} / {$mBeramalPass}\n";
     } else {
@@ -119,7 +129,6 @@ $txManager->transactional(function (TransactionContext $ctx) use ($adminRepo, $m
 
     // 4. Akun Member: Bisnis & Panduan Eksklusif
     $mBisnisUser = 'member.bisnis';
-    $mBisnisPass = 'Member#Bisnis2026!';
     if ($authIndex->isUsernameAvailable($mBisnisUser)) {
         $mBisnisId = 'member-bisnis-001';
         $created = $memberRepo->create($ctx, [
@@ -131,18 +140,62 @@ $txManager->transactional(function (TransactionContext $ctx) use ($adminRepo, $m
             'natal_day_pillar' => '甲子',
             'yong_shen' => ['fire'],
             'ji_shen' => ['water'],
-            'sections' => ['hari_bisnis', 'beramal', 'remedy_bisnis', 'investasi_karir'],
+            'ming_gua' => 1,
+            'sections' => ['hari_bisnis', 'beramal', 'remedy_bisnis', 'investasi_karir', 'feng_shui_kerja'],
         ]);
-        // Set verification verified
-        $mFile = "subjects/members/{$mBisnisId}.json";
-        $mData = $ctx->readJson($mFile);
-        $mData['verification']['status'] = 'verified';
-        $ctx->writeJson($mFile, $mData);
-
         $authIndex->registerSubject($ctx, $mBisnisId, 'member', $mBisnisUser, $created['auth_version'], true);
         echo "[CREATED] Member Bisnis   : {$mBisnisUser} / {$mBisnisPass}\n";
     } else {
         echo "[EXISTS]  Member Bisnis   : {$mBisnisUser}\n";
+    }
+
+    // 5. Metadata dokumen contoh (data privat, di luar public webroot).
+    $beramalDocumentsPath = 'member-content/documents/member-beramal-001.json';
+    if ($ctx->readJson($beramalDocumentsPath) === null) {
+        $ctx->writeJson($beramalDocumentsPath, [
+            'schema_version' => '1.0.0',
+            'member_id' => 'member-beramal-001',
+            'documents' => [[
+                'id' => 'summary-beramal-2026-10',
+                'type' => 'summary',
+                'format' => 'LIVE',
+                'title' => 'Ringkasan Hari Baik untuk Beramal · Oktober 2026',
+                'description' => 'Daftar hari berstatus Sangat Baik atau Baik beserta interval WIB.',
+                'updated_at_label' => 'Oktober 2026',
+                'size_label' => 'Generated live',
+                'href' => '/kalender/ringkasan?mode=beramal&bulan=2026-10',
+            ]],
+        ]);
+    }
+
+    $bisnisDocumentsPath = 'member-content/documents/member-bisnis-001.json';
+    if ($ctx->readJson($bisnisDocumentsPath) === null) {
+        $ctx->writeJson($bisnisDocumentsPath, [
+            'schema_version' => '1.0.0',
+            'member_id' => 'member-bisnis-001',
+            'documents' => [
+                [
+                    'id' => 'summary-beramal-2026-10',
+                    'type' => 'summary',
+                    'format' => 'LIVE',
+                    'title' => 'Ringkasan Hari Baik untuk Beramal · Oktober 2026',
+                    'description' => 'Daftar hari berstatus Sangat Baik atau Baik beserta interval WIB.',
+                    'updated_at_label' => 'Oktober 2026',
+                    'size_label' => 'Generated live',
+                    'href' => '/kalender/ringkasan?mode=beramal&bulan=2026-10',
+                ],
+                [
+                    'id' => 'summary-bisnis-2026-10',
+                    'type' => 'summary',
+                    'format' => 'LIVE',
+                    'title' => 'Ringkasan Hari Baik untuk Buka Bisnis · Oktober 2026',
+                    'description' => 'Tanggal yang lolos seluruh empat syarat bisnis untuk profil Anda.',
+                    'updated_at_label' => 'Oktober 2026',
+                    'size_label' => 'Generated live',
+                    'href' => '/kalender/ringkasan?mode=bisnis&bulan=2026-10',
+                ],
+            ],
+        ]);
     }
 });
 

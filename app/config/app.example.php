@@ -28,14 +28,12 @@ return [
     'SESSION_IDLE_TIMEOUT_SECONDS' => 1800, // 30 menit (admin) / 30 hari (member)
     'OTP_HMAC_KEY' => getenv('OTP_HMAC_KEY') ?: 'secret-pepper-change-in-production-min32chars',
 
-    // Antrean Email & Notifikasi
-    'MAIL_PAYLOAD_ENCRYPTION_KEY' => getenv('MAIL_PAYLOAD_ENCRYPTION_KEY') ?: '32-bytes-encryption-key-sample!',
-    'SMTP_HOST' => getenv('SMTP_HOST') ?: 'smtp.example.com',
-    'SMTP_PORT' => (int)(getenv('SMTP_PORT') ?: 587),
-    'SMTP_USER' => getenv('SMTP_USER') ?: 'advisory@bazilifepath.com',
-    'SMTP_SECRET' => getenv('SMTP_SECRET') ?: '',
-    'SENDER_EMAIL' => 'advisory@bazilifepath.com',
-    'SENDER_NAME' => 'DJ Nordhawk Advisory',
+    // Email transaksional via Resend. Aktifkan hanya setelah domain terverifikasi.
+    'EMAIL_DELIVERY_ENABLED' => filter_var(getenv('EMAIL_DELIVERY_ENABLED') ?: 'false', FILTER_VALIDATE_BOOL),
+    'RESEND_API_KEY' => getenv('RESEND_API_KEY') ?: '',
+    'RESEND_WEBHOOK_SECRET' => getenv('RESEND_WEBHOOK_SECRET') ?: '',
+    'SENDER_EMAIL' => getenv('SENDER_EMAIL') ?: 'login@bazilifepath.com',
+    'SENDER_NAME' => getenv('SENDER_NAME') ?: 'Life Path Private',
 
     // Konfigurasi Pemrosesan PDF
     'PDF_MAX_WORKERS' => 2,

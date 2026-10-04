@@ -8,6 +8,10 @@ use App\Auth\SessionService;
 use App\Core\ClockInterface;
 use App\Core\Config;
 use App\Http\Response;
+use App\RuleEngine\RuleEvaluator;
+use App\Security\CsrfService;
+use App\Security\ErrorReporter;
+use App\Security\LoginThrottleService;
 use App\Storage\AuthIndexRepository;
 use App\Storage\MemberRepository;
 use App\Storage\TransactionContext;
@@ -24,6 +28,9 @@ final class CalendarController
     private TransactionManager $txManager;
     private ClockInterface $clock;
     private Config $config;
+    private CsrfService $csrf;
+    private LoginThrottleService $throttle;
+    private string $clientIp = 'unknown';
     private string $viewsDir;
 
     public const COOKIE_MEMBER_SESSION = 'blp_member_sess';
@@ -37,7 +44,9 @@ final class CalendarController
         SessionService $sessionService,
         TransactionManager $txManager,
         ClockInterface $clock,
-        Config $config
+        Config $config,
+        ?CsrfService $csrf = null,
+        ?LoginThrottleService $throttle = null
     ) {
         $this->presenter = $presenter;
         $this->memberRepo = $memberRepo;
@@ -46,6 +55,8 @@ final class CalendarController
         $this->txManager = $txManager;
         $this->clock = $clock;
         $this->config = $config;
+        $this->csrf = $csrf ?? new CsrfService((string)$config->get('OTP_HMAC_KEY'));
+        $this->throttle = $throttle ?? new LoginThrottleService((string)$config->get('PRIVATE_STORAGE_ROOT'), $clock);
         $this->viewsDir = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . 'member';
     }
 
@@ -57,8 +68,10 @@ final class CalendarController
         string $uri,
         array $query = [],
         array $body = [],
-        array $cookies = []
+        array $cookies = [],
+        string $clientIp = 'unknown'
     ): Response {
+        $this->clientIp = $clientIp !== '' ? $clientIp : 'unknown';
         $path = parse_url($uri, PHP_URL_PATH) ?: '/';
         $path = rtrim($path, '/');
         if ($path === '') {
@@ -70,7 +83,9 @@ final class CalendarController
             $path === '/login' && $method === 'GET' => $this->showLogin($query, $cookies),
             $path === '/actions/member/login' && $method === 'POST' => $this->handleLogin($body, $cookies),
             $path === '/actions/logout' && $method === 'POST' => $this->handleLogout($body, $cookies),
+            $path === '/kalender/ringkasan' && $method === 'GET' => $this->showCalendarSummary($query, $cookies),
             $path === '/kalender' && $method === 'GET' => $this->showCalendar($query, $cookies),
+            $path === '/dokumen' && $method === 'GET' => $this->showDocuments($query, $cookies),
             $path === '/bantuan' && $method === 'GET' => $this->showBantuan($cookies),
             $path === '/privasi' && $method === 'GET' => $this->showPrivasi($cookies),
             default => Response::html("<h1>404 Halaman Tidak Ditemukan</h1><p>Halaman yang Anda tuju tidak tersedia.</p><a href='/'>Kembali ke Beranda</a>", 404),
@@ -133,12 +148,22 @@ final class CalendarController
     {
         $submittedCsrf = $body['csrf_token'] ?? '';
         $cookieCsrf = $cookies[self::COOKIE_CSRF_NAME] ?? '';
-        if ($submittedCsrf === '' || !hash_equals($cookieCsrf, $submittedCsrf)) {
-            return $this->showLogin([], $cookies, 'Sesi form Anda telah berakhir. Silakan coba kembali.', 400);
+        if (!$this->csrf->verifyDoubleSubmit((string)$submittedCsrf, (string)$cookieCsrf)) {
+            return $this->showLogin([], $cookies, 'Sesi form Anda telah berakhir. Silakan coba kembali.', 403);
         }
 
         $username = trim($body['username'] ?? '');
         $password = (string)($body['password'] ?? '');
+        $throttleKey = 'member-password:' . mb_strtolower($username);
+        $retryAfter = $this->throttle->retryAfter($throttleKey, $this->clientIp);
+        if ($retryAfter > 0) {
+            return $this->showLogin(
+                ['username' => $username],
+                $cookies,
+                'Terlalu banyak percobaan. Silakan tunggu sebelum mencoba kembali.',
+                429
+            )->withHeader('Retry-After', (string)$retryAfter);
+        }
 
         if ($username === '' || $password === '') {
             return $this->showLogin(['username' => $username], $cookies, 'Username dan password wajib diisi.', 400);
@@ -148,18 +173,23 @@ final class CalendarController
         if (!$subject || ($subject['subject_kind'] ?? '') !== SessionService::PRINCIPAL_MEMBER || !empty($subject['deleted'])) {
             // Dummy hash timing protection
             password_verify('dummy_pass', '$2y$10$abcdefghijklmnopqrstuuabcdefghijklmnopqrstuuabcdefghijklm');
-            return $this->showLogin(['username' => $username], $cookies, 'Username atau password salah.', 400);
+            $this->throttle->recordFailure($throttleKey, $this->clientIp);
+            return $this->showLogin(['username' => $username], $cookies, 'Username atau password salah.', 401);
         }
 
         $memberId = $subject['subject_id'];
         $member = $this->memberRepo->findById($memberId);
         if (!$member || !password_verify($password, $member['password_hash'] ?? '')) {
-            return $this->showLogin(['username' => $username], $cookies, 'Username atau password salah.', 400);
+            $this->throttle->recordFailure($throttleKey, $this->clientIp);
+            return $this->showLogin(['username' => $username], $cookies, 'Username atau password salah.', 401);
         }
 
         if (empty($member['active'])) {
+            $this->throttle->recordFailure($throttleKey, $this->clientIp);
             return $this->showLogin(['username' => $username], $cookies, 'Akun Anda dinonaktifkan. Silakan hubungi admin.', 403);
         }
+
+        $this->throttle->clear($throttleKey, $this->clientIp);
 
         // Buat sesi member baru dalam transaksi atomik (menjamin single-active-session)
         $rawToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $member) {
@@ -170,7 +200,8 @@ final class CalendarController
         $expires = time() + SessionService::MEMBER_SESSION_TTL;
 
         return Response::redirect('/', 303)
-            ->withCookie(self::COOKIE_MEMBER_SESSION, $rawToken, $expires);
+            ->withCookie(self::COOKIE_MEMBER_SESSION, $rawToken, $expires)
+            ->withCookie(self::COOKIE_CSRF_NAME, '', time() - 3600);
     }
 
     /**
@@ -179,6 +210,13 @@ final class CalendarController
     private function handleLogout(array $body, array $cookies): Response
     {
         $rawToken = $cookies[self::COOKIE_MEMBER_SESSION] ?? null;
+        if (!$rawToken || !$this->csrf->verifySession(
+            (string)($body['csrf_token'] ?? ''),
+            (string)$rawToken,
+            'member'
+        )) {
+            return Response::html('<h1>403 Permintaan Ditolak</h1><p>Sesi keamanan form tidak valid.</p>', 403);
+        }
         if ($rawToken) {
             try {
                 $this->txManager->transactional(function (TransactionContext $ctx) use ($rawToken) {
@@ -224,8 +262,8 @@ final class CalendarController
         $requestedMode = isset($query['mode']) ? (string)$query['mode'] : null;
         $requestedMonth = isset($query['bulan']) ? (string)$query['bulan'] : null;
         $requestedDate = isset($query['tanggal']) ? (string)$query['tanggal'] : null;
-        $tampilan = in_array($query['tampilan'] ?? '', ['hasil', 'semua'], true) ? (string)$query['tampilan'] : 'hasil';
-        $viewMode = in_array($query['view'] ?? '', ['list', 'grid'], true) ? (string)$query['view'] : 'list';
+        $tampilan = in_array($query['tampilan'] ?? '', ['hasil', 'semua'], true) ? (string)$query['tampilan'] : 'semua';
+        $viewMode = in_array($query['view'] ?? '', ['list', 'grid'], true) ? (string)$query['view'] : 'grid';
 
         // 3. Bangun DTO melalui CalendarPresenter
         try {
@@ -278,6 +316,166 @@ final class CalendarController
             'csrfToken' => $csrfToken,
         ]);
 
+        return Response::html($html);
+    }
+
+    /**
+     * Ringkasan hari rekomendasi yang bisa dicetak atau diunduh sebagai JSON.
+     */
+    private function showCalendarSummary(array $query, array $cookies): Response
+    {
+        $previewData = $this->resolveAdminPreview($query, $cookies);
+        $member = $previewData['member'] ?? null;
+        $previewBanner = $previewData
+            ? "Mode Pratinjau Member: " . ($member['identity']['name'] ?? '') . " (" . ($member['username_normalized'] ?? '') . ")"
+            : null;
+
+        if (!$member) {
+            $session = $this->resolveMemberSession($cookies);
+            if (!$session) {
+                return Response::redirect('/login', 303);
+            }
+            $member = $this->memberRepo->findById($session['subject_id']);
+        }
+
+        if (!$member || empty($member['active'])) {
+            return Response::redirect('/login', 303);
+        }
+
+        $mode = isset($query['mode']) ? (string)$query['mode'] : null;
+        $allowedMonths = RuleEvaluator::accessMonths($this->clock->utcIso());
+        $monthDtos = [];
+        $recommendedByMonth = [];
+        $recommendedDays = [];
+
+        try {
+            foreach ($allowedMonths as $month) {
+                $monthDto = $this->presenter->buildCalendarDto($member, $mode, $month, null);
+                $monthRecommendedDays = array_values(array_filter(
+                    $monthDto['days'],
+                    static function (array $day) use ($monthDto): bool {
+                        if ($monthDto['mode'] === 'bisnis') {
+                            return ($day['business_eligibility'] ?? '') === 'ELIGIBLE';
+                        }
+                        return in_array($day['general_status'] ?? '', ['SANGAT_BAIK', 'BAIK'], true);
+                    }
+                ));
+
+                $monthDtos[] = $monthDto;
+                $recommendedByMonth[] = [
+                    'month' => $monthDto['month'],
+                    'month_label' => $monthDto['month_label'],
+                    'days' => $monthRecommendedDays,
+                ];
+                array_push($recommendedDays, ...$monthRecommendedDays);
+                $mode = $monthDto['mode'];
+            }
+        } catch (Throwable $error) {
+            $reference = ErrorReporter::report($error, 'member.calendar_summary');
+            $html = $this->renderView('error.php', [
+                'title' => 'Ringkasan Tidak Tersedia',
+                'heading' => 'Ringkasan belum dapat dibuat',
+                'message' => "Terjadi kesalahan internal. Referensi: {$reference}",
+                'currentMember' => $member,
+            ]);
+            return Response::html($html, 500);
+        }
+
+        $dto = $monthDtos[0];
+        $periodStart = $monthDtos[0]['month_label'];
+        $periodEnd = $monthDtos[count($monthDtos) - 1]['month_label'];
+
+        $payload = [
+            'schema_version' => '1.1.0',
+            'member_id' => $member['id'] ?? null,
+            'member_name' => $member['identity']['name'] ?? '',
+            'mode' => $dto['mode'],
+            'period' => [
+                'start_month' => $allowedMonths[0],
+                'end_month' => $allowedMonths[count($allowedMonths) - 1],
+                'label' => "{$periodStart} – {$periodEnd}",
+                'months' => array_map(static fn(array $monthDto): array => [
+                    'month' => $monthDto['month'],
+                    'month_label' => $monthDto['month_label'],
+                ], $monthDtos),
+            ],
+            'generated_at' => $this->clock->utcIso(),
+            'recommended_by_month' => array_map(static fn(array $monthGroup): array => [
+                'month' => $monthGroup['month'],
+                'month_label' => $monthGroup['month_label'],
+                'recommended_days' => array_map(static fn(array $day): array => [
+                    'date' => $day['calendar_date'],
+                    'day_name' => $day['day_name_id'],
+                    'status' => $day['status_label'],
+                    'quality_tier' => $day['tier_label'],
+                    'wib_interval' => $day['wib_interval_label'],
+                    'day_pillar' => $day['day_pillar'],
+                ], $monthGroup['days']),
+            ], $recommendedByMonth),
+            'recommended_days' => array_map(static fn(array $day): array => [
+                'date' => $day['calendar_date'],
+                'day_name' => $day['day_name_id'],
+                'status' => $day['status_label'],
+                'quality_tier' => $day['tier_label'],
+                'wib_interval' => $day['wib_interval_label'],
+                'day_pillar' => $day['day_pillar'],
+            ], $recommendedDays),
+        ];
+
+        if (($query['format'] ?? '') === 'json') {
+            $filename = "ringkasan-{$dto['mode']}-3-bulan-{$allowedMonths[0]}-sd-{$allowedMonths[count($allowedMonths) - 1]}.json";
+            return Response::json($payload)
+                ->withHeader('Content-Disposition', 'attachment; filename="' . $filename . '"');
+        }
+
+        $csrfToken = $this->getOrCreateCsrfToken($cookies);
+        $html = $this->renderView('calendar_summary.php', [
+            'title' => 'Ringkasan 3 Bulan ' . ($dto['mode'] === 'bisnis' ? 'Bekerja / Buka Bisnis' : 'Beramal'),
+            'activeNav' => 'kalender',
+            'currentMember' => $member,
+            'dto' => $dto,
+            'recommendedDays' => $recommendedDays,
+            'recommendedByMonth' => $recommendedByMonth,
+            'periodLabel' => "{$periodStart} – {$periodEnd}",
+            'previewBanner' => $previewBanner,
+            'csrfToken' => $csrfToken,
+        ]);
+        return Response::html($html);
+    }
+
+    /**
+     * Arsip dokumen privat per member. Metadata disimpan di luar public webroot.
+     */
+    private function showDocuments(array $query, array $cookies): Response
+    {
+        $previewData = $this->resolveAdminPreview($query, $cookies);
+        $member = $previewData['member'] ?? null;
+        $previewBanner = $previewData
+            ? "Mode Pratinjau Member: " . ($member['identity']['name'] ?? '') . " (" . ($member['username_normalized'] ?? '') . ")"
+            : null;
+
+        if (!$member) {
+            $session = $this->resolveMemberSession($cookies);
+            if (!$session) {
+                return Response::redirect('/login', 303);
+            }
+            $member = $this->memberRepo->findById($session['subject_id']);
+        }
+
+        if (!$member || empty($member['active'])) {
+            return Response::redirect('/login', 303);
+        }
+
+        $documents = $this->loadMemberDocuments((string)$member['id']);
+        $csrfToken = $this->getOrCreateCsrfToken($cookies);
+        $html = $this->renderView('documents.php', [
+            'title' => 'Dokumen',
+            'activeNav' => 'dokumen',
+            'currentMember' => $member,
+            'documents' => $documents,
+            'previewBanner' => $previewBanner,
+            'csrfToken' => $csrfToken,
+        ]);
         return Response::html($html);
     }
 
@@ -365,11 +563,34 @@ final class CalendarController
 
     private function getOrCreateCsrfToken(array $cookies): string
     {
+        $rawSession = (string)($cookies[self::COOKIE_MEMBER_SESSION] ?? '');
+        if ($rawSession !== '') {
+            return $this->csrf->forSession($rawSession, 'member');
+        }
         $token = $cookies[self::COOKIE_CSRF_NAME] ?? null;
-        if (!$token || strlen($token) !== 64) {
+        if (!$token || !$this->csrf->isWellFormed((string)$token)) {
             $token = bin2hex(random_bytes(32));
         }
         return $token;
+    }
+
+    private function loadMemberDocuments(string $memberId): array
+    {
+        if (!preg_match('/^[a-zA-Z0-9_-]+$/', $memberId)) {
+            return [];
+        }
+
+        $path = rtrim((string)$this->config->get('PRIVATE_STORAGE_ROOT'), '/\\')
+            . DIRECTORY_SEPARATOR . 'member-content'
+            . DIRECTORY_SEPARATOR . 'documents'
+            . DIRECTORY_SEPARATOR . $memberId . '.json';
+
+        if (!is_file($path)) {
+            return [];
+        }
+
+        $decoded = json_decode((string)file_get_contents($path), true);
+        return is_array($decoded['documents'] ?? null) ? array_values($decoded['documents']) : [];
     }
 
     private function renderView(string $viewFile, array $data = []): string

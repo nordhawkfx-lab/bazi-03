@@ -23,7 +23,7 @@
     <details>
       <summary>Apa arti "Belum dapat dinilai" (UNKNOWN)?</summary>
       <p>
-        Status ini muncul bila profil Anda belum selesai diverifikasi oleh analis, atau terdapat data kalender yang memerlukan validasi lebih lanjut. Status UNKNOWN tidak boleh disimpulkan sebagai tanggal gagal atau tanggal baik.
+        Status ini muncul bila data kalender yang diperlukan belum lengkap atau belum dapat dinilai. Status UNKNOWN tidak boleh disimpulkan sebagai tanggal gagal atau tanggal baik.
       </p>
     </details>
 

@@ -249,3 +249,60 @@ textarea.app-input { min-height: 120px; padding-top: 10px; resize: vertical; }
 @media (prefers-reduced-motion:reduce) {
   .app-sidebar { transition:none!important; }
 }
+
+/* Readability pass — metadata may be quiet, never microscopic. */
+body.product-body { font-size: 16px; line-height: 1.6; }
+.app-brand strong { font-size: 16px; }
+.app-brand small,
+.app-nav-label,
+.app-sidebar-meta span,
+.app-sidebar-meta small { font-size: 11px; }
+.app-nav-link { min-height: 46px; font-size: 14px; }
+.app-nav-link em,
+.app-avatar { font-size: 11px; }
+.app-profile strong { font-size: 13px; }
+.app-profile small { font-size: 12px; }
+.app-location strong { font-size: 15px; }
+.app-location span,
+.app-kicker,
+.app-page-summary strong,
+.signal-score span,
+.confidence-label,
+.signal-item span,
+.app-calendar-nav span,
+.weekday,
+.app-status,
+.list-code,
+.list-meta,
+.metric span,
+.session-date span,
+.timeline time,
+.support-index a span,
+.app-result-code,
+.prototype-note,
+.auth-evidence span { font-size: 12px; }
+.app-search-trigger,
+.app-text-link,
+.app-filter,
+.list-action,
+.app-button { font-size: 13px; }
+.app-page-summary,
+.signal-main p:last-child,
+.feature-story p,
+.feature-aside p,
+.session-content p,
+.support-index a,
+.app-input,
+.auth-box > p { font-size: 15px; }
+.app-section-head p,
+.evidence-panel p,
+.evidence-list li,
+.list-row p,
+.metric small,
+.timeline p { font-size: 14px; }
+.list-row h3,
+.timeline strong { font-size: 15px; }
+.app-field label { font-size: 14px; }
+.feature-story footer,
+.signal-source dl { font-size: 12px; }
+.auth-evidence strong { font-size: 13px; }

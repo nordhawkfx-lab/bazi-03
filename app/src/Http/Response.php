@@ -20,6 +20,7 @@ final class Response
 
     public static function html(string $html, int $status = 200, array $headers = []): self
     {
+        $headers = array_merge(self::securityHeaders(), $headers);
         $headers['Content-Type'] = 'text/html; charset=UTF-8';
         $headers['Cache-Control'] = 'private, no-cache, no-store, must-revalidate';
         return new self($status, $headers, $html);
@@ -27,6 +28,7 @@ final class Response
 
     public static function json(mixed $data, int $status = 200, array $headers = []): self
     {
+        $headers = array_merge(self::securityHeaders(), $headers);
         $headers['Content-Type'] = 'application/json; charset=UTF-8';
         $headers['Cache-Control'] = 'private, no-cache, no-store, must-revalidate';
         $json = json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
@@ -35,6 +37,7 @@ final class Response
 
     public static function redirect(string $url, int $status = 303, array $headers = []): self
     {
+        $headers = array_merge(self::securityHeaders(), $headers);
         $headers['Location'] = $url;
         $headers['Cache-Control'] = 'private, no-cache, no-store, must-revalidate';
         return new self($status, $headers, '');
@@ -129,6 +132,10 @@ final class Response
     public function send(): void
     {
         if (!headers_sent()) {
+            header_remove('X-Powered-By');
+            if (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off') {
+                $this->headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';
+            }
             http_response_code($this->statusCode);
             foreach ($this->headers as $name => $values) {
                 if (is_array($values)) {
@@ -141,5 +148,19 @@ final class Response
             }
         }
         echo $this->body;
+    }
+
+    /** @return array<string,string> */
+    private static function securityHeaders(): array
+    {
+        return [
+            'Content-Security-Policy' => "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com",
+            'X-Content-Type-Options' => 'nosniff',
+            'X-Frame-Options' => 'DENY',
+            'Referrer-Policy' => 'no-referrer',
+            'Permissions-Policy' => 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+            'Cross-Origin-Opener-Policy' => 'same-origin',
+            'Cross-Origin-Resource-Policy' => 'same-origin',
+        ];
     }
 }

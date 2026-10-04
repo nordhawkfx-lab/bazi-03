@@ -1,51 +1,45 @@
 <?php
-/**
- * View Panduan Saya - Daftar Section yang Diizinkan (SCR-06)
- */
+$routeBase = $routeBase ?? '/panduan';
+$isInsight = $routeBase === '/insight';
+$totalSections = 0;
+foreach ($groupedSections ?? [] as $group) {
+    $totalSections += count($group['sections'] ?? []);
+}
 ?>
 
-<div style="max-width: 900px; margin: 0 auto;">
-  <div class="kicker">Panduan Eksklusif</div>
-  <h1>Panduan Saya</h1>
-  <p class="muted">
-    Kumpulan panduan remedy, aktivasi bintang penolong, dan kearifan astrologi terkurasi untuk profil Anda.
-  </p>
+<header class="page-header">
+  <div>
+    <p class="page-kicker"><?= $isInsight ? 'Personal knowledge' : 'Panduan eksklusif' ?></p>
+    <h1><?= $isInsight ? 'Insight pribadi.' : 'Panduan Anda.' ?><span>Konteks sebelum tindakan.</span></h1>
+  </div>
+  <p class="page-context"><strong>Prinsip editorial</strong>Setiap insight menjelaskan sumber, konteks, dan batasnya. Baca sebagai bahan pertimbangan—bukan kepastian atau janji hasil.</p>
+</header>
 
-  <?php if (empty($groupedSections)): ?>
-    <!-- STATE SCR-08: Tanpa Section Panduan -->
-    <div class="card" style="text-align: center; padding: 48px 24px; margin-top: 32px;">
-      <h3 style="color: var(--ink);">Panduan untuk Akun Anda Belum Diaktifkan</h3>
-      <p class="muted" style="max-width: 520px; margin: 12px auto 24px;">
-        Akun Anda belum memiliki akses ke modul artikel panduan atau remedy. Silakan hubungi admin melalui saluran resmi untuk pemeriksaan hak akses profil Anda.
-      </p>
-      <div>
-        <a href="/kalender" class="btn primary">Buka Kalender Saya</a>
-        <a href="/bantuan" class="btn" style="margin-left: 8px;">Pusat Bantuan</a>
-      </div>
-    </div>
-  <?php else: ?>
-    <?php foreach ($groupedSections as $group): ?>
-      <div style="margin-top: 36px;">
-        <h3 style="border-bottom: 2px solid var(--fill); padding-bottom: 8px; margin-bottom: 16px;">
-          <?= htmlspecialchars($group['group_label']) ?>
-        </h3>
+<?php if (empty($groupedSections)): ?>
+  <div class="empty-state">
+    <div><span class="empty-mark">00 / EMPTY</span><h3><?= $isInsight ? 'Insight belum tersedia.' : 'Panduan untuk Akun Anda Belum Diaktifkan' ?></h3><p class="muted">Konten personal akan muncul setelah analis mengaktifkannya untuk profil Anda.</p><a class="btn primary" href="/kalender">Buka Kalender Hoki</a></div>
+  </div>
+<?php else: ?>
+  <div class="summary-bar" aria-label="Ringkasan insight">
+    <div class="summary-item"><strong><?= $totalSections ?></strong><span>insight tersedia</span></div>
+    <div class="summary-item"><strong><?= count($groupedSections) ?></strong><span>kelompok pengetahuan</span></div>
+    <div class="summary-item"><strong>01</strong><span>sumber kebenaran</span></div>
+    <div class="summary-item"><strong>100%</strong><span>khusus akun Anda</span></div>
+  </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
-          <?php foreach ($group['sections'] as $sec): ?>
-            <a href="/panduan/<?= urlencode($sec['key']) ?>" class="card" style="text-decoration: none; color: inherit; display: block; margin-bottom: 0; transition: border-color 0.15s, box-shadow 0.15s;">
-              <span class="badge badge-tier" style="margin-bottom: 10px;">
-                <?= htmlspecialchars($group['group_label']) ?>
-              </span>
-              <h4 style="margin: 4px 0 8px; color: var(--forest); font-family: var(--font-serif); font-size: 19px;">
-                <?= htmlspecialchars($sec['title']) ?>
-              </h4>
-              <p style="font-size: 14px; color: var(--muted); margin: 0;">
-                Klik untuk membaca panduan lengkap &rarr;
-              </p>
-            </a>
-          <?php endforeach; ?>
-        </div>
+  <?php foreach ($groupedSections as $group): ?>
+    <section>
+      <header class="section-heading"><div><p class="page-kicker">Koleksi</p><h2><?= htmlspecialchars($group['group_label']) ?></h2></div><span class="muted"><?= count($group['sections']) ?> insight</span></header>
+      <div class="content-grid">
+        <?php foreach ($group['sections'] as $section): ?>
+          <a class="content-card" href="<?= htmlspecialchars($routeBase) ?>/<?= urlencode($section['key']) ?>">
+            <span class="badge"><?= htmlspecialchars($group['group_label']) ?></span>
+            <h3><?= htmlspecialchars($section['title']) ?></h3>
+            <p>Analisis dan panduan terkurasi yang aktif untuk profil Anda.</p>
+            <span class="card-action">Baca insight →</span>
+          </a>
+        <?php endforeach; ?>
       </div>
-    <?php endforeach; ?>
-  <?php endif; ?>
-</div>
+    </section>
+  <?php endforeach; ?>
+<?php endif; ?>

@@ -107,7 +107,7 @@ final class StorageTransactionTest
         $this->assertTrue($member !== null, 'Member harus tersimpan di disk');
         $this->assertEquals('budi.santoso', $member['username_normalized']);
         $this->assertEquals(1, $member['profile_version']);
-        $this->assertEquals('unverified', $member['verification']['status']);
+        $this->assertEquals('verified', $member['verification']['status']);
 
         // Verifikasi auth index
         $subject = $this->authIndex->findByUsername('budi.santoso');
@@ -157,7 +157,7 @@ final class StorageTransactionTest
         $this->assertTrue($conflictCaught, 'Harus melempar VersionConflictException (HTTP 409)');
     }
 
-    public function testVerificationStatusResetsOnNatalChange(): void
+    public function testProfileChangesApplyWithoutResettingStatus(): void
     {
         $memberId = 'test-member-003';
         $username = 'hendra.wijaya';
@@ -185,7 +185,7 @@ final class StorageTransactionTest
         });
 
         $updated = $this->memberRepo->findById($memberId);
-        $this->assertEquals('unverified', $updated['verification']['status'], 'Perubahan Ji Shen wajib mereset verifikasi ke unverified');
+        $this->assertEquals('verified', $updated['verification']['status'], 'Perubahan Ji Shen harus langsung berlaku tanpa mereset status profil');
     }
 
     public function testCrashRecoveryAppliesPreparedJournal(): void

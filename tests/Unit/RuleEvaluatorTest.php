@@ -27,7 +27,7 @@ final class RuleEvaluatorTest
 
     public function testSyntheticFixturesFullAgreement(): void
     {
-        $fixturePath = dirname(__DIR__, 2) . '/docs/BaZi-Antigravity-v0_5/fixtures/synthetic-v0_5.json';
+        $fixturePath = dirname(__DIR__) . '/Fixtures/synthetic-v0_5.json';
         $this->assertTrue(file_exists($fixturePath), "Fixture berkas synthetic-v0_5.json harus ada: {$fixturePath}");
 
         $content = file_get_contents($fixturePath);

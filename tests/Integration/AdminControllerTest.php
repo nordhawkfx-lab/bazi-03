@@ -11,6 +11,7 @@ use App\Auth\OtpChallengeService;
 use App\Auth\SessionService;
 use App\Core\Config;
 use App\Core\FrozenClock;
+use App\Security\CsrfService;
 use App\Storage\AdminRepository;
 use App\Storage\AuthIndexRepository;
 use App\Storage\FlockMutex;
@@ -34,6 +35,11 @@ final class AdminControllerTest
     private MemberAdminService $adminService;
     private AdminController $controller;
     private Config $config;
+
+    private function sessionCsrf(string $token): string
+    {
+        return (new CsrfService((string)$this->config->get('OTP_HMAC_KEY')))->forSession($token, 'admin');
+    }
 
     private function assertTrue(bool $condition, string $msg = 'Assertion failed'): void
     {
@@ -92,7 +98,8 @@ final class AdminControllerTest
             $this->adminService,
             $this->sessionService,
             $this->config,
-            $this->clock
+            $this->clock,
+            txManager: $this->txManager
         );
 
         // Buat akun admin Owner & Asisten
@@ -142,19 +149,23 @@ final class AdminControllerTest
         $respLogin = $this->controller->handle('GET', '/admin/login');
         $this->assertEquals(200, $respLogin->getStatusCode());
         $this->assertTrue(str_contains($respLogin->getBody(), 'Login Admin'));
+        $preAuthCsrf = (string)$respLogin->getCookie(AdminController::COOKIE_PREAUTH_CSRF);
+        $this->assertTrue($preAuthCsrf !== '');
 
         // 2. POST /actions/admin/login dengan kredensial salah -> 401
         $respBad = $this->controller->handle('POST', '/actions/admin/login', [], [
             'username' => 'dj.nordhawk',
             'password' => 'wrong-pass',
-        ]);
+            'csrf_token' => $preAuthCsrf,
+        ], [AdminController::COOKIE_PREAUTH_CSRF => $preAuthCsrf]);
         $this->assertEquals(401, $respBad->getStatusCode());
 
         // 3. POST /actions/admin/login dengan kredensial benar -> 303 ke /admin/verifikasi
         $respOk = $this->controller->handle('POST', '/actions/admin/login', [], [
             'username' => 'dj.nordhawk',
             'password' => 'owner-password-123',
-        ]);
+            'csrf_token' => $preAuthCsrf,
+        ], [AdminController::COOKIE_PREAUTH_CSRF => $preAuthCsrf]);
         $this->assertEquals(303, $respOk->getStatusCode());
         $this->assertEquals('/admin/verifikasi', $respOk->getHeader('Location'));
 
@@ -164,10 +175,13 @@ final class AdminControllerTest
         preg_match('/blp_admin_challenge=([^;]+)/', $setCookie, $matches);
         $challengeId = $matches[1] ?? '';
         $this->assertTrue($challengeId !== '');
+        $verifyCsrf = (string)$respOk->getCookie(AdminController::COOKIE_PREAUTH_CSRF);
+        $this->assertTrue($verifyCsrf !== $preAuthCsrf, 'CSRF pre-auth harus berotasi sesudah password benar');
 
         // 4. GET /admin/verifikasi dengan cookie challenge -> 200
         $respVerifyPage = $this->controller->handle('GET', '/admin/verifikasi', [], [], [
             AdminController::COOKIE_CHALLENGE_NAME => $challengeId,
+            AdminController::COOKIE_PREAUTH_CSRF => $verifyCsrf,
         ]);
         $this->assertEquals(200, $respVerifyPage->getStatusCode());
 
@@ -187,11 +201,23 @@ final class AdminControllerTest
         }
         $this->assertTrue($foundCode !== '', 'Kode OTP harus dapat dicocokkan');
 
+        $respOldCsrf = $this->controller->handle('POST', '/actions/admin/otp/verify', [], [
+            'challenge_id' => $challengeId,
+            'code' => $foundCode,
+            'csrf_token' => $preAuthCsrf,
+        ], [
+            AdminController::COOKIE_CHALLENGE_NAME => $challengeId,
+            AdminController::COOKIE_PREAUTH_CSRF => $verifyCsrf,
+        ]);
+        $this->assertEquals(403, $respOldCsrf->getStatusCode(), 'Token lama sesudah rotasi harus ditolak');
+
         $respVerify = $this->controller->handle('POST', '/actions/admin/otp/verify', [], [
             'challenge_id' => $challengeId,
             'code' => $foundCode,
+            'csrf_token' => $verifyCsrf,
         ], [
             AdminController::COOKIE_CHALLENGE_NAME => $challengeId,
+            AdminController::COOKIE_PREAUTH_CSRF => $verifyCsrf,
         ]);
         $this->assertEquals(303, $respVerify->getStatusCode());
         $this->assertEquals('/admin/members', $respVerify->getHeader('Location'));
@@ -209,6 +235,7 @@ final class AdminControllerTest
         });
 
         $cookies = [AdminController::COOKIE_SESSION_NAME => $ownerToken];
+        $csrf = $this->sessionCsrf($ownerToken);
 
         // 1. GET /admin/members (kosong diawal)
         $respList = $this->controller->handle('GET', '/admin/members', [], [], $cookies);
@@ -230,13 +257,15 @@ final class AdminControllerTest
             'ji_shen' => ['water'],
             'sections' => ['hari_bisnis'],
             'active' => '1',
+            'csrf_token' => $csrf,
         ], $cookies);
         $this->assertEquals(303, $respCreate->getStatusCode());
         $this->assertEquals('/admin/members', $respCreate->getHeader('Location'));
 
         // Ambil display password dari flash cookie
         $setCookie = $respCreate->getHeader('Set-Cookie') ?? '';
-        $this->assertTrue(str_contains($setCookie, AdminController::COOKIE_FLASH_PASSWORD));
+        $this->assertTrue(str_contains($setCookie, AdminController::COOKIE_FLASH_REFERENCE));
+        $this->assertTrue(!str_contains($setCookie, 'display_password'));
 
         // Ambil member yang baru dibuat
         $subject = $this->authIndex->findByUsername('bambang.pamungkas');
@@ -258,6 +287,7 @@ final class AdminControllerTest
             'ji_shen' => ['water'],
             'sections' => ['hari_bisnis'],
             'active' => '1',
+            'csrf_token' => $csrf,
         ], $cookies);
         $this->assertEquals(303, $respSave->getStatusCode());
 
@@ -269,6 +299,7 @@ final class AdminControllerTest
             'natal_day_pillar' => '甲子',
             'yong_shen' => ['fire'],
             'ji_shen' => ['water'],
+            'csrf_token' => $csrf,
         ], $cookies);
         $this->assertEquals(409, $respConflict->getStatusCode());
         $this->assertTrue(str_contains($respConflict->getBody(), 'KONFLIK VERSI (HTTP 409)'));
@@ -288,6 +319,7 @@ final class AdminControllerTest
         });
 
         $cookies = [AdminController::COOKIE_SESSION_NAME => $asstToken];
+        $csrf = $this->sessionCsrf($asstToken);
 
         // Buat satu member contoh oleh Asisten
         $createRes = $this->adminService->createMember(['role' => 'assistant', 'subject_id' => 'admin-asst-001'], [
@@ -307,13 +339,120 @@ final class AdminControllerTest
         // POST /actions/admin/members/{id}/reset-password -> 403
         $respReset = $this->controller->handle('POST', "/actions/admin/members/{$memberId}/reset-password", [], [
             'expected_profile_version' => '1',
+            'csrf_token' => $csrf,
         ], $cookies);
         $this->assertEquals(403, $respReset->getStatusCode());
 
         // POST /actions/admin/members/{id}/delete -> 403
         $respDelete = $this->controller->handle('POST', "/actions/admin/members/{$memberId}/delete", [], [
             'expected_profile_version' => '1',
+            'csrf_token' => $csrf,
         ], $cookies);
         $this->assertEquals(403, $respDelete->getStatusCode());
+    }
+
+    public function testEmailTrackingPageIsOwnerOnly(): void
+    {
+        $ownerToken = '';
+        $assistantToken = '';
+        $this->txManager->transactional(function (TransactionContext $ctx) use (&$ownerToken, &$assistantToken) {
+            $ownerToken = $this->sessionService->createAdminSession($ctx, 'admin-owner-001', 'owner', 1);
+            $assistantToken = $this->sessionService->createAdminSession($ctx, 'admin-asst-001', 'assistant', 1);
+        });
+
+        $ownerResponse = $this->controller->handle('GET', '/admin/email', [], [], [
+            AdminController::COOKIE_SESSION_NAME => $ownerToken,
+        ]);
+        $this->assertEquals(200, $ownerResponse->getStatusCode());
+        $this->assertTrue(str_contains($ownerResponse->getBody(), 'Riwayat Email'));
+
+        $assistantResponse = $this->controller->handle('GET', '/admin/email', [], [], [
+            AdminController::COOKIE_SESSION_NAME => $assistantToken,
+        ]);
+        $this->assertEquals(403, $assistantResponse->getStatusCode());
+    }
+
+    public function testEveryAdminMutationRejectsMissingOrCrossSessionCsrf(): void
+    {
+        $ownerToken = '';
+        $assistantToken = '';
+        $this->txManager->transactional(function (TransactionContext $ctx) use (&$ownerToken, &$assistantToken) {
+            $ownerToken = $this->sessionService->createAdminSession($ctx, 'admin-owner-001', 'owner', 1);
+            $assistantToken = $this->sessionService->createAdminSession($ctx, 'admin-asst-001', 'assistant', 1);
+        });
+
+        $ownerCookies = [AdminController::COOKIE_SESSION_NAME => $ownerToken];
+        $ownerCsrf = $this->sessionCsrf($ownerToken);
+        $mutations = [
+            '/actions/admin/members/create',
+            '/actions/admin/members/member-does-not-exist/save',
+            '/actions/admin/members/member-does-not-exist/activation',
+            '/actions/admin/members/member-does-not-exist/reset-password',
+            '/actions/admin/members/member-does-not-exist/delete',
+            '/actions/admin/members/member-does-not-exist/restore',
+            '/actions/admin/step-up/start',
+            '/actions/admin/step-up/verify',
+            '/actions/logout',
+        ];
+
+        foreach ($mutations as $path) {
+            $missing = $this->controller->handle('POST', $path, [], [], $ownerCookies);
+            $this->assertEquals(403, $missing->getStatusCode(), "CSRF kosong harus ditolak pada {$path}");
+
+            $crossSession = $this->controller->handle('POST', $path, [], [
+                'csrf_token' => $ownerCsrf,
+            ], [AdminController::COOKIE_SESSION_NAME => $assistantToken]);
+            $this->assertEquals(403, $crossSession->getStatusCode(), "CSRF lintas sesi harus ditolak pada {$path}");
+        }
+
+        $this->assertTrue(
+            $this->sessionService->validateSession($ownerToken, 'admin') !== null,
+            'Logout tanpa CSRF tidak boleh merevoke sesi'
+        );
+    }
+
+    public function testPublicAdminPostsRejectMissingCsrf(): void
+    {
+        $login = $this->controller->handle('POST', '/actions/admin/login', [], [
+            'username' => 'dj.nordhawk',
+            'password' => 'owner-password-123',
+        ]);
+        $this->assertEquals(403, $login->getStatusCode());
+
+        $verify = $this->controller->handle('POST', '/actions/admin/otp/verify', [], [
+            'challenge_id' => 'not-used',
+            'code' => '000000',
+        ]);
+        $this->assertEquals(403, $verify->getStatusCode());
+    }
+
+    public function testAdminLoginThrottleReturns429AndUnlocks(): void
+    {
+        $loginPage = $this->controller->handle('GET', '/admin/login');
+        $csrf = (string)$loginPage->getCookie(AdminController::COOKIE_PREAUTH_CSRF);
+        $cookies = [AdminController::COOKIE_PREAUTH_CSRF => $csrf];
+        $body = [
+            'username' => 'dj.nordhawk',
+            'password' => 'definitely-wrong',
+            'csrf_token' => $csrf,
+        ];
+
+        for ($attempt = 1; $attempt <= 5; $attempt++) {
+            $response = $this->controller->handle(
+                'POST', '/actions/admin/login', [], $body, $cookies, '203.0.113.25'
+            );
+            $this->assertEquals(401, $response->getStatusCode());
+        }
+        $blocked = $this->controller->handle(
+            'POST', '/actions/admin/login', [], $body, $cookies, '203.0.113.25'
+        );
+        $this->assertEquals(429, $blocked->getStatusCode());
+        $this->assertTrue((int)$blocked->getHeader('Retry-After') > 0);
+
+        $this->clock->setTime('2026-10-03T10:00:31Z');
+        $unlocked = $this->controller->handle(
+            'POST', '/actions/admin/login', [], $body, $cookies, '203.0.113.25'
+        );
+        $this->assertEquals(401, $unlocked->getStatusCode());
     }
 }

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "member_id": "member-example-001",
+  "documents": [
+    {
+      "id": "unique-document-id",
+      "type": "summary",
+      "format": "LIVE",
+      "title": "Judul dokumen",
+      "description": "Keterangan singkat yang terlihat oleh klien.",
+      "updated_at_label": "Oktober 2026",
+      "size_label": "Generated live",
+      "href": "/kalender/ringkasan?mode=beramal&bulan=2026-10"
+    }
+  ]
+}

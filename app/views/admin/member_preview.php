@@ -39,17 +39,6 @@
         <th>Versi Profil</th>
         <td>v<?= (int)($member['profile_version'] ?? 1) ?> (Auth v<?= (int)($member['auth_version'] ?? 1) ?>)</td>
       </tr>
-      <tr>
-        <th>Verifikasi</th>
-        <td>
-          <span class="badge <?= ($member['verification']['status'] ?? '') === 'verified' ? 'badge-active' : 'badge-inactive' ?>">
-            <?= htmlspecialchars(ucfirst($member['verification']['status'] ?? 'unverified')) ?>
-          </span>
-          <?php if (!empty($member['verification']['analyzed_by'])): ?>
-            <small style="display:block; color:var(--text-muted);">Oleh: <?= htmlspecialchars($member['verification']['analyzed_by']) ?></small>
-          <?php endif; ?>
-        </td>
-      </tr>
     </table>
   </div>
 
@@ -67,6 +56,28 @@
       <tr>
         <th>Ji Shen (Pantangan)</th>
         <td><span style="color:var(--red); font-weight:600;"><?= htmlspecialchars(implode(', ', $member['ji_shen'] ?? [])) ?></span></td>
+      </tr>
+      <tr>
+        <th>Ming Gua / Ba Zhai</th>
+        <td>
+          <?php
+          $mingGua = $member['feng_shui_profile']['ming_gua'] ?? ($member['ming_gua'] ?? null);
+          $guaLabels = [
+              1 => '1 — Kan (Grup Timur)',
+              2 => '2 — Kun (Grup Barat)',
+              3 => '3 — Zhen (Grup Timur)',
+              4 => '4 — Xun (Grup Timur)',
+              6 => '6 — Qian (Grup Barat)',
+              7 => '7 — Dui (Grup Barat)',
+              8 => '8 — Gen (Grup Barat)',
+              9 => '9 — Li (Grup Timur)',
+          ];
+          if ($mingGua && isset($guaLabels[$mingGua])): ?>
+            <strong><?= htmlspecialchars($guaLabels[$mingGua]) ?></strong>
+          <?php else: ?>
+            <span style="color: var(--text-muted);">Belum ditetapkan oleh admin</span>
+          <?php endif; ?>
+        </td>
       </tr>
       <tr>
         <th>Section Aktif</th>

@@ -14,6 +14,7 @@ use App\Calendar\CalendarPresenter;
 use App\Core\Config;
 use App\Core\FrozenClock;
 use App\RuleEngine\RuleEvaluator;
+use App\Security\CsrfService;
 use App\Storage\AdminRepository;
 use App\Storage\AuthIndexRepository;
 use App\Storage\FlockMutex;
@@ -93,7 +94,7 @@ final class CalendarRouteTest
             $this->clock
         );
 
-        $calendarSourceDir = dirname(__DIR__, 2) . '/docs/BaZi-Antigravity-v0_5/source-calendar';
+        $calendarSourceDir = dirname(__DIR__, 2) . '/app/data/calendar';
         $adapter = new CalendarAdapter();
         $evaluator = new RuleEvaluator();
         $this->presenter = new CalendarPresenter($adapter, $evaluator, $this->clock, $calendarSourceDir);
@@ -212,6 +213,64 @@ final class CalendarRouteTest
         $resp = $this->calendarController->handle('GET', '/kalender');
         $this->assertEquals(303, $resp->getStatusCode());
         $this->assertEquals('/login', $resp->getHeader('Location'));
+    }
+
+    public function testCalendarSummaryDisplaysAndExportsThreeMonthHorizon(): void
+    {
+        $memberId = 'member-summary-001';
+        $username = 'ringkasan.tiga.bulan';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Ringkasan Tiga Bulan',
+                'email' => 'ringkasan@example.com',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['fire'],
+                'ji_shen' => ['water'],
+                'verification' => ['status' => 'verified'],
+                'sections' => ['hari_bisnis', 'beramal'],
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+
+        $sessionToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId) {
+            return $this->sessionService->createMemberSession($ctx, $memberId, 1);
+        });
+        $cookies = [CalendarController::COOKIE_MEMBER_SESSION => $sessionToken];
+
+        $htmlResponse = $this->calendarController->handle(
+            'GET',
+            '/kalender/ringkasan',
+            ['mode' => 'beramal'],
+            [],
+            $cookies
+        );
+        $this->assertEquals(200, $htmlResponse->getStatusCode());
+        $html = $htmlResponse->getBody();
+        $this->assertTrue(str_contains($html, 'Oktober 2026'));
+        $this->assertTrue(str_contains($html, 'November 2026'));
+        $this->assertTrue(str_contains($html, 'Desember 2026'));
+        $this->assertTrue(str_contains($html, 'direkomendasikan dalam 3 bulan'));
+
+        $jsonResponse = $this->calendarController->handle(
+            'GET',
+            '/kalender/ringkasan',
+            ['mode' => 'bisnis', 'format' => 'json'],
+            [],
+            $cookies
+        );
+        $this->assertEquals(200, $jsonResponse->getStatusCode());
+        $payload = json_decode($jsonResponse->getBody(), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertEquals('2026-10', $payload['period']['start_month']);
+        $this->assertEquals('2026-12', $payload['period']['end_month']);
+        $this->assertEquals(3, count($payload['recommended_by_month']));
+        $this->assertTrue(str_contains(
+            $jsonResponse->getHeader('Content-Disposition'),
+            'ringkasan-bisnis-3-bulan-2026-10-sd-2026-12.json'
+        ));
     }
 
     public function testHorizonOutOfRangeReturns403(): void
@@ -370,12 +429,25 @@ final class CalendarRouteTest
         // Validasi sesi aktif
         $this->assertTrue($this->sessionService->validateSession($sessionToken, 'member') !== null);
 
+        $missingCsrf = $this->calendarController->handle(
+            'POST',
+            '/actions/logout',
+            [],
+            [],
+            [CalendarController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+        $this->assertEquals(403, $missingCsrf->getStatusCode());
+        $this->assertTrue(
+            $this->sessionService->validateSession($sessionToken, 'member') !== null,
+            'Logout tanpa CSRF tidak boleh merevoke sesi member'
+        );
+
         // POST /actions/logout
         $resp = $this->calendarController->handle(
             'POST',
             '/actions/logout',
             [],
-            [],
+            ['csrf_token' => (new CsrfService((string)$this->config->get('OTP_HMAC_KEY')))->forSession($sessionToken, 'member')],
             [CalendarController::COOKIE_MEMBER_SESSION => $sessionToken]
         );
 

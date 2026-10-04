@@ -1,782 +1,287 @@
 <?php
-/**
- * View Kalender Member (SCR-04 / SCR-05)
- * Mendukung mode Bisnis & Beramal, tampilan List & 7-Kolom Grid, serta Panel/Dialog Detail.
- */
-
-$mode = $dto['mode'] ?? 'bisnis';
-$isBisnis = ($mode === 'bisnis');
+$mode = $dto['mode'] ?? 'beramal';
+$isBisnis = $mode === 'bisnis';
 $month = $dto['month'] ?? '';
-$tampilan = $tampilan ?? 'hasil'; // 'hasil' (hanya eligible) atau 'semua'
-$viewMode = $viewMode ?? 'list';   // 'list' atau 'grid'
+$tampilan = $tampilan ?? 'semua';
+$viewMode = $viewMode ?? 'grid';
 $selectedDay = $dto['selected_day'] ?? null;
 $days = $dto['days'] ?? [];
-
-// Hitung rentang horizon dari allowed_months
 $allowedMonths = $dto['allowed_months'] ?? [];
-$firstAllowed = $allowedMonths[0]['label'] ?? '';
-$lastAllowed = end($allowedMonths)['label'] ?? '';
-$horizonRange = ($firstAllowed && $lastAllowed && $firstAllowed !== $lastAllowed) 
-    ? "{$firstAllowed} – {$lastAllowed}" 
-    : $firstAllowed;
+$profile = $dto['member_profile'] ?? [];
+$tianYiLabels = array_map(
+    static fn(array $branch): string => ($branch['hanzi'] ?? '') . ' ' . ($branch['reading'] ?? '') . ' · ' . ($branch['animal'] ?? ''),
+    $profile['tian_yi'] ?? []
+);
 
-// Filter hari untuk tampilan Bisnis
-$displayedDays = [];
-foreach ($days as $d) {
-    if ($isBisnis && $tampilan !== 'semua') {
-        if ($d['business_eligibility'] === 'ELIGIBLE') {
-            $displayedDays[] = $d;
-        }
-    } else {
-        $displayedDays[] = $d;
-    }
+$generalCounts = ['sangat_baik' => 0, 'baik' => 0, 'normal' => 0, 'buruk' => 0, 'unknown' => 0];
+foreach ($days as $day) {
+    $key = strtolower((string)($day['general_status'] ?? 'unknown'));
+    $key = array_key_exists($key, $generalCounts) ? $key : 'unknown';
+    $generalCounts[$key]++;
 }
+
+$displayedDays = array_values(array_filter($days, static function (array $day) use ($isBisnis, $tampilan): bool {
+    if ($tampilan === 'semua') {
+        return true;
+    }
+    if ($isBisnis) {
+        return ($day['business_eligibility'] ?? '') === 'ELIGIBLE';
+    }
+    return in_array($day['general_status'] ?? '', ['SANGAT_BAIK', 'BAIK'], true);
+}));
+
+$badgeClass = static function (array $day): string {
+    return match ($day['status_class'] ?? '') {
+        'eligible', 'sangat_baik', 'baik' => '',
+        'ineligible', 'buruk' => 'badge-ineligible',
+        default => 'badge-unknown',
+    };
+};
+
+$indicatorClass = static function (array $day): string {
+    return match ($day['status_class'] ?? '') {
+        'eligible', 'sangat_baik', 'baik' => 'eligible',
+        'ineligible', 'buruk' => 'ineligible',
+        'normal' => 'normal',
+        default => 'unknown',
+    };
+};
 ?>
 
-<style>
-  .calendar-page-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
-  }
-  .mode-switch {
-    display: flex;
-    gap: 8px;
-    margin: 16px 0;
-    flex-wrap: wrap;
-  }
-  .mode-btn {
-    min-height: 44px;
-    padding: 8px 18px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-  }
-  .mode-btn.active {
-    background: var(--ink);
-    color: #ffffff;
-    border-color: var(--ink);
-  }
-
-  /* Filter & Month Controls */
-  .control-cluster {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin: 20px 0;
-    padding: 16px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .month-tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .month-tab {
-    min-height: 40px;
-    padding: 6px 14px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-  }
-  .month-tab.active {
-    background: var(--forest);
-    color: #ffffff;
-    border-color: var(--forest);
-  }
-  .view-toggle {
-    display: flex;
-    gap: 6px;
-    background: #eef4f0;
-    padding: 4px;
-    border-radius: var(--radius-sm);
-  }
-  .view-btn {
-    min-height: 36px;
-    padding: 4px 12px;
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    cursor: pointer;
-  }
-  .view-btn.active {
-    background: var(--surface);
-    color: var(--forest);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-  }
-
-  /* Summary Bar */
-  .summary-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px 24px;
-    padding: 14px 18px;
-    background: #fafcf9;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    margin: 16px 0 24px;
-  }
-  .summary-item {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-  }
-  .summary-item strong {
-    font-size: 22px;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink);
-  }
-  .summary-item span {
-    font-size: 14px;
-    color: var(--muted);
-  }
-
-  /* Layout 2 Kolom (Kalender + Detail Side Panel) */
-  .calendar-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 400px;
-    gap: 28px;
-    align-items: start;
-  }
-  @media (max-width: 1023px) {
-    .calendar-layout {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  /* Date List */
-  .date-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .date-card {
-    display: grid;
-    grid-template-columns: 68px minmax(0, 1fr) auto;
-    gap: 16px;
-    align-items: center;
-    padding: 18px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--surface);
-    margin-bottom: 12px;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-  .date-card:hover {
-    border-color: #a2c7b0;
-    box-shadow: 0 2px 8px rgba(20, 90, 67, 0.05);
-  }
-  .date-card.selected {
-    border: 2px solid var(--forest);
-    background: #fdfefe;
-  }
-  .date-badge-box {
-    text-align: center;
-    border-right: 1px solid var(--line);
-    padding-right: 14px;
-  }
-  .date-num {
-    font-family: var(--font-serif);
-    font-size: 30px;
-    line-height: 1.1;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .date-month {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-  .date-info strong {
-    font-size: 16px;
-    color: var(--ink);
-  }
-  .date-meta {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-
-  /* 7-Kolom Grid View */
-  .grid-container {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 16px;
-    margin-bottom: 24px;
-    overflow-x: auto;
-  }
-  .calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(44px, 1fr));
-    gap: 6px;
-    min-width: 320px;
-  }
-  .grid-day-header {
-    text-align: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    padding: 8px 0;
-    text-transform: uppercase;
-  }
-  .grid-cell {
-    aspect-ratio: 1 / 1;
-    min-height: 52px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    padding: 6px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-decoration: none;
-    color: var(--ink);
-    position: relative;
-    transition: background 0.15s, border-color 0.15s;
-  }
-  .grid-cell:hover {
-    background: var(--fill);
-    border-color: var(--forest);
-  }
-  .grid-cell.selected {
-    border: 2px solid var(--forest);
-    background: #edf7f2;
-  }
-  .grid-cell.empty {
-    border: none;
-    background: transparent;
-    pointer-events: none;
-  }
-  .grid-cell-num {
-    font-weight: 700;
-    font-size: 14px;
-  }
-  .grid-cell-indicator {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 4px;
-    border-radius: 3px;
-    text-align: center;
-    line-height: 1.1;
-  }
-  .grid-cell-indicator.eligible { background: #eaf4ee; color: var(--forest); }
-  .grid-cell-indicator.ineligible { background: #fdf0f0; color: var(--wine); }
-  .grid-cell-indicator.unknown { background: #fdf5e8; color: var(--ochre); }
-
-  /* Detail Panel (Desktop) */
-  .detail-panel {
-    background: #fafcf9;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 24px;
-    position: sticky;
-    top: 80px;
-  }
-  .gate-list {
-    list-style: none;
-    padding: 0;
-    margin: 16px 0;
-  }
-  .gate-item {
-    padding: 12px 0;
-    border-top: 1px solid var(--line);
-  }
-  .gate-title {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-weight: 600;
-    font-size: 14px;
-  }
-  .gate-num {
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--fill);
-    color: var(--forest);
-    border: 1px solid #708f7b;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .gate-status {
-    font-size: 13px;
-    font-weight: 700;
-    margin-top: 4px;
-    margin-left: 30px;
-  }
-  .gate-status.pass { color: var(--forest); }
-  .gate-status.fail { color: var(--wine); }
-  .gate-desc {
-    font-size: 13px;
-    color: var(--muted);
-    margin: 2px 0 0 30px;
-  }
-
-  /* Details tag styling */
-  details {
-    border-top: 1px solid var(--line);
-    padding: 10px 0;
-  }
-  summary {
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--forest);
-  }
-  details p, details table {
-    font-size: 13px;
-    margin-top: 8px;
-  }
-
-  /* Mobile dialog modal */
-  .detail-dialog {
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-    max-width: 520px;
-    width: calc(100vw - 32px);
-    max-height: 90vh;
-    overflow-y: auto;
-    color: var(--ink);
-    background: var(--surface);
-  }
-  .detail-dialog::backdrop {
-    background: rgba(21, 42, 36, 0.6);
-  }
-  .dialog-close-btn {
-    display: block;
-    margin-left: auto;
-    margin-bottom: 12px;
-  }
-  .mobile-only { display: none; }
-  @media (max-width: 767px) {
-    .mobile-only { display: block; }
-    .desktop-only { display: none; }
-    .date-card {
-      grid-template-columns: 54px minmax(0, 1fr);
-      gap: 12px;
-    }
-    .date-card .btn {
-      grid-column: 2;
-      justify-self: start;
-    }
-  }
-</style>
-
-<div class="calendar-page-top">
+<header class="page-header">
   <div>
-    <div class="kicker">Kalender Pribadi &middot; <?= htmlspecialchars($dto['member_profile']['name'] ?? '') ?></div>
-    <h1><?= $isBisnis ? 'Buka Bisnis' : 'Beramal' ?></h1>
-    <p class="muted">
-      <?= htmlspecialchars($dto['month_label'] ?? '') ?> &middot; Akses bulan: <?= htmlspecialchars($horizonRange) ?>, berdasarkan WIB.
-    </p>
+    <p class="page-kicker">Kalender personal · <?= htmlspecialchars($dto['member_profile']['name'] ?? '') ?></p>
+    <h1>Kalender Hoki.<span>Lihat seluruh bulan.</span></h1>
   </div>
-  <a href="/panduan-pdf?mode=<?= urlencode($mode) ?>&bulan=<?= urlencode($month) ?>" class="btn">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-    <span>Panduan PDF bulan ini</span>
-  </a>
-</div>
+  <div class="page-context">
+    <strong>Cara membaca</strong>
+    Semua tanggal tetap terlihat. Pilih Beramal atau Buka Bisnis untuk mengubah aturan penilaian, lalu buka satu tanggal untuk membaca alasannya.
+    <div class="page-actions">
+      <?php if (!empty($dto['has_beramal'])): ?>
+        <a class="btn compact" href="/kalender/ringkasan?mode=beramal">Ringkasan Beramal · 3 bulan</a>
+      <?php endif; ?>
+      <?php if (!empty($dto['has_bisnis'])): ?>
+        <a class="btn compact" href="/kalender/ringkasan?mode=bisnis">Ringkasan Bekerja · 3 bulan</a>
+      <?php endif; ?>
+    </div>
+  </div>
+</header>
 
-<!-- Mode Switcher -->
+<section class="profile-signal" aria-labelledby="profile-signal-title">
+  <div class="profile-signal-intro">
+    <p class="page-kicker" id="profile-signal-title">Profil yang ditetapkan owner</p>
+    <strong><?= htmlspecialchars($profile['name'] ?? '') ?></strong>
+    <span>Pilar hari natal <?= htmlspecialchars($profile['natal_day_pillar'] ?? '-') ?></span>
+  </div>
+  <dl class="profile-signal-grid">
+    <div><dt>Yong Shen</dt><dd><?= htmlspecialchars($profile['yong_shen_label'] ?? '-') ?></dd><small>Elemen yang mendukung profil</small></div>
+    <div><dt>Ji Shen</dt><dd><?= htmlspecialchars($profile['ji_shen_label'] ?? '-') ?></dd><small>Elemen yang perlu dibatasi</small></div>
+    <div><dt>Tian Yi</dt><dd><?= htmlspecialchars(implode(' / ', $tianYiLabels) ?: '-') ?></dd><small>Turunan dari batang hari natal</small></div>
+  </dl>
+</section>
+
 <?php if (!empty($dto['has_bisnis']) && !empty($dto['has_beramal'])): ?>
-  <div class="mode-switch" role="tablist" aria-label="Mode Kalender">
-    <a href="/kalender?mode=beramal&bulan=<?= urlencode($month) ?>" class="mode-btn <?= $mode === 'beramal' ? 'active' : '' ?>" role="tab" aria-selected="<?= $mode === 'beramal' ? 'true' : 'false' ?>">
-      Beramal
-    </a>
-    <a href="/kalender?mode=bisnis&bulan=<?= urlencode($month) ?>" class="mode-btn <?= $mode === 'bisnis' ? 'active' : '' ?>" role="tab" aria-selected="<?= $mode === 'bisnis' ? 'true' : 'false' ?>">
-      Buka Bisnis
-    </a>
-  </div>
+  <nav class="mode-switch" aria-label="Tujuan kalender">
+    <a class="mode-btn <?= $mode === 'beramal' ? 'active' : '' ?>" href="/kalender?mode=beramal&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=<?= urlencode($tampilan) ?>" <?= $mode === 'beramal' ? 'aria-current="page"' : '' ?>>Untuk Beramal</a>
+    <a class="mode-btn <?= $mode === 'bisnis' ? 'active' : '' ?>" href="/kalender?mode=bisnis&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=<?= urlencode($tampilan) ?>" <?= $mode === 'bisnis' ? 'aria-current="page"' : '' ?>>Untuk Buka Bisnis</a>
+  </nav>
 <?php endif; ?>
 
-<!-- Month Tabs & View Switcher -->
 <div class="control-cluster">
-  <div class="month-tabs" role="navigation" aria-label="Pilihan Bulan">
+  <nav class="month-tabs" aria-label="Pilihan bulan">
     <?php foreach ($allowedMonths as $tab): ?>
-      <a href="/kalender?mode=<?= urlencode($mode) ?>&bulan=<?= urlencode($tab['key']) ?>&view=<?= urlencode($viewMode) ?>&tampilan=<?= urlencode($tampilan) ?>" class="month-tab <?= $tab['is_current'] ? 'active' : '' ?>">
-        <?= htmlspecialchars($tab['label']) ?>
-      </a>
+      <a class="month-tab <?= $tab['is_current'] ? 'active' : '' ?>" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($tab['key']) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=<?= urlencode($tampilan) ?>" <?= $tab['is_current'] ? 'aria-current="page"' : '' ?>><?= htmlspecialchars($tab['label']) ?></a>
     <?php endforeach; ?>
-  </div>
-
-  <div class="view-toggle" role="group" aria-label="Pilihan Tampilan">
-    <a href="/kalender?mode=<?= urlencode($mode) ?>&bulan=<?= urlencode($month) ?>&view=list&tampilan=<?= urlencode($tampilan) ?>" class="view-btn <?= $viewMode === 'list' ? 'active' : '' ?>">
-      Daftar
-    </a>
-    <a href="/kalender?mode=<?= urlencode($mode) ?>&bulan=<?= urlencode($month) ?>&view=grid&tampilan=<?= urlencode($tampilan) ?>" class="view-btn <?= $viewMode === 'grid' ? 'active' : '' ?>">
-      Kalender
-    </a>
+  </nav>
+  <div class="view-toggle" aria-label="Tampilan kalender">
+    <a class="view-btn <?= $viewMode === 'grid' ? 'active' : '' ?>" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;view=grid&amp;tampilan=<?= urlencode($tampilan) ?>">Kalender</a>
+    <a class="view-btn <?= $viewMode === 'list' ? 'active' : '' ?>" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;view=list&amp;tampilan=<?= urlencode($tampilan) ?>">Daftar</a>
   </div>
 </div>
 
-<!-- State Warning Banners -->
-<?php if (!empty($dto['is_unverified'])): ?>
-  <div class="notice-box" role="alert">
-    <strong>Profil belum selesai diverifikasi</strong>
-    <p style="margin: 4px 0 0;">
-      Profil Anda belum selesai diverifikasi oleh analis. Seluruh tanggal saat ini berstatus belum dapat dinilai (UNKNOWN) dan tidak boleh diartikan sebagai tanggal baik atau gagal.
-    </p>
-  </div>
-<?php elseif (!empty($dto['zero_eligible'])): ?>
-  <div class="notice-box" role="status">
-    <strong>Belum ada tanggal yang memenuhi seluruh syarat</strong>
-    <p style="margin: 4px 0 8px;">
-      Bulan ini tidak memiliki tanggal yang memenuhi 4 syarat buka bisnis Anda. Aturan Anda tetap diterapkan secara objektif.
-    </p>
-    <?php if ($tampilan !== 'semua'): ?>
-      <a href="/kalender?mode=<?= urlencode($mode) ?>&bulan=<?= urlencode($month) ?>&view=<?= urlencode($viewMode) ?>&tampilan=semua" class="btn" style="min-height: 38px; font-size: 13px;">
-        Lihat semua tanggal (termasuk yang tidak memenuhi)
-      </a>
-    <?php endif; ?>
-  </div>
-<?php elseif (!empty($dto['zero_plus_unknown'])): ?>
-  <div class="notice-box" role="status">
-    <strong>Hasil bulan ini belum lengkap</strong>
-    <p style="margin: 4px 0 0;">
-      Belum ditemukan tanggal yang memenuhi syarat, dan terdapat <?= (int)$dto['summary']['unknown'] ?> tanggal yang belum dapat dinilai. Jangan menyimpulkan seluruh tanggal gagal.
-    </p>
-  </div>
-<?php endif; ?>
-
-<!-- Summary Bar -->
-<div class="summary-bar" aria-label="Ringkasan Hasil">
+<section class="summary-bar" aria-label="Ringkasan bulan">
   <?php if ($isBisnis): ?>
-    <div class="summary-item">
-      <strong><?= (int)$dto['summary']['eligible'] ?></strong>
-      <span>memenuhi</span>
-    </div>
-    <div class="summary-item">
-      <strong><?= (int)$dto['summary']['ineligible'] ?></strong>
-      <span>tidak memenuhi</span>
-    </div>
-    <div class="summary-item">
-      <strong><?= (int)$dto['summary']['unknown'] ?></strong>
-      <span>belum dapat dinilai</span>
-    </div>
+    <div class="summary-item"><strong><?= (int)$dto['summary']['eligible'] ?></strong><span>memenuhi 4 syarat bisnis</span></div>
+    <div class="summary-item"><strong><?= (int)$dto['summary']['ineligible'] ?></strong><span>tidak memenuhi</span></div>
+    <div class="summary-item"><strong><?= (int)$dto['summary']['unknown'] ?></strong><span>belum dapat dinilai</span></div>
+    <div class="summary-item"><strong><?= (int)$dto['summary']['total'] ?></strong><span>seluruh tanggal terlihat</span></div>
   <?php else: ?>
-    <div class="summary-item">
-      <strong><?= (int)$dto['summary']['total'] ?></strong>
-      <span>hari dievaluasi</span>
-    </div>
+    <div class="summary-item"><strong><?= $generalCounts['sangat_baik'] ?></strong><span>sangat baik</span></div>
+    <div class="summary-item"><strong><?= $generalCounts['baik'] ?></strong><span>baik</span></div>
+    <div class="summary-item"><strong><?= $generalCounts['normal'] ?></strong><span>normal</span></div>
+    <div class="summary-item"><strong><?= count($days) ?></strong><span>seluruh tanggal terlihat</span></div>
   <?php endif; ?>
-</div>
+</section>
 
-<!-- Main Calendar Layout -->
 <div class="calendar-layout">
-  <div>
-    <?php if ($isBisnis && empty($dto['zero_eligible'])): ?>
-      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px;">
-        <p style="margin: 0; font-weight: 600;">
-          <?= $tampilan === 'semua' ? 'Menampilkan seluruh tanggal' : 'Tanggal yang memenuhi 4 syarat' ?>
-        </p>
-        <?php if ($tampilan === 'semua'): ?>
-          <a href="/kalender?mode=<?= urlencode($mode) ?>&bulan=<?= urlencode($month) ?>&view=<?= urlencode($viewMode) ?>&tampilan=hasil" style="font-size: 13px;">
-            Hanya tanggal yang memenuhi
-          </a>
-        <?php else: ?>
-          <a href="/kalender?mode=<?= urlencode($mode) ?>&bulan=<?= urlencode($month) ?>&view=<?= urlencode($viewMode) ?>&tampilan=semua" style="font-size: 13px;">
-            Lihat semua tanggal
-          </a>
-        <?php endif; ?>
+  <section class="calendar-surface" aria-labelledby="calendar-title">
+    <header class="calendar-surface-header">
+      <div>
+        <p class="page-kicker"><?= $isBisnis ? 'Kelayakan buka bisnis' : 'Kualitas hari untuk beramal' ?></p>
+        <h2 id="calendar-title"><?= htmlspecialchars($dto['month_label'] ?? '') ?></h2>
       </div>
-    <?php endif; ?>
+      <div class="filter-switch" aria-label="Filter tanggal">
+        <a class="filter-btn <?= $tampilan === 'semua' ? 'active' : '' ?>" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=semua">Semua tanggal</a>
+        <a class="filter-btn <?= $tampilan === 'hasil' ? 'active' : '' ?>" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=hasil"><?= $isBisnis ? 'Memenuhi syarat' : 'Hari baik' ?></a>
+      </div>
+    </header>
 
-    <!-- VIEW 1: LIST VIEW -->
-    <?php if ($viewMode === 'list'): ?>
-      <?php if (empty($displayedDays)): ?>
-        <div class="card" style="text-align: center; padding: 36px 20px;">
-          <p class="muted">Tidak ada tanggal yang cocok dengan kriteria tampilan saat ini.</p>
-          <a href="/kalender?mode=<?= urlencode($mode) ?>&bulan=<?= urlencode($month) ?>&view=list&tampilan=semua" class="btn">
-            Tampilkan Semua Tanggal
-          </a>
-        </div>
-      <?php else: ?>
-        <ul class="date-list">
-          <?php foreach ($displayedDays as $day): ?>
-            <?php 
-              $isSelected = ($selectedDay && $selectedDay['calendar_date'] === $day['calendar_date']);
-              $badgeClass = match ($day['status_class']) {
-                  'eligible', 'sangat_baik', 'baik' => 'badge-eligible',
-                  'ineligible', 'buruk' => 'badge-ineligible',
-                  default => 'badge-unknown',
-              };
-            ?>
-            <li class="date-card <?= $isSelected ? 'selected' : '' ?>">
-              <div class="date-badge-box">
-                <div class="date-num"><?= htmlspecialchars($day['day_number']) ?></div>
-                <div class="date-month"><?= htmlspecialchars($day['month_short']) ?></div>
-              </div>
-              <div class="date-info">
-                <strong><?= htmlspecialchars($day['day_name_id']) ?>, <?= htmlspecialchars($day['day_number']) ?> <?= htmlspecialchars($day['month_full']) ?></strong>
-                <div style="margin-top: 6px;">
-                  <span class="badge <?= $badgeClass ?>"><?= htmlspecialchars($day['status_label']) ?></span>
-                  <?php if (!empty($day['tier_label'])): ?>
-                    <span class="badge badge-tier" style="margin-left: 6px;">Tingkat pendukung: <?= htmlspecialchars($day['tier_label']) ?></span>
-                  <?php endif; ?>
-                </div>
-                <div class="date-meta">
-                  Cabang: <?= htmlspecialchars($day['day_pillar']) ?> &middot; <?= htmlspecialchars($day['wib_interval_label']) ?>
-                </div>
-              </div>
-              <div>
-                <a href="/kalender?mode=<?= urlencode($mode) ?>&bulan=<?= urlencode($month) ?>&tanggal=<?= urlencode($day['calendar_date']) ?>&view=list&tampilan=<?= urlencode($tampilan) ?>" class="btn open-detail-link" data-date="<?= htmlspecialchars($day['calendar_date']) ?>" style="min-height: 40px; font-size: 13px;">
-                  Lihat alasan
-                </a>
-              </div>
-            </li>
-          <?php endforeach; ?>
-        </ul>
-      <?php endif; ?>
-
-    <!-- VIEW 2: 7-COLUMN GRID VIEW -->
+    <?php if (empty($displayedDays)): ?>
+      <div class="empty-state"><div><span class="empty-mark">00 / NO MATCH</span><h3>Tidak ada tanggal yang cocok.</h3><p class="muted">Aturan tetap diterapkan objektif. Buka seluruh tanggal untuk melihat alasan setiap hari.</p><a class="btn" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=semua">Lihat seluruh tanggal</a></div></div>
+    <?php elseif ($viewMode === 'list'): ?>
+      <ol class="date-list">
+        <?php foreach ($displayedDays as $day): ?>
+          <?php $isSelected = $selectedDay && $selectedDay['calendar_date'] === $day['calendar_date']; ?>
+          <li class="date-card <?= $isSelected ? 'selected' : '' ?>">
+            <div class="date-badge-box"><div class="date-num"><?= htmlspecialchars($day['day_number']) ?></div><div class="date-month"><?= htmlspecialchars($day['month_short']) ?></div></div>
+            <div class="date-info">
+              <strong><?= htmlspecialchars($day['day_name_id']) ?> · <?= htmlspecialchars($day['day_pillar']) ?></strong>
+              <div style="margin-top:7px"><span class="badge <?= $badgeClass($day) ?>"><?= htmlspecialchars($day['status_label']) ?></span><?php if (!empty($day['tier_label'])): ?><span class="badge badge-tier"><?= htmlspecialchars($day['tier_label']) ?></span><?php endif; ?></div>
+              <div class="date-meta"><?= htmlspecialchars($day['wib_interval_label']) ?></div>
+            </div>
+            <a class="btn compact" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;tanggal=<?= urlencode($day['calendar_date']) ?>&amp;view=list&amp;tampilan=<?= urlencode($tampilan) ?>#detail-date">Lihat alasan</a>
+          </li>
+        <?php endforeach; ?>
+      </ol>
     <?php else: ?>
-      <div class="grid-container">
-        <div class="calendar-grid">
-          <div class="grid-day-header">Sen</div>
-          <div class="grid-day-header">Sel</div>
-          <div class="grid-day-header">Rab</div>
-          <div class="grid-day-header">Kam</div>
-          <div class="grid-day-header">Jum</div>
-          <div class="grid-day-header">Sab</div>
-          <div class="grid-day-header">Min</div>
-
-          <?php
-            // Hitung offset hari pertama (Senin = 1, Minggu = 7)
-            $firstDateStr = $days[0]['calendar_date'] ?? "{$month}-01";
-            $firstDayOfWeek = (int)(new DateTimeImmutable($firstDateStr))->format('N'); // 1 (Senin) .. 7 (Minggu)
-            for ($i = 1; $i < $firstDayOfWeek; $i++) {
-                echo '<div class="grid-cell empty"></div>';
-            }
-
-            foreach ($days as $day) {
-                $isSelected = ($selectedDay && $selectedDay['calendar_date'] === $day['calendar_date']);
-                $indClass = match ($day['status_class']) {
-                    'eligible', 'sangat_baik', 'baik' => 'eligible',
-                    'ineligible', 'buruk' => 'ineligible',
-                    default => 'unknown',
-                };
-                $indText = match ($day['status_class']) {
-                    'eligible' => 'Memenuhi',
-                    'ineligible' => 'Tidak',
-                    'sangat_baik' => 'S.Baik',
-                    'baik' => 'Baik',
-                    'normal' => 'Normal',
-                    'buruk' => 'Buruk',
-                    default => '?',
-                };
-                ?>
-                <a href="/kalender?mode=<?= urlencode($mode) ?>&bulan=<?= urlencode($month) ?>&tanggal=<?= urlencode($day['calendar_date']) ?>&view=grid&tampilan=<?= urlencode($tampilan) ?>" class="grid-cell <?= $isSelected ? 'selected' : '' ?> open-detail-link" data-date="<?= htmlspecialchars($day['calendar_date']) ?>">
-                  <span class="grid-cell-num"><?= htmlspecialchars($day['day_number']) ?></span>
-                  <span class="grid-cell-indicator <?= $indClass ?>"><?= $indText ?></span>
-                </a>
-                <?php
-            }
-          ?>
-        </div>
+      <div class="calendar-grid">
+        <?php foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $weekday): ?><div class="grid-day-header"><?= $weekday ?></div><?php endforeach; ?>
+        <?php
+        $firstDate = $days[0]['calendar_date'] ?? "{$month}-01";
+        $offset = (int)(new DateTimeImmutable($firstDate))->format('N');
+        for ($i = 1; $i < $offset; $i++): ?><div class="grid-cell empty" aria-hidden="true"></div><?php endfor; ?>
+        <?php foreach ($days as $day): ?>
+          <?php $isSelected = $selectedDay && $selectedDay['calendar_date'] === $day['calendar_date']; ?>
+          <a class="grid-cell <?= $isSelected ? 'selected' : '' ?>" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;tanggal=<?= urlencode($day['calendar_date']) ?>&amp;view=grid&amp;tampilan=<?= urlencode($tampilan) ?>#detail-date" aria-label="<?= htmlspecialchars($day['day_number'] . ' ' . $day['month_full'] . ': ' . $day['status_label']) ?>">
+            <span class="grid-cell-num"><?= htmlspecialchars($day['day_number']) ?></span>
+            <span class="grid-cell-pillar"><?= htmlspecialchars($day['day_pillar']) ?></span>
+            <span class="grid-cell-indicator <?= $indicatorClass($day) ?>"><?= htmlspecialchars($day['status_label']) ?></span>
+          </a>
+        <?php endforeach; ?>
       </div>
     <?php endif; ?>
-  </div>
+  </section>
 
-  <!-- DETAIL PANEL (DESKTOP) -->
-  <aside class="detail-panel desktop-only" id="date-detail" aria-labelledby="detail-title" tabindex="-1">
+  <aside class="detail-panel" id="detail-date" aria-labelledby="detail-title">
     <?php if ($selectedDay): ?>
-      <?php 
-        $badgeClass = match ($selectedDay['status_class']) {
-            'eligible', 'sangat_baik', 'baik' => 'badge-eligible',
-            'ineligible', 'buruk' => 'badge-ineligible',
-            default => 'badge-unknown',
-        };
-      ?>
-      <div class="kicker">Rincian Tanggal</div>
-      <h3 id="detail-title" style="margin-bottom: 4px;">
-        <?= htmlspecialchars($selectedDay['day_number']) ?> <?= htmlspecialchars($selectedDay['month_full']) ?> <?= htmlspecialchars($selectedDay['year']) ?>
-      </h3>
-      <p style="font-size: 13px; color: var(--muted); margin-bottom: 16px;">
-        Tanggal kalender China &middot; Asia/Shanghai<br>
-        <?= htmlspecialchars($selectedDay['wib_interval_label']) ?><br>
-        <small>Akhir interval tidak termasuk.</small>
-      </p>
+      <p class="page-kicker">Rincian tanggal</p>
+      <h3 id="detail-title"><?= htmlspecialchars($selectedDay['day_number']) ?> <?= htmlspecialchars($selectedDay['month_full']) ?> <?= htmlspecialchars($selectedDay['year']) ?></h3>
+      <p class="detail-meta"><?= htmlspecialchars($selectedDay['day_name_id']) ?> · Pilar <?= htmlspecialchars($selectedDay['day_pillar']) ?><br><?= htmlspecialchars($selectedDay['wib_interval_label']) ?></p>
+      <span class="badge <?= $badgeClass($selectedDay) ?>"><?= htmlspecialchars($selectedDay['status_label']) ?></span>
+      <?php if (!empty($selectedDay['tier_label'])): ?><span class="badge badge-tier">Pendukung: <?= htmlspecialchars($selectedDay['tier_label']) ?></span><?php endif; ?>
 
-      <div style="margin-bottom: 12px;">
-        <span class="badge <?= $badgeClass ?>" style="font-size: 15px; padding: 6px 12px;">
-          <?= htmlspecialchars($selectedDay['status_label']) ?>
-        </span>
+      <div class="translation-stack" aria-label="Terjemahan istilah hari">
+        <article><span>Nama hari BaZi</span><strong><?= htmlspecialchars($selectedDay['day_pillar_translation']['hanzi'] ?? '-') ?></strong><p><?= htmlspecialchars($selectedDay['day_pillar_translation']['reading'] ?? '-') ?> · <?= htmlspecialchars($selectedDay['day_pillar_translation']['stem_label'] ?? '-') ?> · <?= htmlspecialchars($selectedDay['day_pillar_translation']['branch_label'] ?? '-') ?></p></article>
+        <article><span>12 Day Officer</span><strong><?= htmlspecialchars(($selectedDay['officer']['hanzi'] ?? '-') . ' · ' . ($selectedDay['officer']['name'] ?? '-')) ?></strong><p><?= htmlspecialchars($selectedDay['officer']['meaning'] ?? '-') ?></p></article>
+        <article><span>Day Deity</span><strong><?= htmlspecialchars(($selectedDay['deity']['hanzi'] ?? '-') . ' · ' . ($selectedDay['deity']['name'] ?? '-')) ?></strong><p><?= htmlspecialchars(($selectedDay['deity']['path_label'] ?? '-') . ' · ' . ($selectedDay['deity']['luck_label'] ?? '-')) ?></p></article>
       </div>
 
-      <?php if (!empty($selectedDay['tier_label'])): ?>
-        <div style="margin-bottom: 14px;">
-          <span class="badge badge-tier">
-            Tingkat pendukung: <?= htmlspecialchars($selectedDay['tier_label']) ?>
-          </span>
-          <small style="display: block; color: var(--muted); margin-top: 4px;">
-            Sinyal pendukung astrologi. Tier ini tidak menambah atau membatalkan 4 gate.
-          </small>
-        </div>
-      <?php endif; ?>
-
-      <!-- 4 GATES CHECKLIST -->
       <?php if ($isBisnis): ?>
-        <p style="font-weight: 700; font-size: 14px; margin-top: 20px; margin-bottom: 8px;">
-          Pemeriksaan 4 Syarat Buka Bisnis:
-        </p>
+        <h4 style="margin:28px 0 0">Pemeriksaan 4 Syarat Buka Bisnis</h4>
         <ol class="gate-list">
           <?php foreach ($selectedDay['checklist'] as $gateNum => $gate): ?>
             <li class="gate-item">
-              <div class="gate-title">
-                <span class="gate-num"><?= $gateNum ?></span>
-                <span><?= htmlspecialchars($gate['title']) ?></span>
-              </div>
-              <div class="gate-status <?= $gate['pass'] ? 'pass' : 'fail' ?>">
-                <?= $gate['pass'] ? '✓ Terpenuhi' : '✗ Tidak Terpenuhi' ?>
-              </div>
-              <div class="gate-desc">
-                <?= htmlspecialchars($gate['detail']) ?>
-              </div>
+              <div class="gate-title"><span class="gate-num"><?= (int)$gateNum ?></span><span><?= htmlspecialchars($gate['title']) ?></span></div>
+              <div class="gate-status <?= $gate['pass'] ? '' : 'fail' ?>"><?= $gate['pass'] ? 'Terpenuhi' : 'Tidak terpenuhi' ?></div>
+              <div class="gate-desc"><?= htmlspecialchars($gate['detail']) ?></div>
             </li>
           <?php endforeach; ?>
         </ol>
+      <?php else: ?>
+        <div class="info-box" style="margin-top:22px"><strong>Konteks beramal</strong><p>Status umum hari ini: <?= htmlspecialchars(str_replace('_', ' ', $selectedDay['general_status'])) ?>. Gunakan sebagai konteks untuk memilih hari, bukan jaminan hasil.</p></div>
       <?php endif; ?>
 
-      <!-- BASIS PERHITUNGAN DISCLOSURE -->
       <details>
         <summary>Basis perhitungan</summary>
-        <table style="width: 100%; border-collapse: collapse; margin-top: 8px;">
-          <tr>
-            <td style="color: var(--muted); padding: 4px 0;">Pilar Hari</td>
-            <td><strong><?= htmlspecialchars($selectedDay['day_pillar']) ?></strong></td>
-          </tr>
-          <tr>
-            <td style="color: var(--muted); padding: 4px 0;">Officer Harian (Jian Chu)</td>
-            <td><strong><?= htmlspecialchars($selectedDay['officer_code']) ?></strong></td>
-          </tr>
-          <tr>
-            <td style="color: var(--muted); padding: 4px 0;">Jalur Tongshu</td>
-            <td><strong><?= $selectedDay['path'] === 'yellow' ? 'Jalur Kuning (Yellow Path)' : 'Jalur Hitam' ?></strong></td>
-          </tr>
-          <tr>
-            <td style="color: var(--muted); padding: 4px 0;">Day Deity</td>
-            <td><strong><?= htmlspecialchars($selectedDay['deity_name']) ?></strong></td>
-          </tr>
-        </table>
+        <table style="width:100%;margin-top:10px"><tr><td>Pilar hari</td><td><strong><?= htmlspecialchars($selectedDay['day_pillar_translation']['label'] ?? $selectedDay['day_pillar']) ?></strong></td></tr><tr><td>Officer harian</td><td><strong><?= htmlspecialchars(($selectedDay['officer']['hanzi'] ?? '') . ' · ' . ($selectedDay['officer']['name'] ?? '')) ?></strong></td></tr><tr><td>Jalur Tongshu</td><td><strong><?= htmlspecialchars($selectedDay['deity']['path_label'] ?? '-') ?></strong></td></tr><tr><td>Day deity</td><td><strong><?= htmlspecialchars(($selectedDay['deity']['hanzi'] ?? '') . ' · ' . ($selectedDay['deity']['name'] ?? '')) ?></strong></td></tr></table>
       </details>
-
-      <details>
-        <summary>Penilaian umum (aturan berbeda)</summary>
-        <p style="margin: 8px 0;">
-          Status umum hari ini: <strong><?= htmlspecialchars($selectedDay['general_status']) ?></strong>.
-          <br><small class="muted">Penilaian umum dihitung mandiri dan tidak mengubah kelayakan 4 gate bisnis.</small>
-        </p>
-      </details>
-
-      <p style="font-size: 12px; color: var(--muted); margin-top: 20px; border-top: 1px solid var(--line); padding-top: 12px;">
-        Panduan mengikuti aturan tradisional yang dipilih untuk profil Anda. Ini bukan jaminan hasil bisnis. Penilaian tidak mencakup pemilihan jam pembukaan.
-      </p>
-    <?php else: ?>
-      <div style="text-align: center; padding: 40px 10px; color: var(--muted);">
-        <p>Pilih salah satu tanggal untuk melihat rincian 4 syarat kelayakan.</p>
-      </div>
+      <p class="detail-meta" style="margin-top:18px">Panduan ini mengikuti aturan tradisional yang dipilih untuk profil Anda. Bukan jaminan hasil bisnis maupun kehidupan.</p>
     <?php endif; ?>
   </aside>
 </div>
 
-<!-- MOBILE DETAIL DIALOG -->
-<dialog class="detail-dialog" id="detail-dialog" aria-labelledby="modal-detail-title">
-  <button type="button" class="btn dialog-close-btn" id="close-dialog" aria-label="Tutup rincian">Tutup &times;</button>
-  <div id="dialog-content">
-    <?php if ($selectedDay): ?>
-      <div class="kicker">Rincian Tanggal</div>
-      <h3 id="modal-detail-title" style="margin-bottom: 4px;">
-        <?= htmlspecialchars($selectedDay['day_number']) ?> <?= htmlspecialchars($selectedDay['month_full']) ?> <?= htmlspecialchars($selectedDay['year']) ?>
-      </h3>
-      <p style="font-size: 13px; color: var(--muted); margin-bottom: 16px;">
-        Tanggal kalender China &middot; Asia/Shanghai<br>
-        <?= htmlspecialchars($selectedDay['wib_interval_label']) ?><br>
-        <small>Akhir interval tidak termasuk.</small>
-      </p>
+<?php if ($selectedDay): ?>
+  <section class="tongshu-dossier" aria-labelledby="tongshu-dossier-title">
+    <header class="section-heading">
+      <div><p class="page-kicker">Data Tongshu tanggal terpilih</p><h2 id="tongshu-dossier-title"><?= htmlspecialchars($selectedDay['day_number']) ?> <?= htmlspecialchars($selectedDay['month_full']) ?> · Terjemahan lengkap</h2></div>
+      <span class="muted">Hanzi sumber tetap ditampilkan</span>
+    </header>
 
-      <div style="margin-bottom: 12px;">
-        <span class="badge <?= $badgeClass ?>" style="font-size: 15px; padding: 6px 12px;">
-          <?= htmlspecialchars($selectedDay['status_label']) ?>
-        </span>
-      </div>
+    <div class="activity-columns">
+      <article class="activity-panel positive">
+        <header><span class="activity-mark">宜</span><div><p class="page-kicker">Yi · Dianjurkan</p><h3>Baik untuk apa?</h3></div></header>
+        <?php if (empty($selectedDay['yi_activities'])): ?>
+          <p class="muted">Tidak ada aktivitas khusus yang dianjurkan pada sumber.</p>
+        <?php else: ?>
+          <ul class="activity-list">
+            <?php foreach ($selectedDay['yi_activities'] as $activity): ?>
+              <li><span class="hanzi-term"><?= htmlspecialchars($activity['hanzi'] ?: '—') ?></span><span><strong><?= htmlspecialchars($activity['label']) ?></strong><?php if (!empty($activity['id'])): ?><small>Activity <?= htmlspecialchars($activity['id']) ?></small><?php endif; ?></span></li>
+            <?php endforeach; ?>
+          </ul>
+        <?php endif; ?>
+      </article>
 
-      <?php if (!empty($selectedDay['tier_label'])): ?>
-        <div style="margin-bottom: 14px;">
-          <span class="badge badge-tier">
-            Tingkat pendukung: <?= htmlspecialchars($selectedDay['tier_label']) ?>
-          </span>
-        </div>
-      <?php endif; ?>
+      <article class="activity-panel negative">
+        <header><span class="activity-mark">忌</span><div><p class="page-kicker">Ji · Dihindari</p><h3>Jelek untuk apa?</h3></div></header>
+        <?php if (empty($selectedDay['ji_activities'])): ?>
+          <p class="muted">Tidak ada aktivitas khusus yang dilarang pada sumber.</p>
+        <?php else: ?>
+          <ul class="activity-list">
+            <?php foreach ($selectedDay['ji_activities'] as $activity): ?>
+              <li><span class="hanzi-term"><?= htmlspecialchars($activity['hanzi'] ?: '—') ?></span><span><strong><?= htmlspecialchars($activity['label']) ?></strong><?php if (!empty($activity['id'])): ?><small>Activity <?= htmlspecialchars($activity['id']) ?></small><?php endif; ?></span></li>
+            <?php endforeach; ?>
+          </ul>
+        <?php endif; ?>
+      </article>
+    </div>
 
-      <?php if ($isBisnis): ?>
-        <p style="font-weight: 700; font-size: 14px; margin-top: 20px; margin-bottom: 8px;">
-          Pemeriksaan 4 Syarat Buka Bisnis:
-        </p>
-        <ol class="gate-list">
-          <?php foreach ($selectedDay['checklist'] as $gateNum => $gate): ?>
-            <li class="gate-item">
-              <div class="gate-title">
-                <span class="gate-num"><?= $gateNum ?></span>
-                <span><?= htmlspecialchars($gate['title']) ?></span>
-              </div>
-              <div class="gate-status <?= $gate['pass'] ? 'pass' : 'fail' ?>">
-                <?= $gate['pass'] ? '✓ Terpenuhi' : '✗ Tidak Terpenuhi' ?>
-              </div>
-              <div class="gate-desc">
-                <?= htmlspecialchars($gate['detail']) ?>
-              </div>
-            </li>
+    <div class="data-facts">
+      <article><span>Tanggal lunar</span><strong><?= htmlspecialchars($selectedDay['lunar']['label_zh'] ?? '-') ?></strong><p>Bulan <?= (int)($selectedDay['lunar']['month'] ?? 0) ?> · Hari <?= (int)($selectedDay['lunar']['day'] ?? 0) ?><?= !empty($selectedDay['lunar']['is_leap_month']) ? ' · Bulan kabisat' : '' ?></p></article>
+      <article><span>Zodiak hari</span><strong><?= htmlspecialchars(($selectedDay['zodiac']['day']['name_zh'] ?? '') . ' · ' . ($selectedDay['zodiac']['day']['name_id'] ?? '-')) ?></strong><p>Cabang <?= htmlspecialchars($selectedDay['zodiac']['day']['branch'] ?? '-') ?></p></article>
+      <article><span>Clash</span><strong><?= htmlspecialchars(($selectedDay['clash']['ganzhi'] ?? '-') . ' · ' . ($selectedDay['clash']['zodiac_name'] ?? '-')) ?></strong><p>Cabang yang berseberangan pada hari ini</p></article>
+      <article><span>Sha</span><strong><?= htmlspecialchars($selectedDay['sha_direction_label'] ?? '-') ?></strong><p>Arah yang perlu diwaspadai</p></article>
+      <article><span>28 Mansion</span><strong><?= htmlspecialchars(($selectedDay['mansion_28']['name_zh'] ?? '-') . ' · ' . (($selectedDay['mansion_28']['luck_zh'] ?? '') === '吉' ? 'Mendukung' : (($selectedDay['mansion_28']['luck_zh'] ?? '') === '凶' ? 'Waspada' : ($selectedDay['mansion_28']['luck_zh'] ?? '-')))) ?></strong><p>Sistem 28 rumah bulan</p></article>
+      <article><span>Xun Kong</span><strong><?= htmlspecialchars($selectedDay['xun_kong']['xun'] ?? '-') ?></strong><p>Cabang kosong: <?= htmlspecialchars(implode(' / ', array_map(static fn(array $b): string => ($b['hanzi'] ?? '') . ' ' . ($b['reading'] ?? ''), $selectedDay['xun_kong']['empty_branches'] ?? [])) ?: '-') ?></p></article>
+    </div>
+
+    <div class="dossier-grid">
+      <article class="dossier-block">
+        <p class="page-kicker">Arah harian</p>
+        <h3>Posisi energi</h3>
+        <dl class="fact-list">
+          <?php foreach (['joy' => 'Kegembiraan', 'wealth' => 'Kekayaan', 'yang_noble' => 'Bangsawan Yang', 'yin_noble' => 'Bangsawan Yin'] as $key => $label): ?>
+            <?php if (!empty($selectedDay['directions'][$key])): ?><div><dt><?= $label ?></dt><dd><?= htmlspecialchars(($selectedDay['directions'][$key]['hanzi'] ?? '') . ' · ' . ($selectedDay['directions'][$key]['direction_label'] ?? '-')) ?></dd></div><?php endif; ?>
           <?php endforeach; ?>
-        </ol>
-      <?php endif; ?>
+        </dl>
+      </article>
 
-      <p style="font-size: 12px; color: var(--muted); margin-top: 20px; border-top: 1px solid var(--line); padding-top: 12px;">
-        Panduan mengikuti aturan tradisional yang dipilih untuk profil Anda. Ini bukan jaminan hasil bisnis.
-      </p>
-    <?php endif; ?>
-  </div>
-</dialog>
+      <article class="dossier-block">
+        <p class="page-kicker">Spirits</p>
+        <h3>Pendukung dan pengganggu</h3>
+        <div class="spirit-group"><strong>Pendukung</strong><p><?= htmlspecialchars(implode(' · ', $selectedDay['auspicious_spirits']) ?: 'Tidak ada entri') ?></p></div>
+        <div class="spirit-group"><strong>Perlu diwaspadai</strong><p><?= htmlspecialchars(implode(' · ', $selectedDay['inauspicious_spirits']) ?: 'Tidak ada entri') ?></p></div>
+        <small class="muted">Nama spirit dipertahankan sebagai istilah klasik sumber.</small>
+      </article>
 
-<script>
-  (function() {
-    const dialog = document.getElementById('detail-dialog');
-    const closeBtn = document.getElementById('close-dialog');
-    if (closeBtn && dialog) {
-      closeBtn.addEventListener('click', () => dialog.close());
-    }
+      <article class="dossier-block">
+        <p class="page-kicker">Pilar konteks</p>
+        <h3>Tahun dan bulan</h3>
+        <dl class="fact-list"><div><dt>Tahun lunar</dt><dd><?= htmlspecialchars($selectedDay['lunar_year_pillar_translation']['label'] ?? '-') ?></dd></div><div><dt>Tahun BaZi</dt><dd><?= htmlspecialchars($selectedDay['bazi_year_pillar_translation']['label'] ?? '-') ?></dd></div><div><dt>Bulan solar</dt><dd><?= htmlspecialchars($selectedDay['solar_month_pillar_translation']['label'] ?? '-') ?></dd></div></dl>
+      </article>
 
-    // Auto-buka modal di mobile jika ada query tanggal
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.has('tanggal') && window.innerWidth < 768 && dialog) {
-      dialog.showModal();
-    }
-  })();
-</script>
+      <article class="dossier-block">
+        <p class="page-kicker">Catatan tradisional</p>
+        <h3>Pengzu dan fetal spirit</h3>
+        <div class="spirit-group"><strong>Pengzu Baiji · teks sumber</strong><p><?= htmlspecialchars(implode(' · ', $selectedDay['pengzu_taboos']) ?: 'Tidak ada entri') ?></p></div>
+        <div class="spirit-group"><strong>Posisi fetal spirit · teks sumber</strong><p><?= htmlspecialchars($selectedDay['fetal_spirit_position'] ?? 'Tidak ada entri') ?></p></div>
+      </article>
+    </div>
+
+    <details class="source-disclosure">
+      <summary>Sumber, engine, dan batas data</summary>
+      <?php $sourceMeta = $dto['source']['metadata'] ?? []; ?>
+      <dl class="fact-list"><div><dt>Engine</dt><dd><?= htmlspecialchars(($sourceMeta['engine']['name'] ?? '-') . ' ' . ($sourceMeta['engine']['version'] ?? '')) ?></dd></div><div><dt>Zona kalender</dt><dd><?= htmlspecialchars(($sourceMeta['calendar_timezone'] ?? '-') . ' ' . ($sourceMeta['utc_offset'] ?? '')) ?></dd></div><div><dt>Batas hari</dt><dd><?= htmlspecialchars($sourceMeta['day_boundary'] ?? '-') ?></dd></div><div><dt>Hash sumber</dt><dd class="hash-value"><?= htmlspecialchars($dto['source']['sha256'] ?? '-') ?></dd></div></dl>
+      <?php if (!empty($sourceMeta['limitations'])): ?><ul><?php foreach ($sourceMeta['limitations'] as $limitation): ?><li><?= htmlspecialchars($limitation) ?></li><?php endforeach; ?></ul><?php endif; ?>
+    </details>
+  </section>
+<?php endif; ?>

@@ -51,6 +51,7 @@ final class CalendarAdapter
             'month' => $monthStr,
             'source_sha256' => $sha256,
             'total_days' => count($days),
+            'metadata' => is_array($data['metadata'] ?? null) ? $data['metadata'] : [],
             'days' => $days,
         ];
     }
@@ -110,12 +111,38 @@ final class CalendarAdapter
 
         return [
             'calendar_date' => $date,
+            'weekday_source' => is_array($rawDay['weekday'] ?? null) ? $rawDay['weekday'] : [],
+            'lunar' => is_array($rawDay['lunar'] ?? null) ? $rawDay['lunar'] : [],
+            'zodiac' => is_array($rawDay['zodiac'] ?? null) ? $rawDay['zodiac'] : [],
             'day_pillar' => $dayPillar,
+            'day_pillar_detail' => is_array($pillars['day'] ?? null) ? $pillars['day'] : [],
+            'lunar_year_pillar' => is_array($pillars['lunar_year'] ?? null) ? $pillars['lunar_year'] : [],
+            'bazi_year_pillar' => is_array($pillars['bazi_year_at_noon'] ?? null) ? $pillars['bazi_year_at_noon'] : [],
+            'solar_month_pillar' => is_array($pillars['solar_month_at_noon'] ?? null) ? $pillars['solar_month_at_noon'] : [],
+            'late_zi_alternative' => is_array($pillars['late_zi_23h_alternative'] ?? null) ? $pillars['late_zi_23h_alternative'] : [],
+            'elements' => is_array($rawDay['elements'] ?? null) ? $rawDay['elements'] : [],
+            'tian_yi_gui_ren' => is_array($rawDay['tian_yi_gui_ren'] ?? null) ? $rawDay['tian_yi_gui_ren'] : [],
+            'solar_terms' => is_array($rawDay['solar_terms'] ?? null) ? $rawDay['solar_terms'] : [],
             'deity_name' => $deityName,
             'path' => $deityPath,
+            'deity_luck' => $dayDeity['luck'] ?? null,
             'officer_code' => $dayOfficer,
+            'officer_id' => $tongshu['day_officer']['id'] ?? null,
+            'officer_name_id' => $tongshu['day_officer']['name_id'] ?? null,
             'yi_ids' => $yiIds,
             'ji_ids' => $jiIds,
+            'yi_raw' => array_values($tongshu['yi']['raw_zh'] ?? []),
+            'ji_raw' => array_values($tongshu['ji']['raw_zh'] ?? []),
+            'yi_flags' => [
+                'no_entries' => (bool)($tongshu['yi']['no_entries'] ?? false),
+                'avoid_all_major_activities' => (bool)($tongshu['yi']['avoid_all_major_activities'] ?? false),
+                'avoid_other_activities' => (bool)($tongshu['yi']['avoid_other_activities'] ?? false),
+            ],
+            'ji_flags' => [
+                'no_entries' => (bool)($tongshu['ji']['no_entries'] ?? false),
+                'avoid_all_major_activities' => (bool)($tongshu['ji']['avoid_all_major_activities'] ?? false),
+                'avoid_other_activities' => (bool)($tongshu['ji']['avoid_other_activities'] ?? false),
+            ],
             'forbid_all' => $forbidAll,
             'month_branch' => $monthBranch,
             'year_branches' => $yearBranches,
@@ -125,6 +152,15 @@ final class CalendarAdapter
             'year_method_approved' => $this->methodsApproved,
             'pengzu_taboos' => $tongshu['pengzu_taboos_zh'] ?? [],
             'wealth_direction' => $tongshu['directions']['wealth'] ?? [],
+            'directions' => is_array($tongshu['directions'] ?? null) ? $tongshu['directions'] : [],
+            'auspicious_spirits' => array_values($tongshu['auspicious_spirits_zh'] ?? []),
+            'inauspicious_spirits' => array_values($tongshu['inauspicious_spirits_zh'] ?? []),
+            'clash' => is_array($tongshu['clash'] ?? null) ? $tongshu['clash'] : [],
+            'sha_direction' => $tongshu['sha_direction'] ?? null,
+            'fetal_spirit_position' => $tongshu['fetal_spirit_position_zh'] ?? null,
+            'mansion_28' => is_array($tongshu['mansion_28'] ?? null) ? $tongshu['mansion_28'] : [],
+            'xun_kong' => is_array($tongshu['xun_kong'] ?? null) ? $tongshu['xun_kong'] : [],
+            'month_ganzhi_by_jie_date' => $tongshu['month_ganzhi_by_jie_date'] ?? null,
         ];
     }
 }

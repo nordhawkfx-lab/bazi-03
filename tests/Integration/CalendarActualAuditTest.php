@@ -28,11 +28,19 @@ final class CalendarActualAuditTest
 
     public function testActualCalendarSourceParity(): void
     {
-        $sourceDir = dirname(__DIR__, 2) . '/docs/BaZi-Antigravity-v0_5/source-calendar';
-        $files = glob($sourceDir . '/tongshu-*.json') ?: [];
-        sort($files);
+        $sourceDir = dirname(__DIR__, 2) . '/app/data/calendar';
+        $allFiles = glob($sourceDir . '/tongshu-*.json') ?: [];
+        $this->assertEquals(37, count($allFiles), 'Inventaris kalender portal harus berisi 37 bulan');
 
-        $this->assertEquals(6, count($files), 'Harus ada 6 berkas kalender sumber aktual');
+        // Enam bulan ini adalah subset audit historis dengan expected result yang sudah dikunci.
+        $auditMonths = ['2026-10', '2026-11', '2026-12', '2027-03', '2027-06', '2027-10'];
+        $files = array_map(
+            static fn(string $month): string => $sourceDir . '/tongshu-' . $month . '.json',
+            $auditMonths
+        );
+        foreach ($files as $file) {
+            $this->assertTrue(is_file($file), "Berkas audit kalender tidak ditemukan: {$file}");
+        }
 
         $adapter = new CalendarAdapter(methodsApproved: true);
         $evaluator = new RuleEvaluator();
@@ -82,7 +90,7 @@ final class CalendarActualAuditTest
             }
         }
 
-        $this->assertEquals(184, $totalDays, 'Total tanggal dari 6 berkas kalender harus 184 hari');
+        $this->assertEquals(184, $totalDays, 'Total tanggal dari subset 6 bulan audit harus 184 hari');
 
         // Hasil audit aktual terbukti:
         $expectedWater = [

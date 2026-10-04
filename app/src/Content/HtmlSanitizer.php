@@ -17,7 +17,7 @@ final class HtmlSanitizer
         'ul', 'ol', 'li', 'blockquote', 'hr', 'br',
         'table', 'thead', 'tbody', 'tr', 'th', 'td',
         'details', 'summary',
-        'a', 'img',
+        'a', 'img', 'button',
         'div', 'span', 'article', 'section',
         'code', 'pre'
     ];
@@ -34,7 +34,8 @@ final class HtmlSanitizer
         'th' => ['scope', 'colspan', 'rowspan'],
         'td' => ['colspan', 'rowspan'],
         'details' => ['open'],
-        'div' => ['class', 'id', 'data-video-src', 'data-title'],
+        'div' => ['class', 'id', 'data-video-src', 'data-title', 'data-provider'],
+        'button' => ['type', 'class'],
         'span' => ['class'],
         'p' => ['class'],
         'h1' => ['id'],
@@ -169,7 +170,7 @@ final class HtmlSanitizer
             // Validasi URL pada href dan src
             if ($attrName === 'href' || $attrName === 'src') {
                 $val = trim($attr->nodeValue);
-                if ($this->isDangerousUrl($val)) {
+                if (!$this->isAllowedUrl($val, $tagName, $attrName)) {
                     $attrsToRemove[] = $attr->nodeName;
                 }
             }
@@ -190,20 +191,26 @@ final class HtmlSanitizer
         }
     }
 
-    private function isDangerousUrl(string $url): bool
+    private function isAllowedUrl(string $url, string $tagName, string $attribute): bool
     {
-        $lower = strtolower($url);
-        // Hapus whitespace & kontrol karakter sebelum mencocokkan scheme
-        $stripped = preg_replace('/[\x00-\x20\s]+/', '', $lower) ?? $lower;
-
-        if (str_starts_with($stripped, 'javascript:') ||
-            str_starts_with($stripped, 'data:') ||
-            str_starts_with($stripped, 'vbscript:') ||
-            str_starts_with($stripped, 'file:')) {
-            return true;
+        if ($url === '' || preg_match('/[\x00-\x20\\\\]/', $url) === 1 || str_starts_with($url, '//')) {
+            return false;
         }
 
-        return false;
+        $parts = parse_url($url);
+        if ($parts === false || isset($parts['user']) || isset($parts['pass'])) {
+            return false;
+        }
+        $scheme = strtolower((string)($parts['scheme'] ?? ''));
+        if ($scheme === '') {
+            return true; // Path relatif, query, atau fragment lokal.
+        }
+
+        // Gambar remote dilarang untuk mencegah tracking pixel; host sendiri gunakan path relatif.
+        if ($tagName === 'img' && $attribute === 'src') {
+            return false;
+        }
+        return $scheme === 'https';
     }
 
     private function transformIframeToClickToLoad(DOMDocument $dom, DOMElement $iframe): void
@@ -211,26 +218,19 @@ final class HtmlSanitizer
         $src = trim($iframe->getAttribute('src'));
         $title = trim($iframe->getAttribute('title')) ?: 'Video Panduan';
 
-        // Validasi domain iframe (hanya YouTube & Vimeo HTTPS)
-        $parsed = parse_url($src);
-        $scheme = $parsed['scheme'] ?? '';
-        $host = strtolower($parsed['host'] ?? '');
-
-        $isYouTube = ($scheme === 'https' && in_array($host, ['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com', 'youtu.be'], true));
-        $isVimeo = ($scheme === 'https' && in_array($host, ['player.vimeo.com', 'vimeo.com'], true));
-
-        if (!$isYouTube && !$isVimeo) {
+        $trustedSrc = $this->normalizeYouTubeUrl($src);
+        if ($trustedSrc === null) {
             // Tolak dan hapus iframe domain asing / tidak tepercaya
             $iframe->parentNode?->removeChild($iframe);
             return;
         }
 
-        $provider = $isYouTube ? 'YouTube' : 'Vimeo';
+        $provider = 'YouTube';
 
         // Ganti iframe dengan wadah Click-to-Load
         $container = $dom->createElement('div');
         $container->setAttribute('class', 'click-to-load-video');
-        $container->setAttribute('data-video-src', htmlspecialchars($src, ENT_QUOTES, 'UTF-8'));
+        $container->setAttribute('data-video-src', $trustedSrc);
         $container->setAttribute('data-provider', $provider);
 
         $box = $dom->createElement('div');
@@ -256,5 +256,35 @@ final class HtmlSanitizer
         $container->appendChild($box);
 
         $iframe->parentNode?->replaceChild($container, $iframe);
+    }
+
+    private function normalizeYouTubeUrl(string $url): ?string
+    {
+        $parsed = parse_url(trim($url));
+        if (!is_array($parsed) || ($parsed['scheme'] ?? '') !== 'https'
+            || isset($parsed['user']) || isset($parsed['pass'])) {
+            return null;
+        }
+        $host = strtolower((string)($parsed['host'] ?? ''));
+        $path = (string)($parsed['path'] ?? '');
+        $videoId = '';
+
+        if (in_array($host, ['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com'], true)
+            && preg_match('#^/embed/([A-Za-z0-9_-]{6,20})/?$#', $path, $matches) === 1
+        ) {
+            $videoId = $matches[1];
+        } elseif ($host === 'youtu.be'
+            && preg_match('#^/([A-Za-z0-9_-]{6,20})/?$#', $path, $matches) === 1
+        ) {
+            $videoId = $matches[1];
+        } elseif (in_array($host, ['www.youtube.com', 'youtube.com'], true) && $path === '/watch') {
+            parse_str((string)($parsed['query'] ?? ''), $query);
+            $candidate = (string)($query['v'] ?? '');
+            if (preg_match('/^[A-Za-z0-9_-]{6,20}$/', $candidate) === 1) {
+                $videoId = $candidate;
+            }
+        }
+
+        return $videoId !== '' ? 'https://www.youtube-nocookie.com/embed/' . $videoId : null;
     }
 }

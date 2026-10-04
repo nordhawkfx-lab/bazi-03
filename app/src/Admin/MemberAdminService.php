@@ -41,6 +41,7 @@ final class MemberAdminService
         'hong_yan',
         'remedy_bisnis',
         'remedy_relasi',
+        'feng_shui_kerja',
     ];
 
     public function __construct(
@@ -89,6 +90,22 @@ final class MemberAdminService
 
         shuffle($password);
         return implode('', $password);
+    }
+
+    private static function isValidNatalDayPillar(string $pillar): bool
+    {
+        if (mb_strlen($pillar) !== 2) {
+            return false;
+        }
+
+        $stems = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+        $branches = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+        $stemIndex = array_search(mb_substr($pillar, 0, 1), $stems, true);
+        $branchIndex = array_search(mb_substr($pillar, 1, 1), $branches, true);
+
+        return $stemIndex !== false
+            && $branchIndex !== false
+            && $stemIndex % 2 === $branchIndex % 2;
     }
 
     /**
@@ -166,14 +183,26 @@ final class MemberAdminService
         }
 
         $natalDayPillar = trim($payload['natal_day_pillar'] ?? '');
-        if ($natalDayPillar === '') {
-            throw new InvalidArgumentException("Pilar hari natal wajib diisi.", 400);
+        if (!self::isValidNatalDayPillar($natalDayPillar)) {
+            throw new InvalidArgumentException("Pilar hari natal harus berupa pasangan Batang Langit dan Cabang Bumi yang valid.", 400);
         }
 
         $yongShen = $payload['yong_shen'] ?? [];
         $jiShen = $payload['ji_shen'] ?? [];
         if (!is_array($yongShen) || !is_array($jiShen)) {
             throw new InvalidArgumentException("Yong Shen dan Ji Shen harus berupa array.", 400);
+        }
+
+        $mingGua = null;
+        if (array_key_exists('ming_gua', $payload)) {
+            $rawGua = $payload['ming_gua'];
+            if ($rawGua !== null && $rawGua !== '') {
+                $parsedGua = filter_var($rawGua, FILTER_VALIDATE_INT);
+                if ($parsedGua === false || !in_array($parsedGua, [1, 2, 3, 4, 6, 7, 8, 9], true)) {
+                    throw new InvalidArgumentException("Ming Gua harus salah satu dari: 1, 2, 3, 4, 6, 7, 8, 9.", 400);
+                }
+                $mingGua = $parsedGua;
+            }
         }
 
         // Validasi sections
@@ -204,6 +233,7 @@ final class MemberAdminService
             $natalDayPillar,
             $yongShen,
             $jiShen,
+            $mingGua,
             $sections,
             $payload,
             $actorSession
@@ -217,13 +247,14 @@ final class MemberAdminService
                 'natal_day_pillar' => $natalDayPillar,
                 'yong_shen' => $yongShen,
                 'ji_shen' => $jiShen,
+                'ming_gua' => $mingGua,
                 'sections' => $sections,
                 'active' => isset($payload['active']) ? (bool)$payload['active'] : true,
                 'verification' => $payload['verification'] ?? [
-                    'status' => 'unverified',
+                    'status' => 'verified',
                     'analyzed_by' => null,
-                    'verified_at' => null,
-                    'method_note' => null,
+                    'verified_at' => $this->clock->utcIso(),
+                    'method_note' => 'Aktif otomatis saat profil dibuat',
                     'evidence_ref' => null,
                 ],
             ]);
@@ -260,7 +291,7 @@ final class MemberAdminService
 
     /**
      * Memperbarui profil member dengan penegakan optimistic concurrency (expected_profile_version).
-     * Jika pilar natal atau Yong/Ji berubah tanpa verifikasi baru, verifikasi otomatis direset.
+     * Perubahan pilar natal atau Yong/Ji langsung berlaku tanpa tahap verifikasi tambahan.
      */
     public function updateMember(
         array $actorSession,
@@ -279,6 +310,27 @@ final class MemberAdminService
                 throw new InvalidArgumentException("Format email tidak sah.", 400);
             }
             $updates['email'] = $email;
+        }
+
+        if (isset($updates['natal_day_pillar'])) {
+            $natalDayPillar = trim((string)$updates['natal_day_pillar']);
+            if (!self::isValidNatalDayPillar($natalDayPillar)) {
+                throw new InvalidArgumentException("Pilar hari natal harus berupa pasangan Batang Langit dan Cabang Bumi yang valid.", 400);
+            }
+            $updates['natal_day_pillar'] = $natalDayPillar;
+        }
+
+        if (array_key_exists('ming_gua', $updates)) {
+            $rawGua = $updates['ming_gua'];
+            if ($rawGua !== null && $rawGua !== '') {
+                $parsedGua = filter_var($rawGua, FILTER_VALIDATE_INT);
+                if ($parsedGua === false || !in_array($parsedGua, [1, 2, 3, 4, 6, 7, 8, 9], true)) {
+                    throw new InvalidArgumentException("Ming Gua harus salah satu dari: 1, 2, 3, 4, 6, 7, 8, 9.", 400);
+                }
+                $updates['ming_gua'] = $parsedGua;
+            } else {
+                $updates['ming_gua'] = null;
+            }
         }
 
         // Validasi sections jika disediakan
@@ -555,6 +607,8 @@ final class MemberAdminService
         return [
             'challenge_id' => $challenge['challenge_id'],
             'admin_id' => $admin['id'],
+            'admin_name' => $admin['name'] ?? $admin['username'] ?? 'Administrator',
+            'email' => $admin['email'] ?? '',
             'role' => $admin['role'],
             'code' => $challenge['code'], // Hanya untuk test runner / email dispatcher
             'expires_at' => $challenge['expires_at'],
@@ -640,6 +694,9 @@ final class MemberAdminService
 
         return [
             'challenge_id' => $challenge['challenge_id'],
+            'admin_id' => $admin['id'],
+            'admin_name' => $admin['name'] ?? $admin['username'] ?? 'Administrator',
+            'email' => $admin['email'] ?? '',
             'code' => $challenge['code'], // Untuk email dispatch / test
             'expires_at' => $challenge['expires_at'],
         ];

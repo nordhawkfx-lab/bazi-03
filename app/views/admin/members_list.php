@@ -71,7 +71,6 @@
           <th>Pilar Natal</th>
           <th>Yong / Ji</th>
           <th>Status</th>
-          <th>Verifikasi</th>
           <th>Versi</th>
           <th style="text-align: right;">Aksi</th>
         </tr>
@@ -98,11 +97,6 @@
               <?php endif; ?>
             </td>
             <td>
-              <span class="badge <?= ($m['verification']['status'] ?? '') === 'verified' ? 'badge-active' : 'badge-inactive' ?>">
-                <?= htmlspecialchars(ucfirst($m['verification']['status'] ?? 'unverified')) ?>
-              </span>
-            </td>
-            <td>
               <small style="color:var(--text-muted);">v<?= (int)($m['profile_version'] ?? 1) ?></small>
             </td>
             <td style="text-align: right;">
@@ -111,7 +105,7 @@
                 <a href="/admin/members/<?= urlencode($m['id']) ?>/edit" class="btn btn-sm">Edit</a>
 
                 <!-- Toggle aktivasi (Owner & Asisten) -->
-                <form action="/actions/admin/members/<?= urlencode($m['id']) ?>/activation" method="POST" style="display:inline;" onsubmit="return confirm('Ubah status aktivasi akun ini?');">
+                <form action="/actions/admin/members/<?= urlencode($m['id']) ?>/activation" method="POST" style="display:inline;" data-confirm="Ubah status aktivasi akun ini?">
                   <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
                   <input type="hidden" name="expected_profile_version" value="<?= (int)($m['profile_version'] ?? 1) ?>">
                   <input type="hidden" name="active" value="<?= !empty($m['active']) ? '0' : '1' ?>">
@@ -122,14 +116,14 @@
 
                 <?php if (($currentAdmin['role'] ?? '') === 'owner'): ?>
                   <!-- Reset password (Owner only) -->
-                  <form action="/actions/admin/members/<?= urlencode($m['id']) ?>/reset-password" method="POST" style="display:inline;" onsubmit="return confirm('PERINGATAN: Reset password akan mencabut seluruh sesi login member ini dan menghasilkan password baru. Lanjutkan?');">
+                  <form action="/actions/admin/members/<?= urlencode($m['id']) ?>/reset-password" method="POST" style="display:inline;" data-confirm="PERINGATAN: Reset password akan mencabut seluruh sesi login member ini dan menghasilkan password baru. Lanjutkan?">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
                     <input type="hidden" name="expected_profile_version" value="<?= (int)($m['profile_version'] ?? 1) ?>">
                     <button type="submit" class="btn btn-sm" style="color:var(--gold);">Reset Password</button>
                   </form>
 
                   <!-- Soft delete (Owner only) -->
-                  <form action="/actions/admin/members/<?= urlencode($m['id']) ?>/delete" method="POST" style="display:inline;" onsubmit="return confirm('PERINGATAN: Akun ini akan di-soft-delete selama 30 hari sebelum dipurge permanen. Lanjutkan?');">
+                  <form action="/actions/admin/members/<?= urlencode($m['id']) ?>/delete" method="POST" style="display:inline;" data-confirm="PERINGATAN: Akun ini akan di-soft-delete selama 30 hari sebelum dipurge permanen. Lanjutkan?">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
                     <input type="hidden" name="expected_profile_version" value="<?= (int)($m['profile_version'] ?? 1) ?>">
                     <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
