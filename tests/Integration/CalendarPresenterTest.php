@@ -8,6 +8,7 @@ use App\Calendar\CalendarAdapter;
 use App\Calendar\CalendarPresenter;
 use App\Calendar\HorizonAccessDeniedException;
 use App\Calendar\ModeNotPermittedException;
+use App\Calendar\TongshuTranslator;
 use App\Core\FrozenClock;
 use App\RuleEngine\RuleEvaluator;
 use RuntimeException;
@@ -49,6 +50,21 @@ final class CalendarPresenterTest
             $this->clock,
             $this->sourceDir
         );
+    }
+
+    public function testAllTwelveDayOfficersUseEnglishCopy(): void
+    {
+        $expectedNames = [
+            '建' => 'Establish', '除' => 'Remove', '满' => 'Full', '平' => 'Balance',
+            '定' => 'Set', '执' => 'Hold', '破' => 'Break', '危' => 'Danger',
+            '成' => 'Success', '收' => 'Receive', '开' => 'Open', '闭' => 'Close',
+        ];
+
+        foreach ($expectedNames as $hanzi => $name) {
+            $officer = TongshuTranslator::officer($hanzi);
+            $this->assertEquals($name, $officer['name']);
+            $this->assertTrue((bool)preg_match('/^[\x20-\x7E]+$/', $officer['meaning']));
+        }
     }
 
     /**
@@ -212,7 +228,15 @@ final class CalendarPresenterTest
 
         $this->assertEquals('beramal', $dto['mode']);
         $this->assertTrue(!empty($dto['days'][0]['general_status']));
-        $this->assertTrue(in_array($dto['days'][0]['status_label'], ['Sangat Baik', 'Baik', 'Normal', 'Buruk'], true));
+        $expectedLabels = [
+            'SANGAT_BAIK' => 'Very Good',
+            'BAIK' => 'Good',
+            'NORMAL' => 'Normal',
+            'BURUK' => 'Bad',
+        ];
+        foreach ($dto['days'] as $day) {
+            $this->assertEquals($expectedLabels[$day['general_status']], $day['status_label']);
+        }
     }
 
     /**

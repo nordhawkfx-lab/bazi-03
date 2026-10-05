@@ -202,11 +202,11 @@ final class CalendarPresenter
                 $genStatus = $evalResult['general_status'];
                 $statusClass = strtolower($genStatus);
                 $statusLabel = match ($genStatus) {
-                    'SANGAT_BAIK' => 'Sangat Baik',
-                    'BAIK' => 'Baik',
+                    'SANGAT_BAIK' => 'Very Good',
+                    'BAIK' => 'Good',
                     'NORMAL' => 'Normal',
-                    'BURUK' => 'Buruk',
-                    default => 'Belum dapat dinilai',
+                    'BURUK' => 'Bad',
+                    default => 'Not Rated',
                 };
             }
 

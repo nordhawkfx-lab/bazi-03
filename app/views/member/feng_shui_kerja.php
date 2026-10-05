@@ -64,6 +64,13 @@ $generalPractices = $dto['general_practices'] ?? [];
     margin: 0;
     line-height: 1.5;
   }
+  .fs-page-actions {
+    margin: -12px 0 28px 0;
+  }
+  .fs-print-page-heading,
+  .fs-print-guide-summary {
+    display: none;
+  }
 
   /* Identity Bar */
   .fs-identity-bar {
@@ -286,6 +293,210 @@ $generalPractices = $dto['general_practices'] ?? [];
       align-items: baseline;
     }
   }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+    .fs-container {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      color: #13211d;
+    }
+    .fs-breadcrumb,
+    .fs-header,
+    .fs-page-actions {
+      display: none !important;
+    }
+    .fs-print-page {
+      break-after: page;
+      page-break-after: always;
+    }
+    .fs-print-page:last-of-type {
+      break-after: auto;
+      page-break-after: auto;
+    }
+    .fs-print-page-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12mm;
+      margin: 0 0 6mm 0;
+      padding: 0 0 3mm 0;
+      border-bottom: 2px solid #13211d;
+    }
+    .fs-print-page-heading p {
+      margin: 0;
+      color: #596762;
+      font-size: 8pt;
+      line-height: 1.35;
+    }
+    .fs-print-kicker {
+      margin: 0 0 2mm 0 !important;
+      color: #9b7131 !important;
+      font-family: var(--font-data, monospace);
+      font-size: 7pt !important;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .fs-print-page-heading h2 {
+      margin: 0;
+      color: #13211d;
+      font-size: 16pt;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+    .fs-identity-bar {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3mm;
+      margin-bottom: 5mm;
+    }
+    .fs-identity-item,
+    .fs-card,
+    .fs-hero-card,
+    .fs-disclaimer {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      background: #fff !important;
+      border-color: #b9b4a6 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .fs-identity-item {
+      padding: 6px 7px;
+    }
+    .fs-identity-item span {
+      font-size: 6.7pt;
+      margin-bottom: 1mm;
+    }
+    .fs-identity-item strong {
+      color: #13211d;
+      font-size: 9.2pt;
+      line-height: 1.2;
+    }
+    .fs-hero-card {
+      gap: 2mm;
+      margin-bottom: 5mm;
+      padding: 8px 10px;
+    }
+    .fs-hero-badge {
+      border-radius: 0;
+      padding: 2px 6px;
+      font-size: 6.8pt;
+    }
+    .fs-hero-title {
+      color: #13211d;
+      font-size: 14pt;
+      line-height: 1.1;
+    }
+    .fs-hero-desc,
+    .fs-card-body,
+    .fs-card-note,
+    .fs-section-subtitle,
+    .fs-disclaimer {
+      color: #35413d !important;
+      font-size: 8pt !important;
+      line-height: 1.35 !important;
+    }
+    .fs-section {
+      margin-bottom: 5mm;
+    }
+    .fs-section-title {
+      color: #13211d;
+      font-size: 11.5pt;
+      margin-bottom: 1mm;
+    }
+    .fs-section-subtitle {
+      margin-bottom: 3mm;
+    }
+    .fs-grid-2,
+    .fs-workspace-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 3mm !important;
+      margin-bottom: 5mm !important;
+    }
+    .fs-card {
+      gap: 1.5mm;
+      padding: 7px 8px;
+    }
+    .fs-card.fs-card-fav,
+    .fs-card.fs-card-conflict,
+    .fs-card.fs-card-unfav {
+      border-left-width: 3px;
+    }
+    .fs-card-head {
+      gap: 2mm;
+    }
+    .fs-card-name,
+    .fs-card-dir {
+      color: #13211d !important;
+      font-size: 9pt;
+      line-height: 1.2;
+    }
+    .fs-card-head small,
+    .fs-card p,
+    .fs-card div,
+    .fs-ji-panel p {
+      font-size: 8pt !important;
+      line-height: 1.35 !important;
+    }
+    .fs-list {
+      margin: 0;
+      padding-left: 14px;
+      color: #35413d;
+      font-size: 8pt;
+      line-height: 1.35;
+    }
+    .fs-list li {
+      margin-bottom: 2mm;
+    }
+    .fs-tag-conflict {
+      border-radius: 0;
+      font-size: 6.8pt;
+      padding: 1px 4px;
+    }
+    .fs-ji-panel {
+      padding: 8px 10px !important;
+      background: #fff !important;
+      border-color: #b9b4a6 !important;
+      border-radius: 0 !important;
+    }
+    .fs-ji-panel h3,
+    .fs-workspace-grid h3 {
+      color: #13211d !important;
+      font-size: 10pt !important;
+      line-height: 1.15;
+    }
+    .fs-print-guide-summary {
+      display: block;
+      margin: 0 0 5mm 0;
+      padding: 8px 10px;
+      border: 1px solid #b9b4a6;
+      background: #fff;
+    }
+    .fs-print-guide-summary h3 {
+      margin: 0 0 3mm 0;
+      color: #13211d;
+      font-size: 11pt;
+      line-height: 1.15;
+    }
+    .fs-print-guide-summary ol {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2mm 8mm;
+      margin: 0;
+      padding-left: 16px;
+      color: #35413d;
+      font-size: 8.4pt;
+      line-height: 1.35;
+    }
+    .fs-disclaimer {
+      margin-top: 5mm;
+      padding: 8px 10px;
+    }
+  }
 </style>
 
 <div class="fs-container">
@@ -312,6 +523,19 @@ $generalPractices = $dto['general_practices'] ?? [];
       <a href="<?= htmlspecialchars($routeBase) ?>" class="btn" style="display:inline-block; padding:8px 20px; background:var(--surface, #fffefa); color:var(--text, #13211d); border:1px solid var(--line-strong, rgba(16,43,37,0.24)); border-radius:6px; text-decoration:none;">&larr; Kembali ke Daftar <?= $isInsight ? 'Insight' : 'Panduan' ?></a>
     </div>
   <?php else: ?>
+
+    <div class="page-actions no-print fs-page-actions">
+      <button class="btn primary" type="button" data-print-page>Cetak / Simpan PDF</button>
+    </div>
+
+    <section class="fs-print-page fs-print-personalization" aria-label="Personalisasi Feng Shui Kerja">
+      <header class="fs-print-page-heading">
+        <div>
+          <p class="fs-print-kicker">Halaman 1 / Personalisasi</p>
+          <h2><?= htmlspecialchars($section['title'] ?? 'Feng Shui Kerja & Lingkungan Fisik') ?></h2>
+        </div>
+        <p>Profil: <?= htmlspecialchars($currentMember['identity']['name'] ?? 'Klien') ?><br>Fokus: arah hadap, elemen pendukung, dan sektor bantu.</p>
+      </header>
 
     <!-- 1. Identitas Singkat Ming Gua -->
     <section class="fs-identity-bar" aria-label="Identitas Ming Gua">
@@ -383,7 +607,7 @@ $generalPractices = $dto['general_practices'] ?? [];
     </section>
 
     <!-- 4. Arah Elemen Yong Shen & Bintang Penolong Gui Ren -->
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 36px;">
+    <div class="fs-workspace-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 36px;">
       <!-- Yong Shen -->
       <section class="fs-card" aria-label="Arah dan Aktivasi Yong Shen">
         <h3 style="font-size:18px; margin:0 0 4px 0; color:var(--text);">Arah &amp; Aktivasi Yong Shen</h3>
@@ -424,7 +648,7 @@ $generalPractices = $dto['general_practices'] ?? [];
 
     <!-- 5. Panel Kurangi Dominasi Ji Shen -->
     <section class="fs-section" aria-label="Penanganan Elemen Ji Shen">
-      <div style="background:rgba(248,81,73,0.05); border:1px solid rgba(248,81,73,0.25); border-radius:8px; padding:20px 24px;">
+      <div class="fs-ji-panel" style="background:rgba(248,81,73,0.05); border:1px solid rgba(248,81,73,0.25); border-radius:8px; padding:20px 24px;">
         <h3 style="font-size:18px; margin:0 0 6px 0; color:var(--red, #f85149); display:flex; align-items:center; gap:8px;">
           Kurangi Dominasi Elemen Ji Shen: <?= htmlspecialchars($jiShen['element_label'] ?? '') ?>
         </h3>
@@ -438,6 +662,26 @@ $generalPractices = $dto['general_practices'] ?? [];
         </ul>
       </div>
     </section>
+    </section>
+
+    <section class="fs-print-page fs-print-guide" aria-label="Guide Penataan Ruang Kerja">
+      <header class="fs-print-page-heading">
+        <div>
+          <p class="fs-print-kicker">Halaman 2 / Guide</p>
+          <h2>Guide Penataan Meja Kerja</h2>
+        </div>
+        <p>Gunakan halaman ini sebagai checklist saat mengatur ulang ruang kerja.</p>
+      </header>
+
+      <section class="fs-print-guide-summary" aria-label="Cara membaca hasil cetak">
+        <h3>Cara Pakai Hasil Ini</h3>
+        <ol>
+          <li>Utamakan arah hadap meja dari halaman personalisasi. Jika tidak memungkinkan, pilih arah Ba Zhai lain yang tidak bertanda konflik.</li>
+          <li>Aktifkan elemen Yong Shen lewat warna, material, objek kerja, atau sektor fisik yang paling mudah diterapkan.</li>
+          <li>Gunakan arah Gui Ren untuk area komunikasi, kontak penting, proposal, atau berkas kerja sama.</li>
+          <li>Kurangi dominasi Ji Shen secara praktis. Fokus pada keseimbangan ruang, bukan larangan kaku.</li>
+        </ol>
+      </section>
 
     <!-- 6. Checklist Praktis Meja Kerja -->
     <section class="fs-section" aria-label="Checklist Praktis Meja Kerja">
@@ -457,6 +701,7 @@ $generalPractices = $dto['general_practices'] ?? [];
       <strong>Catatan Batas &amp; Filosofi:</strong>
       Penataan lingkungan fisik meja kerja adalah ikhtiar penyelarasan energi pendukung (faktor Di Li / Keberuntungan Bumi) menurut kaidah klasik Ba Zhai dan Wu Xing. Arah hadap meja berfungsi menciptakan kenyamanan psikologis, ketenangan fokus, dan keharmonisan ruang. Hasil nyata dan kesuksesan tetap bertumpu pada kompetensi profesional, integritas, dan keputusan bisnis rasional yang Anda ambil setiap hari.
     </aside>
+    </section>
 
   <?php endif; ?>
 </div>

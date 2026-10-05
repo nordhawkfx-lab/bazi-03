@@ -32,19 +32,31 @@ $displayedDays = array_values(array_filter($days, static function (array $day) u
 
 $badgeClass = static function (array $day): string {
     return match ($day['status_class'] ?? '') {
-        'eligible', 'sangat_baik', 'baik' => '',
-        'ineligible', 'buruk' => 'badge-ineligible',
+        'eligible', 'baik' => 'badge-good',
+        'sangat_baik' => 'badge-very-good',
+        'buruk' => 'badge-bad',
+        'normal' => 'badge-normal',
+        'ineligible' => 'badge-ineligible',
         default => 'badge-unknown',
     };
 };
 
 $indicatorClass = static function (array $day): string {
     return match ($day['status_class'] ?? '') {
-        'eligible', 'sangat_baik', 'baik' => 'eligible',
-        'ineligible', 'buruk' => 'ineligible',
+        'eligible', 'baik' => 'good',
+        'sangat_baik' => 'very-good',
+        'buruk' => 'bad',
+        'ineligible' => 'ineligible',
         'normal' => 'normal',
         default => 'unknown',
     };
+};
+
+$charityContextClass = match ($selectedDay['general_status'] ?? '') {
+    'SANGAT_BAIK' => 'status-context-very-good',
+    'BAIK' => 'status-context-good',
+    'BURUK' => 'status-context-bad',
+    default => 'status-context-normal',
 };
 ?>
 
@@ -106,8 +118,8 @@ $indicatorClass = static function (array $day): string {
     <div class="summary-item"><strong><?= (int)$dto['summary']['unknown'] ?></strong><span>belum dapat dinilai</span></div>
     <div class="summary-item"><strong><?= (int)$dto['summary']['total'] ?></strong><span>seluruh tanggal terlihat</span></div>
   <?php else: ?>
-    <div class="summary-item"><strong><?= $generalCounts['sangat_baik'] ?></strong><span>sangat baik</span></div>
-    <div class="summary-item"><strong><?= $generalCounts['baik'] ?></strong><span>baik</span></div>
+    <div class="summary-item"><strong><?= $generalCounts['sangat_baik'] ?></strong><span>very good</span></div>
+    <div class="summary-item"><strong><?= $generalCounts['baik'] ?></strong><span>good</span></div>
     <div class="summary-item"><strong><?= $generalCounts['normal'] ?></strong><span>normal</span></div>
     <div class="summary-item"><strong><?= count($days) ?></strong><span>seluruh tanggal terlihat</span></div>
   <?php endif; ?>
@@ -188,7 +200,7 @@ $indicatorClass = static function (array $day): string {
           <?php endforeach; ?>
         </ol>
       <?php else: ?>
-        <div class="info-box" style="margin-top:22px"><strong>Konteks beramal</strong><p>Status umum hari ini: <?= htmlspecialchars(str_replace('_', ' ', $selectedDay['general_status'])) ?>. Gunakan sebagai konteks untuk memilih hari, bukan jaminan hasil.</p></div>
+        <div class="info-box status-context <?= $charityContextClass ?>" style="margin-top:22px"><strong>Konteks beramal</strong><p>Status umum hari ini: <?= htmlspecialchars($selectedDay['status_label']) ?>. Gunakan sebagai konteks untuk memilih hari, bukan jaminan hasil.</p></div>
       <?php endif; ?>
 
       <details>

@@ -283,14 +283,19 @@ final class AdminController
         }
 
         $devOtp = ($this->config->get('APP_ENV') !== 'production') ? ($cookies['blp_dev_otp'] ?? null) : null;
+        $csrfToken = (string)($cookies[self::COOKIE_PREAUTH_CSRF] ?? '');
+        if (!$this->csrf->isWellFormed($csrfToken)) {
+            $csrfToken = $this->csrf->newToken();
+        }
 
         $html = $this->renderView('verify.php', [
             'title' => 'Verifikasi OTP Admin',
             'challengeId' => $challengeId,
             'devOtp' => $devOtp,
-            'csrfToken' => $this->getCsrfToken(),
+            'csrfToken' => $csrfToken,
         ]);
-        return Response::html($html);
+        return Response::html($html)
+            ->withCookie(self::COOKIE_PREAUTH_CSRF, $csrfToken, time() + 600, '/', '', true, true, 'Strict');
     }
 
     private function handleVerify(array $body, array $cookies): Response

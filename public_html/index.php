@@ -6,6 +6,13 @@ declare(strict_types=1);
  * Public Webroot Entry Point - Portal Member BaZi Life Path (v0.5)
  */
 
+if (PHP_SAPI === 'cli-server') {
+    $filePath = __DIR__ . parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+    if (is_file($filePath)) {
+        return false;
+    }
+}
+
 // Fail closed sebelum autoload/config: detail bootstrap tidak pernah dikirim ke browser.
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');

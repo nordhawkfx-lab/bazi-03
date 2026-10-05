@@ -6,7 +6,7 @@ namespace App\Calendar;
 
 /**
  * Glosarium presentasi untuk istilah Tongshu yang muncul di portal member.
- * Hanzi sumber selalu dipertahankan; label Indonesia ditambahkan, bukan mengganti data.
+ * Hanzi sumber selalu dipertahankan; label pembaca ditambahkan, bukan mengganti data.
  */
 final class TongshuTranslator
 {
@@ -44,18 +44,18 @@ final class TongshuTranslator
     ];
 
     private const OFFICERS = [
-        '建' => ['name' => 'Memulai', 'meaning' => 'Energi pembukaan dan pembentukan awal.'],
-        '除' => ['name' => 'Menyingkirkan', 'meaning' => 'Baik untuk membersihkan, mengobati, dan melepas yang lama.'],
-        '满' => ['name' => 'Penuh', 'meaning' => 'Energi kelimpahan, pemenuhan, dan hasil yang membesar.'],
-        '平' => ['name' => 'Menyeimbangkan', 'meaning' => 'Cocok untuk stabilisasi, pemerataan, dan urusan rutin.'],
-        '定' => ['name' => 'Menetapkan', 'meaning' => 'Mendukung penetapan, komitmen, dan keputusan yang ingin dijaga.'],
-        '执' => ['name' => 'Melaksanakan', 'meaning' => 'Menekankan keteguhan, eksekusi, dan memegang arah.'],
-        '破' => ['name' => 'Memecah', 'meaning' => 'Energi pembongkaran; gunakan hati-hati untuk komitmen baru.'],
-        '危' => ['name' => 'Waspada', 'meaning' => 'Perlu kehati-hatian, pemeriksaan risiko, dan batas yang jelas.'],
-        '成' => ['name' => 'Menyelesaikan', 'meaning' => 'Mendukung penyelesaian, pencapaian, dan peresmian hasil.'],
-        '收' => ['name' => 'Mengumpulkan', 'meaning' => 'Baik untuk menerima, menagih, menyimpan, dan menutup hasil.'],
-        '开' => ['name' => 'Membuka', 'meaning' => 'Mendukung pembukaan, peluncuran, dan akses baru.'],
-        '闭' => ['name' => 'Menutup', 'meaning' => 'Cocok untuk penutupan, penyimpanan, dan membatasi aktivitas.'],
+        '建' => ['name' => 'Establish', 'meaning' => 'Opening energy for new beginnings and laying foundations.'],
+        '除' => ['name' => 'Remove', 'meaning' => 'Good for cleansing, treatment, and letting go of the old.'],
+        '满' => ['name' => 'Full', 'meaning' => 'Supports abundance, fulfillment, and growing results.'],
+        '平' => ['name' => 'Balance', 'meaning' => 'Suited to stabilization, equality, and routine matters.'],
+        '定' => ['name' => 'Set', 'meaning' => 'Supports commitments, agreements, and decisions meant to last.'],
+        '执' => ['name' => 'Hold', 'meaning' => 'Emphasizes persistence, execution, and staying the course.'],
+        '破' => ['name' => 'Break', 'meaning' => 'Supports dismantling; use caution with new commitments.'],
+        '危' => ['name' => 'Danger', 'meaning' => 'Calls for caution, risk checks, and clear boundaries.'],
+        '成' => ['name' => 'Success', 'meaning' => 'Supports completion, achievement, and formalizing results.'],
+        '收' => ['name' => 'Receive', 'meaning' => 'Good for collecting, receiving payment, saving, and securing results.'],
+        '开' => ['name' => 'Open', 'meaning' => 'Supports openings, launches, and new access.'],
+        '闭' => ['name' => 'Close', 'meaning' => 'Suited to closure, storage, and limiting activity.'],
     ];
 
     private const DEITIES = [
@@ -135,7 +135,7 @@ final class TongshuTranslator
 
     public static function officer(string $hanzi, ?string $fallback = null): array
     {
-        $data = self::OFFICERS[$hanzi] ?? ['name' => ($fallback ?: 'Belum diterjemahkan'), 'meaning' => 'Makna officer belum tersedia.'];
+        $data = self::OFFICERS[$hanzi] ?? ['name' => ($fallback ?: 'Not translated'), 'meaning' => 'Officer meaning is not available.'];
         return ['hanzi' => $hanzi, 'name' => $data['name'], 'meaning' => $data['meaning']];
     }
 
