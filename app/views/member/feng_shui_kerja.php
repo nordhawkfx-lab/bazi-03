@@ -699,11 +699,6 @@ $generalPractices = $dto['general_practices'] ?? [];
       </div>
     </section>
 
-    <!-- 7. Disclaimer Budaya & Batas Analisis -->
-    <aside class="fs-disclaimer" aria-label="Batasan analisis dan disclaimer">
-      <strong>Catatan Batas &amp; Filosofi:</strong>
-      Penataan lingkungan fisik meja kerja adalah ikhtiar penyelarasan energi pendukung (faktor Di Li / Keberuntungan Bumi) menurut kaidah klasik Ba Zhai dan Wu Xing. Arah hadap meja berfungsi menciptakan kenyamanan psikologis, ketenangan fokus, dan keharmonisan ruang. Hasil nyata dan kesuksesan tetap bertumpu pada kompetensi profesional, integritas, dan keputusan bisnis rasional yang Anda ambil setiap hari.
-    </aside>
     </section>
 
   <?php endif; ?>

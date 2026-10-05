@@ -289,11 +289,5 @@ $charityContextClass = match ($selectedDay['general_status'] ?? '') {
       </article>
     </div>
 
-    <details class="source-disclosure">
-      <summary>Sumber, engine, dan batas data</summary>
-      <?php $sourceMeta = $dto['source']['metadata'] ?? []; ?>
-      <dl class="fact-list"><div><dt>Engine</dt><dd><?= htmlspecialchars(($sourceMeta['engine']['name'] ?? '-') . ' ' . ($sourceMeta['engine']['version'] ?? '')) ?></dd></div><div><dt>Zona kalender</dt><dd><?= htmlspecialchars(($sourceMeta['calendar_timezone'] ?? '-') . ' ' . ($sourceMeta['utc_offset'] ?? '')) ?></dd></div><div><dt>Batas hari</dt><dd><?= htmlspecialchars($sourceMeta['day_boundary'] ?? '-') ?></dd></div><div><dt>Hash sumber</dt><dd class="hash-value"><?= htmlspecialchars($dto['source']['sha256'] ?? '-') ?></dd></div></dl>
-      <?php if (!empty($sourceMeta['limitations'])): ?><ul><?php foreach ($sourceMeta['limitations'] as $limitation): ?><li><?= htmlspecialchars($limitation) ?></li><?php endforeach; ?></ul><?php endif; ?>
-    </details>
   </section>
 <?php endif; ?>
