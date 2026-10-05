@@ -91,6 +91,7 @@ final class CalendarController
             $path === '/kalender' && $method === 'GET' => $this->showCalendar($query, $cookies),
             $path === '/arah-personal' && $method === 'GET' => $this->showPersonalDirections($query, $cookies),
             $path === '/dokumen' && $method === 'GET' => $this->showDocuments($query, $cookies),
+            $path === '/dokumen/feng-shui-kerja' && $method === 'GET' => $this->showFengShuiDocument($query, $cookies),
             $path === '/bantuan' && $method === 'GET' => $this->showBantuan($cookies),
             $path === '/privasi' && $method === 'GET' => $this->showPrivasi($cookies),
             default => Response::html("<h1>404 Halaman Tidak Ditemukan</h1><p>Halaman yang Anda tuju tidak tersedia.</p><a href='/'>Kembali ke Beranda</a>", 404),
@@ -502,6 +503,22 @@ final class CalendarController
         }
 
         $documents = $this->loadMemberDocuments((string)$member['id']);
+        if (in_array('feng_shui_kerja', $member['sections'] ?? [], true)) {
+            $previewQuery = $previewData
+                ? '?preview_member_id=' . rawurlencode((string)($member['id'] ?? ''))
+                : '';
+            array_unshift($documents, [
+                'id' => 'live-feng-shui-kerja',
+                'type' => 'analysis',
+                'format' => 'LIVE',
+                'title' => 'Analisa Feng Shui Kerja & Lingkungan Fisik',
+                'description' => 'Dokumen hidup yang sama dengan halaman cetak. Buka lalu klik Cetak / Simpan PDF.',
+                'updated_at_label' => 'Live',
+                'size_label' => 'Siap cetak PDF',
+                'href' => '/dokumen/feng-shui-kerja' . $previewQuery,
+            ]);
+        }
+
         $csrfToken = $this->getOrCreateCsrfToken($cookies);
         $html = $this->renderView('documents.php', [
             'title' => 'Dokumen',
@@ -511,6 +528,49 @@ final class CalendarController
             'previewBanner' => $previewBanner,
             'csrfToken' => $csrfToken,
         ]);
+        return Response::html($html);
+    }
+
+    private function showFengShuiDocument(array $query, array $cookies): Response
+    {
+        $previewData = $this->resolveAdminPreview($query, $cookies);
+        $member = $previewData['member'] ?? null;
+        $previewBanner = $previewData
+            ? "Mode Pratinjau Member: " . ($member['identity']['name'] ?? '') . " (" . ($member['username_normalized'] ?? '') . ")"
+            : null;
+
+        if (!$member) {
+            $session = $this->resolveMemberSession($cookies);
+            if (!$session) {
+                return Response::redirect('/login', 303);
+            }
+            $member = $this->memberRepo->findById($session['subject_id']);
+        }
+
+        if (!$member || empty($member['active'])) {
+            return Response::redirect('/login', 303);
+        }
+
+        if (!in_array('feng_shui_kerja', $member['sections'] ?? [], true)) {
+            return Response::html("<h1>404 Dokumen Tidak Ditemukan</h1><p>Dokumen ini tidak tersedia untuk akun Anda.</p><a href='/dokumen'>Kembali ke Dokumen</a>", 404);
+        }
+
+        $section = [
+            'key' => 'feng_shui_kerja',
+            'title' => 'Analisa Feng Shui Kerja & Lingkungan Fisik',
+        ];
+
+        $html = $this->renderView('feng_shui_kerja.php', [
+            'title' => 'Analisa Feng Shui Kerja',
+            'activeNav' => 'dokumen',
+            'currentMember' => $member,
+            'section' => $section,
+            'dto' => $this->fengShuiService->buildForMember($member),
+            'previewBanner' => $previewBanner,
+            'routeBase' => '/dokumen',
+            'csrfToken' => $this->getOrCreateCsrfToken($cookies),
+        ]);
+
         return Response::html($html);
     }
 

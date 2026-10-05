@@ -6,6 +6,9 @@
 
 $routeBase = $routeBase ?? '/panduan';
 $isInsight = $routeBase === '/insight';
+$routeLabel = $routeBase === '/dokumen'
+    ? 'Dokumen'
+    : ($isInsight ? 'Insight' : 'Panduan');
 $dto = $dto ?? [];
 $isAvailable = !empty($dto['available']);
 $mingGua = $dto['ming_gua'] ?? null;
@@ -501,7 +504,7 @@ $generalPractices = $dto['general_practices'] ?? [];
 
 <div class="fs-container">
   <nav class="fs-breadcrumb" aria-label="Breadcrumb">
-    <a href="<?= htmlspecialchars($routeBase) ?>"><?= $isInsight ? 'Insight' : 'Panduan' ?></a>
+    <a href="<?= htmlspecialchars($routeBase) ?>"><?= htmlspecialchars($routeLabel) ?></a>
     <span>&rsaquo;</span>
     <span aria-current="page" style="color: var(--text);"><?= htmlspecialchars($section['title'] ?? 'Feng Shui Kerja & Lingkungan Fisik') ?></span>
   </nav>
@@ -520,7 +523,7 @@ $generalPractices = $dto['general_practices'] ?? [];
       <p class="fs-empty-desc">
         Profil Ming Gua (Kua) Anda belum ditentukan dalam sistem. Penentuan Ming Gua memerlukan kalibrasi manual dari analis untuk menjaga ketepatan formula tradisional Ba Zhai. Silakan hubungi admin atau konsultan DJ Nordhawk Advisory untuk melengkapi profil Anda.
       </p>
-      <a href="<?= htmlspecialchars($routeBase) ?>" class="btn" style="display:inline-block; padding:8px 20px; background:var(--surface, #fffefa); color:var(--text, #13211d); border:1px solid var(--line-strong, rgba(16,43,37,0.24)); border-radius:6px; text-decoration:none;">&larr; Kembali ke Daftar <?= $isInsight ? 'Insight' : 'Panduan' ?></a>
+      <a href="<?= htmlspecialchars($routeBase) ?>" class="btn" style="display:inline-block; padding:8px 20px; background:var(--surface, #fffefa); color:var(--text, #13211d); border:1px solid var(--line-strong, rgba(16,43,37,0.24)); border-radius:6px; text-decoration:none;">&larr; Kembali ke <?= htmlspecialchars($routeLabel) ?></a>
     </div>
   <?php else: ?>
 

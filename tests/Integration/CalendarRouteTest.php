@@ -289,6 +289,47 @@ final class CalendarRouteTest
         ));
     }
 
+    public function testFengShuiAnalysisDocumentUsesSamePrintablePage(): void
+    {
+        $memberId = 'member-fs-doc-001';
+        $username = 'dokumen.fengshui';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Dokumen Feng Shui',
+                'email' => 'fengshui@example.com',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['wood'],
+                'ji_shen' => ['metal'],
+                'ming_gua' => 1,
+                'sections' => ['hari_bisnis', 'feng_shui_kerja'],
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+
+        $sessionToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId) {
+            return $this->sessionService->createMemberSession($ctx, $memberId, 1);
+        });
+        $cookies = [CalendarController::COOKIE_MEMBER_SESSION => $sessionToken];
+
+        $documentsResp = $this->calendarController->handle('GET', '/dokumen', [], [], $cookies);
+        $this->assertEquals(200, $documentsResp->getStatusCode());
+        $documentsBody = $documentsResp->getBody();
+        $this->assertTrue(str_contains($documentsBody, 'Analisa Feng Shui Kerja &amp; Lingkungan Fisik'));
+        $this->assertTrue(str_contains($documentsBody, 'href="/dokumen/feng-shui-kerja"'));
+
+        $printableResp = $this->calendarController->handle('GET', '/dokumen/feng-shui-kerja', [], [], $cookies);
+        $this->assertEquals(200, $printableResp->getStatusCode());
+        $printableBody = $printableResp->getBody();
+        $this->assertTrue(str_contains($printableBody, 'portal-nav-link active') && str_contains($printableBody, 'href="/dokumen"'));
+        $this->assertTrue(str_contains($printableBody, 'data-print-page'));
+        $this->assertTrue(str_contains($printableBody, 'Halaman 1 / Personalisasi'));
+        $this->assertTrue(str_contains($printableBody, 'Halaman 2 / Guide'));
+    }
+
     public function testHorizonOutOfRangeReturns403(): void
     {
         // Setup session
