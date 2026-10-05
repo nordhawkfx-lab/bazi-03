@@ -503,6 +503,33 @@ final class CalendarController
         }
 
         $documents = $this->loadMemberDocuments((string)$member['id']);
+        $previewSuffix = $previewData
+            ? '&preview_member_id=' . rawurlencode((string)($member['id'] ?? ''))
+            : '';
+        if (in_array('beramal', $member['sections'] ?? [], true)) {
+            array_unshift($documents, [
+                'id' => 'live-calendar-beramal-3-months',
+                'type' => 'summary',
+                'format' => 'LIVE',
+                'title' => 'Kalender Amal 3 Bulan',
+                'description' => 'Ringkasan hari baik amal untuk 3 bulan berjalan. Buka lalu klik Cetak / Simpan PDF.',
+                'updated_at_label' => 'Live',
+                'size_label' => 'Siap cetak PDF',
+                'href' => '/kalender/ringkasan?mode=beramal' . $previewSuffix,
+            ]);
+        }
+        if (in_array('hari_bisnis', $member['sections'] ?? [], true)) {
+            array_unshift($documents, [
+                'id' => 'live-calendar-business-3-months',
+                'type' => 'summary',
+                'format' => 'LIVE',
+                'title' => 'Kalender Business 3 Bulan',
+                'description' => 'Ringkasan hari baik business untuk 3 bulan berjalan. Buka lalu klik Cetak / Simpan PDF.',
+                'updated_at_label' => 'Live',
+                'size_label' => 'Siap cetak PDF',
+                'href' => '/kalender/ringkasan?mode=bisnis' . $previewSuffix,
+            ]);
+        }
         if (in_array('feng_shui_kerja', $member['sections'] ?? [], true)) {
             $previewQuery = $previewData
                 ? '?preview_member_id=' . rawurlencode((string)($member['id'] ?? ''))

@@ -304,7 +304,7 @@ final class CalendarRouteTest
                 'yong_shen' => ['wood'],
                 'ji_shen' => ['metal'],
                 'ming_gua' => 1,
-                'sections' => ['hari_bisnis', 'feng_shui_kerja'],
+                'sections' => ['hari_bisnis', 'beramal', 'feng_shui_kerja'],
                 'active' => true,
             ]);
             $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
@@ -320,6 +320,10 @@ final class CalendarRouteTest
         $documentsBody = $documentsResp->getBody();
         $this->assertTrue(str_contains($documentsBody, 'Analisa Feng Shui Kerja &amp; Lingkungan Fisik'));
         $this->assertTrue(str_contains($documentsBody, 'href="/dokumen/feng-shui-kerja"'));
+        $this->assertTrue(str_contains($documentsBody, 'Kalender Amal 3 Bulan'));
+        $this->assertTrue(str_contains($documentsBody, 'href="/kalender/ringkasan?mode=beramal"'));
+        $this->assertTrue(str_contains($documentsBody, 'Kalender Business 3 Bulan'));
+        $this->assertTrue(str_contains($documentsBody, 'href="/kalender/ringkasan?mode=bisnis"'));
 
         $printableResp = $this->calendarController->handle('GET', '/dokumen/feng-shui-kerja', [], [], $cookies);
         $this->assertEquals(200, $printableResp->getStatusCode());
