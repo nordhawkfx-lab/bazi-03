@@ -186,6 +186,10 @@ final class FengShuiWorkTest
                 'yong_shen' => ['wood'],
                 'ji_shen' => ['metal'],
                 'ming_gua' => '1',
+                'birth_date' => '1990-02-04',
+                'birth_time' => '09:30',
+                'birth_timezone' => '+07:00',
+                'birth_place' => 'Jakarta, Indonesia',
                 'sections' => ['feng_shui_kerja'],
                 'active' => '1',
                 'csrf_token' => $this->adminCsrf($adminToken),
@@ -199,6 +203,10 @@ final class FengShuiWorkTest
         $this->assertTrue($memberRecord !== null);
         $this->assertEquals(1, $memberRecord['feng_shui_profile']['ming_gua'] ?? null);
         $this->assertEquals('admin_manual', $memberRecord['feng_shui_profile']['source'] ?? null);
+        $this->assertEquals('1990-02-04', $memberRecord['birth_profile']['date'] ?? null);
+        $this->assertEquals('09:30', $memberRecord['birth_profile']['time'] ?? null);
+        $this->assertEquals('+07:00', $memberRecord['birth_profile']['timezone'] ?? null);
+        $this->assertEquals('Jakarta, Indonesia', $memberRecord['birth_profile']['place'] ?? null);
 
         // Edit member menjadi Ming Gua 4
         $memberId = $memberRecord['id'];
@@ -213,6 +221,10 @@ final class FengShuiWorkTest
                 'yong_shen' => ['wood'],
                 'ji_shen' => ['metal'],
                 'ming_gua' => '4',
+                'birth_date' => '1990-02-05',
+                'birth_time' => '10:45',
+                'birth_timezone' => '+08:00',
+                'birth_place' => 'Denpasar, Indonesia',
                 'sections' => ['feng_shui_kerja'],
                 'expected_profile_version' => $memberRecord['profile_version'],
                 'active' => '1',
@@ -225,6 +237,10 @@ final class FengShuiWorkTest
 
         $updatedRecord = $this->memberRepo->findById($memberId);
         $this->assertEquals(4, $updatedRecord['feng_shui_profile']['ming_gua'] ?? null);
+        $this->assertEquals('1990-02-05', $updatedRecord['birth_profile']['date'] ?? null);
+        $this->assertEquals('10:45', $updatedRecord['birth_profile']['time'] ?? null);
+        $this->assertEquals('+08:00', $updatedRecord['birth_profile']['timezone'] ?? null);
+        $this->assertEquals('Denpasar, Indonesia', $updatedRecord['birth_profile']['place'] ?? null);
     }
 
     /**

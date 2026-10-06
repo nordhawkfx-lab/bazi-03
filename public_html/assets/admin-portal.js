@@ -232,10 +232,21 @@ document.addEventListener('DOMContentLoaded', () => {
       const sex = kuaSexSelect.value === 'F' ? 'F' : 'M';
       const kua = calculateMingGua(resolved.solarYear, sex);
       mingGuaSelect.value = String(kua);
+      mingGuaSelect.dispatchEvent(new Event('change', { bubbles: true }));
+
+      const form = mingGuaSelect.closest('form');
+      const canSave = form ? form.reportValidity() : false;
 
       if (kuaStatus) {
-        kuaStatus.textContent = `Hasil: ${labels[kua]} · basis tahun solar ${resolved.solarYear} (${formatGanZhiYear(resolved.solarYear)}), ${resolved.note}.`;
-        kuaStatus.style.color = 'var(--green)';
+        kuaStatus.textContent = canSave
+          ? `Hasil: ${labels[kua]} · menyimpan profil...`
+          : `Hasil: ${labels[kua]} · lengkapi field wajib untuk menyimpan.`;
+        kuaStatus.style.color = canSave ? 'var(--green)' : 'var(--gold)';
+      }
+
+      if (canSave) {
+        kuaButton.disabled = true;
+        requestAnimationFrame(() => form.requestSubmit());
       }
     });
   }

@@ -64,6 +64,9 @@ final class MemberRepository
                 : (isset($data['ming_gua']) && $data['ming_gua'] !== null && $data['ming_gua'] !== ''
                     ? ['ming_gua' => (int)$data['ming_gua'], 'source' => 'admin_manual']
                     : null),
+            'birth_profile' => isset($data['birth_profile']) && is_array($data['birth_profile'])
+                ? $data['birth_profile']
+                : null,
             'verification' => $data['verification'] ?? [
                 'status' => 'verified',
                 'analyzed_by' => null,
@@ -135,6 +138,10 @@ final class MemberRepository
 
         if (isset($updates['verification'])) {
             $current['verification'] = $updates['verification'];
+        }
+
+        if (array_key_exists('birth_profile', $updates)) {
+            $current['birth_profile'] = $updates['birth_profile'];
         }
 
         if (isset($updates['name'])) {

@@ -108,6 +108,54 @@ final class MemberAdminService
             && $stemIndex % 2 === $branchIndex % 2;
     }
 
+    private static function normalizeBirthProfile(mixed $value): ?array
+    {
+        if (!is_array($value)) {
+            return null;
+        }
+
+        $date = trim((string)($value['date'] ?? ''));
+        $time = trim((string)($value['time'] ?? ''));
+        $timezone = trim((string)($value['timezone'] ?? ''));
+        $place = trim((string)($value['place'] ?? ''));
+
+        if ($date === '' && $time === '' && $timezone === '' && $place === '') {
+            return null;
+        }
+
+        if ($date !== '') {
+            $parts = explode('-', $date);
+            if (
+                count($parts) !== 3
+                || !ctype_digit($parts[0] . $parts[1] . $parts[2])
+                || (int)$parts[0] < 1900
+                || (int)$parts[0] > 2100
+                || !checkdate((int)$parts[1], (int)$parts[2], (int)$parts[0])
+            ) {
+                throw new InvalidArgumentException("Tanggal lahir harus berupa tanggal Masehi valid 1900-2100.", 400);
+            }
+        }
+
+        if ($time !== '' && !preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/', $time)) {
+            throw new InvalidArgumentException("Jam lahir harus memakai format HH:MM.", 400);
+        }
+
+        if ($timezone !== '' && !preg_match('/^[+-](?:0\d|1[0-4]):[0-5]\d$/', $timezone)) {
+            throw new InvalidArgumentException("Zona waktu lahir tidak valid.", 400);
+        }
+
+        if (mb_strlen($place) > 120) {
+            throw new InvalidArgumentException("Lokasi lahir maksimal 120 karakter.", 400);
+        }
+
+        return [
+            'date' => $date,
+            'time' => $time,
+            'timezone' => $timezone !== '' ? $timezone : '+07:00',
+            'place' => $place,
+        ];
+    }
+
     /**
      * Mengambil profil member berdasarkan ID.
      */
@@ -201,6 +249,7 @@ final class MemberAdminService
                 $mingGua = $parsedGua;
             }
         }
+        $birthProfile = self::normalizeBirthProfile($payload['birth_profile'] ?? null);
 
         // Validasi sections
         $sections = [];
@@ -231,6 +280,7 @@ final class MemberAdminService
             $yongShen,
             $jiShen,
             $mingGua,
+            $birthProfile,
             $sections,
             $payload,
             $actorSession
@@ -245,6 +295,7 @@ final class MemberAdminService
                 'yong_shen' => $yongShen,
                 'ji_shen' => $jiShen,
                 'ming_gua' => $mingGua,
+                'birth_profile' => $birthProfile,
                 'sections' => $sections,
                 'active' => isset($payload['active']) ? (bool)$payload['active'] : true,
                 'verification' => $payload['verification'] ?? [
@@ -332,6 +383,10 @@ final class MemberAdminService
             } else {
                 $updates['ming_gua'] = null;
             }
+        }
+
+        if (array_key_exists('birth_profile', $updates)) {
+            $updates['birth_profile'] = self::normalizeBirthProfile($updates['birth_profile']);
         }
 
         // Validasi sections jika disediakan

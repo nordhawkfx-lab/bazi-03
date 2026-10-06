@@ -414,6 +414,12 @@ final class AdminController
                 'yong_shen' => (array)($body['yong_shen'] ?? []),
                 'ji_shen' => (array)($body['ji_shen'] ?? []),
                 'ming_gua' => isset($body['ming_gua']) && $body['ming_gua'] !== '' ? $body['ming_gua'] : null,
+                'birth_profile' => [
+                    'date' => $body['birth_date'] ?? '',
+                    'time' => $body['birth_time'] ?? '',
+                    'timezone' => $body['birth_timezone'] ?? '',
+                    'place' => $body['birth_place'] ?? '',
+                ],
                 'sections' => (array)($body['sections'] ?? []),
                 'active' => isset($body['active']),
             ];
@@ -496,6 +502,12 @@ final class AdminController
             'yong_shen' => (array)($body['yong_shen'] ?? []),
             'ji_shen' => (array)($body['ji_shen'] ?? []),
             'ming_gua' => isset($body['ming_gua']) && $body['ming_gua'] !== '' ? $body['ming_gua'] : null,
+            'birth_profile' => [
+                'date' => $body['birth_date'] ?? '',
+                'time' => $body['birth_time'] ?? '',
+                'timezone' => $body['birth_timezone'] ?? '',
+                'place' => $body['birth_place'] ?? '',
+            ],
             'sections' => (array)($body['sections'] ?? []),
             'active' => isset($body['active']),
         ];

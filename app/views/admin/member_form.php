@@ -62,6 +62,17 @@ $currentNatalBranch = mb_substr($currentNatalDayPillar, 1, 1);
     <input type="hidden" name="expected_profile_version" value="<?= (int)($member['profile_version'] ?? 1) ?>">
   <?php endif; ?>
 
+  <div class="form-action-bar" role="region" aria-label="Aksi simpan profil member">
+    <div class="form-action-text">
+      <strong><?= $isEdit ? 'Simpan perubahan profil' : 'Buat member baru' ?></strong>
+      <span><?= $isEdit ? 'Identitas, BaZi, dan hak akses tersimpan bersama.' : 'Kredensial awal dibuat setelah akun tersimpan.' ?></span>
+    </div>
+    <div class="actions">
+      <a href="/admin/members" class="btn">Batal</a>
+      <button type="submit" class="btn btn-primary"><?= $isEdit ? 'Simpan Perubahan' : 'Buat Member Sekarang' ?></button>
+    </div>
+  </div>
+
   <div class="two-col">
     <div class="card">
       <h3>1. Identitas Akun</h3>
@@ -157,12 +168,17 @@ $currentNatalBranch = mb_substr($currentNatalDayPillar, 1, 1);
         <label for="ming_gua">Ming Gua / Kua (Ba Zhai Meja Kerja)</label>
         <?php
         $currentMingGua = $member['feng_shui_profile']['ming_gua'] ?? ($member['ming_gua'] ?? null);
+        $birthProfile = is_array($member['birth_profile'] ?? null) ? $member['birth_profile'] : [];
+        $currentBirthDate = $birthProfile['date'] ?? ($member['birth_date'] ?? '');
+        $currentBirthTime = $birthProfile['time'] ?? ($member['birth_time'] ?? '');
+        $currentBirthTimezone = $birthProfile['timezone'] ?? ($member['birth_timezone'] ?? '+07:00');
+        $currentBirthPlace = $birthProfile['place'] ?? ($member['birth_place'] ?? '');
         ?>
         <div style="background:#0d1117; border:1px solid var(--border); border-radius:6px; padding:12px; margin-bottom:10px;">
           <div class="two-col" style="gap: 12px;">
             <div>
               <label for="kua_birth_date" style="color: var(--text);">Tanggal Lahir Masehi</label>
-              <input type="date" id="kua_birth_date" min="1900-01-01" max="2100-12-31" style="width:100%; padding:9px 12px; background:#010409; border:1px solid var(--border); border-radius:6px; color:var(--heading);">
+              <input type="date" id="kua_birth_date" name="birth_date" min="1900-01-01" max="2100-12-31" value="<?= htmlspecialchars((string)$currentBirthDate) ?>" style="width:100%; padding:9px 12px; background:#010409; border:1px solid var(--border); border-radius:6px; color:var(--heading);">
             </div>
             <div>
               <label for="kua_sex" style="color: var(--text);">Gender untuk Rumus Kua</label>
@@ -175,20 +191,24 @@ $currentNatalBranch = mb_substr($currentNatalDayPillar, 1, 1);
           <div class="two-col" style="gap: 12px; margin-top:10px;">
             <div>
               <label for="kua_birth_time" style="color: var(--text);">Jam Lahir</label>
-              <input type="time" id="kua_birth_time" style="width:100%; padding:9px 12px; background:#010409; border:1px solid var(--border); border-radius:6px; color:var(--heading);">
+              <input type="time" id="kua_birth_time" name="birth_time" value="<?= htmlspecialchars((string)$currentBirthTime) ?>" style="width:100%; padding:9px 12px; background:#010409; border:1px solid var(--border); border-radius:6px; color:var(--heading);">
               <small style="color: var(--text-muted); display:block; margin-top:4px;">Wajib untuk tanggal 3-5 Februari.</small>
             </div>
             <div>
               <label for="kua_utc_offset" style="color: var(--text);">Zona Waktu Lahir</label>
-              <select id="kua_utc_offset" style="width:100%; padding:9px 12px; background:#010409; border:1px solid var(--border); border-radius:6px; color:var(--heading);">
-                <option value="+07:00" selected>WIB / Bangkok / Jakarta (UTC+7)</option>
-                <option value="+08:00">WITA / China / Singapore (UTC+8)</option>
-                <option value="+09:00">WIT / Jepang / Korea (UTC+9)</option>
+              <select id="kua_utc_offset" name="birth_timezone" style="width:100%; padding:9px 12px; background:#010409; border:1px solid var(--border); border-radius:6px; color:var(--heading);">
+                <option value="+07:00" <?= $currentBirthTimezone === '+07:00' ? 'selected' : '' ?>>WIB / Bangkok / Jakarta (UTC+7)</option>
+                <option value="+08:00" <?= $currentBirthTimezone === '+08:00' ? 'selected' : '' ?>>WITA / China / Singapore (UTC+8)</option>
+                <option value="+09:00" <?= $currentBirthTimezone === '+09:00' ? 'selected' : '' ?>>WIT / Jepang / Korea (UTC+9)</option>
               </select>
             </div>
           </div>
+          <div style="margin-top:10px;">
+            <label for="birth_place" style="color: var(--text);">Lokasi Lahir</label>
+            <input type="text" id="birth_place" name="birth_place" maxlength="120" value="<?= htmlspecialchars((string)$currentBirthPlace) ?>" placeholder="Contoh: Jakarta, Indonesia" style="width:100%; padding:9px 12px; background:#010409; border:1px solid var(--border); border-radius:6px; color:var(--heading);">
+          </div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px;">
-            <button type="button" id="calculate_ming_gua" class="btn btn-sm">Hitung & Isi Kua</button>
+            <button type="button" id="calculate_ming_gua" class="btn btn-sm">Hitung & Simpan Kua</button>
             <span id="ming_gua_calc_status" style="color: var(--text-muted); font-size:0.82rem;">Basis tahun ikut Li Chun. Contoh: Januari 2014 dihitung sebagai tahun solar 2013.</span>
           </div>
         </div>
