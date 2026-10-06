@@ -188,13 +188,13 @@ final class CalendarPresenter
             // Status label & badge
             if ($mode === 'bisnis') {
                 if ($bizElig === 'ELIGIBLE') {
-                    $statusLabel = 'Memenuhi seluruh syarat';
+                    $statusLabel = 'Cocok untuk Buka Bisnis';
                     $statusClass = 'eligible';
                 } elseif ($bizElig === 'INELIGIBLE') {
-                    $statusLabel = 'Tidak memenuhi syarat';
+                    $statusLabel = 'Kurang cocok';
                     $statusClass = 'ineligible';
                 } else {
-                    $statusLabel = 'Belum dapat dinilai';
+                    $statusLabel = 'Data belum lengkap';
                     $statusClass = 'unknown';
                 }
             } else {
@@ -413,12 +413,12 @@ final class CalendarPresenter
                 'title' => 'Tidak clash dengan cabang hari lahir',
                 'pass' => $g1Pass,
                 'detail' => $g1Pass
-                    ? "Natal {$natalBranch}; tanggal {$dayBranch} (Bukan pasangan clash)."
+                    ? "Natal {$natalBranch}; tanggal {$dayBranch} aman dari pasangan clash."
                     : "Cabang hari tanggal ({$dayBranch}) clash dengan cabang hari lahir ({$natalBranch}).",
             ],
             2 => [
                 'gate' => 2,
-                'title' => 'Batang hari bukan Ji Shen',
+                'title' => 'Batang hari aman dari Ji Shen',
                 'pass' => $g2Pass,
                 'detail' => $g2Pass
                     ? "Batang {$dayStem} ({$stemElementId}); Ji Shen: {$jiElementId}."
@@ -426,18 +426,18 @@ final class CalendarPresenter
             ],
             3 => [
                 'gate' => 3,
-                'title' => 'Tongshu mendukung pembukaan usaha',
+                'title' => 'Tongshu mendukung buka usaha',
                 'pass' => $g3Pass,
                 'detail' => $g3Pass
                     ? "开市 (Buka Usaha) dianjurkan dan jalur kuning (Yellow Path)."
-                    : "Tidak memenuhi rekomendasi Tongshu untuk pembukaan usaha atau berada di jalur hitam.",
+                    : "Tongshu tidak menandai tanggal ini sebagai pendukung buka usaha, atau tanggal berada di jalur hitam.",
             ],
             4 => [
                 'gate' => 4,
-                'title' => 'Bukan Po, Yue Po, atau Sui Po',
+                'title' => 'Aman dari Po, Yue Po, atau Sui Po',
                 'pass' => $g4Pass,
                 'detail' => $g4Pass
-                    ? "Bukan hari Po, Yue Po (clash bulan), atau Sui Po (clash tahun)."
+                    ? "Aman dari hari Po, Yue Po (clash bulan), atau Sui Po (clash tahun)."
                     : "Hari terkena pantangan Po, Yue Po, atau Sui Po.",
             ],
         ];

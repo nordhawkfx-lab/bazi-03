@@ -466,7 +466,7 @@ final class CalendarController
 
         $csrfToken = $this->getOrCreateCsrfToken($cookies);
         $html = $this->renderView('calendar_summary.php', [
-            'title' => 'Ringkasan 3 Bulan ' . ($dto['mode'] === 'bisnis' ? 'Bekerja / Buka Bisnis' : 'Beramal'),
+            'title' => 'Ringkasan 3 Bulan ' . ($dto['mode'] === 'bisnis' ? 'Buka Bisnis' : 'Beramal'),
             'activeNav' => 'kalender',
             'currentMember' => $member,
             'dto' => $dto,

@@ -151,7 +151,7 @@ $cookies = $_COOKIE ?? [];
 $path = parse_url($uri, PHP_URL_PATH) ?: '/';
 $clientIp = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
 
-// Webhook publik Resend. Otorisasi menggunakan signature Svix, bukan sesi browser.
+// Webhook publik Resend. Otorisasi menggunakan signature Svix tanpa sesi browser.
 if ($path === '/webhooks/resend') {
     $headers = function_exists('getallheaders') ? getallheaders() : [];
     if (!is_array($headers)) {

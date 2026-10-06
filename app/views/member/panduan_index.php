@@ -12,7 +12,7 @@ foreach ($groupedSections ?? [] as $group) {
     <p class="page-kicker"><?= $isInsight ? 'Personal knowledge' : 'Panduan eksklusif' ?></p>
     <h1><?= $isInsight ? 'Insight pribadi.' : 'Panduan Anda.' ?><span>Konteks sebelum tindakan.</span></h1>
   </div>
-  <p class="page-context"><strong>Prinsip editorial</strong>Setiap insight menjelaskan sumber, konteks, dan batasnya. Baca sebagai bahan pertimbangan—bukan kepastian atau janji hasil.</p>
+  <p class="page-context"><strong>Prinsip editorial</strong>Setiap insight menjelaskan sumber, konteks, dan batasnya.</p>
 </header>
 
 <?php if (empty($groupedSections)): ?>

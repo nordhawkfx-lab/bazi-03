@@ -77,7 +77,7 @@ final class Config
             $otpSecret = (string)($data['OTP_HMAC_KEY'] ?? '');
             $placeholderPattern = '/(?:change|sample|example|test|secret-pepper)/i';
             if (strlen($otpSecret) < 32 || preg_match($placeholderPattern, $otpSecret)) {
-                throw new InvalidArgumentException('OTP_HMAC_KEY production wajib acak minimal 32 karakter dan bukan placeholder.');
+                throw new InvalidArgumentException('OTP_HMAC_KEY production wajib acak minimal 32 karakter dan tidak boleh placeholder.');
             }
 
             $resolvedStorage = realpath((string)$storageRoot);

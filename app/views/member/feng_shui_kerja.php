@@ -656,7 +656,7 @@ $generalPractices = $dto['general_practices'] ?? [];
           Kurangi Dominasi Elemen Ji Shen: <?= htmlspecialchars($jiShen['element_label'] ?? '') ?>
         </h3>
         <p style="font-size:13.5px; color:var(--muted); margin:0 0 12px 0;">
-          Arah terkait: <strong><?= htmlspecialchars($jiShen['directions_label'] ?? '') ?></strong>. Bukan larangan mutlak, melainkan anjuran penyeimbangan agar energi meja kerja tidak didominasi unsur pantangan:
+          Arah terkait: <strong><?= htmlspecialchars($jiShen['directions_label'] ?? '') ?></strong>. Ini anjuran penyeimbangan agar energi meja kerja tidak didominasi unsur pantangan:
         </p>
         <ul class="fs-list">
           <?php foreach ($jiShen['reduce'] ?? [] as $red): ?>
@@ -682,7 +682,7 @@ $generalPractices = $dto['general_practices'] ?? [];
           <li>Utamakan arah hadap meja dari halaman personalisasi. Jika tidak memungkinkan, pilih arah Ba Zhai lain yang tidak bertanda konflik.</li>
           <li>Aktifkan elemen Yong Shen lewat warna, material, objek kerja, atau sektor fisik yang paling mudah diterapkan.</li>
           <li>Gunakan arah Gui Ren untuk area komunikasi, kontak penting, proposal, atau berkas kerja sama.</li>
-          <li>Kurangi dominasi Ji Shen secara praktis. Fokus pada keseimbangan ruang, bukan larangan kaku.</li>
+          <li>Kurangi dominasi Ji Shen secara praktis. Fokus pada keseimbangan ruang.</li>
         </ol>
       </section>
 

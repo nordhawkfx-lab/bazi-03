@@ -13,7 +13,7 @@ const luckyDays = {
   7: ['neutral', 61, 'Gunakan energi untuk pekerjaan rutin.'],
   8: ['avoid', 44, 'Tunda komitmen finansial besar.'],
   9: ['good', 91, 'Visibilitas dan keberanian mendapat dukungan.'],
-  10: ['neutral', 66, 'Fokus pada konsistensi, bukan kecepatan.'],
+  10: ['neutral', 66, 'Fokus pada konsistensi dan ritme.'],
   11: ['good', 86, 'Relasi lama bisa membuka peluang baru.'],
   12: ['avoid', 38, 'Ruang tenang lebih bernilai dari reaksi cepat.'],
   13: ['neutral', 72, 'Baik untuk riset dan perencanaan.'],

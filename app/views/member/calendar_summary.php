@@ -1,6 +1,6 @@
 <?php
 $mode = $dto['mode'] ?? 'beramal';
-$modeLabel = $mode === 'bisnis' ? 'Bekerja / Buka Bisnis' : 'Beramal';
+$modeLabel = $mode === 'bisnis' ? 'Buka Bisnis' : 'Beramal';
 $month = $dto['month'] ?? '';
 ?>
 
@@ -16,7 +16,7 @@ $month = $dto['month'] ?? '';
     <a class="btn" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>">Kembali ke kalender</a>
   </div>
 
-  <div class="info-box"><strong><?= count($recommendedDays) ?> hari direkomendasikan dalam 3 bulan</strong><p><?= $mode === 'bisnis' ? 'Tanggal di bawah telah lolos seluruh 4 syarat bekerja atau membuka bisnis untuk profil ini.' : 'Tanggal di bawah berstatus Very Good atau Good untuk konteks beramal.' ?></p></div>
+  <div class="info-box"><strong><?= count($recommendedDays) ?> hari direkomendasikan dalam 3 bulan</strong><p><?= $mode === 'bisnis' ? 'Tanggal di bawah paling mendukung untuk buka bisnis menurut aturan profil ini.' : 'Tanggal di bawah berstatus Very Good atau Good untuk konteks beramal.' ?></p></div>
 
   <?php if (empty($recommendedDays)): ?>
     <p class="summary-all-empty">Belum ada tanggal yang memenuhi kriteria selama periode ini. Ketiga bulan tetap ditampilkan agar hasilnya transparan.</p>
@@ -46,5 +46,5 @@ $month = $dto['month'] ?? '';
     <?php endforeach; ?>
   </div>
 
-  <p class="muted" style="margin-top:30px;font-size:.84rem">Ringkasan ini adalah panduan berbasis aturan tradisional berdasarkan profil Anda. Bukan jaminan hasil.</p>
+  <p class="muted" style="margin-top:30px;font-size:.84rem">Ringkasan dibuat dari aturan tradisional yang dipilih untuk profil Anda.</p>
 </article>

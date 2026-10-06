@@ -6,7 +6,7 @@ namespace App\Calendar;
 
 /**
  * Glosarium presentasi untuk istilah Tongshu yang muncul di portal member.
- * Hanzi sumber selalu dipertahankan; label pembaca ditambahkan, bukan mengganti data.
+ * Hanzi sumber selalu dipertahankan; label pembaca ditambahkan tanpa mengganti data.
  */
 final class TongshuTranslator
 {

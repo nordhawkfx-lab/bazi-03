@@ -240,7 +240,7 @@
       "label": "Tanah",
       "directions": ["northeast", "southwest"],
       "sector_placement": "center",
-      "sector_note": "Sektor Tengah (Center) hanya untuk pusat penataan ruangan, bukan arah hadap meja.",
+      "sector_note": "Sektor Tengah (Center) hanya untuk pusat penataan ruangan; jangan dipakai sebagai arah hadap meja.",
       "activations": [
         "Aksesori keramik, tembikar, atau batu kristal alam",
         "Warna kuning tanah, krem (beige), atau cokelat hangat",

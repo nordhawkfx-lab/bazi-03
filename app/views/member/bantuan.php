@@ -6,31 +6,31 @@
 <div style="max-width: 800px; margin: 20px auto;">
   <div class="kicker">Pusat Bantuan</div>
   <h1>Pertanyaan yang Sering Diajukan</h1>
-  <p class="muted">Penjelasan mengenai cara membaca kalender, status kelayakan, dan akses akun Anda.</p>
+  <p class="muted">Penjelasan mengenai cara membaca kalender, status tanggal, dan akses akun Anda.</p>
 
   <div class="card" style="margin-top: 24px;">
     <h3>Panduan Kalender & Status</h3>
     
     <details open>
-      <summary>Apa arti status "Memenuhi seluruh syarat"?</summary>
+      <summary>Apa arti status "Cocok untuk Buka Bisnis"?</summary>
       <p>
-        Artinya tanggal tersebut lolos seluruh 4 lapis pemeriksaan objektif untuk pembukaan bisnis:
-        (1) Cabang hari tidak bentrok dengan pilar hari kelahiran Anda, (2) Batang hari bukan elemen pantangan (Ji Shen),
-        (3) Kitab Tongshu mencantumkan anjuran Buka Usaha (开市) di Jalur Kuning, dan (4) Bukan hari Po, Yue Po, atau Sui Po.
+        Artinya tanggal tersebut cocok dengan 4 kriteria kalender buka bisnis:
+        (1) Cabang hari tidak bentrok dengan pilar hari kelahiran Anda, (2) Batang hari tidak termasuk elemen pantangan (Ji Shen),
+        (3) Kitab Tongshu mencantumkan anjuran Buka Usaha (开市) di Jalur Kuning, dan (4) bebas dari hari Po, Yue Po, atau Sui Po.
       </p>
     </details>
 
     <details>
-      <summary>Apa arti "Belum dapat dinilai" (UNKNOWN)?</summary>
+      <summary>Apa arti "Data belum lengkap"?</summary>
       <p>
-        Status ini muncul bila data kalender yang diperlukan belum lengkap atau belum dapat dinilai. Status UNKNOWN tidak boleh disimpulkan sebagai tanggal gagal atau tanggal baik.
+        Status ini muncul bila data kalender yang diperlukan belum lengkap.
       </p>
     </details>
 
     <details>
-      <summary>Apakah tingkat pendukung "Bagus banget" menjamin kesuksesan bisnis?</summary>
+      <summary>Apa arti tingkat "Bagus banget"?</summary>
       <p>
-        Tidak. Tingkat pendukung (Bagus banget / Bagus / Biasa) adalah sinyal astrologi sekunder (keberadaan bintang penolong Tian Yi atau elemen Yong Shen) yang menyertai tanggal yang sudah memenuhi 4 syarat. Ini bukan jaminan atau ramalan keuntungan komersial.
+        Tingkat ini adalah sinyal tambahan dari Tian Yi atau Yong Shen pada tanggal yang masuk daftar pendukung buka bisnis.
       </p>
     </details>
 

@@ -231,7 +231,7 @@ small { font-size: .875rem; }
 .badge-bad { background: #fff0b8; color: #6f4b00; }
 .badge-ineligible { background: rgba(158,72,57,.08); color: var(--negative); }
 .badge-unknown { background: rgba(183,140,67,.1); color: var(--caution); }
-.badge-tier { margin-left: 5px; background: rgba(183,140,67,.1); color: var(--caution); }
+.badge-tier { margin-left: 5px; background: #e5f2ed; color: #2f7664; border-color: #2f7664; }
 .status-context { border-left-width: 3px; }
 .status-context-normal { border-color: #7a8581; background: #ecefed; }
 .status-context-bad { border-color: #b57b08; background: #fff0b8; }

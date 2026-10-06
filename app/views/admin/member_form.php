@@ -239,7 +239,7 @@ $currentNatalBranch = mb_substr($currentNatalDayPillar, 1, 1);
       <?php
       $memberSections = $member['sections'] ?? [];
       $availableSections = [
-        'hari_bisnis' => 'Kalender Hari Bisnis',
+        'hari_bisnis' => 'Kalender Buka Bisnis',
         'beramal' => 'Kalender Beramal',
         'tian_yi' => 'Bintang Tian Yi',
         'tai_ji' => 'Bintang Tai Ji',

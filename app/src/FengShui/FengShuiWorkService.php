@@ -50,7 +50,7 @@ final class FengShuiWorkService
         $data = json_decode($raw ?: '', true);
 
         if (!is_array($data)) {
-            throw new RuntimeException("Berkas rulepack Feng Shui korup atau bukan JSON yang valid.");
+            throw new RuntimeException("Berkas rulepack Feng Shui korup atau JSON tidak valid.");
         }
 
         $kuas = $data['kua_definitions'] ?? null;

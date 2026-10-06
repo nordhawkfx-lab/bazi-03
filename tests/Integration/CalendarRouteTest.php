@@ -204,9 +204,9 @@ final class CalendarRouteTest
         );
         $this->assertEquals(200, $calResp->getStatusCode());
         $body = $calResp->getBody();
-        $this->assertTrue(str_contains($body, 'Buka Bisnis'), 'Page must contain title Buka Bisnis');
+        $this->assertTrue(str_contains($body, 'Untuk Buka Bisnis'), 'Page must contain Buka Bisnis mode label');
         $this->assertTrue(str_contains($body, 'Budi Santoso'), 'Page must contain member name');
-        $this->assertTrue(str_contains($body, 'Pemeriksaan 4 Syarat Buka Bisnis'), 'Page must contain 4 gates checklist');
+        $this->assertTrue(str_contains($body, 'Catatan 4 kriteria buka bisnis'), 'Page must contain buka bisnis criteria notes');
         $this->assertTrue(str_contains($body, 'href="/arah-personal"'), 'Menu Arah Personal harus muncul di navigasi kiri');
         $this->assertTrue(!str_contains($body, 'class="personal-directions"'), 'Matriks arah personal tidak boleh memenuhi halaman kalender');
 

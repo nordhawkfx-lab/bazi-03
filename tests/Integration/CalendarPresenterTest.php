@@ -102,7 +102,7 @@ final class CalendarPresenterTest
         }
 
         $this->assertTrue($eligibleDay !== null, 'Tanggal 2026-10-13 harus ada');
-        $this->assertEquals('Memenuhi seluruh syarat', $eligibleDay['status_label']);
+        $this->assertEquals('Cocok untuk Buka Bisnis', $eligibleDay['status_label']);
         $this->assertEquals('BIASA', $eligibleDay['business_quality_tier']);
         $this->assertEquals('Biasa', $eligibleDay['tier_label']);
 
@@ -128,7 +128,7 @@ final class CalendarPresenterTest
 
         // Verifikasi tanggal ineligible membawa gate FAIL dan checklist penjelasan
         $this->assertTrue($ineligibleDay !== null, 'Tanggal 2026-10-01 harus ada');
-        $this->assertEquals('Tidak memenuhi syarat', $ineligibleDay['status_label']);
+        $this->assertEquals('Kurang cocok', $ineligibleDay['status_label']);
         $this->assertEquals(null, $ineligibleDay['business_quality_tier'], 'Tier wajib null jika ineligible');
         $this->assertTrue(!empty($ineligibleDay['checklist']));
         $this->assertTrue(!empty($ineligibleDay['wib_interval_label']));
