@@ -2,10 +2,10 @@
 
 <header class="page-header">
   <div>
-    <p class="page-kicker">Private archive</p>
-    <h1>Dokumen Anda.<span>Satu sumber kebenaran.</span></h1>
+    <p class="page-kicker">Arsip privat</p>
+    <h1>Dokumen Anda.<span>Semua file di sini.</span></h1>
   </div>
-  <p class="page-context"><strong>Privasi</strong>Metadata tersimpan di area privat di luar webroot. Hanya dokumen yang terhubung ke akun aktif yang ditampilkan di sini.</p>
+  <p class="page-context"><strong>Privasi</strong>Hanya dokumen untuk akun aktif yang ditampilkan di sini.</p>
 </header>
 
 <section class="summary-bar" aria-label="Ringkasan dokumen">
@@ -16,9 +16,9 @@
 </section>
 
 <section>
-  <header class="section-heading"><div><p class="page-kicker">Arsip privat</p><h2>Semua dokumen</h2></div><span class="muted">Terbaru lebih dulu</span></header>
+  <header class="section-heading"><div><p class="page-kicker">Arsip</p><h2>Semua dokumen</h2></div><span class="muted">Terbaru lebih dulu</span></header>
   <?php if (empty($documents)): ?>
-    <div class="empty-state"><div><span class="empty-mark">00 / EMPTY</span><h3>Belum ada dokumen.</h3><p class="muted">Ringkasan yang diterbitkan untuk akun Anda akan muncul di sini.</p><a class="btn primary" href="/kalender">Buka Kalender Hoki</a></div></div>
+    <div class="empty-state"><div><span class="empty-mark">00 / KOSONG</span><h3>Belum ada dokumen.</h3><p class="muted">Ringkasan yang diterbitkan untuk akun Anda akan muncul di sini.</p><a class="btn primary" href="/kalender">Buka Kalender Hari Baik</a></div></div>
   <?php else: ?>
     <div class="document-list">
       <?php foreach ($documents as $document): ?>

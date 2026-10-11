@@ -21,8 +21,8 @@ class PortalSidebar extends HTMLElement {
       <p class="app-nav-label">Ruang Anda</p>
       <nav class="app-nav">
         ${item('overview', 'index.html', 'grid', 'Ikhtisar')}
-        ${item('calendar', 'calendar.html', 'calendar', 'Kalender Hoki')}
-        ${item('insights', 'insights.html', 'insight', 'Insight Saya', '3')}
+        ${item('calendar', 'calendar.html', 'calendar', 'Kalender Hari Baik')}
+        ${item('insights', 'insights.html', 'insight', 'Catatan Saya', '3')}
         ${item('documents', 'documents.html', 'file', 'Dokumen')}
       </nav>
       <p class="app-nav-label">Pendampingan</p>
@@ -30,7 +30,7 @@ class PortalSidebar extends HTMLElement {
         ${item('sessions', 'sessions.html', 'chat', 'Sesi Konsultasi')}
         ${item('support', 'support.html', 'help', 'Bantuan Privat')}
       </nav>
-      <div class="app-sidebar-meta"><span>MODEL</span><strong>2026.10</strong><small>Prototype data</small></div>
+      <div class="app-sidebar-meta"><span>VERSI</span><strong>2026.10</strong><small>Data prototipe</small></div>
       <div class="app-profile"><span class="app-avatar">AR</span><span><strong>Adrian Rahardja</strong><small>Essential Member</small></span><button type="button" aria-label="Buka menu profil">${shellIcons.more}</button></div>
     </aside>`;
   }
@@ -54,7 +54,7 @@ class PortalTopbar extends HTMLElement {
 
 class PortalSearch extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = `<div class="modal app-search-modal" data-search-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pencarian cepat"><div class="search-dialog"><div class="search-input">${shellIcons.search}<input type="search" placeholder="Cari tanggal, insight, atau dokumen…" aria-label="Kata pencarian"></div><div class="search-results"><a class="result" href="calendar.html"><span class="app-result-code">15</span><span><strong>Hari terbaik untuk negosiasi</strong><small>Kalender Hoki · Oktober 2026</small></span></a><a class="result" href="documents.html"><span class="app-result-code">PDF</span><span><strong>Ringkasan sesi September</strong><small>Dokumen · 2,4 MB</small></span></a><a class="result" href="insights.html"><span class="app-result-code">IN</span><span><strong>Pola keputusan kuartal terakhir</strong><small>Insight pribadi · 8 menit</small></span></a></div></div></div>`;
+    this.innerHTML = `<div class="modal app-search-modal" data-search-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pencarian cepat"><div class="search-dialog"><div class="search-input">${shellIcons.search}<input type="search" placeholder="Cari tanggal, catatan, atau dokumen…" aria-label="Kata pencarian"></div><div class="search-results"><a class="result" href="calendar.html"><span class="app-result-code">15</span><span><strong>Tanggal baik untuk negosiasi</strong><small>Kalender Hari Baik · Oktober 2026</small></span></a><a class="result" href="documents.html"><span class="app-result-code">PDF</span><span><strong>Ringkasan sesi September</strong><small>Dokumen · 2,4 MB</small></span></a><a class="result" href="insights.html"><span class="app-result-code">CT</span><span><strong>Pola keputusan kuartal terakhir</strong><small>Catatan pribadi · 8 menit</small></span></a></div></div></div>`;
   }
 }
 

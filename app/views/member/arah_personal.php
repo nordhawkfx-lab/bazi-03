@@ -9,17 +9,17 @@ $guiRen = $fengShui['gui_ren'] ?? [];
 
 <header class="page-header personal-directions-page-header">
   <div>
-    <p class="page-kicker">Kompas personal</p>
-    <h1>Arah Personal.<span>Hadap dengan sadar.</span></h1>
+    <p class="page-kicker">Arah personal</p>
+    <h1>Arah Personal.<span>Lihat petanya.</span></h1>
   </div>
-  <p class="page-context"><strong>Cara menggunakan</strong>Utamakan arah hadap Ba Zhai yang tidak beririsan dengan Ji Shen. Yong Shen dan Gui Ren digunakan sebagai arah pendukung untuk energi positif, mentor, dan bantuan.</p>
+  <p class="page-context"><strong>Cara membaca</strong>Arah Ba Zhai, Yong Shen, Gui Ren, dan Ji Shen ditampilkan berdampingan agar mudah dibandingkan.</p>
 </header>
 
 <?php if (!empty($fengShui['available'])): ?>
   <section class="personal-directions" aria-labelledby="personal-directions-title">
     <div class="personal-directions-heading">
       <div>
-        <p class="page-kicker">Matriks arah optimal</p>
+        <p class="page-kicker">Daftar arah</p>
         <h2 id="personal-directions-title">Arah personal Anda</h2>
         <span>Grup Ba Zhai: <strong><?= htmlspecialchars($mingGua['group_label'] ?? '-') ?></strong> · Kua <?= (int)($mingGua['number'] ?? 0) ?> <?= htmlspecialchars($mingGua['trigram'] ?? '') ?> (<?= htmlspecialchars($mingGua['hanzi'] ?? '') ?>)</span>
       </div>
@@ -51,10 +51,10 @@ $guiRen = $fengShui['gui_ren'] ?? [];
       </section>
     </div>
 
-    <p class="personal-directions-note">Jika arah Ba Zhai beririsan dengan Ji Shen, coret arah tersebut dan gunakan arah Ba Zhai lain yang tidak bertanda konflik.<?php if (in_array('feng_shui_kerja', $currentMember['sections'] ?? [], true)): ?> <a href="/insight/feng_shui_kerja">Buka analisis Feng Shui lengkap →</a><?php endif; ?></p>
+    <p class="personal-directions-note">Jika arah Ba Zhai beririsan dengan Ji Shen, pilih arah Ba Zhai lain yang tidak bertanda konflik.<?php if (in_array('feng_shui_kerja', $currentMember['sections'] ?? [], true)): ?> <a href="/insight/feng_shui_kerja">Buka analisis Feng Shui lengkap →</a><?php endif; ?></p>
   </section>
 <?php else: ?>
   <div class="empty-state">
-    <div><span class="empty-mark">00 / PROFILE</span><h3>Arah personal belum tersedia.</h3><p class="muted">Ming Gua perlu ditetapkan pada profil member agar matriks arah Ba Zhai dapat dihitung.</p><a class="btn" href="/kalender">Kembali ke Kalender Hoki</a></div>
+    <div><span class="empty-mark">00 / PROFIL</span><h3>Arah personal belum tersedia.</h3><p class="muted">Ming Gua perlu ditetapkan pada profil member agar matriks arah Ba Zhai dapat dihitung.</p><a class="btn" href="/kalender">Kembali ke Kalender Hari Baik</a></div>
   </div>
 <?php endif; ?>
