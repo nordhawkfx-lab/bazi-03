@@ -74,12 +74,32 @@
       "content_version": "1.0.0"
     },
     {
+      "key": "puasa_apit_weton",
+      "title": "Tata Cara Puasa Apit Weton",
+      "group": "jawa",
+      "order": 31,
+      "type": "content",
+      "file_locator": "jawa/puasa_apit_weton.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
       "key": "filosofi_5elemen",
       "title": "Prinsip Dinamika Lima Elemen (Wu Xing)",
       "group": "filosofi",
       "order": 40,
       "type": "content",
       "file_locator": "filosofi/lima_elemen.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "cara_berdoa",
+      "title": "Cara Berdoa: Langit, Manusia, Bumi",
+      "group": "filosofi",
+      "order": 41,
+      "type": "content",
+      "file_locator": "filosofi/cara_berdoa.html",
       "active": true,
       "content_version": "1.0.0"
     }

@@ -20,6 +20,7 @@ use RuntimeException;
 
 final class MemberAdminService
 {
+    private const ALLOWED_ELEMENTS = ['wood', 'fire', 'earth', 'metal', 'water'];
     private TransactionManager $txManager;
     private MemberRepository $memberRepo;
     private AdminRepository $adminRepo;
@@ -42,6 +43,8 @@ final class MemberAdminService
         'remedy_bisnis',
         'remedy_relasi',
         'feng_shui_kerja',
+        'cara_berdoa',
+        'puasa_apit_weton',
     ];
 
     public function __construct(
@@ -118,8 +121,9 @@ final class MemberAdminService
         $time = trim((string)($value['time'] ?? ''));
         $timezone = trim((string)($value['timezone'] ?? ''));
         $place = trim((string)($value['place'] ?? ''));
+        $gender = trim((string)($value['jenis_kelamin'] ?? ''));
 
-        if ($date === '' && $time === '' && $timezone === '' && $place === '') {
+        if ($date === '' && $time === '' && $timezone === '' && $place === '' && $gender === '') {
             return null;
         }
 
@@ -147,13 +151,129 @@ final class MemberAdminService
         if (mb_strlen($place) > 120) {
             throw new InvalidArgumentException("Lokasi lahir maksimal 120 karakter.", 400);
         }
+        if ($gender !== '' && !in_array($gender, ['laki-laki', 'perempuan'], true)) {
+            throw new InvalidArgumentException("Jenis kelamin harus laki-laki atau perempuan.", 400);
+        }
 
         return [
             'date' => $date,
             'time' => $time,
             'timezone' => $timezone !== '' ? $timezone : '+07:00',
             'place' => $place,
+            'jenis_kelamin' => $gender,
         ];
+    }
+
+    private static function parseIndonesianNatalPillar(mixed $value, int $rowNumber): string
+    {
+        if (!is_array($value) || array_is_list($value)) {
+            throw new InvalidArgumentException(
+                "Baris {$rowNumber}: pilar_hari_natal harus berisi batang dan cabang dalam bahasa Indonesia.",
+                400
+            );
+        }
+
+        $stems = [
+            'Kayu Yang' => '甲', 'Kayu Yin' => '乙', 'Api Yang' => '丙', 'Api Yin' => '丁',
+            'Tanah Yang' => '戊', 'Tanah Yin' => '己', 'Logam Yang' => '庚', 'Logam Yin' => '辛',
+            'Air Yang' => '壬', 'Air Yin' => '癸',
+        ];
+        $branches = [
+            'Tikus' => '子', 'Kerbau' => '丑', 'Macan' => '寅', 'Kelinci' => '卯',
+            'Naga' => '辰', 'Ular' => '巳', 'Kuda' => '午', 'Kambing' => '未',
+            'Monyet' => '申', 'Ayam' => '酉', 'Anjing' => '戌', 'Babi' => '亥',
+        ];
+        $stem = $stems[(string)($value['batang'] ?? '')] ?? null;
+        $branch = $branches[(string)($value['cabang'] ?? '')] ?? null;
+        $pillar = $stem . $branch;
+        if ($stem === null || $branch === null || !self::isValidNatalDayPillar($pillar)) {
+            throw new InvalidArgumentException(
+                "Baris {$rowNumber}: kombinasi batang dan cabang pilar hari natal tidak valid.",
+                400
+            );
+        }
+        return $pillar;
+    }
+
+    private static function calculateMingGua(string $date, string $time, string $timezone, string $gender): int
+    {
+        $parts = explode('-', $date);
+        $year = (int)($parts[0] ?? 0);
+        $month = (int)($parts[1] ?? 0);
+        $day = (int)($parts[2] ?? 0);
+        $solarYear = $year;
+        if ($month === 1 || ($month === 2 && $day <= 2)) {
+            $solarYear--;
+        } elseif ($month === 2 && $day <= 5) {
+            if ($time === '') {
+                throw new InvalidArgumentException('Tanggal 3-5 Februari dekat Li Chun; isi birth_profile.time untuk menghitung Ming Gua.');
+            }
+            $birthLocal = new \DateTimeImmutable($date . ' ' . $time . ':00' . ($timezone !== '' ? $timezone : '+07:00'));
+            $birthUtc = $birthLocal->setTimezone(new \DateTimeZone('UTC'));
+            $liChunUtc = self::findLiChunUtc($year);
+            $solarYear = $birthUtc < $liChunUtc ? $year - 1 : $year;
+        }
+
+        $digits = array_sum(str_split((string)abs($solarYear % 100)));
+        while ($digits > 9) {
+            $digits = array_sum(str_split((string)$digits));
+        }
+        $modernCentury = $solarYear >= 2000;
+        $kua = $gender === 'perempuan'
+            ? self::reduceToSingleDigit($digits + ($modernCentury ? 6 : 5))
+            : ($modernCentury ? 9 : 10) - $digits;
+        if ($kua <= 0) {
+            $kua += 9;
+        }
+        $kua = self::reduceToSingleDigit($kua);
+        if ($kua === 5) {
+            return $gender === 'perempuan' ? 8 : 2;
+        }
+        return $kua;
+    }
+
+    private static function reduceToSingleDigit(int $value): int
+    {
+        $value = abs($value);
+        while ($value > 9) {
+            $value = array_sum(str_split((string)$value));
+        }
+        return $value;
+    }
+
+    private static function findLiChunUtc(int $year): \DateTimeImmutable
+    {
+        $low = (new \DateTimeImmutable(sprintf('%04d-02-02T00:00:00Z', $year)))->getTimestamp();
+        $high = (new \DateTimeImmutable(sprintf('%04d-02-06T23:59:59Z', $year)))->getTimestamp();
+        for ($iteration = 0; $iteration < 60; $iteration++) {
+            $middle = (int)floor(($low + $high) / 2);
+            $sunLongitude = self::apparentSolarLongitude($middle);
+            if ($sunLongitude < 315) {
+                $low = $middle;
+            } else {
+                $high = $middle;
+            }
+        }
+        return (new \DateTimeImmutable('@' . $high))->setTimezone(new \DateTimeZone('UTC'));
+    }
+
+    private static function apparentSolarLongitude(int $timestamp): float
+    {
+        $julianDay = $timestamp / 86400 + 2440587.5;
+        $centuries = ($julianDay - 2451545.0) / 36525;
+        $l0 = self::normalizeDegrees(280.46646 + $centuries * (36000.76983 + $centuries * 0.0003032));
+        $meanAnomaly = 357.52911 + $centuries * (35999.05029 - 0.0001537 * $centuries);
+        $meanRadians = deg2rad($meanAnomaly);
+        $equationOfCenter = sin($meanRadians) * (1.914602 - $centuries * (0.004817 + 0.000014 * $centuries))
+            + sin(2 * $meanRadians) * (0.019993 - 0.000101 * $centuries)
+            + sin(3 * $meanRadians) * 0.000289;
+        $omega = 125.04 - 1934.136 * $centuries;
+        return self::normalizeDegrees($l0 + $equationOfCenter - 0.00569 - 0.00478 * sin(deg2rad($omega)));
+    }
+
+    private static function normalizeDegrees(float $degrees): float
+    {
+        return fmod(fmod($degrees, 360) + 360, 360);
     }
 
     /**
@@ -208,126 +328,20 @@ final class MemberAdminService
             throw new AccessDeniedException("Akses ditolak: role tidak memiliki wewenang untuk membuat member.", 403);
         }
 
-        // Validasi input form
-        $name = trim($payload['name'] ?? '');
-        if ($name === '' || mb_strlen($name) > 100) {
-            throw new InvalidArgumentException("Nama member wajib diisi dan maksimal 100 karakter.", 400);
-        }
-
-        $email = strtolower(trim($payload['email'] ?? ''));
-        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            throw new InvalidArgumentException("Format email tidak sah.", 400);
-        }
-
-        $username = $this->authIndex->normalizeUsername((string)($payload['username'] ?? ''));
-
-        // Cek keunikan username di auth index
-        $existing = $this->authIndex->findByUsername($username);
-        if ($existing !== null) {
-            throw new InvalidArgumentException("Username '{$username}' sudah digunakan.", 400);
-        }
-
-        $natalDayPillar = trim($payload['natal_day_pillar'] ?? '');
-        if (!self::isValidNatalDayPillar($natalDayPillar)) {
-            throw new InvalidArgumentException("Pilar hari natal harus berupa pasangan Batang Langit dan Cabang Bumi yang valid.", 400);
-        }
-
-        $yongShen = $payload['yong_shen'] ?? [];
-        $jiShen = $payload['ji_shen'] ?? [];
-        if (!is_array($yongShen) || !is_array($jiShen)) {
-            throw new InvalidArgumentException("Yong Shen dan Ji Shen harus berupa array.", 400);
-        }
-
-        $mingGua = null;
-        if (array_key_exists('ming_gua', $payload)) {
-            $rawGua = $payload['ming_gua'];
-            if ($rawGua !== null && $rawGua !== '') {
-                $parsedGua = filter_var($rawGua, FILTER_VALIDATE_INT);
-                if ($parsedGua === false || !in_array($parsedGua, [1, 2, 3, 4, 6, 7, 8, 9], true)) {
-                    throw new InvalidArgumentException("Ming Gua harus salah satu dari: 1, 2, 3, 4, 6, 7, 8, 9.", 400);
-                }
-                $mingGua = $parsedGua;
-            }
-        }
-        $birthProfile = self::normalizeBirthProfile($payload['birth_profile'] ?? null);
-
-        // Validasi sections
-        $sections = [];
-        if (isset($payload['sections']) && is_array($payload['sections'])) {
-            foreach ($payload['sections'] as $sec) {
-                if (in_array($sec, self::ALLOWED_SECTIONS, true)) {
-                    $sections[] = $sec;
-                } else {
-                    throw new InvalidArgumentException("Section '{$sec}' tidak terdaftar dalam registry.", 400);
-                }
-            }
-        }
-        $sections = array_values(array_unique($sections));
-
-        // Buat kredensial acak display-once minimal 16 karakter
+        $normalized = $this->normalizeNewMemberPayload($payload);
         $plainPassword = self::generateSecurePassword(18);
         $passwordHash = password_hash($plainPassword, PASSWORD_DEFAULT);
-
         $memberId = $payload['id'] ?? bin2hex(random_bytes(16));
 
-        $createdMember = $this->txManager->transactional(function (TransactionContext $ctx) use (
-            $memberId,
-            $username,
-            $name,
-            $email,
-            $passwordHash,
-            $natalDayPillar,
-            $yongShen,
-            $jiShen,
-            $mingGua,
-            $birthProfile,
-            $sections,
-            $payload,
-            $actorSession
-        ) {
-            $record = $this->memberRepo->create($ctx, [
-                'id' => $memberId,
-                'username' => $username,
-                'name' => $name,
-                'email' => $email,
-                'password_hash' => $passwordHash,
-                'natal_day_pillar' => $natalDayPillar,
-                'yong_shen' => $yongShen,
-                'ji_shen' => $jiShen,
-                'ming_gua' => $mingGua,
-                'birth_profile' => $birthProfile,
-                'sections' => $sections,
-                'active' => isset($payload['active']) ? (bool)$payload['active'] : true,
-                'verification' => $payload['verification'] ?? [
-                    'status' => 'verified',
-                    'analyzed_by' => null,
-                    'verified_at' => $this->clock->utcIso(),
-                    'method_note' => 'Aktif otomatis saat profil dibuat',
-                    'evidence_ref' => null,
-                ],
-            ]);
-
-            $this->authIndex->registerSubject(
+        $createdMember = $this->txManager->transactional(
+            fn (TransactionContext $ctx): array => $this->stageMemberCreation(
                 $ctx,
-                $memberId,
-                'member',
-                $username,
-                $record['auth_version'],
-                $record['active']
-            );
-
-            // Audit log tanpa secret/password/PII natal
-            $this->auditLogger->log(
-                $ctx,
-                ['kind' => 'admin', 'id' => $actorSession['subject_id'] ?? 'admin'],
-                'create_member',
-                ['kind' => 'member', 'id' => $memberId],
-                'success',
-                ['profile_version' => $record['profile_version']]
-            );
-
-            return $record;
-        });
+                $actorSession,
+                $normalized,
+                (string)$memberId,
+                $passwordHash
+            )
+        );
 
         unset($createdMember['password_hash']);
 
@@ -335,6 +349,292 @@ final class MemberAdminService
             'member' => $createdMember,
             'display_password' => $plainPassword, // Display-once
         ];
+    }
+
+    /**
+     * Membuat banyak akun dalam satu transaksi. Seluruh baris divalidasi sebelum
+     * penyimpanan; satu kesalahan menggagalkan seluruh batch.
+     *
+     * @param array<int,array<string,mixed>> $rows
+     * @return array<int,array{member:array,display_password:string}>
+     */
+    public function importMembers(array $actorSession, array $rows): array
+    {
+        if (!AccessPolicy::canPerformAdminAction($actorSession, 'create_member')) {
+            throw new AccessDeniedException("Akses ditolak: role tidak memiliki wewenang untuk mengimpor member.", 403);
+        }
+        if ($rows === [] || count($rows) > 100) {
+            throw new InvalidArgumentException('File JSON harus memuat 1-100 member.', 400);
+        }
+
+        $allowedKeys = [
+            'name', 'username', 'email', 'natal_day_pillar', 'pilar_hari_natal', 'yong_shen', 'ji_shen',
+            'ming_gua', 'birth_profile', 'sections', 'active',
+        ];
+        $prepared = [];
+        $usernames = [];
+
+        foreach ($rows as $index => $row) {
+            $rowNumber = $index + 1;
+            if (!is_array($row) || array_is_list($row)) {
+                throw new InvalidArgumentException("Baris {$rowNumber}: data member harus berupa object JSON.", 400);
+            }
+            $unknownKeys = array_diff(array_keys($row), $allowedKeys);
+            if ($unknownKeys !== []) {
+                throw new InvalidArgumentException(
+                    "Baris {$rowNumber}: field tidak dikenal: " . implode(', ', $unknownKeys) . '.',
+                    400
+                );
+            }
+            foreach (['name', 'username', 'email'] as $requiredString) {
+                if (!array_key_exists($requiredString, $row) || !is_string($row[$requiredString])) {
+                    throw new InvalidArgumentException(
+                        "Baris {$rowNumber}: {$requiredString} wajib berupa string.",
+                        400
+                    );
+                }
+            }
+            if (!array_key_exists('natal_day_pillar', $row) && !array_key_exists('pilar_hari_natal', $row)) {
+                throw new InvalidArgumentException("Baris {$rowNumber}: pilar_hari_natal wajib diisi.", 400);
+            }
+            if (array_key_exists('natal_day_pillar', $row) && array_key_exists('pilar_hari_natal', $row)) {
+                throw new InvalidArgumentException("Baris {$rowNumber}: isi pilar_hari_natal saja.", 400);
+            }
+            if (array_key_exists('pilar_hari_natal', $row) && !array_key_exists('natal_day_pillar', $row)) {
+                $row['natal_day_pillar'] = self::parseIndonesianNatalPillar($row['pilar_hari_natal'], $rowNumber);
+            }
+            if (array_key_exists('natal_day_pillar', $row) && !is_string($row['natal_day_pillar'])) {
+                throw new InvalidArgumentException("Baris {$rowNumber}: pilar natal harus berupa teks.", 400);
+            }
+            foreach (['yong_shen', 'ji_shen'] as $requiredArray) {
+                if (!array_key_exists($requiredArray, $row) || !is_array($row[$requiredArray]) || !array_is_list($row[$requiredArray])) {
+                    throw new InvalidArgumentException(
+                        "Baris {$rowNumber}: {$requiredArray} wajib berupa array.",
+                        400
+                    );
+                }
+            }
+            if (array_key_exists('active', $row) && !is_bool($row['active'])) {
+                throw new InvalidArgumentException("Baris {$rowNumber}: active harus bernilai true atau false.", 400);
+            }
+            if (array_key_exists('ming_gua', $row) && $row['ming_gua'] !== null && !is_int($row['ming_gua'])) {
+                throw new InvalidArgumentException("Baris {$rowNumber}: ming_gua harus berupa angka atau null.", 400);
+            }
+            if (array_key_exists('birth_profile', $row) && $row['birth_profile'] !== null) {
+                $birthProfile = $row['birth_profile'];
+                if (!is_array($birthProfile) || array_is_list($birthProfile)) {
+                    throw new InvalidArgumentException("Baris {$rowNumber}: birth_profile harus berupa object atau null.", 400);
+                }
+                $unknownBirthKeys = array_diff(array_keys($birthProfile), ['date', 'time', 'timezone', 'place', 'jenis_kelamin']);
+                if ($unknownBirthKeys !== []) {
+                    throw new InvalidArgumentException(
+                        "Baris {$rowNumber}: field birth_profile tidak dikenal: " . implode(', ', $unknownBirthKeys) . '.',
+                        400
+                    );
+                }
+                foreach ($birthProfile as $key => $value) {
+                    if (!is_string($value)) {
+                        throw new InvalidArgumentException(
+                            "Baris {$rowNumber}: birth_profile.{$key} harus berupa string.",
+                            400
+                        );
+                    }
+                }
+                if (isset($birthProfile['jenis_kelamin']) && !in_array($birthProfile['jenis_kelamin'], ['laki-laki', 'perempuan'], true)) {
+                    throw new InvalidArgumentException("Baris {$rowNumber}: jenis_kelamin harus laki-laki atau perempuan.", 400);
+                }
+            }
+
+            try {
+                $normalized = $this->normalizeNewMemberPayload($row);
+            } catch (InvalidArgumentException $error) {
+                throw new InvalidArgumentException("Baris {$rowNumber}: {$error->getMessage()}", 400, $error);
+            }
+            if ($normalized['ming_gua'] === null && $normalized['birth_profile'] !== null) {
+                $birthProfile = $normalized['birth_profile'];
+                $sex = $birthProfile['jenis_kelamin'] ?? null;
+                if ($birthProfile['date'] !== '' && $sex !== null) {
+                    try {
+                        $normalized['ming_gua'] = self::calculateMingGua(
+                            $birthProfile['date'],
+                            $birthProfile['time'],
+                            $birthProfile['timezone'],
+                            $sex
+                        );
+                    } catch (InvalidArgumentException $error) {
+                        throw new InvalidArgumentException("Baris {$rowNumber}: {$error->getMessage()}", 400, $error);
+                    }
+                }
+            }
+
+            $username = $normalized['username'];
+            if (isset($usernames[$username])) {
+                throw new InvalidArgumentException(
+                    "Baris {$rowNumber}: username '{$username}' juga dipakai pada baris {$usernames[$username]}.",
+                    400
+                );
+            }
+            $usernames[$username] = $rowNumber;
+            $prepared[] = [
+                'data' => $normalized,
+                'id' => bin2hex(random_bytes(16)),
+                'display_password' => self::generateSecurePassword(18),
+            ];
+        }
+
+        return $this->txManager->transactional(function (TransactionContext $ctx) use ($prepared, $actorSession): array {
+            $results = [];
+            foreach ($prepared as $index => $entry) {
+                try {
+                    $record = $this->stageMemberCreation(
+                        $ctx,
+                        $actorSession,
+                        $entry['data'],
+                        $entry['id'],
+                        password_hash($entry['display_password'], PASSWORD_DEFAULT)
+                    );
+                } catch (\Throwable $error) {
+                    throw new InvalidArgumentException(
+                        'Baris ' . ($index + 1) . ': ' . $error->getMessage(),
+                        400,
+                        $error
+                    );
+                }
+                unset($record['password_hash']);
+                $results[] = [
+                    'member' => $record,
+                    'display_password' => $entry['display_password'],
+                ];
+            }
+            return $results;
+        });
+    }
+
+    /** @return array<string,mixed> */
+    private function normalizeNewMemberPayload(array $payload): array
+    {
+        $name = trim((string)($payload['name'] ?? ''));
+        if ($name === '' || mb_strlen($name) > 100) {
+            throw new InvalidArgumentException("Nama member wajib diisi dan maksimal 100 karakter.", 400);
+        }
+
+        $email = strtolower(trim((string)($payload['email'] ?? '')));
+        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidArgumentException("Format email tidak sah.", 400);
+        }
+
+        $username = $this->authIndex->normalizeUsername((string)($payload['username'] ?? ''));
+        if ($this->authIndex->findByUsername($username) !== null) {
+            throw new InvalidArgumentException("Username '{$username}' sudah digunakan.", 400);
+        }
+
+        $natalDayPillar = trim((string)($payload['natal_day_pillar'] ?? ''));
+        if (!self::isValidNatalDayPillar($natalDayPillar)) {
+            throw new InvalidArgumentException("Pilar hari natal harus berupa pasangan Batang Langit dan Cabang Bumi yang valid.", 400);
+        }
+
+        $yongShen = $payload['yong_shen'] ?? [];
+        $jiShen = $payload['ji_shen'] ?? [];
+        if (!is_array($yongShen) || !array_is_list($yongShen) || !is_array($jiShen) || !array_is_list($jiShen)) {
+            throw new InvalidArgumentException("Yong Shen dan Ji Shen harus berupa array.", 400);
+        }
+        $elementNames = [
+            'kayu' => 'wood', 'api' => 'fire', 'tanah' => 'earth', 'logam' => 'metal', 'air' => 'water',
+        ];
+        $yongShen = array_map(static fn ($element) => $elementNames[mb_strtolower((string)$element)] ?? $element, $yongShen);
+        $jiShen = array_map(static fn ($element) => $elementNames[mb_strtolower((string)$element)] ?? $element, $jiShen);
+        if (count($yongShen) !== 1 || !in_array($yongShen[0], self::ALLOWED_ELEMENTS, true)) {
+            throw new InvalidArgumentException('Yong Shen harus tepat 1 elemen sah (wood, fire, earth, metal, water).', 400);
+        }
+        if (count($jiShen) !== 1 || !in_array($jiShen[0], self::ALLOWED_ELEMENTS, true)) {
+            throw new InvalidArgumentException('Ji Shen harus tepat 1 elemen sah (wood, fire, earth, metal, water).', 400);
+        }
+        if ($yongShen[0] === $jiShen[0]) {
+            throw new InvalidArgumentException('Yong Shen dan Ji Shen harus berbeda.', 400);
+        }
+
+        $mingGua = null;
+        if (array_key_exists('ming_gua', $payload) && $payload['ming_gua'] !== null && $payload['ming_gua'] !== '') {
+            $parsedGua = filter_var($payload['ming_gua'], FILTER_VALIDATE_INT);
+            if ($parsedGua === false || !in_array($parsedGua, [1, 2, 3, 4, 6, 7, 8, 9], true)) {
+                throw new InvalidArgumentException("Ming Gua harus salah satu dari: 1, 2, 3, 4, 6, 7, 8, 9.", 400);
+            }
+            $mingGua = $parsedGua;
+        }
+
+        $sections = $payload['sections'] ?? [];
+        if (!is_array($sections) || !array_is_list($sections)) {
+            throw new InvalidArgumentException("Sections harus berupa array.", 400);
+        }
+        foreach ($sections as $section) {
+            if (!is_string($section) || !in_array($section, self::ALLOWED_SECTIONS, true)) {
+                $label = is_scalar($section) ? (string)$section : gettype($section);
+                throw new InvalidArgumentException("Section '{$label}' tidak terdaftar dalam registry.", 400);
+            }
+        }
+
+        $birthProfile = self::normalizeBirthProfile($payload['birth_profile'] ?? null);
+        if ($mingGua === null && $birthProfile !== null && $birthProfile['date'] !== '' && ($birthProfile['jenis_kelamin'] ?? '') !== '') {
+            $mingGua = self::calculateMingGua(
+                $birthProfile['date'],
+                $birthProfile['time'],
+                $birthProfile['timezone'],
+                $birthProfile['jenis_kelamin']
+            );
+        }
+
+        return [
+            'username' => $username,
+            'name' => $name,
+            'email' => $email,
+            'natal_day_pillar' => $natalDayPillar,
+            'yong_shen' => $yongShen,
+            'ji_shen' => $jiShen,
+            'ming_gua' => $mingGua,
+            'birth_profile' => $birthProfile,
+            'sections' => array_values(array_unique($sections)),
+            'active' => array_key_exists('active', $payload) ? (bool)$payload['active'] : true,
+            'verification' => $payload['verification'] ?? [
+                'status' => 'verified',
+                'analyzed_by' => null,
+                'verified_at' => $this->clock->utcIso(),
+                'method_note' => 'Aktif otomatis saat profil dibuat',
+                'evidence_ref' => null,
+            ],
+        ];
+    }
+
+    /** @param array<string,mixed> $data */
+    private function stageMemberCreation(
+        TransactionContext $ctx,
+        array $actorSession,
+        array $data,
+        string $memberId,
+        string $passwordHash
+    ): array {
+        $record = $this->memberRepo->create($ctx, $data + [
+            'id' => $memberId,
+            'password_hash' => $passwordHash,
+        ]);
+
+        $this->authIndex->registerSubject(
+            $ctx,
+            $memberId,
+            'member',
+            $data['username'],
+            $record['auth_version'],
+            $record['active']
+        );
+        $this->auditLogger->log(
+            $ctx,
+            ['kind' => 'admin', 'id' => $actorSession['subject_id'] ?? 'admin'],
+            'create_member',
+            ['kind' => 'member', 'id' => $memberId],
+            'success',
+            ['profile_version' => $record['profile_version']]
+        );
+
+        return $record;
     }
 
     /**
@@ -665,8 +965,8 @@ final class MemberAdminService
         return [
             'challenge_id' => $challenge['challenge_id'],
             'admin_id' => $admin['id'],
-            'admin_name' => $admin['name'] ?? $admin['username'] ?? 'Administrator',
-            'email' => $admin['email'] ?? '',
+            'admin_name' => $admin['identity']['name'] ?? $admin['name'] ?? $admin['username'] ?? 'Administrator',
+            'email' => $admin['identity']['email'] ?? $admin['email'] ?? '',
             'role' => $admin['role'],
             'code' => $challenge['code'], // Hanya untuk test runner / email dispatcher
             'expires_at' => $challenge['expires_at'],
@@ -753,8 +1053,8 @@ final class MemberAdminService
         return [
             'challenge_id' => $challenge['challenge_id'],
             'admin_id' => $admin['id'],
-            'admin_name' => $admin['name'] ?? $admin['username'] ?? 'Administrator',
-            'email' => $admin['email'] ?? '',
+            'admin_name' => $admin['identity']['name'] ?? $admin['name'] ?? $admin['username'] ?? 'Administrator',
+            'email' => $admin['identity']['email'] ?? $admin['email'] ?? '',
             'code' => $challenge['code'], // Untuk email dispatch / test
             'expires_at' => $challenge['expires_at'],
         ];

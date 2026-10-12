@@ -175,7 +175,7 @@ final class CalendarPresenter
             $dayOfWeek = $dt->format('l');
             $dayNameId = self::DAY_NAMES_ID[$dayOfWeek] ?? $dayOfWeek;
             $monthNum = $dt->format('m');
-            $dayNum = $dt->format('d');
+            $dayNum = $dt->format('j');
             $monthShort = self::MONTH_SHORT_ID[$monthNum] ?? $monthNum;
             $monthFull = self::MONTH_NAMES_ID[$monthNum] ?? $monthNum;
 
@@ -188,7 +188,7 @@ final class CalendarPresenter
             // Status label & badge
             if ($mode === 'bisnis') {
                 if ($bizElig === 'ELIGIBLE') {
-                    $statusLabel = 'Cocok untuk Buka Bisnis';
+                    $statusLabel = 'Cocok untuk membuka usaha';
                     $statusClass = 'eligible';
                 } elseif ($bizElig === 'INELIGIBLE') {
                     $statusLabel = 'Kurang cocok';
@@ -202,11 +202,11 @@ final class CalendarPresenter
                 $genStatus = $evalResult['general_status'];
                 $statusClass = strtolower($genStatus);
                 $statusLabel = match ($genStatus) {
-                    'SANGAT_BAIK' => 'Very Good',
-                    'BAIK' => 'Good',
+                    'SANGAT_BAIK' => 'Sangat baik',
+                    'BAIK' => 'Baik',
                     'NORMAL' => 'Normal',
-                    'BURUK' => 'Bad',
-                    default => 'Not Rated',
+                    'BURUK' => 'Buruk',
+                    default => 'Belum dinilai',
                 };
             }
 

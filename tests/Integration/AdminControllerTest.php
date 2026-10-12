@@ -176,6 +176,8 @@ final class AdminControllerTest
         $respLogin = $this->controller->handle('GET', '/admin/login');
         $this->assertEquals(200, $respLogin->getStatusCode());
         $this->assertTrue(str_contains($respLogin->getBody(), 'Login Admin'));
+        $this->assertTrue(str_contains($respLogin->getBody(), '/assets/djnordhawk-logo.png'));
+        $this->assertTrue(str_contains($respLogin->getBody(), 'www.bazilifepath.com'));
         $preAuthCsrf = (string)$respLogin->getCookie(AdminController::COOKIE_PREAUTH_CSRF);
         $this->assertTrue($preAuthCsrf !== '');
 
@@ -419,6 +421,7 @@ final class AdminControllerTest
         $ownerCsrf = $this->sessionCsrf($ownerToken);
         $mutations = [
             '/actions/admin/members/create',
+            '/actions/admin/members/import',
             '/actions/admin/members/member-does-not-exist/save',
             '/actions/admin/members/member-does-not-exist/activation',
             '/actions/admin/members/member-does-not-exist/reset-password',
@@ -545,5 +548,72 @@ final class AdminControllerTest
             'Akun harus tetap tersimpan ketika pengiriman undangan gagal'
         );
         $this->assertTrue((string)$failed->getCookie(AdminController::COOKIE_FLASH_REFERENCE) !== '');
+    }
+
+    public function testJsonImportPageExampleAndUploadFlow(): void
+    {
+        $token = $this->txManager->transactional(fn (TransactionContext $ctx): string =>
+            $this->sessionService->createAdminSession($ctx, 'admin-asst-001', 'assistant', 1)
+        );
+        $cookies = [AdminController::COOKIE_SESSION_NAME => $token];
+        $csrf = $this->sessionCsrf($token);
+
+        $page = $this->controller->handle('GET', '/admin/members/import', [], [], $cookies);
+        $this->assertEquals(200, $page->getStatusCode());
+        $this->assertTrue(str_contains($page->getBody(), 'Impor Member dari JSON'));
+        $this->assertTrue(str_contains($page->getBody(), 'schema_version'));
+
+        $example = $this->controller->handle('GET', '/admin/members/import/example', [], [], $cookies);
+        $this->assertEquals(200, $example->getStatusCode());
+        $this->assertTrue(str_contains((string)$example->getHeader('Content-Disposition'), 'contoh-import-member.json'));
+        $this->assertEquals('1.0', json_decode($example->getBody(), true)['schema_version'] ?? null);
+
+        $document = [
+            'schema_version' => '1.0',
+            'members' => [[
+                'name' => 'Upload JSON',
+                'username' => 'upload.json',
+                'email' => 'upload@example.com',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['fire'],
+                'ji_shen' => ['water'],
+                'sections' => ['hari_bisnis'],
+                'active' => true,
+            ]],
+        ];
+        $json = json_encode($document, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        $tmpFile = tempnam(sys_get_temp_dir(), 'bazi-import-');
+        file_put_contents($tmpFile, $json);
+
+        try {
+            $response = $this->controller->handle(
+                'POST',
+                '/actions/admin/members/import',
+                [],
+                ['csrf_token' => $csrf],
+                $cookies,
+                '127.0.0.1',
+                ['json_file' => [
+                    'name' => 'members.json',
+                    'tmp_name' => $tmpFile,
+                    'size' => strlen($json),
+                    'error' => UPLOAD_ERR_OK,
+                ]]
+            );
+        } finally {
+            @unlink($tmpFile);
+        }
+
+        $this->assertEquals(303, $response->getStatusCode());
+        $this->assertEquals('/admin/members?imported=1', $response->getHeader('Location'));
+        $this->assertTrue($this->authIndex->findByUsername('upload.json') !== null);
+
+        $resultPage = $this->controller->handle('GET', '/admin/members', [], [], [
+            AdminController::COOKIE_SESSION_NAME => $token,
+            AdminController::COOKIE_FLASH_REFERENCE => $response->getCookie(AdminController::COOKIE_FLASH_REFERENCE),
+        ]);
+        $this->assertEquals(200, $resultPage->getStatusCode());
+        $this->assertTrue(str_contains($resultPage->getBody(), 'Impor selesai: 1 member dibuat'));
+        $this->assertTrue(str_contains($resultPage->getBody(), 'Unduh Kredensial JSON'));
     }
 }

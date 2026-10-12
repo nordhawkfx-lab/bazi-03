@@ -155,6 +155,7 @@ final class Config
             'OTP_HMAC_KEY',
             'RESEND_API_KEY',
             'RESEND_WEBHOOK_SECRET',
+            'SMTP_PASSWORD',
             'SMTP_SECRET',
             'MAIL_PAYLOAD_ENCRYPTION_KEY',
         ];

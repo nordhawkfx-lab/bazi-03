@@ -39,3 +39,5 @@ framer-component.jsx
 vendor/
 app/config/app.php
 private/
+tmp/
+output/

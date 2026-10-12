@@ -12,6 +12,44 @@
   </div>
 <?php endif; ?>
 
+<?php if (!empty($bulkImportResult['credentials']) && is_array($bulkImportResult['credentials'])): ?>
+  <section class="display-credential-box" aria-labelledby="bulk-result-title">
+    <div class="bulk-result-head">
+      <div>
+        <h2 id="bulk-result-title" style="margin-bottom:4px;">Impor selesai: <?= count($bulkImportResult['credentials']) ?> member dibuat</h2>
+        <p style="font-size:.88rem;">Simpan kredensial sekarang. Daftar ini hanya tampil sekali.</p>
+      </div>
+      <button type="button" class="btn btn-primary" data-download-import-credentials>Unduh Kredensial JSON</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table bulk-credential-table">
+        <thead><tr><th>Member</th><th>Username</th><th>Password awal</th><th>Email undangan</th></tr></thead>
+        <tbody>
+          <?php foreach ($bulkImportResult['credentials'] as $credential): ?>
+            <?php
+              $invite = (string)($credential['invitation_status'] ?? 'disabled');
+              $inviteLabel = $invite === 'sent' ? 'Terkirim' : ($invite === 'failed' ? 'Gagal' : 'Nonaktif');
+            ?>
+            <tr data-import-credential
+                data-name="<?= htmlspecialchars((string)($credential['name'] ?? ''), ENT_QUOTES) ?>"
+                data-username="<?= htmlspecialchars((string)($credential['username'] ?? ''), ENT_QUOTES) ?>"
+                data-email="<?= htmlspecialchars((string)($credential['email'] ?? ''), ENT_QUOTES) ?>"
+                data-password="<?= htmlspecialchars((string)($credential['password'] ?? ''), ENT_QUOTES) ?>"
+                data-invitation-status="<?= htmlspecialchars($invite, ENT_QUOTES) ?>">
+              <td><?= htmlspecialchars((string)($credential['name'] ?? '')) ?><br><small style="color:var(--text-muted);"><?= htmlspecialchars((string)($credential['email'] ?? '')) ?></small></td>
+              <td><?= htmlspecialchars((string)($credential['username'] ?? '')) ?></td>
+              <td><span class="code-display"><?= htmlspecialchars((string)($credential['password'] ?? '')) ?></span></td>
+              <td><span class="badge <?= $invite === 'sent' ? 'badge-active' : ($invite === 'failed' ? 'badge-inactive' : '') ?>"><?= htmlspecialchars($inviteLabel) ?></span></td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<?php elseif (($importStatus ?? null) === 'credential_error'): ?>
+  <div class="alert alert-error">Akun dari file berhasil dibuat, tetapi daftar password awal tidak dapat ditampilkan. Jangan impor ulang file; gunakan Reset Password pada akun terkait.</div>
+<?php endif; ?>
+
 <?php if (($invitationStatus ?? null) === 'sent'): ?>
   <div class="alert alert-success">Akun berhasil dibuat. Email undangan sudah diterima oleh layanan pengiriman.</div>
 <?php elseif (($invitationStatus ?? null) === 'failed'): ?>
@@ -27,7 +65,10 @@
     <h1 style="margin: 0;">Manajemen Member</h1>
     <p style="color: var(--text-muted); font-size: 0.9rem;">Daftar seluruh member aktif dan nonaktif.</p>
   </div>
-  <a href="/admin/members/new" class="btn btn-primary">+ Buat Member Baru</a>
+  <div class="actions">
+    <a href="/admin/members/import" class="btn">Impor JSON</a>
+    <a href="/admin/members/new" class="btn btn-primary">+ Buat Member Baru</a>
+  </div>
 </div>
 
 <div class="card" style="padding: 16px 20px; margin-bottom: 20px;">

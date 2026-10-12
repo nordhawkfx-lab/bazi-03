@@ -6,6 +6,81 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  const importForm = document.querySelector('[data-json-import-form]');
+  const uploadZone = document.querySelector('[data-upload-zone]');
+  const jsonFileInput = document.querySelector('[data-json-file]');
+  const uploadLabel = document.querySelector('[data-upload-label]');
+  const importSubmit = document.querySelector('[data-import-submit]');
+  if (importForm && uploadZone && jsonFileInput && uploadLabel) {
+    const showSelectedFile = () => {
+      const file = jsonFileInput.files?.[0];
+      uploadLabel.textContent = file
+        ? `${file.name} · ${(file.size / 1024).toFixed(1)} KB`
+        : 'Maksimal 1 MB · 1-100 member';
+    };
+    jsonFileInput.addEventListener('change', showSelectedFile);
+    ['dragenter', 'dragover'].forEach((eventName) => {
+      uploadZone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        uploadZone.classList.add('is-dragging');
+      });
+    });
+    ['dragleave', 'drop'].forEach((eventName) => {
+      uploadZone.addEventListener(eventName, () => uploadZone.classList.remove('is-dragging'));
+    });
+    uploadZone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      if (event.dataTransfer?.files?.length) {
+        jsonFileInput.files = event.dataTransfer.files;
+        showSelectedFile();
+      }
+    });
+    importForm.addEventListener('submit', () => {
+      if (importSubmit) {
+        importSubmit.disabled = true;
+        importSubmit.textContent = 'Memvalidasi & mengimpor...';
+      }
+    });
+  }
+
+  const copyJsonButton = document.querySelector('[data-copy-json]');
+  const exampleJson = document.querySelector('[data-example-json]');
+  copyJsonButton?.addEventListener('click', async () => {
+    if (!exampleJson) return;
+    try {
+      await navigator.clipboard.writeText(exampleJson.textContent || '');
+      copyJsonButton.textContent = 'Tersalin';
+      window.setTimeout(() => { copyJsonButton.textContent = 'Salin JSON'; }, 1800);
+    } catch (_) {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(exampleJson);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+  });
+
+  document.querySelector('[data-download-import-credentials]')?.addEventListener('click', () => {
+    const credentials = Array.from(document.querySelectorAll('[data-import-credential]')).map((row) => ({
+      name: row.dataset.name || '',
+      username: row.dataset.username || '',
+      email: row.dataset.email || '',
+      password: row.dataset.password || '',
+      invitation_status: row.dataset.invitationStatus || 'disabled'
+    }));
+    const blob = new Blob([JSON.stringify({ generated_at: new Date().toISOString(), credentials }, null, 2)], {
+      type: 'application/json'
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'kredensial-member-baru.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  });
+
   const stemSelect = document.querySelector('#natal_heavenly_stem');
   const branchSelect = document.querySelector('#natal_earthly_branch');
   const pillarInput = document.querySelector('#natal_day_pillar');

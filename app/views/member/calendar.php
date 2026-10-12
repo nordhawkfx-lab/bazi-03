@@ -9,7 +9,7 @@ $days = $dto['days'] ?? [];
 $allowedMonths = $dto['allowed_months'] ?? [];
 $profile = $dto['member_profile'] ?? [];
 $tianYiLabels = array_map(
-    static fn(array $branch): string => ($branch['hanzi'] ?? '') . ' ' . ($branch['reading'] ?? '') . ' · ' . ($branch['animal'] ?? ''),
+    static fn(array $branch): string => ($branch['hanzi'] ?? '') . ' (' . ($branch['reading'] ?? '') . ') · ' . ($branch['animal'] ?? ''),
     $profile['tian_yi'] ?? []
 );
 
@@ -62,18 +62,18 @@ $charityContextClass = match ($selectedDay['general_status'] ?? '') {
 
 <header class="page-header">
   <div>
-    <p class="page-kicker">Kalender personal · <?= htmlspecialchars($dto['member_profile']['name'] ?? '') ?></p>
-    <h1>Kalender Hoki.<span>Lihat seluruh bulan.</span></h1>
+    <p class="page-kicker">Kalender pribadi · <?= htmlspecialchars($dto['member_profile']['name'] ?? '') ?></p>
+    <h1>Kalender<span>Hari Baik.</span></h1>
   </div>
   <div class="page-context">
     <strong>Cara membaca</strong>
-    Semua tanggal tetap terlihat. Pilih Beramal atau Buka Bisnis untuk mengubah aturan penilaian, lalu buka satu tanggal untuk membaca alasannya.
+    Pilih tujuan, lalu pilih tanggal untuk melihat rinciannya.
     <div class="page-actions">
       <?php if (!empty($dto['has_beramal'])): ?>
-        <a class="btn compact" href="/kalender/ringkasan?mode=beramal">Ringkasan Beramal · 3 bulan</a>
+        <a class="btn compact" href="/kalender/ringkasan?mode=beramal">Ringkasan 3 Bulan: Beramal</a>
       <?php endif; ?>
       <?php if (!empty($dto['has_bisnis'])): ?>
-        <a class="btn compact" href="/kalender/ringkasan?mode=bisnis">Ringkasan Buka Bisnis · 3 bulan</a>
+        <a class="btn compact" href="/kalender/ringkasan?mode=bisnis">Ringkasan 3 Bulan: Buka Usaha</a>
       <?php endif; ?>
     </div>
   </div>
@@ -81,21 +81,21 @@ $charityContextClass = match ($selectedDay['general_status'] ?? '') {
 
 <section class="profile-signal" aria-labelledby="profile-signal-title">
   <div class="profile-signal-intro">
-    <p class="page-kicker" id="profile-signal-title">Profil personal</p>
+    <p class="page-kicker" id="profile-signal-title">Profil</p>
     <strong><?= htmlspecialchars($profile['name'] ?? '') ?></strong>
     <span>Pilar hari lahir <?= htmlspecialchars($profile['natal_day_pillar'] ?? '-') ?></span>
   </div>
   <dl class="profile-signal-grid">
     <div><dt>Yong Shen</dt><dd><?= htmlspecialchars($profile['yong_shen_label'] ?? '-') ?></dd><small>Elemen yang mendukung profil</small></div>
     <div><dt>Ji Shen</dt><dd><?= htmlspecialchars($profile['ji_shen_label'] ?? '-') ?></dd><small>Elemen yang perlu dibatasi</small></div>
-    <div><dt>Tian Yi</dt><dd><?= htmlspecialchars(implode(' / ', $tianYiLabels) ?: '-') ?></dd><small>Turunan dari batang hari lahir</small></div>
+    <div><dt>Tian Yi</dt><dd><?= htmlspecialchars(implode('; ', $tianYiLabels) ?: '-') ?></dd><small>Ditentukan dari batang hari lahir</small></div>
   </dl>
 </section>
 
 <?php if (!empty($dto['has_bisnis']) && !empty($dto['has_beramal'])): ?>
   <nav class="mode-switch" aria-label="Tujuan kalender">
-    <a class="mode-btn <?= $mode === 'beramal' ? 'active' : '' ?>" href="/kalender?mode=beramal&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=<?= urlencode($tampilan) ?>" <?= $mode === 'beramal' ? 'aria-current="page"' : '' ?>>Untuk Beramal</a>
-    <a class="mode-btn <?= $mode === 'bisnis' ? 'active' : '' ?>" href="/kalender?mode=bisnis&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=<?= urlencode($tampilan) ?>" <?= $mode === 'bisnis' ? 'aria-current="page"' : '' ?>>Untuk Buka Bisnis</a>
+    <a class="mode-btn <?= $mode === 'beramal' ? 'active' : '' ?>" href="/kalender?mode=beramal&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=<?= urlencode($tampilan) ?>" <?= $mode === 'beramal' ? 'aria-current="page"' : '' ?>>Beramal</a>
+    <a class="mode-btn <?= $mode === 'bisnis' ? 'active' : '' ?>" href="/kalender?mode=bisnis&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=<?= urlencode($tampilan) ?>" <?= $mode === 'bisnis' ? 'aria-current="page"' : '' ?>>Buka Usaha</a>
   </nav>
 <?php endif; ?>
 
@@ -113,15 +113,15 @@ $charityContextClass = match ($selectedDay['general_status'] ?? '') {
 
 <section class="summary-bar" aria-label="Ringkasan bulan">
   <?php if ($isBisnis): ?>
-    <div class="summary-item"><strong><?= (int)$dto['summary']['eligible'] ?></strong><span>cocok untuk buka bisnis</span></div>
-    <div class="summary-item"><strong><?= (int)$dto['summary']['ineligible'] ?></strong><span>kurang cocok</span></div>
-    <div class="summary-item"><strong><?= (int)$dto['summary']['unknown'] ?></strong><span>data belum lengkap</span></div>
-    <div class="summary-item"><strong><?= (int)$dto['summary']['total'] ?></strong><span>seluruh tanggal terlihat</span></div>
+    <div class="summary-item"><strong><?= (int)$dto['summary']['eligible'] ?></strong><span>Cocok untuk membuka usaha</span></div>
+    <div class="summary-item"><strong><?= (int)$dto['summary']['ineligible'] ?></strong><span>Kurang cocok</span></div>
+    <div class="summary-item"><strong><?= (int)$dto['summary']['unknown'] ?></strong><span>Data belum lengkap</span></div>
+    <div class="summary-item"><strong><?= (int)$dto['summary']['total'] ?></strong><span>Jumlah tanggal</span></div>
   <?php else: ?>
-    <div class="summary-item"><strong><?= $generalCounts['sangat_baik'] ?></strong><span>very good</span></div>
-    <div class="summary-item"><strong><?= $generalCounts['baik'] ?></strong><span>good</span></div>
-    <div class="summary-item"><strong><?= $generalCounts['normal'] ?></strong><span>normal</span></div>
-    <div class="summary-item"><strong><?= count($days) ?></strong><span>seluruh tanggal terlihat</span></div>
+    <div class="summary-item"><strong><?= $generalCounts['sangat_baik'] ?></strong><span>Sangat baik</span></div>
+    <div class="summary-item"><strong><?= $generalCounts['baik'] ?></strong><span>Baik</span></div>
+    <div class="summary-item"><strong><?= $generalCounts['normal'] ?></strong><span>Normal</span></div>
+    <div class="summary-item"><strong><?= count($days) ?></strong><span>Jumlah tanggal</span></div>
   <?php endif; ?>
 </section>
 
@@ -129,17 +129,17 @@ $charityContextClass = match ($selectedDay['general_status'] ?? '') {
   <section class="calendar-surface" aria-labelledby="calendar-title">
     <header class="calendar-surface-header">
       <div>
-        <p class="page-kicker"><?= $isBisnis ? 'Kalender Buka Bisnis' : 'Kualitas hari untuk beramal' ?></p>
+        <p class="page-kicker"><?= $isBisnis ? 'Hari baik untuk membuka usaha' : 'Hari baik untuk beramal' ?></p>
         <h2 id="calendar-title"><?= htmlspecialchars($dto['month_label'] ?? '') ?></h2>
       </div>
       <div class="filter-switch" aria-label="Filter tanggal">
         <a class="filter-btn <?= $tampilan === 'semua' ? 'active' : '' ?>" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=semua">Semua tanggal</a>
-        <a class="filter-btn <?= $tampilan === 'hasil' ? 'active' : '' ?>" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=hasil"><?= $isBisnis ? 'Tanggal pendukung' : 'Hari baik' ?></a>
+        <a class="filter-btn <?= $tampilan === 'hasil' ? 'active' : '' ?>" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=hasil">Hari pilihan</a>
       </div>
     </header>
 
     <?php if (empty($displayedDays)): ?>
-      <div class="empty-state"><div><span class="empty-mark">00 / NO MATCH</span><h3>Tidak ada tanggal yang cocok.</h3><p class="muted">Aturan tetap diterapkan objektif. Buka seluruh tanggal untuk melihat alasan setiap hari.</p><a class="btn" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=semua">Lihat seluruh tanggal</a></div></div>
+      <div class="empty-state"><div><span class="empty-mark">00 / TANPA HASIL</span><h3>Belum ada tanggal yang sesuai.</h3><p class="muted">Lihat semua tanggal untuk memeriksa rinciannya.</p><a class="btn" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=semua">Lihat semua tanggal</a></div></div>
     <?php elseif ($viewMode === 'list'): ?>
       <ol class="date-list">
         <?php foreach ($displayedDays as $day): ?>
@@ -151,7 +151,7 @@ $charityContextClass = match ($selectedDay['general_status'] ?? '') {
               <div style="margin-top:7px"><span class="badge <?= $badgeClass($day) ?>"><?= htmlspecialchars($day['status_label']) ?></span><?php if (!empty($day['tier_label'])): ?><span class="badge badge-tier"><?= htmlspecialchars($day['tier_label']) ?></span><?php endif; ?></div>
               <div class="date-meta"><?= htmlspecialchars($day['wib_interval_label']) ?></div>
             </div>
-            <a class="btn compact" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;tanggal=<?= urlencode($day['calendar_date']) ?>&amp;view=list&amp;tampilan=<?= urlencode($tampilan) ?>#detail-date">Lihat alasan</a>
+            <a class="btn compact" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;tanggal=<?= urlencode($day['calendar_date']) ?>&amp;view=list&amp;tampilan=<?= urlencode($tampilan) ?>#detail-date">Lihat rincian</a>
           </li>
         <?php endforeach; ?>
       </ol>
@@ -178,7 +178,7 @@ $charityContextClass = match ($selectedDay['general_status'] ?? '') {
     <?php if ($selectedDay): ?>
       <p class="page-kicker">Rincian tanggal</p>
       <h3 id="detail-title"><?= htmlspecialchars($selectedDay['day_number']) ?> <?= htmlspecialchars($selectedDay['month_full']) ?> <?= htmlspecialchars($selectedDay['year']) ?></h3>
-      <p class="detail-meta"><?= htmlspecialchars($selectedDay['day_name_id']) ?> · Pilar <?= htmlspecialchars($selectedDay['day_pillar']) ?><br><?= htmlspecialchars($selectedDay['wib_interval_label']) ?></p>
+      <p class="detail-meta"><?= htmlspecialchars($selectedDay['day_name_id']) ?> · Pilar hari <?= htmlspecialchars($selectedDay['day_pillar']) ?><br><?= htmlspecialchars($selectedDay['wib_interval_label']) ?></p>
       <span class="badge <?= $badgeClass($selectedDay) ?>"><?= htmlspecialchars($selectedDay['status_label']) ?></span>
       <?php if (!empty($selectedDay['tier_label'])): ?><span class="badge badge-tier"><?= htmlspecialchars($selectedDay['tier_label']) ?></span><?php endif; ?>
 
@@ -189,7 +189,7 @@ $charityContextClass = match ($selectedDay['general_status'] ?? '') {
       </div>
 
       <?php if ($isBisnis): ?>
-        <h4 style="margin:28px 0 0">Catatan 4 kriteria buka bisnis</h4>
+        <h4 style="margin:28px 0 0">Empat kriteria membuka usaha</h4>
         <ol class="gate-list">
           <?php foreach ($selectedDay['checklist'] as $gateNum => $gate): ?>
             <li class="gate-item">

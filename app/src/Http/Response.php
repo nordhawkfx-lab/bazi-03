@@ -114,7 +114,10 @@ final class Response
         if ($domain !== '') {
             $cookieHeader .= "; Domain={$domain}";
         }
-        if ($secure) {
+        $isHttps = (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+            || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower((string)$_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https')
+            || (getenv('APP_ENV') === 'production');
+        if ($secure && $isHttps) {
             $cookieHeader .= '; Secure';
         }
         if ($httpOnly) {

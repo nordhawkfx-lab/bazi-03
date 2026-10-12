@@ -1,12 +1,12 @@
 <?php
 $mode = $dto['mode'] ?? 'beramal';
-$modeLabel = $mode === 'bisnis' ? 'Buka Bisnis' : 'Beramal';
+$modeLabel = $mode === 'bisnis' ? 'Buka Usaha' : 'Beramal';
 $month = $dto['month'] ?? '';
 ?>
 
 <article class="summary-report">
   <header class="summary-report-header">
-    <div><p class="page-kicker">Ringkasan personal · <?= htmlspecialchars($dto['member_profile']['name'] ?? '') ?></p><h1>Hari baik.<br><?= htmlspecialchars($modeLabel) ?>.</h1></div>
+    <div><p class="page-kicker">Ringkasan pribadi · <?= htmlspecialchars($dto['member_profile']['name'] ?? '') ?></p><h1>Hari Baik<br>untuk <?= htmlspecialchars($modeLabel) ?></h1></div>
     <div class="page-context"><strong>Periode 3 bulan</strong><?= htmlspecialchars($periodLabel ?? $dto['month_label'] ?? '') ?><br>Asia/Jakarta · WIB</div>
   </header>
 
@@ -16,7 +16,7 @@ $month = $dto['month'] ?? '';
     <a class="btn" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>">Kembali ke kalender</a>
   </div>
 
-  <div class="info-box"><strong><?= count($recommendedDays) ?> hari direkomendasikan dalam 3 bulan</strong><p><?= $mode === 'bisnis' ? 'Tanggal di bawah paling mendukung untuk buka bisnis menurut aturan profil ini.' : 'Tanggal di bawah berstatus Very Good atau Good untuk konteks beramal.' ?></p></div>
+  <div class="info-box"><strong><?= count($recommendedDays) ?> tanggal pilihan untuk 3 bulan</strong><p><?= $mode === 'bisnis' ? 'Tanggal berikut paling mendukung untuk membuka usaha berdasarkan aturan profil ini.' : 'Tanggal berikut berstatus Sangat baik atau Baik untuk beramal.' ?></p></div>
 
   <?php if (empty($recommendedDays)): ?>
     <p class="summary-all-empty">Belum ada tanggal yang memenuhi kriteria selama periode ini. Ketiga bulan tetap ditampilkan agar hasilnya transparan.</p>

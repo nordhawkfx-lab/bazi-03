@@ -12,9 +12,9 @@
     <h3>Panduan Kalender & Status</h3>
     
     <details open>
-      <summary>Apa arti status "Cocok untuk Buka Bisnis"?</summary>
+      <summary>Apa arti status "Cocok untuk membuka usaha"?</summary>
       <p>
-        Artinya tanggal tersebut cocok dengan 4 kriteria kalender buka bisnis:
+        Artinya tanggal tersebut cocok dengan empat kriteria untuk membuka usaha:
         (1) Cabang hari tidak bentrok dengan pilar hari kelahiran Anda, (2) Batang hari tidak termasuk elemen pantangan (Ji Shen),
         (3) Kitab Tongshu mencantumkan anjuran Buka Usaha (开市) di Jalur Kuning, dan (4) bebas dari hari Po, Yue Po, atau Sui Po.
       </p>
@@ -30,7 +30,7 @@
     <details>
       <summary>Apa arti tingkat "Bagus banget"?</summary>
       <p>
-        Tingkat ini adalah sinyal tambahan dari Tian Yi atau Yong Shen pada tanggal yang masuk daftar pendukung buka bisnis.
+        Tingkat ini adalah sinyal tambahan dari Tian Yi atau Yong Shen pada tanggal pilihan untuk membuka usaha.
       </p>
     </details>
 

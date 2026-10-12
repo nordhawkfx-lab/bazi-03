@@ -86,7 +86,8 @@ final class AdminController
         array $query = [],
         array $body = [],
         array $cookies = [],
-        string $clientIp = 'unknown'
+        string $clientIp = 'unknown',
+        array $files = []
     ): Response {
         $this->requestCookies = $cookies;
         $this->clientIp = $clientIp !== '' ? $clientIp : 'unknown';
@@ -138,8 +139,17 @@ final class AdminController
         if ($method === 'GET' && $path === '/admin/members/new') {
             return $this->showMemberNew($adminSession);
         }
+        if ($method === 'GET' && $path === '/admin/members/import') {
+            return $this->showMemberImport($adminSession);
+        }
+        if ($method === 'GET' && $path === '/admin/members/import/example') {
+            return $this->downloadMemberImportExample();
+        }
         if ($method === 'POST' && $path === '/actions/admin/members/create') {
             return $this->handleMemberCreate($adminSession, $body);
+        }
+        if ($method === 'POST' && $path === '/actions/admin/members/import') {
+            return $this->handleMemberImport($adminSession, $files['json_file'] ?? null);
         }
         if ($method === 'GET' && $path === '/admin/members/deleted') {
             return $this->showDeletedMembers($adminSession);
@@ -198,7 +208,7 @@ final class AdminController
         return $this->sessionService->validateSession($rawToken, SessionService::PRINCIPAL_ADMIN);
     }
 
-    private function showLogin(array $cookies): Response
+    private function showLogin(array $cookies, ?string $flashError = null, int $status = 200): Response
     {
         if ($this->resolveAdminSession($cookies)) {
             return Response::redirect('/admin/members', 303);
@@ -211,9 +221,10 @@ final class AdminController
         $html = $this->renderView('login.php', [
             'title' => 'Login Admin',
             'csrfToken' => $csrfToken,
+            'flashError' => $flashError,
         ]);
-        return Response::html($html)
-            ->withCookie(self::COOKIE_PREAUTH_CSRF, $csrfToken, time() + 900, '/', '', true, true, 'Strict');
+        return Response::html($html, $status)
+            ->withCookie(self::COOKIE_PREAUTH_CSRF, $csrfToken, time() + 86400, '/', '', true, true, 'Lax');
     }
 
     private function handleLogin(array $body): Response
@@ -265,17 +276,17 @@ final class AdminController
         // Simpan challenge_id di cookie sementara (pre-auth)
         $nextCsrf = $this->csrf->newToken();
         $response = Response::redirect('/admin/verifikasi', 303)
-            ->withCookie(self::COOKIE_CHALLENGE_NAME, $result['challenge_id'], time() + 600, '/', '', true, true, 'Strict')
-            ->withCookie(self::COOKIE_PREAUTH_CSRF, $nextCsrf, time() + 600, '/', '', true, true, 'Strict');
+            ->withCookie(self::COOKIE_CHALLENGE_NAME, $result['challenge_id'], time() + 3600, '/', '', true, true, 'Lax')
+            ->withCookie(self::COOKIE_PREAUTH_CSRF, $nextCsrf, time() + 86400, '/', '', true, true, 'Lax');
 
         if ($this->config->get('APP_ENV') !== 'production' && !empty($result['code'])) {
-            $response = $response->withCookie('blp_dev_otp', $result['code'], time() + 600);
+            $response = $response->withCookie('blp_dev_otp', $result['code'], time() + 3600);
         }
 
         return $response;
     }
 
-    private function showVerify(array $cookies): Response
+    private function showVerify(array $cookies, ?string $flashError = null, int $status = 200): Response
     {
         $challengeId = $cookies[self::COOKIE_CHALLENGE_NAME] ?? '';
         if ($challengeId === '') {
@@ -293,9 +304,10 @@ final class AdminController
             'challengeId' => $challengeId,
             'devOtp' => $devOtp,
             'csrfToken' => $csrfToken,
+            'flashError' => $flashError,
         ]);
-        return Response::html($html)
-            ->withCookie(self::COOKIE_PREAUTH_CSRF, $csrfToken, time() + 600, '/', '', true, true, 'Strict');
+        return Response::html($html, $status)
+            ->withCookie(self::COOKIE_PREAUTH_CSRF, $csrfToken, time() + 86400, '/', '', true, true, 'Lax');
     }
 
     private function handleVerify(array $body, array $cookies): Response
@@ -363,12 +375,20 @@ final class AdminController
         // Cookie hanya berisi reference acak. Secret terenkripsi di server dan langsung dihapus saat dibaca.
         $flashReference = (string)($cookies[self::COOKIE_FLASH_REFERENCE] ?? '');
         $displayPassword = null;
+        $bulkImportResult = null;
         if ($flashReference !== '') {
             $flash = $this->secretFlash->consume(
                 $flashReference,
                 (string)($cookies[self::COOKIE_SESSION_NAME] ?? '')
             );
             $displayPassword = $flash['secret'] ?? null;
+            if (is_string($displayPassword)) {
+                $decoded = json_decode($displayPassword, true);
+                if (is_array($decoded) && ($decoded['type'] ?? '') === 'bulk_member_import_v1') {
+                    $bulkImportResult = $decoded;
+                    $displayPassword = null;
+                }
+            }
         }
 
         $html = $this->renderView('members_list.php', [
@@ -378,8 +398,12 @@ final class AdminController
             'members' => $members,
             'filters' => $filters,
             'displayPassword' => $displayPassword,
+            'bulkImportResult' => $bulkImportResult,
             'invitationStatus' => in_array(($query['invite'] ?? ''), ['sent', 'failed', 'disabled', 'credential_error'], true)
                 ? (string)$query['invite']
+                : null,
+            'importStatus' => in_array(($query['import'] ?? ''), ['credential_error'], true)
+                ? (string)$query['import']
                 : null,
             'csrfToken' => $this->getCsrfToken(),
         ]);
@@ -401,6 +425,179 @@ final class AdminController
             'csrfToken' => $this->getCsrfToken(),
         ]);
         return Response::html($html);
+    }
+
+    private function showMemberImport(array $adminSession, ?string $flashError = null, int $status = 200): Response
+    {
+        $html = $this->renderView('member_import.php', [
+            'title' => 'Impor Member dari JSON',
+            'activeNav' => 'members',
+            'currentAdmin' => $adminSession,
+            'flashError' => $flashError,
+            'csrfToken' => $this->getCsrfToken(),
+        ]);
+        return Response::html($html, $status);
+    }
+
+    private function downloadMemberImportExample(): Response
+    {
+        $example = [
+            'schema_version' => '1.0',
+            'members' => [[
+                'name' => 'Budi Santoso',
+                'username' => 'budi.santoso',
+                'email' => 'budi@example.com',
+                'pilar_hari_natal' => [
+                    'batang' => 'Kayu Yang',
+                    'cabang' => 'Tikus',
+                ],
+                'yong_shen' => ['api'],
+                'ji_shen' => ['air'],
+                'birth_profile' => [
+                    'date' => '1990-05-17',
+                    'time' => '08:30',
+                    'timezone' => '+07:00',
+                    'place' => 'Jakarta',
+                    'jenis_kelamin' => 'laki-laki',
+                ],
+                'sections' => ['hari_bisnis', 'feng_shui_kerja'],
+                'active' => true,
+            ]],
+        ];
+
+        return Response::json($example)->withHeader(
+            'Content-Disposition',
+            'attachment; filename="contoh-import-member.json"'
+        );
+    }
+
+    private function handleMemberImport(array $adminSession, mixed $upload): Response
+    {
+        try {
+            $rows = $this->readMemberImportUpload($upload);
+            $results = $this->adminService->importMembers($adminSession, $rows);
+            $credentials = [];
+
+            foreach ($results as $result) {
+                $member = $result['member'];
+                $invitationStatus = 'disabled';
+                if ((bool)$this->config->get('EMAIL_DELIVERY_ENABLED', false)) {
+                    try {
+                        if ($this->otpEmailService === null) {
+                            throw new \RuntimeException('Layanan email belum tersedia.');
+                        }
+                        $this->otpEmailService->sendMemberInvitation(
+                            (string)($member['identity']['email'] ?? ''),
+                            (string)($member['identity']['name'] ?? ''),
+                            (string)($member['username_normalized'] ?? ''),
+                            (string)$result['display_password'],
+                            rtrim((string)$this->config->get('APP_BASE_URL'), '/') . '/login',
+                            (string)($member['id'] ?? '')
+                        );
+                        $invitationStatus = 'sent';
+                    } catch (Throwable $error) {
+                        ErrorReporter::report($error, 'admin.member_import_invitation');
+                        $invitationStatus = 'failed';
+                    }
+                }
+
+                $credentials[] = [
+                    'name' => (string)($member['identity']['name'] ?? ''),
+                    'username' => (string)($member['username_normalized'] ?? ''),
+                    'email' => (string)($member['identity']['email'] ?? ''),
+                    'password' => (string)$result['display_password'],
+                    'invitation_status' => $invitationStatus,
+                ];
+            }
+
+            try {
+                $secret = json_encode([
+                    'type' => 'bulk_member_import_v1',
+                    'created_count' => count($credentials),
+                    'credentials' => $credentials,
+                ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+                $reference = $this->secretFlash->issue(
+                    (string)($this->requestCookies[self::COOKIE_SESSION_NAME] ?? ''),
+                    'bulk-' . bin2hex(random_bytes(8)),
+                    $secret
+                );
+            } catch (Throwable $error) {
+                ErrorReporter::report($error, 'admin.member_import_secret_flash');
+                return Response::redirect(
+                    '/admin/members?import=credential_error&imported=' . count($credentials),
+                    303
+                );
+            }
+
+            return Response::redirect('/admin/members?imported=' . count($credentials), 303)
+                ->withCookie(self::COOKIE_FLASH_REFERENCE, $reference, time() + 300, '/', '', true, true, 'Strict');
+        } catch (InvalidArgumentException $error) {
+            return $this->showMemberImport($adminSession, $error->getMessage(), 400);
+        } catch (Throwable $error) {
+            ErrorReporter::report($error, 'admin.member_import');
+            return Response::html(
+                '<h1>Impor tidak dapat diproses</h1><p>Terjadi kesalahan internal. Tidak ada data parsial yang disimpan.</p>',
+                500
+            );
+        }
+    }
+
+    /** @return array<int,array<string,mixed>> */
+    private function readMemberImportUpload(mixed $upload): array
+    {
+        if (!is_array($upload)) {
+            throw new InvalidArgumentException('Pilih file JSON yang akan diimpor.', 400);
+        }
+        $errorCode = (int)($upload['error'] ?? UPLOAD_ERR_NO_FILE);
+        if ($errorCode !== UPLOAD_ERR_OK) {
+            $message = $errorCode === UPLOAD_ERR_INI_SIZE || $errorCode === UPLOAD_ERR_FORM_SIZE
+                ? 'Ukuran file melewati batas 1 MB.'
+                : 'File JSON gagal diunggah. Pilih ulang file lalu coba lagi.';
+            throw new InvalidArgumentException($message, 400);
+        }
+        $size = (int)($upload['size'] ?? 0);
+        if ($size < 1 || $size > 1024 * 1024) {
+            throw new InvalidArgumentException('Ukuran file harus antara 1 byte dan 1 MB.', 400);
+        }
+        $name = (string)($upload['name'] ?? '');
+        if (strtolower(pathinfo($name, PATHINFO_EXTENSION)) !== 'json') {
+            throw new InvalidArgumentException('Ekstensi file harus .json.', 400);
+        }
+        $tmpName = (string)($upload['tmp_name'] ?? '');
+        if ($tmpName === '' || !is_file($tmpName) || (PHP_SAPI !== 'cli' && !is_uploaded_file($tmpName))) {
+            throw new InvalidArgumentException('File unggahan tidak dapat dibaca.', 400);
+        }
+        $contents = file_get_contents($tmpName);
+        if (!is_string($contents)) {
+            throw new InvalidArgumentException('File unggahan tidak dapat dibaca.', 400);
+        }
+        if (str_starts_with($contents, "\xEF\xBB\xBF")) {
+            $contents = substr($contents, 3);
+        }
+
+        try {
+            $document = json_decode($contents, true, 64, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $error) {
+            throw new InvalidArgumentException('JSON tidak valid: ' . $error->getMessage(), 400, $error);
+        }
+        if (!is_array($document) || array_is_list($document)) {
+            throw new InvalidArgumentException('Akar JSON harus berupa object.', 400);
+        }
+        $unknownRootKeys = array_diff(array_keys($document), ['schema_version', 'members']);
+        if ($unknownRootKeys !== []) {
+            throw new InvalidArgumentException('Field akar tidak dikenal: ' . implode(', ', $unknownRootKeys) . '.', 400);
+        }
+        if (($document['schema_version'] ?? null) !== '1.0') {
+            throw new InvalidArgumentException('schema_version harus "1.0".', 400);
+        }
+        if (!isset($document['members']) || !is_array($document['members']) || !array_is_list($document['members'])) {
+            throw new InvalidArgumentException('Field members harus berupa array.', 400);
+        }
+        if ($document['members'] === [] || count($document['members']) > 100) {
+            throw new InvalidArgumentException('File JSON harus memuat 1-100 member.', 400);
+        }
+
+        return $document['members'];
     }
 
     private function handleMemberCreate(array $adminSession, array $body): Response
@@ -740,10 +937,17 @@ final class AdminController
 
     private function validPreAuthCsrf(array $body, array $cookies): bool
     {
-        return $this->csrf->verifyDoubleSubmit(
-            (string)($body['csrf_token'] ?? ''),
-            (string)($cookies[self::COOKIE_PREAUTH_CSRF] ?? '')
-        );
+        $submitted = (string)($body['csrf_token'] ?? '');
+        $cookieToken = (string)($cookies[self::COOKIE_PREAUTH_CSRF] ?? '');
+        $valid = $this->csrf->verifyDoubleSubmit($submitted, $cookieToken);
+        if (!$valid && $this->config->get('APP_ENV') !== 'production') {
+            error_log(sprintf(
+                "[CSRF FAIL] PreAuth CSRF mismatch. Form token len: %d, Cookie token len: %d",
+                strlen($submitted),
+                strlen($cookieToken)
+            ));
+        }
+        return $valid;
     }
 
     private function validSessionCsrf(array $body, array $cookies): bool
@@ -757,7 +961,14 @@ final class AdminController
 
     private function csrfFailure(): Response
     {
-        return Response::html('<h1>403 Permintaan Ditolak</h1><p>Sesi keamanan form tidak valid.</p>', 403);
+        return Response::html(
+            '<div style="max-width:440px;margin:50px auto;font-family:-apple-system,sans-serif;background:#161b22;color:#c9d1d9;padding:24px;border-radius:8px;border:1px solid #30363d;text-align:center;">'
+            . '<h1 style="font-size:1.4rem;color:#f85149;margin-bottom:12px;">403 Permintaan Ditolak</h1>'
+            . '<p style="color:#8b949e;margin-bottom:20px;">Sesi keamanan form tidak valid.</p>'
+            . '<a href="/admin/login" style="display:inline-block;background:#238636;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:600;">Kembali ke Halaman Login</a>'
+            . '</div>',
+            403
+        );
     }
 
     private function renderView(string $viewFile, array $data = []): string

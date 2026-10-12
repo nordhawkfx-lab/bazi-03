@@ -35,6 +35,7 @@ use App\Core\SystemClock;
 use App\Email\EmailLogRepository;
 use App\Email\OtpEmailService;
 use App\Email\ResendTransport;
+use App\Email\SmtpTransport;
 use App\Email\ResendWebhookController;
 use App\FengShui\FengShuiWorkService;
 use App\RuleEngine\RuleEvaluator;
@@ -68,12 +69,24 @@ $secretFlash = new SecretFlashService($storageRoot, (string)$config->get('OTP_HM
 $emailLogs = new EmailLogRepository($storageRoot, $clock);
 $otpEmailService = null;
 if ((bool)$config->get('EMAIL_DELIVERY_ENABLED', false)) {
-    $resendTransport = new ResendTransport(
-        (string)$config->get('RESEND_API_KEY', ''),
-        (string)$config->get('SENDER_EMAIL', ''),
-        (string)$config->get('SENDER_NAME', 'Life Path Private')
-    );
-    $otpEmailService = new OtpEmailService($resendTransport, $emailLogs);
+    $smtpHost = (string)$config->get('SMTP_HOST', '');
+    if ($smtpHost !== '') {
+        $emailTransport = new SmtpTransport(
+            $smtpHost,
+            (int)$config->get('SMTP_PORT', 465),
+            (string)$config->get('SMTP_USERNAME', ''),
+            (string)$config->get('SMTP_PASSWORD', ''),
+            (string)$config->get('SENDER_EMAIL', ''),
+            (string)$config->get('SENDER_NAME', 'Life Path Private')
+        );
+    } else {
+        $emailTransport = new ResendTransport(
+            (string)$config->get('RESEND_API_KEY', ''),
+            (string)$config->get('SENDER_EMAIL', ''),
+            (string)$config->get('SENDER_NAME', 'Life Path Private')
+        );
+    }
+    $otpEmailService = new OtpEmailService($emailTransport, $emailLogs);
 }
 $resendWebhookController = new ResendWebhookController(
     $emailLogs,
@@ -170,7 +183,7 @@ if ($path === '/webhooks/resend') {
 
 // Rute Admin
 if (str_starts_with($uri, '/admin') || str_starts_with($uri, '/actions/admin')) {
-    $response = $adminController->handle($method, $uri, $_GET, $_POST, $cookies, $clientIp);
+    $response = $adminController->handle($method, $uri, $_GET, $_POST, $cookies, $clientIp, $_FILES ?? []);
     $response->send();
     exit;
 }

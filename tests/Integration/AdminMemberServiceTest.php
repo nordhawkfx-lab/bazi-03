@@ -478,4 +478,71 @@ final class AdminMemberServiceTest
         $this->assertEquals($first['member']['id'], $this->authIndex->findByUsername('member.pertama')['subject_id']);
         $this->assertEquals($second['member']['id'], $this->authIndex->findByUsername('member.kedua')['subject_id']);
     }
+
+    public function testBulkImportCreatesMembersInOneBatch(): void
+    {
+        $results = $this->adminService->importMembers($this->assistantSession, [
+            [
+                'name' => 'Impor Satu',
+                'username' => 'impor.satu',
+                'email' => 'satu@example.com',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['fire'],
+                'ji_shen' => ['water'],
+                'sections' => ['hari_bisnis'],
+                'active' => true,
+            ],
+            [
+                'name' => 'Impor Dua',
+                'username' => 'impor.dua',
+                'email' => 'dua@example.com',
+                'natal_day_pillar' => '丙寅',
+                'yong_shen' => ['earth'],
+                'ji_shen' => ['wood'],
+            ],
+        ]);
+
+        $this->assertEquals(2, count($results));
+        foreach ($results as $result) {
+            $this->assertTrue(strlen($result['display_password']) >= 16);
+            $stored = $this->memberRepo->findById($result['member']['id']);
+            $this->assertTrue($stored !== null);
+            $this->assertTrue(password_verify($result['display_password'], $stored['password_hash']));
+        }
+        $this->assertTrue($this->authIndex->findByUsername('impor.satu') !== null);
+        $this->assertTrue($this->authIndex->findByUsername('impor.dua') !== null);
+    }
+
+    public function testBulkImportRollsBackEntireBatchWhenOneRowFails(): void
+    {
+        $rejected = false;
+        try {
+            $this->adminService->importMembers($this->assistantSession, [
+                [
+                    'name' => 'Valid Tetapi Harus Rollback',
+                    'username' => 'batch.valid',
+                    'email' => 'valid@example.com',
+                    'natal_day_pillar' => '甲子',
+                    'yong_shen' => ['fire'],
+                    'ji_shen' => ['water'],
+                ],
+                [
+                    'name' => 'Elemen Tidak Valid',
+                    'username' => 'batch.invalid',
+                    'email' => 'invalid@example.com',
+                    'natal_day_pillar' => '丙寅',
+                    'yong_shen' => ['elemen_palsu'],
+                    'ji_shen' => ['wood'],
+                ],
+            ]);
+        } catch (InvalidArgumentException $error) {
+            $rejected = true;
+            $this->assertTrue(str_contains($error->getMessage(), 'Baris 2'));
+        }
+
+        $this->assertTrue($rejected, 'Batch tidak valid harus ditolak');
+        $this->assertEquals(0, $this->memberRepo->listMembers()['total']);
+        $this->assertEquals(null, $this->authIndex->findByUsername('batch.valid'));
+        $this->assertEquals(null, $this->authIndex->findByUsername('batch.invalid'));
+    }
 }

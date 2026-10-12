@@ -160,6 +160,8 @@ final class CalendarRouteTest
         // 2. GET /login -> ambil CSRF token
         $loginPageResp = $this->calendarController->handle('GET', '/login');
         $this->assertEquals(200, $loginPageResp->getStatusCode());
+        $this->assertTrue(str_contains($loginPageResp->getBody(), '/assets/djnordhawk-logo.png'));
+        $this->assertTrue(str_contains($loginPageResp->getBody(), 'www.bazilifepath.com'));
         $csrfCookie = $loginPageResp->getCookie(CalendarController::COOKIE_CSRF_NAME);
         $this->assertTrue(!empty($csrfCookie), 'CSRF cookie must be emitted on GET /login');
 
@@ -204,9 +206,11 @@ final class CalendarRouteTest
         );
         $this->assertEquals(200, $calResp->getStatusCode());
         $body = $calResp->getBody();
-        $this->assertTrue(str_contains($body, 'Untuk Buka Bisnis'), 'Page must contain Buka Bisnis mode label');
+        $this->assertTrue(str_contains($body, 'Buka Usaha'), 'Page must contain Buka Usaha mode label');
         $this->assertTrue(str_contains($body, 'Budi Santoso'), 'Page must contain member name');
-        $this->assertTrue(str_contains($body, 'Catatan 4 kriteria buka bisnis'), 'Page must contain buka bisnis criteria notes');
+        $this->assertTrue(str_contains($body, 'Empat kriteria membuka usaha'), 'Page must contain buka usaha criteria notes');
+        $this->assertTrue(str_contains($body, '/assets/djnordhawk-logo.png'), 'Logo must appear in the shared member layout');
+        $this->assertTrue(str_contains($body, 'www.bazilifepath.com'), 'Website address must appear in the shared member layout');
         $this->assertTrue(str_contains($body, 'href="/arah-personal"'), 'Menu Arah Personal harus muncul di navigasi kiri');
         $this->assertTrue(!str_contains($body, 'class="personal-directions"'), 'Matriks arah personal tidak boleh memenuhi halaman kalender');
 
@@ -269,7 +273,7 @@ final class CalendarRouteTest
         $this->assertTrue(str_contains($html, 'Oktober 2026'));
         $this->assertTrue(str_contains($html, 'November 2026'));
         $this->assertTrue(str_contains($html, 'Desember 2026'));
-        $this->assertTrue(str_contains($html, 'direkomendasikan dalam 3 bulan'));
+        $this->assertTrue(str_contains($html, 'tanggal pilihan untuk 3 bulan'));
 
         $jsonResponse = $this->calendarController->handle(
             'GET',
@@ -322,7 +326,7 @@ final class CalendarRouteTest
         $this->assertTrue(str_contains($documentsBody, 'href="/dokumen/feng-shui-kerja"'));
         $this->assertTrue(str_contains($documentsBody, 'Kalender Amal 3 Bulan'));
         $this->assertTrue(str_contains($documentsBody, 'href="/kalender/ringkasan?mode=beramal"'));
-        $this->assertTrue(str_contains($documentsBody, 'Kalender Business 3 Bulan'));
+        $this->assertTrue(str_contains($documentsBody, 'Kalender Buka Usaha 3 Bulan'));
         $this->assertTrue(str_contains($documentsBody, 'href="/kalender/ringkasan?mode=bisnis"'));
 
         $printableResp = $this->calendarController->handle('GET', '/dokumen/feng-shui-kerja', [], [], $cookies);

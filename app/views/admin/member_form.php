@@ -239,7 +239,7 @@ $currentNatalBranch = mb_substr($currentNatalDayPillar, 1, 1);
       <?php
       $memberSections = $member['sections'] ?? [];
       $availableSections = [
-        'hari_bisnis' => 'Kalender Buka Bisnis',
+        'hari_bisnis' => 'Kalender Buka Usaha',
         'beramal' => 'Kalender Beramal',
         'tian_yi' => 'Bintang Tian Yi',
         'tai_ji' => 'Bintang Tai Ji',
@@ -250,6 +250,8 @@ $currentNatalBranch = mb_substr($currentNatalDayPillar, 1, 1);
         'remedy_bisnis' => 'Panduan Remedy Bisnis',
         'remedy_relasi' => 'Panduan Remedy Relasi',
         'feng_shui_kerja' => 'Feng Shui Kerja & Lingkungan Fisik',
+        'cara_berdoa' => 'Cara Berdoa',
+        'puasa_apit_weton' => 'Tata Cara Puasa Apit Weton',
       ];
       foreach ($availableSections as $secKey => $secTitle): ?>
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; background:#0d1117; padding:8px 12px; border-radius:6px; border:1px solid var(--border);">

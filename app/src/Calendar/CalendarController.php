@@ -144,7 +144,7 @@ final class CalendarController
         ]);
 
         return Response::html($html, $status)
-            ->withCookie(self::COOKIE_CSRF_NAME, $csrfToken, time() + 3600);
+            ->withCookie(self::COOKIE_CSRF_NAME, $csrfToken, time() + 86400);
     }
 
     /**
@@ -311,7 +311,7 @@ final class CalendarController
 
         $csrfToken = $this->getOrCreateCsrfToken($cookies);
         $html = $this->renderView('calendar.php', [
-            'title' => ($dto['mode'] === 'bisnis' ? 'Buka Bisnis' : 'Beramal') . ' - Kalender Pribadi',
+            'title' => ($dto['mode'] === 'bisnis' ? 'Buka Usaha' : 'Beramal') . ' - Kalender Pribadi',
             'activeNav' => 'kalender',
             'currentMember' => $member,
             'dto' => $dto,
@@ -466,7 +466,7 @@ final class CalendarController
 
         $csrfToken = $this->getOrCreateCsrfToken($cookies);
         $html = $this->renderView('calendar_summary.php', [
-            'title' => 'Ringkasan 3 Bulan ' . ($dto['mode'] === 'bisnis' ? 'Buka Bisnis' : 'Beramal'),
+            'title' => 'Ringkasan 3 Bulan ' . ($dto['mode'] === 'bisnis' ? 'Buka Usaha' : 'Beramal'),
             'activeNav' => 'kalender',
             'currentMember' => $member,
             'dto' => $dto,
@@ -523,8 +523,8 @@ final class CalendarController
                 'id' => 'live-calendar-business-3-months',
                 'type' => 'summary',
                 'format' => 'LIVE',
-                'title' => 'Kalender Business 3 Bulan',
-                'description' => 'Ringkasan hari baik business untuk 3 bulan berjalan. Buka lalu klik Cetak / Simpan PDF.',
+                'title' => 'Kalender Buka Usaha 3 Bulan',
+                'description' => 'Ringkasan hari baik untuk membuka usaha selama 3 bulan. Buka lalu pilih Cetak / Simpan PDF.',
                 'updated_at_label' => 'Live',
                 'size_label' => 'Siap cetak PDF',
                 'href' => '/kalender/ringkasan?mode=bisnis' . $previewSuffix,

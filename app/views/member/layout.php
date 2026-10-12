@@ -22,6 +22,12 @@ $activeNav = ($activeNav ?? '') === 'panduan' ? 'insight' : ($activeNav ?? '');
 <body class="<?= $isMemberArea ? 'portal-body' : 'public-body' ?>">
   <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
 
+  <div class="print-branding" aria-hidden="true">
+    <img src="/assets/djnordhawk-logo.png" alt="">
+    <span>www.bazilifepath.com</span>
+  </div>
+  <div class="print-site-footer" aria-hidden="true">www.bazilifepath.com</div>
+
   <?php if (!empty($previewBanner)): ?>
     <div class="preview-banner" role="region" aria-label="Mode pratinjau administrator">
       <strong>PRATINJAU ADMINISTRATOR</strong>
@@ -33,16 +39,15 @@ $activeNav = ($activeNav ?? '') === 'panduan' ? 'insight' : ($activeNav ?? '');
   <?php if ($isMemberArea): ?>
     <div class="portal-shell">
       <aside class="portal-sidebar" id="portal-navigation" aria-label="Navigasi utama">
-        <a class="portal-brand" href="/kalender">
-          <span class="portal-brand-mark" aria-hidden="true">LP</span>
-          <span><strong>Life Path</strong><small>Private Office</small></span>
+        <a class="portal-brand" href="/kalender" aria-label="DJNordhawk Life Path">
+          <img class="brand-logo" src="/assets/djnordhawk-logo.png" alt="DJNordhawk">
         </a>
 
         <p class="portal-nav-label">Ruang Anda</p>
         <nav class="portal-nav">
           <a class="portal-nav-link <?= $activeNav === 'kalender' ? 'active' : '' ?>" href="/kalender" <?= $activeNav === 'kalender' ? 'aria-current="page"' : '' ?>>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-            <span>Kalender Hoki</span>
+            <span>Kalender Hari Baik</span>
           </a>
           <a class="portal-nav-link <?= $activeNav === 'arah-personal' ? 'active' : '' ?>" href="/arah-personal" <?= $activeNav === 'arah-personal' ? 'aria-current="page"' : '' ?>>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
@@ -59,6 +64,7 @@ $activeNav = ($activeNav ?? '') === 'panduan' ? 'insight' : ($activeNav ?? '');
         </nav>
 
         <div class="portal-sidebar-footer">
+          <a class="portal-site-link" href="https://www.bazilifepath.com">www.bazilifepath.com</a>
           <nav class="portal-utility-nav" aria-label="Menu tambahan">
             <a href="/bantuan">Bantuan</a>
             <a href="/privasi">Privasi</a>
@@ -91,6 +97,12 @@ $activeNav = ($activeNav ?? '') === 'panduan' ? 'insight' : ($activeNav ?? '');
       </div>
     </div>
   <?php else: ?>
+    <?php if (($activeNav ?? '') !== 'login'): ?>
+      <header class="public-brand-bar">
+        <a href="/login" aria-label="DJNordhawk Life Path"><img class="brand-logo" src="/assets/djnordhawk-logo.png" alt="DJNordhawk"></a>
+        <a href="https://www.bazilifepath.com">www.bazilifepath.com</a>
+      </header>
+    <?php endif; ?>
     <main id="main-content" class="public-main">
       <?= $content ?? '' ?>
     </main>

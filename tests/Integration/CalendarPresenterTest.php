@@ -102,7 +102,7 @@ final class CalendarPresenterTest
         }
 
         $this->assertTrue($eligibleDay !== null, 'Tanggal 2026-10-13 harus ada');
-        $this->assertEquals('Cocok untuk Buka Bisnis', $eligibleDay['status_label']);
+        $this->assertEquals('Cocok untuk membuka usaha', $eligibleDay['status_label']);
         $this->assertEquals('BIASA', $eligibleDay['business_quality_tier']);
         $this->assertEquals('Biasa', $eligibleDay['tier_label']);
 
@@ -229,10 +229,10 @@ final class CalendarPresenterTest
         $this->assertEquals('beramal', $dto['mode']);
         $this->assertTrue(!empty($dto['days'][0]['general_status']));
         $expectedLabels = [
-            'SANGAT_BAIK' => 'Very Good',
-            'BAIK' => 'Good',
+            'SANGAT_BAIK' => 'Sangat baik',
+            'BAIK' => 'Baik',
             'NORMAL' => 'Normal',
-            'BURUK' => 'Bad',
+            'BURUK' => 'Buruk',
         ];
         foreach ($dto['days'] as $day) {
             $this->assertEquals($expectedLabels[$day['general_status']], $day['status_label']);

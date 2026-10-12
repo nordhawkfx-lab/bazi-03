@@ -27,7 +27,7 @@ Prototype front-end untuk portal internal khusus klien. Folder ini sengaja berdi
 ## Arah implementasi setelah SRS
 
 1. Tetapkan role dan lifecycle akun klien.
-2. Definisikan sumber perhitungan Kalender Hoki dan penjelasan setiap skor.
+2. Definisikan sumber perhitungan Kalender Hari Baik dan penjelasan setiap skor.
 3. Petakan modul konsultasi, dokumen, notifikasi, dan support.
 4. Pilih auth, database, audit log, serta kebijakan privasi/retensi data.
 5. Migrasikan prototype ke stack produksi yang disepakati.
