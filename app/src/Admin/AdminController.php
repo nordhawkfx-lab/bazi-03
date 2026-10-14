@@ -263,13 +263,16 @@ final class AdminController
                     (string)$result['expires_at'],
                     (string)$result['admin_id']
                 );
-            } catch (Throwable) {
-                $html = $this->renderView('login.php', [
-                    'title' => 'Login Admin',
-                    'csrfToken' => $this->getCsrfToken(),
-                    'flashError' => 'Kode OTP belum dapat dikirim. Silakan coba lagi beberapa saat.',
-                ]);
-                return Response::html($html, 503);
+            } catch (Throwable $mailError) {
+                if ($this->config->get('APP_ENV') === 'production') {
+                    $html = $this->renderView('login.php', [
+                        'title' => 'Login Admin',
+                        'csrfToken' => $this->getCsrfToken(),
+                        'flashError' => 'Kode OTP belum dapat dikirim. Silakan coba lagi beberapa saat.',
+                    ]);
+                    return Response::html($html, 503);
+                }
+                error_log('[DEV WARNING] Pengiriman email OTP gagal di non-production: ' . $mailError->getMessage());
             }
         }
 
@@ -333,9 +336,11 @@ final class AdminController
                 ->withCookie('blp_dev_otp', '', time() - 3600); // Bersihkan challenge & dev OTP
         } catch (Throwable) {
             $this->throttle->recordFailure($throttleKey, $this->clientIp);
+            $devOtp = ($this->config->get('APP_ENV') !== 'production') ? ($cookies['blp_dev_otp'] ?? null) : null;
             $html = $this->renderView('verify.php', [
                 'title' => 'Verifikasi OTP Admin',
                 'challengeId' => $challengeId,
+                'devOtp' => $devOtp,
                 'csrfToken' => $this->getCsrfToken(),
                 'flashError' => 'Kode OTP salah atau telah kadaluarsa.',
             ]);

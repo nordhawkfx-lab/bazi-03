@@ -149,22 +149,13 @@ $txManager->transactional(function (TransactionContext $ctx) use (
         echo "[EXISTS]  Member Bisnis   : {$mBisnisUser}\n";
     }
 
-    // 5. Metadata dokumen contoh (data privat, di luar public webroot).
+    // 5. Inisialisasi struktur dokumen member (kosong secara default; dokumen live digenerate otomatis).
     $beramalDocumentsPath = 'member-content/documents/member-beramal-001.json';
     if ($ctx->readJson($beramalDocumentsPath) === null) {
         $ctx->writeJson($beramalDocumentsPath, [
             'schema_version' => '1.0.0',
             'member_id' => 'member-beramal-001',
-            'documents' => [[
-                'id' => 'summary-beramal-2026-10',
-                'type' => 'summary',
-                'format' => 'LIVE',
-                'title' => 'Ringkasan Hari Baik untuk Beramal · Oktober 2026',
-                'description' => 'Daftar hari berstatus Sangat Baik atau Baik beserta interval WIB.',
-                'updated_at_label' => 'Oktober 2026',
-                'size_label' => 'Generated live',
-                'href' => '/kalender/ringkasan?mode=beramal&bulan=2026-10',
-            ]],
+            'documents' => [],
         ]);
     }
 
@@ -173,28 +164,7 @@ $txManager->transactional(function (TransactionContext $ctx) use (
         $ctx->writeJson($bisnisDocumentsPath, [
             'schema_version' => '1.0.0',
             'member_id' => 'member-bisnis-001',
-            'documents' => [
-                [
-                    'id' => 'summary-beramal-2026-10',
-                    'type' => 'summary',
-                    'format' => 'LIVE',
-                    'title' => 'Ringkasan Hari Baik untuk Beramal · Oktober 2026',
-                    'description' => 'Daftar hari berstatus Sangat Baik atau Baik beserta interval WIB.',
-                    'updated_at_label' => 'Oktober 2026',
-                    'size_label' => 'Generated live',
-                    'href' => '/kalender/ringkasan?mode=beramal&bulan=2026-10',
-                ],
-                [
-                    'id' => 'summary-bisnis-2026-10',
-                    'type' => 'summary',
-                    'format' => 'LIVE',
-                    'title' => 'Ringkasan Hari Baik untuk Buka Bisnis · Oktober 2026',
-                    'description' => 'Tanggal yang lolos seluruh empat syarat bisnis untuk profil Anda.',
-                    'updated_at_label' => 'Oktober 2026',
-                    'size_label' => 'Generated live',
-                    'href' => '/kalender/ringkasan?mode=bisnis&bulan=2026-10',
-                ],
-            ],
+            'documents' => [],
         ]);
     }
 });

@@ -7,8 +7,9 @@
 
     <?php if (!empty($devOtp)): ?>
       <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; padding: 12px; margin-bottom: 20px; font-size: 0.9rem; color: #60a5fa; text-align: center;">
-        <span style="display: block; margin-bottom: 4px;">Kode OTP (Mode Pengembangan):</span>
-        <code style="font-size: 1.4rem; font-weight: bold; color: #fff; background: rgba(0,0,0,0.4); padding: 4px 12px; border-radius: 6px; letter-spacing: 3px;"><?= htmlspecialchars($devOtp) ?></code>
+        <span style="display: block; margin-bottom: 6px;">Kode OTP (Mode Pengembangan):</span>
+        <code id="devOtpCode" style="font-size: 1.4rem; font-weight: bold; color: #fff; background: rgba(0,0,0,0.4); padding: 4px 12px; border-radius: 6px; letter-spacing: 3px; cursor: pointer; display: inline-block;" title="Klik untuk isi otomatis" onclick="document.getElementById('code').value='<?= htmlspecialchars($devOtp, ENT_QUOTES) ?>'"><?= htmlspecialchars($devOtp) ?></code>
+        <div style="margin-top: 6px; font-size: 0.78rem; color: var(--text-muted); cursor: pointer;" onclick="document.getElementById('code').value='<?= htmlspecialchars($devOtp, ENT_QUOTES) ?>'">(Klik kode untuk isi otomatis)</div>
       </div>
     <?php endif; ?>
 

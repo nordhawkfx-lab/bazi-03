@@ -406,6 +406,38 @@ final class CalendarController
                 array_push($recommendedDays, ...$monthRecommendedDays);
                 $mode = $monthDto['mode'];
             }
+        } catch (ModeNotPermittedException $e) {
+            $html = $this->renderView('error.php', [
+                'title' => 'Mode Tidak Tersedia',
+                'heading' => 'Mode Tidak Tersedia',
+                'message' => $e->getMessage(),
+                'currentMember' => $member,
+            ]);
+            return Response::html($html, 404);
+        } catch (HorizonAccessDeniedException $e) {
+            $html = $this->renderView('error.php', [
+                'title' => 'Akses Ditolak - Di Luar Horizon',
+                'heading' => '403 Akses Ditolak',
+                'message' => "Bulan {$e->getMonth()} berada di luar horizon akses akun Anda (3 bulan WIB).",
+                'currentMember' => $member,
+            ]);
+            return Response::html($html, 403);
+        } catch (CalendarUnavailableException $e) {
+            $html = $this->renderView('error.php', [
+                'title' => 'Data Kalender Belum Tersedia',
+                'heading' => '503 Data Belum Tersedia',
+                'message' => "Data kalender untuk bulan {$e->getMonth()} sedang dipersiapkan dan belum tersedia.",
+                'currentMember' => $member,
+            ]);
+            return Response::html($html, 503);
+        } catch (InvalidArgumentException $e) {
+            $html = $this->renderView('error.php', [
+                'title' => 'Parameter Tidak Sah',
+                'heading' => '400 Permintaan Tidak Sah',
+                'message' => $e->getMessage(),
+                'currentMember' => $member,
+            ]);
+            return Response::html($html, 400);
         } catch (Throwable $error) {
             $reference = ErrorReporter::report($error, 'member.calendar_summary');
             $html = $this->renderView('error.php', [

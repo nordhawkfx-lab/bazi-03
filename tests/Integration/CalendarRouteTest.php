@@ -413,6 +413,44 @@ final class CalendarRouteTest
         $this->assertTrue(str_contains($resp->getBody(), '404 Mode Tidak Ditemukan'), 'Must return 404 error');
     }
 
+    public function testCalendarSummaryForbiddenModeReturns404(): void
+    {
+        $memberId = 'member-rt-003b';
+        $username = 'dani.pedrosa.summary';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username) {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Dani Summary',
+                'email' => 'dani.summary@example.com',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['fire'],
+                'ji_shen' => ['water'],
+                'sections' => ['hari_bisnis'], // Tidak punya section 'beramal'
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+
+        $sessionToken = $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId) {
+            return $this->sessionService->createMemberSession($ctx, $memberId, 1);
+        });
+
+        $resp = $this->calendarController->handle(
+            'GET',
+            '/kalender/ringkasan',
+            ['mode' => 'beramal'],
+            [],
+            [CalendarController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+
+        $this->assertEquals(404, $resp->getStatusCode());
+        $this->assertTrue(str_contains($resp->getBody(), 'Mode Tidak Tersedia'));
+        $this->assertTrue(str_contains($resp->getBody(), 'tidak aktif untuk akun Anda'));
+    }
+
+
     public function testAdminPreviewCalendarAccess(): void
     {
         // 1. Buat admin
