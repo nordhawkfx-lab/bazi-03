@@ -208,7 +208,8 @@ final class CalendarRouteTest
         $body = $calResp->getBody();
         $this->assertTrue(str_contains($body, 'Buka Usaha'), 'Page must contain Buka Usaha mode label');
         $this->assertTrue(str_contains($body, 'Budi Santoso'), 'Page must contain member name');
-        $this->assertTrue(str_contains($body, 'Empat kriteria membuka usaha'), 'Page must contain buka usaha criteria notes');
+        $this->assertTrue(str_contains($body, 'Clash dan Ji Shen selalu menggugurkan'), 'Page must explain primary safety gates');
+        $this->assertTrue(str_contains($body, 'Officer memengaruhi skor'), 'Page must explain Officer score policy');
         $this->assertTrue(str_contains($body, '/assets/djnordhawk-logo.png'), 'Logo must appear in the shared member layout');
         $this->assertTrue(str_contains($body, 'www.bazilifepath.com'), 'Website address must appear in the shared member layout');
         $this->assertTrue(str_contains($body, 'href="/arah-personal"'), 'Menu Arah Personal harus muncul di navigasi kiri');
@@ -291,6 +292,25 @@ final class CalendarRouteTest
             $jsonResponse->getHeader('Content-Disposition'),
             'ringkasan-bisnis-3-bulan-2026-10-sd-2026-12.json'
         ));
+        foreach (['operasi', 'diagnosa', 'renovasi_mulai', 'kontrak'] as $mode) {
+            $query = ['mode' => $mode, 'format' => 'json'];
+            if ($mode === 'renovasi_mulai') $query += ['door_direction' => 'north', 'renovation_area' => 'northeast'];
+            $response = $this->calendarController->handle('GET', '/kalender/ringkasan', $query, [], $cookies);
+            $this->assertEquals(200, $response->getStatusCode());
+            $data = json_decode($response->getBody(), true, 512, JSON_THROW_ON_ERROR);
+            $this->assertTrue(count($data['recommended_days']) > 0, 'Safe neutral dates should be exported');
+            if ($mode === 'renovasi_mulai') $this->assertEquals(['door_direction' => 'north', 'renovation_area' => 'northeast'], $data['activity_context']);
+            foreach ($data['recommended_days'] as $day) {
+                $this->assertTrue(in_array($day['status'], ['Biasa', 'Bagus'], true));
+                $branch = mb_substr($day['day_pillar'], 1, 1);
+                $stem = mb_substr($day['day_pillar'], 0, 1);
+                $this->assertTrue($branch !== '午', 'Natal 子 must never receive a 午 recommendation');
+                $this->assertTrue(!in_array($stem, ['壬', '癸'], true), 'Ji water stem must never be exported');
+                $this->assertTrue(is_int($day['score']) && $day['score'] >= 0 && $day['score'] <= 100);
+            }
+        }
+        $invalidContext = $this->calendarController->handle('GET', '/kalender', ['mode' => 'renovasi_mulai', 'door_direction' => ['north']], [], $cookies);
+        $this->assertEquals(400, $invalidContext->getStatusCode());
     }
 
     public function testFengShuiAnalysisDocumentUsesSamePrintablePage(): void

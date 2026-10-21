@@ -1,7 +1,20 @@
 <?php
 $mode = $dto['mode'] ?? 'beramal';
-$modeLabel = $mode === 'bisnis' ? 'Buka Usaha' : 'Beramal';
+$modeLabel = $dto['mode_meta']['label'] ?? ($mode === 'bisnis' ? 'Buka Usaha' : 'Beramal');
+$isActivityMode = !empty($dto['is_activity_mode']);
 $month = $dto['month'] ?? '';
+$activityContext = $dto['activity_context'] ?? [];
+$contextQuery = (string)($dto['context_query'] ?? '');
+if (!empty($previewBanner) && !empty($currentMember['id'])) {
+    $contextQuery .= ($contextQuery !== '' ? '&' : '') . 'preview_member_id=' . rawurlencode((string)$currentMember['id']);
+}
+$contextSuffix = $contextQuery !== '' ? '&amp;' . htmlspecialchars($contextQuery) : '';
+$summaryBadgeClass = static fn(array $day): string => match ($day['selection_status'] ?? '') {
+    'good' => 'badge-good',
+    'neutral' => 'badge-normal',
+    'bad' => 'badge-ineligible',
+    default => 'badge-unknown',
+};
 ?>
 
 <article class="summary-report">
@@ -12,11 +25,14 @@ $month = $dto['month'] ?? '';
 
   <div class="page-actions no-print" style="margin-bottom:32px">
     <button class="btn primary" type="button" data-print-page>Cetak / Simpan PDF</button>
-    <a class="btn" href="/kalender/ringkasan?mode=<?= urlencode($mode) ?>&amp;format=json">Unduh JSON 3 bulan</a>
-    <a class="btn" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>">Kembali ke kalender</a>
+    <a class="btn" href="/kalender/ringkasan?mode=<?= urlencode($mode) ?>&amp;format=json<?= $contextSuffix ?>">Unduh JSON 3 bulan</a>
+    <a class="btn" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?><?= $contextSuffix ?>">Kembali ke kalender</a>
   </div>
 
-  <div class="info-box"><strong><?= count($recommendedDays) ?> tanggal pilihan untuk 3 bulan</strong><p><?= $mode === 'bisnis' ? 'Tanggal berikut paling mendukung untuk membuka usaha berdasarkan aturan profil ini.' : 'Tanggal berikut berstatus Sangat baik atau Baik untuk beramal.' ?></p></div>
+  <?php if ($activityContext !== []): ?>
+    <p class="mode-note"><?php $contextLabels = []; foreach ($activityContext as $key => $value) $contextLabels[] = \App\Calendar\ActivityContext::FIELDS[$key] . ': ' . (\App\Calendar\ActivityContext::DIRECTIONS[$value] ?? 'Tengah'); ?><?= htmlspecialchars(implode(' · ', $contextLabels)) ?></p>
+  <?php endif; ?>
+  <div class="info-box"><strong><?= count($recommendedDays) ?> tanggal pilihan untuk 3 bulan</strong><p>Tanggal berikut berstatus Biasa atau Bagus dan lolos seluruh syarat utama.</p></div>
 
   <?php if (empty($recommendedDays)): ?>
     <p class="summary-all-empty">Belum ada tanggal yang memenuhi kriteria selama periode ini. Ketiga bulan tetap ditampilkan agar hasilnya transparan.</p>
@@ -37,7 +53,7 @@ $month = $dto['month'] ?? '';
               <li class="summary-day">
                 <time datetime="<?= htmlspecialchars($day['calendar_date']) ?>"><?= htmlspecialchars($day['day_number']) ?> <?= htmlspecialchars($day['month_short']) ?></time>
                 <div><strong><?= htmlspecialchars($day['day_name_id']) ?> · <?= htmlspecialchars($day['status_label']) ?></strong><p>Pilar <?= htmlspecialchars($day['day_pillar']) ?> · <?= htmlspecialchars($day['wib_interval_label']) ?></p></div>
-                <span class="badge"><?= htmlspecialchars($day['tier_label'] ?: $day['status_label']) ?></span>
+                <span class="badge <?= $summaryBadgeClass($day) ?>"><?= $isActivityMode ? ((int)($day['activity_score'] ?? 0) . ' · ') : '' ?><?= htmlspecialchars($day['status_label']) ?></span>
               </li>
             <?php endforeach; ?>
           </ol>

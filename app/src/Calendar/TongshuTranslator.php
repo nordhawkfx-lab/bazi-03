@@ -76,6 +76,7 @@ final class TongshuTranslator
         '001' => 'Memasang balok atap', '002' => 'Belajar keterampilan', '003' => 'Perdagangan atau transaksi',
         '004' => 'Menebang kayu', '005' => 'Bertemu kerabat dan teman', '006' => 'Membuat balok bangunan',
         '007' => 'Membuat atau menata dapur', '008' => 'Memperbaiki makam', '009' => 'Renovasi atau konstruksi',
+        '010' => 'Memperbaiki pintu',
         '011' => 'Memperbaiki dinding', '012' => 'Memulai sekolah atau studi', '013' => 'Pindah atau masuk rumah',
         '014' => 'Memasukkan jenazah ke peti', '015' => 'Upacara kedewasaan', '016' => 'Memindahkan api atau perapian',
         '017' => 'Bepergian', '018' => 'Mengirim barang atau kekayaan', '019' => 'Berpisah tempat tinggal',
@@ -108,7 +109,7 @@ final class TongshuTranslator
         '100' => 'Menerima anggota keluarga atau pekerja', '101' => 'Membangun gudang', '102' => 'Membangun kuil',
         '103' => 'Membangun jembatan', '104' => 'Membangun kandang ternak', '105' => 'Membuat kapal',
         '106' => 'Membuat kendaraan', '107' => 'Akupunktur', '108' => 'Menanyakan nama calon pasangan',
-        '109' => 'Selesai masa berkabung', '110' => 'Mengukir',
+        '109' => 'Selesai masa berkabung', '110' => 'Mengukir', '112' => 'Ritual syukur kepada dewa',
     ];
 
     public static function element(string $element): string
@@ -152,10 +153,21 @@ final class TongshuTranslator
 
     public static function activities(array $ids, array $raw): array
     {
+        $activityRaw = [];
+        $notes = [];
+        foreach ($raw as $hanzi) {
+            $hanzi = (string)$hanzi;
+            if (in_array($hanzi, ['馀事勿取', '余事勿取', '诸事不宜', '无'], true)) {
+                $notes[] = $hanzi;
+                continue;
+            }
+            $activityRaw[] = $hanzi;
+        }
+
         $result = [];
         foreach ($ids as $index => $id) {
             $cleanId = str_replace('activity_', '', (string)$id);
-            $hanzi = (string)($raw[$index] ?? '');
+            $hanzi = (string)($activityRaw[$index] ?? '');
             $result[] = [
                 'id' => $cleanId,
                 'hanzi' => $hanzi,
@@ -163,10 +175,11 @@ final class TongshuTranslator
             ];
         }
 
-        foreach (array_slice($raw, count($ids)) as $hanzi) {
+        foreach (array_merge(array_slice($activityRaw, count($ids)), $notes) as $hanzi) {
             $label = match ((string)$hanzi) {
                 '馀事勿取', '余事勿取' => 'Jangan mengambil aktivitas lain di luar daftar',
                 '诸事不宜' => 'Tidak dianjurkan untuk aktivitas penting',
+                '无' => 'Tidak ada aktivitas khusus pada sumber',
                 default => 'Catatan tambahan Tongshu',
             };
             $result[] = ['id' => null, 'hanzi' => (string)$hanzi, 'label' => $label];

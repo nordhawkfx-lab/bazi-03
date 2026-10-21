@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Calendar;
 
 use App\Core\ClockInterface;
+use App\RuleEngine\ActivityEvaluator;
+use App\RuleEngine\ActivityGatePolicy;
 use App\RuleEngine\RuleEvaluator;
 use DateTimeImmutable;
 use DateTimeZone;
@@ -14,6 +16,7 @@ final class CalendarPresenter
 {
     private CalendarAdapter $adapter;
     private RuleEvaluator $evaluator;
+    private ActivityEvaluator $activityEvaluator;
     private ClockInterface $clock;
     private string $calendarSourceDir;
 
@@ -50,6 +53,7 @@ final class CalendarPresenter
     ) {
         $this->adapter = $adapter;
         $this->evaluator = $evaluator;
+        $this->activityEvaluator = new ActivityEvaluator();
         $this->clock = $clock;
         $this->calendarSourceDir = rtrim($calendarSourceDir, '/\\');
     }
@@ -67,20 +71,25 @@ final class CalendarPresenter
         array $member,
         ?string $requestedMode = null,
         ?string $requestedMonth = null,
-        ?string $requestedDate = null
+        ?string $requestedDate = null,
+        string $selectionFilter = 'semua',
+        array $activityContext = []
     ): array {
+        $activityContext = ActivityContext::fromQuery($activityContext);
         // 1. Guard Mode Entitlement
         $sections = $member['sections'] ?? [];
         $hasBisnis = in_array('hari_bisnis', $sections, true);
         $hasBeramal = in_array('beramal', $sections, true);
+        $activityRegistry = ActivityGatePolicy::registry();
+        $activityModes = array_keys($activityRegistry);
 
         if ($requestedMode !== null && $requestedMode !== '') {
             $mode = strtolower(trim($requestedMode));
-            if (!in_array($mode, ['bisnis', 'beramal'], true)) {
+            if (!in_array($mode, array_merge(['beramal'], $activityModes), true)) {
                 throw new InvalidArgumentException("Mode '{$requestedMode}' tidak dikenal.", 400);
             }
-            if ($mode === 'bisnis' && !$hasBisnis) {
-                throw new ModeNotPermittedException('bisnis', "Mode 'bisnis' tidak aktif untuk akun Anda.");
+            if ($mode !== 'beramal' && !$hasBisnis) {
+                throw new ModeNotPermittedException($mode, "Fitur pemilihan hari belum aktif untuk akun Anda.");
             }
             if ($mode === 'beramal' && !$hasBeramal) {
                 throw new ModeNotPermittedException('beramal', "Mode 'beramal' tidak aktif untuk akun Anda.");
@@ -95,6 +104,13 @@ final class CalendarPresenter
                 throw new ModeNotPermittedException('none', "Akun Anda belum memiliki akses ke section kalender.");
             }
         }
+
+        $contextFields = match ($mode) {
+            'renovasi_mulai' => ['door_direction', 'renovation_area'],
+            'perjalanan' => ['travel_direction'],
+            default => [],
+        };
+        $activityContext = array_intersect_key($activityContext, array_flip($contextFields));
 
         // 2. Guard Horizon 3 Bulan (Asia/Jakarta)
         $nowUtcIso = $this->clock->utcIso();
@@ -121,6 +137,10 @@ final class CalendarPresenter
             if (!str_starts_with($date, $month . '-')) {
                 throw new InvalidArgumentException("Tanggal {$date} tidak sesuai dengan bulan {$month}", 400);
             }
+            [$dateYear, $dateMonth, $dateDay] = array_map('intval', explode('-', $date));
+            if (!checkdate($dateMonth, $dateDay, $dateYear)) {
+                throw new InvalidArgumentException('Tanggal yang dipilih tidak ada dalam kalender.', 400);
+            }
         } else {
             $date = null;
         }
@@ -131,20 +151,37 @@ final class CalendarPresenter
             throw new CalendarUnavailableException($month);
         }
 
-        $monthData = $this->adapter->loadMonthFile($filePath);
+        try {
+            $monthData = $this->adapter->loadMonthFile($filePath);
+        } catch (\RuntimeException $error) {
+            error_log('Calendar source rejected for ' . $month . ': ' . $error->getMessage());
+            throw new CalendarUnavailableException($month);
+        }
+        if (($monthData['month'] ?? null) !== $month) {
+            throw new CalendarUnavailableException($month);
+        }
 
         // 5. Bangun Vektor Profil Member
-        // Profil yang disimpan admin langsung aktif untuk perhitungan kalender.
-        $isVerified = true;
+        $verification = is_array($member['verification'] ?? null) ? $member['verification'] : [];
         $natalDayPillar = $member['natal_day_pillar'] ?? null;
         $yongElement = is_array($member['yong_shen'] ?? null) ? ($member['yong_shen'][0] ?? null) : ($member['yong_element'] ?? null);
         $jiElement = is_array($member['ji_shen'] ?? null) ? ($member['ji_shen'][0] ?? null) : ($member['ji_element'] ?? null);
+        // Profil yang disimpan admin aktif otomatis; flag verifikasi lama bukan pengunci.
+        $isVerified = is_string($natalDayPillar) && isset(RuleEvaluator::getPillars()[$natalDayPillar])
+            && in_array($yongElement, RuleEvaluator::ELEMENTS, true)
+            && in_array($jiElement, RuleEvaluator::ELEMENTS, true) && $yongElement !== $jiElement;
 
         $profileVector = [
             'verified' => $isVerified,
+            'profile_method' => ($verification['status'] ?? '') === 'verified' ? 'admin_verified' : 'admin_manual',
             'natal_day_pillar' => $natalDayPillar,
             'yong_element' => $yongElement,
             'ji_element' => $jiElement,
+            'yong_shen' => $member['yong_shen'] ?? null,
+            'ji_shen' => $member['ji_shen'] ?? null,
+            'door_direction' => $activityContext['door_direction'] ?? null,
+            'renovation_area' => $activityContext['renovation_area'] ?? null,
+            'travel_direction' => $activityContext['travel_direction'] ?? null,
         ];
 
         // 6. Evaluasi Setiap Tanggal
@@ -156,12 +193,21 @@ final class CalendarPresenter
 
         foreach ($monthData['days'] as $rawDay) {
             $totalCount++;
-            $evalResult = $this->evaluator->evaluate([
-                'profile' => $profileVector,
-                'day' => $rawDay,
-            ]);
+            $calendarVersion = 'tongshu-' . $month . '-v' . (string)($monthData['metadata']['schema_version'] ?? '1.0');
+            $activityResult = $this->activityEvaluator->evaluate($mode, $profileVector, $rawDay, $calendarVersion);
+            $evalResult = ['general_status' => 'UNKNOWN'];
+            if ($mode === 'beramal') {
+                if ($activityResult['eligibility'] === 'ELIGIBLE') {
+                    $evalResult = $this->evaluator->evaluate(['profile' => $profileVector, 'day' => $rawDay]);
+                }
+                $evalResult['general_status'] = match ($activityResult['eligibility']) {
+                    'INELIGIBLE' => 'BURUK',
+                    'UNKNOWN' => 'UNKNOWN',
+                    default => $evalResult['general_status'],
+                };
+            }
 
-            $bizElig = $evalResult['business_eligibility'];
+            $bizElig = $activityResult['eligibility'];
             if ($bizElig === 'ELIGIBLE') {
                 $eligibleCount++;
             } elseif ($bizElig === 'INELIGIBLE') {
@@ -186,32 +232,54 @@ final class CalendarPresenter
             $wibInterval = "Berlaku {$prevDayNum} {$prevMonthShort} 23:00 – {$dt->format('j')} {$monthShort} 23:00 WIB";
 
             // Status label & badge
-            if ($mode === 'bisnis') {
+            if ($mode !== 'beramal') {
                 if ($bizElig === 'ELIGIBLE') {
-                    $statusLabel = 'Cocok untuk membuka usaha';
-                    $statusClass = 'eligible';
+                    if ((int)($activityResult['score'] ?? 0) >= 60) {
+                        $statusLabel = 'Bagus';
+                        $statusClass = 'eligible';
+                        $selectionStatus = 'good';
+                    } else {
+                        $statusLabel = 'Biasa';
+                        $statusClass = 'normal';
+                        $selectionStatus = 'neutral';
+                    }
                 } elseif ($bizElig === 'INELIGIBLE') {
-                    $statusLabel = 'Kurang cocok';
+                    $statusLabel = 'Jelek';
                     $statusClass = 'ineligible';
+                    $selectionStatus = 'bad';
                 } else {
-                    $statusLabel = 'Data belum lengkap';
+                    $statusLabel = 'Belum tersedia';
                     $statusClass = 'unknown';
+                    $selectionStatus = 'unknown';
                 }
             } else {
                 // Mode Beramal
                 $genStatus = $evalResult['general_status'];
-                $statusClass = strtolower($genStatus);
                 $statusLabel = match ($genStatus) {
-                    'SANGAT_BAIK' => 'Sangat baik',
-                    'BAIK' => 'Baik',
-                    'NORMAL' => 'Normal',
-                    'BURUK' => 'Buruk',
-                    default => 'Belum dinilai',
+                    'SANGAT_BAIK', 'BAIK' => 'Bagus',
+                    'NORMAL' => 'Biasa',
+                    'BURUK' => 'Jelek',
+                    default => 'Belum tersedia',
+                };
+                $selectionStatus = match ($genStatus) {
+                    'SANGAT_BAIK', 'BAIK' => 'good',
+                    'NORMAL' => 'neutral',
+                    'BURUK' => 'bad',
+                    default => 'unknown',
+                };
+                $statusClass = match ($selectionStatus) {
+                    'good' => 'eligible',
+                    'neutral' => 'normal',
+                    'bad' => 'ineligible',
+                    default => 'unknown',
                 };
             }
 
-            // Human-readable checklists untuk 4 Gate Bisnis
-            $checklist = $this->buildGatesChecklist($member, $rawDay, $evalResult);
+            $validDayData = $activityResult['missing_fields'] === [] && $activityResult['invalid_fields'] === [];
+            // Rekaman rusak tidak diteruskan ke formatter atau dossier pelanggan.
+            if (!$validDayData) {
+                $rawDay = ['calendar_date' => $calDate, 'day_pillar' => '—', 'officer_code' => '', 'path' => null, 'deity_name' => null];
+            }
 
             $directions = [];
             foreach (($rawDay['directions'] ?? []) as $directionKey => $directionData) {
@@ -287,20 +355,19 @@ final class CalendarPresenter
                 'late_zi_alternative' => $rawDay['late_zi_alternative'] ?? [],
                 'wib_interval_label' => $wibInterval,
                 'business_eligibility' => $bizElig,
+                'activity_result' => $activityResult,
+                'activity_score' => $mode === 'beramal' ? null : $activityResult['score'],
+                'data_available' => $validDayData,
                 'general_status' => $evalResult['general_status'],
-                'business_quality_tier' => $evalResult['business_quality_tier'],
-                'tier_label' => match ($evalResult['business_quality_tier']) {
-                    'BAGUS_BANGET' => 'Bagus banget',
-                    'BAGUS' => 'Bagus',
-                    'BIASA' => 'Biasa',
-                    default => null,
-                },
+                'business_quality_tier' => $activityResult['tier'],
+                'tier_label' => $activityResult['tier_label'],
                 'status_label' => $statusLabel,
                 'status_class' => $statusClass,
-                'gate_results' => $evalResult['gate_results'],
-                'reason_codes' => $evalResult['reason_codes'],
-                'checklist' => $checklist,
-                'validation_errors' => $evalResult['validation_errors'],
+                'selection_status' => $selectionStatus,
+                'gate_results' => $activityResult['gate_results'] ?? $evalResult['gate_results'],
+                'reason_codes' => array_merge($activityResult['fail_reasons'], $activityResult['warn_reasons']),
+                'checklist' => [],
+                'validation_errors' => ['missing' => $activityResult['missing_fields'], 'invalid' => $activityResult['invalid_fields']],
             ];
 
             $daysList[] = $dayDto;
@@ -310,7 +377,9 @@ final class CalendarPresenter
         $selectedDay = null;
         if ($date !== null) {
             foreach ($daysList as $d) {
-                if ($d['calendar_date'] === $date) {
+                $allowedByFilter = $selectionFilter !== 'hasil'
+                    || in_array($d['selection_status'] ?? '', ['good', 'neutral'], true);
+                if ($d['calendar_date'] === $date && $allowedByFilter) {
                     $selectedDay = $d;
                     break;
                 }
@@ -319,15 +388,20 @@ final class CalendarPresenter
         if ($selectedDay === null && !empty($daysList)) {
             // Pilih rekomendasi pertama sesuai mode, atau tanggal pertama bila tidak ada.
             foreach ($daysList as $d) {
-                $isRecommended = $mode === 'bisnis'
-                    ? $d['business_eligibility'] === 'ELIGIBLE'
-                    : in_array($d['general_status'], ['SANGAT_BAIK', 'BAIK'], true);
+                $isRecommended = in_array($d['selection_status'] ?? '', ['good', 'neutral'], true);
                 if ($isRecommended) {
                     $selectedDay = $d;
                     break;
                 }
             }
-            if ($selectedDay === null) {
+            if ($selectedDay === null && $selectionFilter !== 'hasil' && $mode !== 'beramal' && $mode !== 'bisnis') {
+                foreach ($daysList as $candidate) {
+                    if ($selectedDay === null || (int)($candidate['activity_score'] ?? 0) > (int)($selectedDay['activity_score'] ?? 0)) {
+                        $selectedDay = $candidate;
+                    }
+                }
+            }
+            if ($selectedDay === null && $selectionFilter !== 'hasil') {
                 $selectedDay = $daysList[0];
             }
         }
@@ -352,6 +426,13 @@ final class CalendarPresenter
 
         return [
             'mode' => $mode,
+            'activity_context' => $activityContext,
+            'context_query' => http_build_query($activityContext),
+            'mode_meta' => $mode === 'beramal'
+                ? ['label' => 'Beramal', 'short_label' => 'Beramal', 'group' => 'Personal', 'output' => 'general', 'description' => 'Hari dengan kualitas umum yang mendukung kegiatan amal.']
+                : ($activityRegistry[$mode] ?? []),
+            'activity_modes' => $hasBisnis ? $activityRegistry : [],
+            'is_activity_mode' => $mode !== 'beramal',
             'has_bisnis' => $hasBisnis,
             'has_beramal' => $hasBeramal,
             'month' => $month,
@@ -370,12 +451,12 @@ final class CalendarPresenter
             'selected_day' => $selectedDay,
             'member_profile' => [
                 'name' => $member['identity']['name'] ?? '',
-                'natal_day_pillar' => $natalDayPillar,
-                'yong_shen' => $yongElement,
-                'yong_shen_label' => TongshuTranslator::element((string)$yongElement),
-                'ji_shen' => $jiElement,
-                'ji_shen_label' => TongshuTranslator::element((string)$jiElement),
-                'tian_yi' => TongshuTranslator::tianYiForNatalPillar($natalDayPillar),
+                'natal_day_pillar' => is_string($natalDayPillar) ? $natalDayPillar : null,
+                'yong_shen' => is_string($yongElement) ? $yongElement : null,
+                'yong_shen_label' => is_string($yongElement) ? TongshuTranslator::element($yongElement) : '—',
+                'ji_shen' => is_string($jiElement) ? $jiElement : null,
+                'ji_shen_label' => is_string($jiElement) ? TongshuTranslator::element($jiElement) : '—',
+                'tian_yi' => TongshuTranslator::tianYiForNatalPillar(is_string($natalDayPillar) ? $natalDayPillar : null),
                 'is_verified' => $isVerified,
                 'verification' => $member['verification'] ?? [],
             ],

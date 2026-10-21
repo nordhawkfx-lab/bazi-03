@@ -277,7 +277,9 @@ final class CalendarController
                 $member,
                 $requestedMode,
                 $requestedMonth,
-                $requestedDate
+                $requestedDate,
+                $tampilan,
+                ActivityContext::fromQuery($query)
             );
         } catch (HorizonAccessDeniedException $e) {
             $html = $this->renderView('error.php', [
@@ -311,7 +313,7 @@ final class CalendarController
 
         $csrfToken = $this->getOrCreateCsrfToken($cookies);
         $html = $this->renderView('calendar.php', [
-            'title' => ($dto['mode'] === 'bisnis' ? 'Buka Usaha' : 'Beramal') . ' - Kalender Pribadi',
+            'title' => (string)($dto['mode_meta']['label'] ?? ($dto['mode'] === 'bisnis' ? 'Buka Usaha' : 'Beramal')) . ' - Kalender Pribadi',
             'activeNav' => 'kalender',
             'currentMember' => $member,
             'dto' => $dto,
@@ -386,14 +388,17 @@ final class CalendarController
 
         try {
             foreach ($allowedMonths as $month) {
-                $monthDto = $this->presenter->buildCalendarDto($member, $mode, $month, null);
+                $monthDto = $this->presenter->buildCalendarDto($member, $mode, $month, null, 'hasil', ActivityContext::fromQuery($query));
                 $monthRecommendedDays = array_values(array_filter(
                     $monthDto['days'],
                     static function (array $day) use ($monthDto): bool {
                         if ($monthDto['mode'] === 'bisnis') {
                             return ($day['business_eligibility'] ?? '') === 'ELIGIBLE';
                         }
-                        return in_array($day['general_status'] ?? '', ['SANGAT_BAIK', 'BAIK'], true);
+                        if (!empty($monthDto['is_activity_mode'])) {
+                            return in_array($day['selection_status'] ?? '', ['good', 'neutral'], true);
+                        }
+                        return in_array($day['selection_status'] ?? '', ['good', 'neutral'], true);
                     }
                 ));
 
@@ -458,6 +463,7 @@ final class CalendarController
             'member_id' => $member['id'] ?? null,
             'member_name' => $member['identity']['name'] ?? '',
             'mode' => $dto['mode'],
+            'activity_context' => $dto['activity_context'],
             'period' => [
                 'start_month' => $allowedMonths[0],
                 'end_month' => $allowedMonths[count($allowedMonths) - 1],
@@ -475,7 +481,8 @@ final class CalendarController
                     'date' => $day['calendar_date'],
                     'day_name' => $day['day_name_id'],
                     'status' => $day['status_label'],
-                    'quality_tier' => $day['tier_label'],
+                    'quality_tier' => $day['status_label'],
+                    'score' => $day['activity_score'] ?? null,
                     'wib_interval' => $day['wib_interval_label'],
                     'day_pillar' => $day['day_pillar'],
                 ], $monthGroup['days']),
@@ -484,7 +491,8 @@ final class CalendarController
                 'date' => $day['calendar_date'],
                 'day_name' => $day['day_name_id'],
                 'status' => $day['status_label'],
-                'quality_tier' => $day['tier_label'],
+                'quality_tier' => $day['status_label'],
+                'score' => $day['activity_score'] ?? null,
                 'wib_interval' => $day['wib_interval_label'],
                 'day_pillar' => $day['day_pillar'],
             ], $recommendedDays),
@@ -498,7 +506,7 @@ final class CalendarController
 
         $csrfToken = $this->getOrCreateCsrfToken($cookies);
         $html = $this->renderView('calendar_summary.php', [
-            'title' => 'Ringkasan 3 Bulan ' . ($dto['mode'] === 'bisnis' ? 'Buka Usaha' : 'Beramal'),
+            'title' => 'Ringkasan 3 Bulan ' . (string)($dto['mode_meta']['label'] ?? ($dto['mode'] === 'bisnis' ? 'Buka Usaha' : 'Beramal')),
             'activeNav' => 'kalender',
             'currentMember' => $member,
             'dto' => $dto,

@@ -9,6 +9,7 @@ llms.txt
 *.md
 !README.md
 !deployment/*.md
+!docs/hari-baik-v2.2.md
 
 # Python Scripts (Automation & Tools)
 *.py

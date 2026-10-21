@@ -70,7 +70,7 @@ final class CalendarPresenterTest
     /**
      * 1. Render DTO kalender menyertakan 4 gate results dan alasan penolakan lengkap.
      */
-    public function testCalendarDtoIncludesFourGateResultsAndRejectionReasons(): void
+    public function testCalendarDtoIncludesSharedSafetyGatesAndRejectionReasons(): void
     {
         $member = [
             'identity' => ['name' => 'Budi Santoso'],
@@ -86,8 +86,8 @@ final class CalendarPresenterTest
         $this->assertEquals('bisnis', $dto['mode']);
         $this->assertEquals('2026-10', $dto['month']);
         $this->assertEquals(31, count($dto['days']));
-        $this->assertEquals(1, $dto['summary']['eligible'], 'Hanya 1 hari eligible untuk profil water di Oktober 2026 (2026-10-13)');
-        $this->assertEquals(30, $dto['summary']['ineligible']);
+        $this->assertTrue($dto['summary']['eligible'] > 0, 'Tanggal netral yang aman harus tersedia');
+        $this->assertEquals(31, $dto['summary']['eligible'] + $dto['summary']['ineligible']);
         $this->assertEquals(0, $dto['summary']['unknown']);
 
         // Verifikasi rincian tanggal eligible (2026-10-13)
@@ -102,11 +102,11 @@ final class CalendarPresenterTest
         }
 
         $this->assertTrue($eligibleDay !== null, 'Tanggal 2026-10-13 harus ada');
-        $this->assertEquals('Cocok untuk membuka usaha', $eligibleDay['status_label']);
-        $this->assertEquals('BIASA', $eligibleDay['business_quality_tier']);
-        $this->assertEquals('Biasa', $eligibleDay['tier_label']);
+        $this->assertEquals('Bagus', $eligibleDay['status_label']);
+        $this->assertEquals('BAGUS', $eligibleDay['business_quality_tier']);
+        $this->assertEquals('Bagus', $eligibleDay['tier_label']);
 
-        // Verifikasi ketika Yong Shen cocok dengan batang hari (Logam) -> Tier menjadi BAGUS_BANGET
+        // Yong Shen membantu skor setelah seluruh hard gate lolos.
         $memberMetal = array_merge($member, ['yong_shen' => ['metal'], 'ji_shen' => ['earth']]);
         $dtoMetal = $this->presenter->buildCalendarDto($memberMetal, 'bisnis', '2026-10');
         $dayMetal = null;
@@ -117,20 +117,19 @@ final class CalendarPresenterTest
             }
         }
         $this->assertTrue($dayMetal !== null);
-        $this->assertEquals('BAGUS_BANGET', $dayMetal['business_quality_tier']);
-        $this->assertEquals('Bagus banget', $dayMetal['tier_label']);
+        $this->assertTrue($dayMetal['activity_score'] > $eligibleDay['activity_score']);
+        $this->assertEquals('Bagus', $dayMetal['status_label']);
 
-        // 4 Gate results pada tanggal eligible semuanya wajib PASS
-        $this->assertEquals('PASS', $eligibleDay['gate_results']['G1']);
-        $this->assertEquals('PASS', $eligibleDay['gate_results']['G2']);
-        $this->assertEquals('PASS', $eligibleDay['gate_results']['G3']);
-        $this->assertEquals('PASS', $eligibleDay['gate_results']['G4']);
+        foreach (['S0', 'S1', 'S2', 'S3'] as $gate) {
+            $this->assertEquals('PASS', $eligibleDay['gate_results'][$gate]);
+        }
 
         // Verifikasi tanggal ineligible membawa gate FAIL dan checklist penjelasan
         $this->assertTrue($ineligibleDay !== null, 'Tanggal 2026-10-01 harus ada');
-        $this->assertEquals('Kurang cocok', $ineligibleDay['status_label']);
+        $this->assertEquals('Jelek', $ineligibleDay['status_label']);
         $this->assertEquals(null, $ineligibleDay['business_quality_tier'], 'Tier wajib null jika ineligible');
-        $this->assertTrue(!empty($ineligibleDay['checklist']));
+        $this->assertEquals(null, $ineligibleDay['activity_score']);
+        $this->assertTrue(!empty($ineligibleDay['activity_result']['fail_reasons']));
         $this->assertTrue(!empty($ineligibleDay['wib_interval_label']));
     }
 
@@ -174,21 +173,22 @@ final class CalendarPresenterTest
      */
     public function testMonthWithoutEligibleDateProducesZeroEligibleDto(): void
     {
-        // November 2026 untuk profil water tidak memiliki tanggal eligible (0 eligible dari 30 hari)
+        // Identitas profil sama sekali belum tersedia: jangan mengarang hari aman.
         $member = [
-            'natal_day_pillar' => '甲子',
-            'yong_shen' => ['fire'],
-            'ji_shen' => ['water'],
+            'natal_day_pillar' => null,
+            'yong_shen' => [],
+            'ji_shen' => [],
             'sections' => ['hari_bisnis'],
             'verification' => ['status' => 'verified'],
         ];
 
         $dto = $this->presenter->buildCalendarDto($member, 'bisnis', '2026-11');
 
-        $this->assertEquals(0, $dto['summary']['eligible'], 'November 2026 harus memiliki 0 tanggal eligible');
-        $this->assertEquals(30, $dto['summary']['ineligible']);
-        $this->assertTrue($dto['zero_eligible'], 'Flag zero_eligible wajib bernilai true');
-        $this->assertTrue(!$dto['zero_plus_unknown'], 'zero_plus_unknown harus false jika unknown=0');
+        $this->assertEquals(0, $dto['summary']['eligible'], 'Profil tidak lengkap tidak punya hari pilihan');
+        $this->assertEquals(30, $dto['summary']['unknown'] + $dto['summary']['ineligible']);
+        $this->assertTrue($dto['zero_plus_unknown'], 'Kekosongan karena data belum lengkap harus dapat dibedakan');
+        $filtered = $this->presenter->buildCalendarDto($member, 'bisnis', '2026-11', null, 'hasil');
+        $this->assertEquals(null, $filtered['selected_day'], 'Filter kosong tidak boleh memilih hari yang gugur');
     }
 
     /**
@@ -229,10 +229,10 @@ final class CalendarPresenterTest
         $this->assertEquals('beramal', $dto['mode']);
         $this->assertTrue(!empty($dto['days'][0]['general_status']));
         $expectedLabels = [
-            'SANGAT_BAIK' => 'Sangat baik',
-            'BAIK' => 'Baik',
-            'NORMAL' => 'Normal',
-            'BURUK' => 'Buruk',
+            'SANGAT_BAIK' => 'Bagus',
+            'BAIK' => 'Bagus',
+            'NORMAL' => 'Biasa',
+            'BURUK' => 'Jelek',
         ];
         foreach ($dto['days'] as $day) {
             $this->assertEquals($expectedLabels[$day['general_status']], $day['status_label']);
