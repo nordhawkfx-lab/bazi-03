@@ -320,7 +320,7 @@ HTML;
                 'natal_day_pillar' => '甲子',
                 'yong_shen' => ['metal'],
                 'ji_shen' => ['fire'],
-                'sections' => ['hari_bisnis', 'vedic_jupiter', 'filosofi_5elemen', 'cara_berdoa', 'puasa_apit_weton'],
+                'sections' => ['hari_bisnis', 'vedic_jupiter', 'cara_berdoa', 'puasa_apit_weton'],
                 'active' => true,
             ]);
             $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
@@ -341,11 +341,10 @@ HTML;
         $this->assertEquals(200, $resp->getStatusCode());
         $body = $resp->getBody();
         $this->assertTrue(str_contains($body, 'Penyelarasan Guru (Jupiter)'), 'Must list Jupiter section');
-        $this->assertTrue(str_contains($body, 'Prinsip Dinamika Lima Elemen'), 'Must list Wu Xing section');
         $this->assertTrue(str_contains($body, 'Cara Berdoa: Langit, Manusia, Bumi'), 'Must list prayer insight section');
         $this->assertTrue(str_contains($body, 'Tata Cara Puasa Apit Weton'), 'Must list apit weton fasting insight section');
         // Tidak memuat section yang tidak berhak
-        $this->assertTrue(!str_contains($body, 'Kearifan Neptu Weton'), 'Must not list Jawa Weton since unentitled');
+        $this->assertTrue(!str_contains($body, 'Fangsheng: Melepas Burung'), 'Must not list Fangsheng since unentitled');
 
         $detailResp = $this->contentController->handle(
             'GET',

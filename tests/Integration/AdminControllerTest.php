@@ -9,6 +9,8 @@ use App\Admin\MemberAdminService;
 use App\Audit\AuditLogger;
 use App\Auth\OtpChallengeService;
 use App\Auth\SessionService;
+use App\Content\ContentController;
+use App\Content\ContentService;
 use App\Core\Config;
 use App\Core\FrozenClock;
 use App\Email\EmailLogRepository;
@@ -344,6 +346,92 @@ final class AdminControllerTest
         $respPreview = $this->controller->handle('GET', "/admin/members/{$memberId}/preview", [], [], $cookies);
         $this->assertEquals(200, $respPreview->getStatusCode());
         $this->assertTrue(str_contains($respPreview->getBody(), 'PRATINJAU'));
+    }
+
+    public function testVedicRemediesCanBeEnabledAndRevokedIndependently(): void
+    {
+        $keys = ['vedic_puasa', 'vedic_aromaterapi'];
+        $ownerToken = $this->txManager->transactional(fn(TransactionContext $ctx): string =>
+            $this->sessionService->createAdminSession($ctx, 'admin-owner-001', 'owner', 1)
+        );
+        $adminCookies = [AdminController::COOKIE_SESSION_NAME => $ownerToken];
+        $form = $this->controller->handle('GET', '/admin/members/new', [], [], $adminCookies);
+        foreach ($keys as $key) {
+            $this->assertTrue(str_contains($form->getBody(), 'value="' . $key . '"'), 'Admin must offer ' . $key);
+        }
+
+        $payload = [
+            'name' => 'Vedic Member',
+            'username' => 'vedic.member',
+            'email' => 'vedic.member@example.com',
+            'natal_day_pillar' => '甲子',
+            'yong_shen' => ['fire'],
+            'ji_shen' => ['water'],
+            'sections' => ['hari_bisnis', ...$keys],
+            'active' => '1',
+            'csrf_token' => $this->sessionCsrf($ownerToken),
+        ];
+        $created = $this->controller->handle('POST', '/actions/admin/members/create', [], $payload, $adminCookies);
+        $this->assertEquals(303, $created->getStatusCode(), 'Admin can grant both remedies');
+        $memberId = $this->authIndex->findByUsername('vedic.member')['subject_id'];
+        $memberToken = $this->txManager->transactional(fn(TransactionContext $ctx): string =>
+            $this->sessionService->createMemberSession($ctx, $memberId, 1)
+        );
+        $memberCookies = [ContentController::COOKIE_MEMBER_SESSION => $memberToken];
+        $content = new ContentController(
+            new ContentService(dirname(__DIR__, 2) . '/app/data/registry.json', dirname(__DIR__, 2) . '/app/content'),
+            $this->memberRepo,
+            $this->sessionService,
+            $this->config
+        );
+
+        // Both on, one off, both off (no checkbox field), both on again.
+        $states = [$keys, ['vedic_aromaterapi'], [], $keys];
+        foreach ($states as $step => $enabled) {
+            if ($step > 0) {
+                $payload['expected_profile_version'] = $this->memberRepo->findById($memberId)['profile_version'];
+                unset($payload['sections']);
+                if ($enabled !== []) {
+                    $payload['sections'] = ['hari_bisnis', ...$enabled];
+                }
+                $saved = $this->controller->handle('POST', "/actions/admin/members/{$memberId}/save", [], $payload, $adminCookies);
+                $this->assertEquals(303, $saved->getStatusCode(), 'Toggle save must succeed');
+                $revoked = $content->handle('GET', '/api/me/entitlements', [], [], $memberCookies);
+                $this->assertEquals(401, $revoked->getStatusCode(), 'Permission changes revoke the old session');
+                $authVersion = $this->memberRepo->findById($memberId)['auth_version'];
+                $memberToken = $this->txManager->transactional(fn(TransactionContext $ctx): string =>
+                    $this->sessionService->createMemberSession($ctx, $memberId, $authVersion)
+                );
+                $memberCookies = [ContentController::COOKIE_MEMBER_SESSION => $memberToken];
+            }
+
+            $edit = $this->controller->handle('GET', "/admin/members/{$memberId}/edit", [], [], $adminCookies);
+            $dom = new \DOMDocument();
+            @$dom->loadHTML($edit->getBody());
+            $xpath = new \DOMXPath($dom);
+            $entitlements = $content->handle('GET', '/api/me/entitlements', [], [], $memberCookies);
+            $this->assertEquals(200, $entitlements->getStatusCode());
+            $entitledKeys = json_decode($entitlements->getBody(), true)['sections'];
+            foreach (['/insight', '/panduan'] as $base) {
+                $index = $content->handle('GET', $base, [], [], $memberCookies);
+                $this->assertEquals(200, $index->getStatusCode());
+                foreach ($keys as $key) {
+                    $on = in_array($key, $enabled, true);
+                    $this->assertEquals($on, str_contains($index->getBody(), $base . '/' . $key), 'Index follows permission');
+                    $this->assertEquals($on, in_array($key, $entitledKeys, true), 'Live revocation API follows permission');
+                    $this->assertEquals($on, $xpath->query('//input[@value="' . $key . '"]/@checked')->length === 1, 'Admin checkbox persists');
+                    $detail = $content->handle('GET', $base . '/' . $key, [], [], $memberCookies);
+                    $this->assertEquals($on ? 200 : 404, $detail->getStatusCode(), 'Direct URL follows permission');
+                    if ($on) {
+                        $expectedFragment = $key === 'vedic_puasa' ? 'upavasa' : 'Padma Purana';
+                        $this->assertTrue(str_contains($detail->getBody(), $expectedFragment), 'Article renders its content');
+                    }
+                }
+            }
+        }
+        foreach ($keys as $key) {
+            $this->assertEquals(303, $content->handle('GET', '/insight/' . $key)->getStatusCode(), 'Login required');
+        }
     }
 
     public function testAssistantForbiddenFromOwnerRoutes(): void

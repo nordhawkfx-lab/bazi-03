@@ -80,6 +80,6 @@ JSON;
     <p class="import-note"><strong>Wajib:</strong> name, username, email, pilar_hari_natal, yong_shen, ji_shen. Field lain opsional.</p>
     <p class="import-note"><strong>Pilar hari natal:</strong> tulis batang dan cabang dengan nama Indonesia seperti contoh. Yong Shen dan Ji Shen masing-masing satu elemen berbeda: kayu, api, tanah, logam, atau air.</p>
     <p class="import-note"><strong>Ming Gua/Kua:</strong> tidak perlu isi angka. Isi tanggal lahir dan jenis_kelamin (laki-laki/perempuan) agar dihitung otomatis. Untuk tanggal 3-5 Februari, jam lahir juga wajib karena batas tahun BaZi mengikuti Li Chun.</p>
-    <p class="import-note">Kode section yang tersedia: hari_bisnis, beramal, tian_yi, tai_ji, wen_chang, lu_shen, yang_ren, hong_yan, remedy_bisnis, remedy_relasi, feng_shui_kerja, cara_berdoa, puasa_apit_weton.</p>
+    <p class="import-note">Kode section yang tersedia: <?= htmlspecialchars(implode(', ', array_keys(\App\Admin\MemberSectionCatalog::options()))) ?>.</p>
   </aside>
 </div>

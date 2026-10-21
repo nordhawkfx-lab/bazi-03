@@ -30,23 +30,6 @@ final class MemberAdminService
     private AuditLogger $auditLogger;
     private ClockInterface $clock;
 
-    // Registry section yang diizinkan untuk entitlement member
-    public const ALLOWED_SECTIONS = [
-        'hari_bisnis',
-        'beramal',
-        'tian_yi',
-        'tai_ji',
-        'wen_chang',
-        'lu_shen',
-        'yang_ren',
-        'hong_yan',
-        'remedy_bisnis',
-        'remedy_relasi',
-        'feng_shui_kerja',
-        'cara_berdoa',
-        'puasa_apit_weton',
-    ];
-
     public function __construct(
         TransactionManager $txManager,
         MemberRepository $memberRepo,
@@ -567,7 +550,7 @@ final class MemberAdminService
             throw new InvalidArgumentException("Sections harus berupa array.", 400);
         }
         foreach ($sections as $section) {
-            if (!is_string($section) || !in_array($section, self::ALLOWED_SECTIONS, true)) {
+            if (!is_string($section) || !MemberSectionCatalog::allows($section)) {
                 $label = is_scalar($section) ? (string)$section : gettype($section);
                 throw new InvalidArgumentException("Section '{$label}' tidak terdaftar dalam registry.", 400);
             }
@@ -695,7 +678,7 @@ final class MemberAdminService
                 throw new InvalidArgumentException("Sections harus berupa array.", 400);
             }
             foreach ($updates['sections'] as $sec) {
-                if (!in_array($sec, self::ALLOWED_SECTIONS, true)) {
+                if (!is_string($sec) || !MemberSectionCatalog::allows($sec)) {
                     throw new InvalidArgumentException("Section '{$sec}' tidak terdaftar dalam registry.", 400);
                 }
             }

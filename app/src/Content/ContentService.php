@@ -18,7 +18,7 @@ final class ContentService
         'calendar' => 'Kalender',
         'cina' => 'Tradisi Cina & BaZi',
         'vedic' => 'Astrologi Weda (Jyotish)',
-        'jawa' => 'Kearifan Weton Jawa',
+        'jawa' => 'Kearifan Esoteris Jawa',
         'filosofi' => 'Filosofi & Konsep Dasar',
     ];
 

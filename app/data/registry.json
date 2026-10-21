@@ -3,7 +3,7 @@
   "registry_version": "v0.5-prod",
   "sections": [
     {
-      "key": "hari_beramal",
+      "key": "beramal",
       "title": "Beramal",
       "group": "calendar",
       "order": 1,
@@ -54,6 +54,26 @@
       "content_version": "1.0.0"
     },
     {
+      "key": "fangsheng",
+      "title": "Fangsheng: Melepas Burung dengan Niat Welas Asih",
+      "group": "cina",
+      "order": 13,
+      "type": "content",
+      "file_locator": "cina/fangsheng.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "kucing_pemanggil",
+      "title": "Penggunaan Kucing Pemanggil di Tempat Usaha",
+      "group": "cina",
+      "order": 14,
+      "type": "content",
+      "file_locator": "cina/kucing_pemanggil.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
       "key": "vedic_jupiter",
       "title": "Penyelarasan Guru (Jupiter) untuk Kemakmuran",
       "group": "vedic",
@@ -64,12 +84,22 @@
       "content_version": "1.0.0"
     },
     {
-      "key": "jawa_weton",
-      "title": "Kearifan Neptu Weton & Penguatan Usaha",
-      "group": "jawa",
-      "order": 30,
+      "key": "vedic_puasa",
+      "title": "Remedy Puasa Vedic: Niat, Hari & Tata Cara",
+      "group": "vedic",
+      "order": 21,
       "type": "content",
-      "file_locator": "jawa/weton.html",
+      "file_locator": "vedic/puasa.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "vedic_aromaterapi",
+      "title": "Remedy Aromaterapi Vedic: Pilihan Aroma & Waktu Pakai",
+      "group": "vedic",
+      "order": 22,
+      "type": "content",
+      "file_locator": "vedic/aromaterapi.html",
       "active": true,
       "content_version": "1.0.0"
     },
@@ -80,16 +110,6 @@
       "order": 31,
       "type": "content",
       "file_locator": "jawa/puasa_apit_weton.html",
-      "active": true,
-      "content_version": "1.0.0"
-    },
-    {
-      "key": "filosofi_5elemen",
-      "title": "Prinsip Dinamika Lima Elemen (Wu Xing)",
-      "group": "filosofi",
-      "order": 40,
-      "type": "content",
-      "file_locator": "filosofi/lima_elemen.html",
       "active": true,
       "content_version": "1.0.0"
     },

@@ -238,21 +238,7 @@ $currentNatalBranch = mb_substr($currentNatalDayPillar, 1, 1);
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;">
       <?php
       $memberSections = $member['sections'] ?? [];
-      $availableSections = [
-        'hari_bisnis' => 'Kalender Buka Usaha',
-        'beramal' => 'Kalender Beramal',
-        'tian_yi' => 'Bintang Tian Yi',
-        'tai_ji' => 'Bintang Tai Ji',
-        'wen_chang' => 'Bintang Wen Chang',
-        'lu_shen' => 'Bintang Lu Shen',
-        'yang_ren' => 'Bintang Yang Ren',
-        'hong_yan' => 'Bintang Hong Yan',
-        'remedy_bisnis' => 'Panduan Remedy Bisnis',
-        'remedy_relasi' => 'Panduan Remedy Relasi',
-        'feng_shui_kerja' => 'Feng Shui Kerja & Lingkungan Fisik',
-        'cara_berdoa' => 'Cara Berdoa',
-        'puasa_apit_weton' => 'Tata Cara Puasa Apit Weton',
-      ];
+      $availableSections = \App\Admin\MemberSectionCatalog::options();
       foreach ($availableSections as $secKey => $secTitle): ?>
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; background:#0d1117; padding:8px 12px; border-radius:6px; border:1px solid var(--border);">
           <input type="checkbox" name="sections[]" value="<?= $secKey ?>" <?= in_array($secKey, $memberSections, true) ? 'checked' : '' ?>>

@@ -141,7 +141,7 @@ $txManager->transactional(function (TransactionContext $ctx) use (
             'yong_shen' => ['fire'],
             'ji_shen' => ['water'],
             'ming_gua' => 1,
-            'sections' => ['hari_bisnis', 'beramal', 'remedy_bisnis', 'investasi_karir', 'feng_shui_kerja'],
+            'sections' => ['hari_bisnis', 'beramal', 'remedy_bisnis', 'feng_shui_kerja'],
         ]);
         $authIndex->registerSubject($ctx, $mBisnisId, 'member', $mBisnisUser, $created['auth_version'], true);
         echo "[CREATED] Member Bisnis   : {$mBisnisUser} / {$mBisnisPass}\n";
