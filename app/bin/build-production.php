@@ -93,9 +93,29 @@ try {
             $output . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative));
     }
 
+    // Artifact ini adalah overlay domain utama. Jangan membawa index.php/.htaccess
+    // yang dapat menimpa homepage atau aturan website publik yang sudah ada.
+    $artifactPublicDir = $output . DIRECTORY_SEPARATOR . 'public_html';
+    $artifactIndex = $artifactPublicDir . DIRECTORY_SEPARATOR . 'index.php';
+    $portalFrontController = $artifactPublicDir . DIRECTORY_SEPARATOR . 'bazi-portal.php';
+    $copyFile($artifactIndex, $portalFrontController);
+    if (!unlink($artifactIndex)) {
+        throw new RuntimeException('Gagal menghapus index.php dari overlay domain utama.');
+    }
+    $artifactHtaccess = $artifactPublicDir . DIRECTORY_SEPARATOR . '.htaccess';
+    if (is_file($artifactHtaccess) && !unlink($artifactHtaccess)) {
+        throw new RuntimeException('Gagal menghapus .htaccess standalone dari overlay domain utama.');
+    }
+    $copyFile(
+        $projectRoot . DIRECTORY_SEPARATOR . 'deployment' . DIRECTORY_SEPARATOR . 'main-domain-htaccess.txt',
+        $output . DIRECTORY_SEPARATOR . 'BAZI-PORTAL-HTACCESS.txt'
+    );
+
     $files = [
         'app/data/registry.json' => 'app/data/registry.json',
         'app/config/app.production.example.php' => 'app/config/app.production.example.php',
+        'app/config/app.cpanel.example.php' => 'app/config/app.cpanel.example.php',
+        'app/config/owner-bootstrap.example.php' => 'app/config/owner-bootstrap.example.php',
         'app/bin/audit-verify.php' => 'app/bin/audit-verify.php',
         'app/bin/create-owner.php' => 'app/bin/create-owner.php',
         'app/bin/preflight-check.php' => 'app/bin/preflight-check.php',
@@ -104,6 +124,7 @@ try {
         'composer.lock' => 'composer.lock',
         'deployment/CPANEL-DEPLOY.md' => 'DEPLOYMENT.md',
         'deployment/EMAIL-FAILOVER-BIZNET-GIO.md' => 'EMAIL-FAILOVER-BIZNET-GIO.md',
+        'deployment/GO-LIVE-BAZILIFEPATH.md' => 'GO-LIVE-CHECKLIST.md',
     ];
     foreach ($files as $source => $destination) {
         $copyFile(

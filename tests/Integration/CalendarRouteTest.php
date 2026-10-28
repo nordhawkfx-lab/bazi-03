@@ -151,7 +151,7 @@ final class CalendarRouteTest
                     'analyzed_by' => 'DJ Nordhawk',
                     'verified_at' => '2026-10-01T00:00:00Z',
                 ],
-                'sections' => ['hari_bisnis', 'beramal', 'feng_shui_kerja'],
+                'sections' => ['hari_bisnis', 'beramal', 'arah_personal', 'feng_shui_kerja'],
                 'active' => true,
             ]);
             $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
@@ -181,14 +181,14 @@ final class CalendarRouteTest
         );
 
         $this->assertEquals(303, $loginPostResp->getStatusCode());
-        $this->assertEquals('/', $loginPostResp->getHeader('Location'));
+        $this->assertEquals('/portal', $loginPostResp->getHeader('Location'));
         $memberSessionToken = $loginPostResp->getCookie(CalendarController::COOKIE_MEMBER_SESSION);
         $this->assertTrue(!empty($memberSessionToken), 'Member session cookie must be emitted on login');
 
-        // 4. GET / dengan sesi member -> Landing redirect ke mode Beramal
+        // 4. GET /portal dengan sesi member -> Landing redirect ke mode Beramal
         $landingResp = $this->calendarController->handle(
             'GET',
-            '/',
+            '/portal',
             [],
             [],
             [CalendarController::COOKIE_MEMBER_SESSION => $memberSessionToken]
@@ -234,6 +234,97 @@ final class CalendarRouteTest
         $resp = $this->calendarController->handle('GET', '/kalender');
         $this->assertEquals(303, $resp->getStatusCode());
         $this->assertEquals('/login', $resp->getHeader('Location'));
+    }
+
+    public function testPersonalDirectionsRequireExplicitEntitlement(): void
+    {
+        $memberId = 'member-no-directions';
+        $username = 'tanpa.arah';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username): void {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Tanpa Arah Personal',
+                'email' => 'tanpa.arah@example.com',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['fire'],
+                'ji_shen' => ['water'],
+                'sections' => ['hari_bisnis'],
+                'active' => true,
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+        $token = $this->txManager->transactional(fn(TransactionContext $ctx): string =>
+            $this->sessionService->createMemberSession($ctx, $memberId, 1)
+        );
+        $cookies = [CalendarController::COOKIE_MEMBER_SESSION => $token];
+
+        $calendar = $this->calendarController->handle('GET', '/kalender', ['mode' => 'bisnis'], [], $cookies);
+        $this->assertEquals(200, $calendar->getStatusCode());
+        $this->assertTrue(!str_contains($calendar->getBody(), 'href="/arah-personal"'));
+
+        $directions = $this->calendarController->handle('GET', '/arah-personal', [], [], $cookies);
+        $this->assertEquals(404, $directions->getStatusCode());
+    }
+
+    public function testAccessPeriodBlocksScheduledExpiredAndExistingSessions(): void
+    {
+        $password = 'AksesMember#123';
+        $members = [
+            'scheduled' => ['starts_on' => '2026-10-04', 'retention_months' => 6, 'expires_on' => '2027-04-04'],
+            'expired' => ['starts_on' => '2026-04-03', 'retention_months' => 6, 'expires_on' => '2026-10-03'],
+            'active' => ['starts_on' => '2026-04-04', 'retention_months' => 6, 'expires_on' => '2026-10-04'],
+        ];
+
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($members, $password): void {
+            foreach ($members as $label => $accessPeriod) {
+                $memberId = 'member-period-' . $label;
+                $username = 'period.' . $label;
+                $this->memberRepo->create($ctx, [
+                    'id' => $memberId,
+                    'username' => $username,
+                    'name' => ucfirst($label),
+                    'email' => $label . '@example.com',
+                    'password_hash' => password_hash($password, PASSWORD_BCRYPT),
+                    'natal_day_pillar' => '甲子',
+                    'yong_shen' => ['fire'],
+                    'ji_shen' => ['water'],
+                    'sections' => ['hari_bisnis'],
+                    'active' => true,
+                    'access_period' => $accessPeriod,
+                ]);
+                $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+            }
+        });
+
+        foreach (['scheduled', 'expired'] as $label) {
+            $loginPage = $this->calendarController->handle('GET', '/login');
+            $csrf = $loginPage->getCookie(CalendarController::COOKIE_CSRF_NAME);
+            $response = $this->calendarController->handle('POST', '/actions/member/login', [], [
+                'csrf_token' => $csrf,
+                'username' => 'period.' . $label,
+                'password' => $password,
+            ], [CalendarController::COOKIE_CSRF_NAME => $csrf]);
+            $this->assertEquals(403, $response->getStatusCode());
+        }
+
+        $loginPage = $this->calendarController->handle('GET', '/login');
+        $csrf = $loginPage->getCookie(CalendarController::COOKIE_CSRF_NAME);
+        $login = $this->calendarController->handle('POST', '/actions/member/login', [], [
+            'csrf_token' => $csrf,
+            'username' => 'period.active',
+            'password' => $password,
+        ], [CalendarController::COOKIE_CSRF_NAME => $csrf]);
+        $this->assertEquals(303, $login->getStatusCode());
+        $sessionToken = $login->getCookie(CalendarController::COOKIE_MEMBER_SESSION);
+
+        $this->clock->setUtc('2026-10-04T10:00:00Z');
+        $afterExpiry = $this->calendarController->handle('GET', '/', [], [], [
+            CalendarController::COOKIE_MEMBER_SESSION => $sessionToken,
+        ]);
+        $this->assertEquals(303, $afterExpiry->getStatusCode());
+        $this->assertEquals('/login', $afterExpiry->getHeader('Location'));
     }
 
     public function testCalendarSummaryDisplaysAndExportsThreeMonthHorizon(): void
@@ -354,7 +445,8 @@ final class CalendarRouteTest
         $printableBody = $printableResp->getBody();
         $this->assertTrue(str_contains($printableBody, 'portal-nav-link active') && str_contains($printableBody, 'href="/dokumen"'));
         $this->assertTrue(str_contains($printableBody, 'data-print-page'));
-        $this->assertTrue(str_contains($printableBody, 'Halaman 1 / Personalisasi'));
+        $this->assertTrue(str_contains($printableBody, 'Halaman 1'));
+        $this->assertTrue(str_contains($printableBody, 'Nama profil: Dokumen Feng Shui'));
         $this->assertTrue(str_contains($printableBody, 'Halaman 2 / Guide'));
     }
 

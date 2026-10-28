@@ -55,7 +55,8 @@ final class RecoveryService
         }
 
         foreach ($journal['targets'] as $relPath => $op) {
-            $cleanRelPath = str_replace('/', DIRECTORY_SEPARATOR, ltrim($relPath, '/\\'));
+            $safeRelPath = SafeStoragePath::relative((string)$relPath);
+            $cleanRelPath = str_replace('/', DIRECTORY_SEPARATOR, $safeRelPath);
             $targetFullPath = $this->storageRoot . DIRECTORY_SEPARATOR . $cleanRelPath;
 
             if ($op['intent'] === 'delete') {

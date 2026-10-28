@@ -159,6 +159,10 @@ final class AdminMemberServiceTest
             'yong_shen' => ['fire'],
             'ji_shen' => ['water'],
             'sections' => ['hari_bisnis', 'beramal'],
+            'access_period' => [
+                'starts_on' => '2026-10-03',
+                'retention_months' => 6,
+            ],
         ];
 
         $res = $this->adminService->createMember($this->assistantSession, $payload);
@@ -172,6 +176,11 @@ final class AdminMemberServiceTest
         $this->assertTrue($memberInDb !== null, 'Berkas member harus ada di disk');
         $this->assertTrue(!isset($memberInDb['display_password']), 'Berkas member di disk tidak boleh menyimpan display_password');
         $this->assertTrue(password_verify($displayPassword, $memberInDb['password_hash']), 'Hash di berkas harus cocok dengan display_password');
+        $this->assertEquals([
+            'starts_on' => '2026-10-03',
+            'retention_months' => 6,
+            'expires_on' => '2027-04-03',
+        ], $memberInDb['access_period']);
 
         // Subsequent GET via getMember tidak mengembalikan password sama sekali
         $retrieved = $this->adminService->getMember($this->assistantSession, $res['member']['id']);

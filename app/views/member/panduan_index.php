@@ -10,7 +10,7 @@ foreach ($groupedSections ?? [] as $group) {
 <header class="page-header">
   <div>
     <p class="page-kicker"><?= $isInsight ? 'Catatan pribadi' : 'Panduan akun' ?></p>
-    <h1><?= $isInsight ? 'Insight pribadi.' : 'Panduan Anda.' ?><span>Baca sesuai kebutuhan.</span></h1>
+    <h1><?= $isInsight ? 'Insight Pribadi.' : 'Panduan Anda.' ?><span><?= $isInsight ? 'Lihat dari Sudut Baru.' : 'Baca sesuai kebutuhan.' ?></span></h1>
   </div>
   <p class="page-context"><strong>Catatan</strong>Materi yang tersedia untuk akun ini ditampilkan di sini.</p>
 </header>
@@ -20,11 +20,9 @@ foreach ($groupedSections ?? [] as $group) {
     <div><span class="empty-mark">00 / KOSONG</span><h3><?= $isInsight ? 'Insight belum tersedia.' : 'Panduan untuk Akun Anda Belum Diaktifkan' ?></h3><p class="muted">Konten personal akan muncul setelah analis mengaktifkannya untuk profil Anda.</p><a class="btn primary" href="/kalender">Buka Kalender Hari Baik</a></div>
   </div>
 <?php else: ?>
-  <div class="summary-bar" aria-label="Ringkasan insight">
+  <div class="summary-bar content-summary" aria-label="Ringkasan insight">
     <div class="summary-item"><strong><?= $totalSections ?></strong><span>insight tersedia</span></div>
     <div class="summary-item"><strong><?= count($groupedSections) ?></strong><span>kelompok pengetahuan</span></div>
-    <div class="summary-item"><strong>01</strong><span>akun aktif</span></div>
-    <div class="summary-item"><strong>100%</strong><span>khusus akun Anda</span></div>
   </div>
 
   <?php foreach ($groupedSections as $group): ?>
@@ -35,7 +33,6 @@ foreach ($groupedSections ?? [] as $group) {
           <a class="content-card" href="<?= htmlspecialchars($routeBase) ?>/<?= urlencode($section['key']) ?>">
             <span class="badge"><?= htmlspecialchars($group['group_label']) ?></span>
             <h3><?= htmlspecialchars($section['title']) ?></h3>
-            <p>Materi yang tersedia di akun Anda.</p>
             <span class="card-action">Baca insight →</span>
           </a>
         <?php endforeach; ?>

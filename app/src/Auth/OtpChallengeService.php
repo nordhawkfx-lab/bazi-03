@@ -6,6 +6,7 @@ namespace App\Auth;
 
 use App\Core\ClockInterface;
 use App\Storage\TransactionContext;
+use App\Storage\SafeStoragePath;
 use InvalidArgumentException;
 use RuntimeException;
 
@@ -31,6 +32,7 @@ final class OtpChallengeService
 
     public function getChallengePath(string $id): string
     {
+        $id = SafeStoragePath::identifier($id);
         return "security/otp/{$id}.json";
     }
 

@@ -10,7 +10,7 @@ $guiRen = $fengShui['gui_ren'] ?? [];
 <header class="page-header personal-directions-page-header">
   <div>
     <p class="page-kicker">Arah personal</p>
-    <h1>Arah Personal.<span>Lihat petanya.</span></h1>
+    <h1>Arah Personal.<span>Optimalkan Energimu</span></h1>
   </div>
   <p class="page-context"><strong>Cara membaca</strong>Arah Ba Zhai, Yong Shen, Gui Ren, dan Ji Shen ditampilkan berdampingan agar mudah dibandingkan.</p>
 </header>

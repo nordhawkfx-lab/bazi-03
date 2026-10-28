@@ -233,6 +233,7 @@ final class CalendarPresenterTest
             'BAIK' => 'Bagus',
             'NORMAL' => 'Biasa',
             'BURUK' => 'Jelek',
+            'UNKNOWN' => 'Belum dinilai',
         ];
         foreach ($dto['days'] as $day) {
             $this->assertEquals($expectedLabels[$day['general_status']], $day['status_label']);

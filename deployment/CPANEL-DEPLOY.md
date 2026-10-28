@@ -28,17 +28,20 @@ Catatan: perubahan password oleh member dan recovery mandiri belum tersedia. Jan
 
 ## Struktur server
 
-- Extract artifact di direktori akun yang **bukan** document root.
-- Arahkan document root subdomain tepat ke `public_html/` milik artifact.
+- Extract artifact sebagai `/home/CPANEL_USER/bazi-portal/`, di luar document root domain utama.
+- Merge isi `public_html/` artifact ke document root domain utama. Artifact hanya membawa `bazi-portal.php` dan asset portal; tidak membawa homepage atau `.htaccess`.
+- Gabungkan rule `BAZI-PORTAL-HTACCESS.txt` ke `.htaccess` yang sudah ada, setelah `RewriteEngine On` dan sebelum catch-all lain.
+- Homepage `index.html` domain utama tetap dipertahankan.
 - `private/`, `app/`, `vendor/`, dan file konfigurasi harus berada di luar URL publik.
-- Salin `app/config/app.production.example.php` menjadi `app/config/app.php` di server. Jangan unggah config lokal.
+- Jika environment variable tersedia, salin `app/config/app.production.example.php` menjadi `app/config/app.php`.
+- Jika shell/Application Manager tidak tersedia, salin `app/config/app.cpanel.example.php` menjadi `app/config/app.php`, isi langsung lewat File Manager, dan set permission `0640`.
 
 ## Environment wajib
 
 Isi melalui fasilitas environment cPanel atau mekanisme secret hosting:
 
 ```text
-APP_BASE_URL=https://portal.domain-anda.tld
+APP_BASE_URL=https://bazilifepath.com
 PRIVATE_STORAGE_ROOT=/home/CPANEL_USER/path-private-portal
 OTP_HMAC_KEY=<random minimal 32 karakter; gunakan php -r "echo bin2hex(random_bytes(32)), PHP_EOL;">
 RESEND_API_KEY=re_...
@@ -52,6 +55,8 @@ OWNER_PASSWORD=<password-kuat-sementara-di-environment>
 ```
 
 Set permission direktori `0750` dan file privat/config `0640`. User PHP harus dapat menulis `PRIVATE_STORAGE_ROOT`; user web lain tidak boleh membaca.
+
+Untuk cPanel tanpa shell, data Owner dapat dibaca satu kali dari `app/config/owner-bootstrap.php`. Buat dari template, permission `0640`, jalankan `app/bin/create-owner.php` melalui **Advanced → Cron Jobs**, lalu hapus cron dan file bootstrap segera setelah sukses. Jangan menaruh password dalam kolom command cron.
 
 ## Urutan aktivasi
 
@@ -88,8 +93,8 @@ Gunakan lock anti-overlap (`flock`) dan arahkan output ke log privat dengan rota
 
 1. Jangan menimpa release aktif. Simpan tiap artifact sebagai direktori release bertanggal.
 2. Backup `private/` sebelum pergantian versi.
-3. Alihkan document root/symlink release ke versi baru, lakukan smoke test.
-4. Bila gagal, kembalikan release sebelumnya dan restore snapshot `private/` hanya bila format data berubah.
+3. Alihkan `BAZI_PORTAL_ROOT` atau folder `/home/CPANEL_USER/bazi-portal` ke release baru, lalu lakukan smoke test. Document root domain utama tidak dipindah.
+4. Bila gagal, kembalikan root portal ke release sebelumnya. Pulihkan `.htaccess` backup hanya bila rule portal bermasalah; restore snapshot `private/` hanya bila format data berubah.
 5. Catat waktu, operator, versi manifest, alasan rollback, dan hasil verifikasi audit chain.
 
 ## Break-glass Owner

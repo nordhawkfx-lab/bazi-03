@@ -253,6 +253,11 @@ final class CalendarAdapter
                     $invalid[] = 'tongshu.' . $kind . '.' . $flag;
                 }
             }
+            if (($entry['avoid_other_activities'] ?? null) === true
+                && !in_array('馀事勿取', $entry['raw_zh'], true)
+                && !in_array('余事勿取', $entry['raw_zh'], true)) {
+                $invalid[] = 'tongshu.' . $kind . '.avoid_other_activities';
+            }
         }
         return [array_values(array_unique($missing)), array_values(array_unique($invalid))];
     }

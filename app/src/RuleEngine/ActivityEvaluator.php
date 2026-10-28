@@ -76,6 +76,27 @@ final class ActivityEvaluator
             ? $this->medicalScore($mode, $day, $shared, $gates, $warnReasons, $highlights)
             : $this->activityScore($mode, $profile, $day, $shared, $gates, $failReasons, $warnReasons, $highlights, $unknownHard);
 
+        $restrictToYi = $day['restrict_to_yi'] ?? null;
+        if ($restrictToYi === true) {
+            $activityId = ActivityGatePolicy::tongshuActivityId($mode);
+            if ($activityId === null || !is_array($day['yi_ids'] ?? null)) {
+                $gates['S8'] = 'UNKNOWN';
+                $unknownHard = true;
+                $highlights[] = ['type' => 'warning', 'text' => 'Tongshu membatasi pilihan pada daftar Yi (anjuran). Padanan aktivitas ini belum dapat dipastikan.'];
+            } elseif (in_array($activityId, $day['yi_ids'], true)) {
+                $gates['S8'] = 'PASS';
+            } else {
+                $gates['S8'] = 'FAIL';
+                $failReasons[] = 'S8_ACTIVITY_OUTSIDE_RESTRICTED_YI';
+                $highlights[] = ['type' => 'warning', 'text' => 'Tongshu hanya membolehkan aktivitas pada daftar Yi (anjuran); aktivitas ini tidak tercantum.'];
+            }
+        } elseif ($restrictToYi === false) {
+            $gates['S8'] = 'NOT_APPLICABLE';
+        } else {
+            $gates['S8'] = 'UNKNOWN';
+            $unknownHard = true;
+        }
+
         if (($day['forbid_all'] ?? null) === true) {
             $gates = ['S0' => 'FAIL'] + $gates;
             $failReasons[] = 'S0_FORBID_ALL_MAJOR_ACTIVITIES';
@@ -119,6 +140,7 @@ final class ActivityEvaluator
 
     private function activityScore(string $mode, array $profile, array $d, array $s, array &$g, array &$fails, array &$warns, array &$highlights, bool &$unknownHard): int
     {
+        $activityId = ActivityGatePolicy::tongshuActivityId($mode);
         $officer = $d['day_officer'] ?? null;
         $yi = $d['yi_ids'] ?? null;
         $ji = $d['ji_ids'] ?? null;
@@ -199,7 +221,7 @@ final class ActivityEvaluator
             } elseif ($points < 0) {
                 $g[$code] = 'WARN';
                 $warns[] = $code . '_OFFICER_REDUCES_SCORE';
-                $highlights[] = ['type' => 'warning', 'text' => "Officer {$officer} mengurangi skor, tetapi bukan hard gate."];
+                $highlights[] = ['type' => 'warning', 'text' => "Officer {$officer} mengurangi skor dukungan."];
             } else {
                 $g[$code] = 'NOT_APPLICABLE';
             }
@@ -229,7 +251,7 @@ final class ActivityEvaluator
                 $score = ($d['day_path'] ?? null) === 'yellow' && (($s['S5'] ?? '') === 'PASS' || ($s['S6'] ?? '') === 'PASS') ? 60 : 30;
                 break;
             case 'bisnis':
-                $activityFactor('G0A', ['activity_042'], 12, 'G0A_OPENING_IN_JI', 'Tongshu secara khusus mendukung pembukaan usaha.');
+                $activityFactor('G0A', [$activityId], 12, 'G0A_OPENING_IN_JI', 'Tongshu secara khusus mendukung pembukaan usaha.');
                 $officerFactor('G0B');
                 $pathFactor('G0C');
                 $spirit = $hasAny($aus, ['天德', '月德', '六合']);
@@ -238,7 +260,7 @@ final class ActivityEvaluator
                 break;
 
             case 'pindah_rumah':
-                $activityFactor('G1aA', ['activity_077'], 12, 'G1aA_PINDAH_IN_JI', 'Tongshu secara khusus mendukung pindah rumah.');
+                $activityFactor('G1aA', [$activityId], 12, 'G1aA_PINDAH_IN_JI', 'Tongshu secara khusus mendukung pindah rumah.');
                 $officerFactor('G1aC');
                 $pathFactor('G1aD');
                 $spirit = $hasAny($aus, ['天德', '月德', '六合', '天喜']);
@@ -248,7 +270,7 @@ final class ActivityEvaluator
                 break;
 
             case 'masuk_rumah':
-                $activityFactor('G1bA', ['activity_013'], 12, 'G1bA_MASUK_RUMAH_IN_JI', 'Tongshu secara khusus mendukung masuk rumah.');
+                $activityFactor('G1bA', [$activityId], 12, 'G1bA_MASUK_RUMAH_IN_JI', 'Tongshu secara khusus mendukung masuk rumah.');
                 $officerFactor('G1bC');
                 $pathFactor('G1bD');
                 $voidSafe = is_array($empty) && $natalBranch ? !in_array($natalBranch, $empty, true) : null;
@@ -267,7 +289,7 @@ final class ActivityEvaluator
                 break;
 
             case 'kontrak':
-                $activityFactor('G3F', ['activity_079'], 10, 'G3F_CONTRACT_IN_JI', 'Tongshu secara khusus mendukung penandatanganan kontrak.');
+                $activityFactor('G3F', [$activityId], 10, 'G3F_CONTRACT_IN_JI', 'Tongshu secara khusus mendukung penandatanganan kontrak.');
                 $officerFactor('G3A');
                 $pathFactor('G3B');
                 $tabooSafe = is_array($d['pengzu_taboos'] ?? null) ? !$this->containsText($d['pengzu_taboos'], '己不破券') : null;
@@ -283,7 +305,7 @@ final class ActivityEvaluator
                 break;
 
             case 'renovasi_mulai':
-                $activityFactor('G4A', ['activity_099'], 12, 'G4A_FOUNDATION_IN_JI', 'Tongshu mendukung permulaan fondasi bangunan.');
+                $activityFactor('G4A', [$activityId], 12, 'G4A_FOUNDATION_IN_JI', 'Tongshu mendukung permulaan fondasi bangunan.');
                 $officerFactor('G4C');
                 $g['G4D'] = $this->directionGate($profile['door_direction'] ?? null, $d['sha_direction'] ?? null);
                 $pathFactor('G4E');
@@ -298,14 +320,14 @@ final class ActivityEvaluator
                 break;
 
             case 'renovasi_struktur':
-                $activityFactor('G4bA', ['activity_081'], 12, 'G4bA_COLUMNS_IN_JI', 'Tongshu mendukung pemasangan tiang atau kolom bangunan.');
+                $activityFactor('G4bA', [$activityId], 12, 'G4bA_COLUMNS_IN_JI', 'Tongshu mendukung pemasangan tiang atau kolom bangunan.');
                 $officerFactor('G4bB');
                 $pathFactor('G4bC');
                 $score += $mansionScore($d['mansion_luck'] ?? null);
                 break;
 
             case 'perjalanan':
-                $activityFactor('G6A', ['activity_017'], 12, 'G6A_TRAVEL_IN_JI', 'Tongshu secara khusus mendukung perjalanan.');
+                $activityFactor('G6A', [$activityId], 12, 'G6A_TRAVEL_IN_JI', 'Tongshu secara khusus mendukung perjalanan.');
                 $officerFactor('G6C');
                 $g['G6D'] = $this->directionGate($profile['travel_direction'] ?? null, $d['sha_direction'] ?? null);
                 if ($g['G6D'] === 'WARN') {
@@ -357,7 +379,7 @@ final class ActivityEvaluator
             $highlights[] = ['type' => 'positive', 'text' => "Officer {$officer} menambah dukungan untuk aktivitas medis ini."];
         } elseif ($officerPoints < 0) {
             $warns[] = 'M1_OFFICER_REDUCES_SCORE';
-            $highlights[] = ['type' => 'warning', 'text' => "Officer {$officer} mengurangi skor, tetapi bukan hard gate."];
+            $highlights[] = ['type' => 'warning', 'text' => "Officer {$officer} mengurangi skor dukungan."];
         }
 
         $doctorActive = is_array($d['auspicious_spirits'] ?? null) && isset($d['day_path']) && in_array('天医', $aus, true) && $d['day_path'] === 'yellow';
@@ -478,7 +500,7 @@ final class ActivityEvaluator
         if ($medical) {
             if ($score >= 80) return ['id' => 'SANGAT_MENDUKUNG', 'label' => 'Sangat mendukung'];
             if ($score >= 60) return ['id' => 'CUKUP_MENDUKUNG', 'label' => 'Cukup mendukung'];
-            return ['id' => 'NETRAL', 'label' => 'Netral'];
+            return ['id' => 'NETRAL', 'label' => 'Dukungan rendah'];
         }
         if ($score >= 80) return ['id' => 'SANGAT_BAGUS', 'label' => 'Sangat bagus'];
         if ($score >= 60) return ['id' => 'BAGUS', 'label' => 'Bagus'];
@@ -499,7 +521,7 @@ final class ActivityEvaluator
     private function sharedFailureText(string $gate): string
     {
         return match ($gate) {
-            'S1' => 'Cabang hari clash dengan cabang hari lahir. Tanggal ini dikeluarkan.',
+            'S1' => 'Clash antara cabang bumi hari ini dan cabang bumi pilar hari lahir Anda. Tanggal ini dikeluarkan.',
             'S2' => 'Batang hari membawa elemen Ji Shen. Tanggal ini dikeluarkan.',
             'S3' => 'Tanggal clash dengan cabang bulan atau tahun. Tanggal ini dikeluarkan.',
             default => 'Syarat utama tanggal ini tidak terpenuhi.',

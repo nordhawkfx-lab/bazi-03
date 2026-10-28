@@ -120,6 +120,10 @@ final class ConfigTest
             $missing = $this->productionConfig($storage);
             $missing['RESEND_WEBHOOK_SECRET'] = '';
             $this->assertInvalid(fn() => new Config($missing), 'Webhook secret kosong harus ditolak');
+
+            $placeholder = $this->productionConfig($storage);
+            $placeholder['RESEND_API_KEY'] = 're_change_me';
+            $this->assertInvalid(fn() => new Config($placeholder), 'API key placeholder harus ditolak');
         } finally {
             @rmdir($storage);
         }

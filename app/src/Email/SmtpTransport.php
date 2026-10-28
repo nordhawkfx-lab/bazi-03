@@ -48,7 +48,34 @@ final class SmtpTransport implements EmailTransportInterface
         }
 
         $messageId = '<' . bin2hex(random_bytes(16)) . '@' . $this->host . '>';
-        $raw = $this->buildMime($to, $subject, $html, $text, $messageId);
+        $raw = $this->buildMime($to, $subject, $html, $text, $messageId, []);
+
+        $this->smtpSend($to, $raw);
+
+        return $messageId;
+    }
+
+    /**
+     * Kirim email HTML dengan aset gambar inline yang direferensikan melalui cid:.
+     *
+     * @param array<string, array{path:string,mime:string,filename:string}> $inlineImages
+     * @param array<string, string> $tags
+     */
+    public function sendWithInlineImages(
+        string $to,
+        string $subject,
+        string $html,
+        string $text,
+        array $tags,
+        string $idempotencyKey,
+        array $inlineImages
+    ): string {
+        if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidArgumentException('Alamat penerima email tidak valid.');
+        }
+
+        $messageId = '<' . bin2hex(random_bytes(16)) . '@' . $this->host . '>';
+        $raw = $this->buildMime($to, $subject, $html, $text, $messageId, $inlineImages);
 
         $this->smtpSend($to, $raw);
 
@@ -62,10 +89,12 @@ final class SmtpTransport implements EmailTransportInterface
         string $subject,
         string $html,
         string $text,
-        string $messageId
+        string $messageId,
+        array $inlineImages = []
     ): string {
-        $boundary = '----=_Part_' . bin2hex(random_bytes(8));
-        $date     = date('r');
+        $alternativeBoundary = '----=_Alternative_' . bin2hex(random_bytes(8));
+        $relatedBoundary = '----=_Related_' . bin2hex(random_bytes(8));
+        $date = date('r');
 
         $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
         $encodedFrom    = '=?UTF-8?B?' . base64_encode($this->senderName) . '?= <' . $this->senderEmail . '>';
@@ -77,19 +106,56 @@ final class SmtpTransport implements EmailTransportInterface
         $lines[] = "Message-ID: {$messageId}";
         $lines[] = "Subject: {$encodedSubject}";
         $lines[] = "MIME-Version: 1.0";
-        $lines[] = "Content-Type: multipart/alternative; boundary=\"{$boundary}\"";
+        $lines[] = "Content-Type: multipart/related; boundary=\"{$relatedBoundary}\"";
         $lines[] = "";
-        $lines[] = "--{$boundary}";
+        $lines[] = "--{$relatedBoundary}";
+        $lines[] = "Content-Type: multipart/alternative; boundary=\"{$alternativeBoundary}\"";
+        $lines[] = "";
+        $lines[] = "--{$alternativeBoundary}";
         $lines[] = "Content-Type: text/plain; charset=UTF-8";
         $lines[] = "Content-Transfer-Encoding: base64";
         $lines[] = "";
         $lines[] = chunk_split(base64_encode($text), 76, "\r\n");
-        $lines[] = "--{$boundary}";
+        $lines[] = "--{$alternativeBoundary}";
         $lines[] = "Content-Type: text/html; charset=UTF-8";
         $lines[] = "Content-Transfer-Encoding: base64";
         $lines[] = "";
         $lines[] = chunk_split(base64_encode($html), 76, "\r\n");
-        $lines[] = "--{$boundary}--";
+        $lines[] = "--{$alternativeBoundary}--";
+
+        foreach ($inlineImages as $contentId => $image) {
+            if (preg_match('/^[A-Za-z0-9._-]+$/', (string)$contentId) !== 1) {
+                throw new InvalidArgumentException('Content-ID gambar inline tidak valid.');
+            }
+
+            $path = (string)($image['path'] ?? '');
+            $mime = strtolower((string)($image['mime'] ?? ''));
+            $filename = basename((string)($image['filename'] ?? 'image'));
+            if (!is_file($path) || !is_readable($path)) {
+                throw new InvalidArgumentException("Gambar inline tidak dapat dibaca: {$filename}");
+            }
+            if (!in_array($mime, ['image/jpeg', 'image/png', 'image/gif'], true)) {
+                throw new InvalidArgumentException("Tipe gambar inline tidak didukung: {$mime}");
+            }
+            if (filesize($path) > 5 * 1024 * 1024) {
+                throw new InvalidArgumentException("Gambar inline terlalu besar: {$filename}");
+            }
+
+            $content = file_get_contents($path);
+            if ($content === false) {
+                throw new RuntimeException("Gagal membaca gambar inline: {$filename}");
+            }
+
+            $lines[] = "--{$relatedBoundary}";
+            $lines[] = "Content-Type: {$mime}; name=\"{$filename}\"";
+            $lines[] = "Content-Transfer-Encoding: base64";
+            $lines[] = "Content-ID: <{$contentId}>";
+            $lines[] = "Content-Disposition: inline; filename=\"{$filename}\"";
+            $lines[] = "";
+            $lines[] = chunk_split(base64_encode($content), 76, "\r\n");
+        }
+
+        $lines[] = "--{$relatedBoundary}--";
 
         return implode("\r\n", $lines);
     }

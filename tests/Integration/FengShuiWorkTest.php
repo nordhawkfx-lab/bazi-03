@@ -338,7 +338,8 @@ final class FengShuiWorkTest
         $this->assertTrue(str_contains($body, 'Ming Gua / Kua'));
         $this->assertTrue(str_contains($body, 'Grup Timur'));
         $this->assertTrue(str_contains($body, 'data-print-page'));
-        $this->assertTrue(str_contains($body, 'Halaman 1 / Personalisasi'));
+        $this->assertTrue(str_contains($body, 'Halaman 1'));
+        $this->assertTrue(str_contains($body, 'Nama profil: Member Tanpa Feng Shui'));
         $this->assertTrue(str_contains($body, 'Halaman 2 / Guide'));
     }
 

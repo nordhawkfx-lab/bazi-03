@@ -6,7 +6,7 @@
 <div style="max-width: 800px; margin: 20px auto;">
   <div class="kicker">Kebijakan Privasi</div>
   <h1>Perlindungan Data & Privasi Anggota</h1>
-  <p class="muted">Versi 0.5 &middot; Berlaku mulai 3 Oktober 2026</p>
+  <p class="muted">Berlaku mulai 3 Oktober 2026</p>
 
   <div class="card" style="margin-top: 24px;">
     <h3>Prinsip Privasi BaZi Life Path</h3>

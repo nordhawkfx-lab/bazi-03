@@ -161,6 +161,50 @@ final class ActivityEvaluatorTest
         }
     }
 
+    public function testRestrictedYiExcludesUnlistedActivitiesAndLeavesUnmappedModesUndecided(): void
+    {
+        $raw = $this->raw();
+        $raw['tongshu']['yi']['no_entries'] = false;
+        $raw['tongshu']['yi']['avoid_other_activities'] = true;
+        $raw['tongshu']['yi']['raw_zh'] = ['馀事勿取'];
+
+        foreach (['bisnis', 'kontrak', 'perjalanan', 'pindah_rumah', 'masuk_rumah', 'renovasi_mulai', 'renovasi_struktur'] as $mode) {
+            $result = $this->run($mode, null, $raw);
+            $this->same('INELIGIBLE', $result['eligibility'], 'Unlisted restricted Yi ' . $mode);
+            $this->same('FAIL', $result['gate_results']['S8'], 'Restricted Yi gate ' . $mode);
+            $this->same(null, $result['score'], 'Restricted Yi score hidden ' . $mode);
+        }
+        foreach (['beramal', 'project_baru', 'seminar_setup', 'seminar_event', 'operasi', 'diagnosa'] as $mode) {
+            $result = $this->run($mode, null, $raw);
+            $this->same('UNKNOWN', $result['eligibility'], 'Unmapped restricted Yi ' . $mode);
+            $this->same('UNKNOWN', $result['gate_results']['S8'], 'Unmapped restricted Yi gate ' . $mode);
+            $this->same(null, $result['score'], 'Unmapped restricted Yi score hidden ' . $mode);
+        }
+
+        $raw['tongshu']['yi']['items'] = ['activity_042'];
+        $raw['tongshu']['yi']['raw_zh'] = ['开市', '馀事勿取'];
+        $this->same('ELIGIBLE', $this->run('bisnis', null, $raw)['eligibility'], 'Listed Yi remains selectable');
+        $this->same('INELIGIBLE', $this->run('kontrak', null, $raw)['eligibility'], 'Other mapped activity still excluded');
+
+        $raw['tongshu']['yi']['avoid_other_activities'] = false;
+        $raw['tongshu']['yi']['raw_zh'] = ['开市'];
+        $this->same('ELIGIBLE', $this->run('kontrak', null, $raw)['eligibility'], 'Absent Yi is neutral without restriction');
+
+        $raw = $this->raw();
+        $raw['tongshu']['ji']['no_entries'] = false;
+        $raw['tongshu']['ji']['avoid_other_activities'] = true;
+        $raw['tongshu']['ji']['raw_zh'] = ['馀事勿取'];
+        $this->same('INELIGIBLE', $this->run('bisnis', null, $raw)['eligibility'], 'Restriction in Ji is also honored');
+        $clashingProfile = $this->profile();
+        $clashingProfile['natal_day_pillar'] = '甲寅';
+        $this->same('INELIGIBLE', $this->run('project_baru', $clashingProfile, $raw)['eligibility'], 'Known personal clash overrides unmapped restriction');
+
+        $raw['tongshu']['ji']['avoid_other_activities'] = false;
+        $result = $this->run('project_baru', null, $raw);
+        $this->same('UNKNOWN', $result['eligibility'], 'Inconsistent restriction flag is rejected');
+        $this->same(true, in_array('day.source.tongshu.ji.avoid_other_activities', $result['invalid_fields'], true), 'Source inconsistency reported');
+    }
+
     public function testUnknownLocationDoesNotMasqueradeAsSafe(): void
     {
         $this->same('UNKNOWN', $this->run('renovasi_mulai')['gate_results']['G4F'], 'Missing area');

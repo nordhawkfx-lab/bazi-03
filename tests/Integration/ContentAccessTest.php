@@ -76,7 +76,10 @@ final class ContentAccessTest
             $this->contentService,
             $this->memberRepo,
             $this->sessionService,
-            $this->config
+            $this->config,
+            null,
+            null,
+            $this->clock
         );
     }
 
@@ -306,6 +309,42 @@ HTML;
         $this->assertEquals(401, $unauthResp->getStatusCode());
     }
 
+    public function testExpiredMemberSessionCannotAccessContentOrEntitlements(): void
+    {
+        $memberId = 'member-cnt-expired';
+        $username = 'expired.content';
+        $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username): void {
+            $this->memberRepo->create($ctx, [
+                'id' => $memberId,
+                'username' => $username,
+                'name' => 'Expired Content',
+                'password_hash' => 'hash',
+                'natal_day_pillar' => '甲子',
+                'yong_shen' => ['metal'],
+                'ji_shen' => ['fire'],
+                'sections' => ['remedy_bisnis'],
+                'active' => true,
+                'access_period' => [
+                    'starts_on' => '2026-04-03',
+                    'retention_months' => 6,
+                    'expires_on' => '2026-10-03',
+                ],
+            ]);
+            $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+        });
+        $token = $this->txManager->transactional(fn(TransactionContext $ctx): string =>
+            $this->sessionService->createMemberSession($ctx, $memberId, 1)
+        );
+        $cookies = [ContentController::COOKIE_MEMBER_SESSION => $token];
+
+        $detail = $this->contentController->handle('GET', '/panduan/remedy_bisnis', [], [], $cookies);
+        $this->assertEquals(303, $detail->getStatusCode());
+        $this->assertEquals('/login', $detail->getHeader('Location'));
+
+        $entitlements = $this->contentController->handle('GET', '/api/me/entitlements', [], [], $cookies);
+        $this->assertEquals(401, $entitlements->getStatusCode());
+    }
+
     public function testPanduanIndexAndEmptyState(): void
     {
         // 1. Member dengan section panduan
@@ -320,7 +359,7 @@ HTML;
                 'natal_day_pillar' => '甲子',
                 'yong_shen' => ['metal'],
                 'ji_shen' => ['fire'],
-                'sections' => ['hari_bisnis', 'vedic_jupiter', 'cara_berdoa', 'puasa_apit_weton'],
+                'sections' => ['hari_bisnis', 'vedic_jupiter', 'cara_berdoa', 'saat_terbaik_berdoa', 'puasa_apit_weton'],
                 'active' => true,
             ]);
             $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
@@ -355,6 +394,17 @@ HTML;
         );
         $this->assertEquals(200, $detailResp->getStatusCode());
         $this->assertTrue(str_contains($detailResp->getBody(), 'Tian - Di - Ren'), 'Must render prayer insight content');
+        $this->assertTrue(str_contains($detailResp->getBody(), 'data-print-page'), 'Prayer insight must offer print/PDF action');
+
+        $bestPrayerTimeResp = $this->contentController->handle(
+            'GET',
+            '/insight/saat_terbaik_berdoa',
+            [],
+            [],
+            [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+        $this->assertEquals(200, $bestPrayerTimeResp->getStatusCode());
+        $this->assertTrue(str_contains($bestPrayerTimeResp->getBody(), 'data-print-page'), 'Best prayer time insight must offer print/PDF action');
 
         $fastingResp = $this->contentController->handle(
             'GET',
@@ -365,6 +415,7 @@ HTML;
         );
         $this->assertEquals(200, $fastingResp->getStatusCode());
         $this->assertTrue(str_contains($fastingResp->getBody(), 'Puasa Ngalong'), 'Must render apit weton fasting content');
+        $this->assertTrue(!str_contains($fastingResp->getBody(), 'data-print-page'), 'Other insights must not inherit the prayer PDF action');
 
         // 2. Member tanpa section panduan apapun (hanya kalender)
         $memberId2 = 'member-cnt-006';

@@ -42,7 +42,12 @@ foreach (glob(dirname(__DIR__) . '/data/calendar/tongshu-*.json') as $file) {
                 $result = $engine->evaluate($mode, $profile, $day, 'stress-actual');
                 $evaluations++;
                 $activityForbidden = isset($activities[$mode]) && in_array($activities[$mode], $rawDay['tongshu']['ji']['items'], true);
-                $expected = $natalClash || $jiMatch || $periodClash || $forbid || $activityForbidden ? 'INELIGIBLE' : 'ELIGIBLE';
+                $restrictToYi = $rawDay['tongshu']['yi']['avoid_other_activities'] || $rawDay['tongshu']['ji']['avoid_other_activities'];
+                $outsideRestrictedYi = $restrictToYi && isset($activities[$mode])
+                    && !in_array($activities[$mode], $rawDay['tongshu']['yi']['items'], true);
+                $unmappedRestriction = $restrictToYi && !isset($activities[$mode]);
+                $expected = $natalClash || $jiMatch || $periodClash || $forbid || $activityForbidden || $outsideRestrictedYi
+                    ? 'INELIGIBLE' : ($unmappedRestriction ? 'UNKNOWN' : 'ELIGIBLE');
                 if ($result['eligibility'] !== $expected
                     || $result['gate_results']['S1'] !== ($natalClash ? 'FAIL' : 'PASS')
                     || $result['gate_results']['S2'] !== ($jiMatch ? 'FAIL' : 'PASS')

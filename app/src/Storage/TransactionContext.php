@@ -41,7 +41,7 @@ final class TransactionContext
      */
     public function readJson(string $relativePath): ?array
     {
-        $cleanRelPath = str_replace('\\', '/', ltrim($relativePath, '/\\'));
+        $cleanRelPath = SafeStoragePath::relative($relativePath);
         $stagedFileName = str_replace(['/', '\\'], '__', $cleanRelPath);
         $stagedFilePath = $this->stagedDir . DIRECTORY_SEPARATOR . $stagedFileName;
 
@@ -57,7 +57,8 @@ final class TransactionContext
             return $decoded;
         }
 
-        $fullPath = $this->storageRoot . DIRECTORY_SEPARATOR . ltrim($relativePath, '/\\');
+        $fullPath = $this->storageRoot . DIRECTORY_SEPARATOR
+            . str_replace('/', DIRECTORY_SEPARATOR, $cleanRelPath);
         if (!file_exists($fullPath)) {
             return null;
         }
@@ -77,7 +78,7 @@ final class TransactionContext
      */
     public function writeJson(string $relativePath, array $data): void
     {
-        $cleanRelPath = str_replace('\\', '/', ltrim($relativePath, '/\\'));
+        $cleanRelPath = SafeStoragePath::relative($relativePath);
         $targetFullPath = $this->storageRoot . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $cleanRelPath);
 
         $oldHash = null;
@@ -108,7 +109,7 @@ final class TransactionContext
      */
     public function deleteFile(string $relativePath): void
     {
-        $cleanRelPath = str_replace('\\', '/', ltrim($relativePath, '/\\'));
+        $cleanRelPath = SafeStoragePath::relative($relativePath);
         $targetFullPath = $this->storageRoot . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $cleanRelPath);
 
         if (!file_exists($targetFullPath)) {

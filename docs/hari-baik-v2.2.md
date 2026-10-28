@@ -1,4 +1,4 @@
-# Hari Baik — implementasi v2.2
+# Hari Baik — implementasi v2.2.1
 
 Keputusan owner 22 Oktober 2026: hari pilihan minimal netral bagi profil. Clash atau Ji Shen menggugurkan tanggal, termasuk Operasi dan Diagnosa. Officer hanya menambah, mengurangi, atau tidak mengubah skor. Dukungan personal merupakan bonus.
 
@@ -37,16 +37,18 @@ Fondasi dan pemasangan kolom memiliki scope spesifik. Keduanya tidak boleh dilab
 
 Project, setup seminar, pelaksanaan seminar, Beramal, serta mode medis tidak memakai Yi/Ji proksi sebagai hard gate aktivitas. Pada pelaksanaan seminar, Ji perjalanan merupakan catatan mobilitas peserta. Seluruh mode tetap memakai S0–S3.
 
+Catatan `馀事勿取` / `余事勿取` pada Yi atau Ji membatasi pemilihan tanggal pada aktivitas yang tercantum di Yi. Jika mode memiliki padanan Tongshu langsung dan tindakannya tidak ada di Yi, tanggal dikeluarkan untuk mode itu. Jika padanan langsung belum tersedia (Project, seminar, Beramal, Operasi, Diagnosa), hasilnya `UNKNOWN`/Belum dinilai dan tanggal tidak masuk Hari pilihan. Jika tindakan ada di Yi, aturan lain tetap berlaku. Tanpa catatan pembatas ini, ketiadaan aktivitas di Yi tetap netral. Officer dan bonus personal tidak mengesampingkan pembatasan tersebut.
+
 ## Skor dan status
 
 - `ELIGIBLE`: seluruh syarat utama lolos, data wajib valid dan lengkap. Label Bagus jika skor ≥60, Biasa jika di bawah 60.
 - `INELIGIBLE`: ada syarat utama yang gagal. Label Jelek, skor dan tier publik `null`.
-- `UNKNOWN`: keputusan belum cukup karena data wajib hilang, invalid, atau bertentangan. Label Belum tersedia; tidak masuk Hari pilihan.
+- `UNKNOWN`: keputusan belum cukup karena data wajib hilang, invalid, bertentangan, atau aktivitas tidak memiliki padanan langsung saat `馀事勿取` berlaku. Data bermasalah berlabel Belum tersedia; padanan yang belum dapat dipastikan berlabel Belum dinilai. Keduanya tidak masuk Hari pilihan.
 - Jika suatu hard gate sudah diketahui gagal, tanggal tetap dikeluarkan walaupun ada data lain yang belum lengkap.
 
 Bonus tidak dapat menyelamatkan tanggal yang gagal. Ketiadaan Tian Yi atau kecocokan Yong Shen bukan kegagalan. Field profil yang belum diisi berbeda dari faktor yang diketahui tidak aktif.
 
-Skor merupakan bobot produk 0–100, bukan probabilitas keberhasilan. Bobot tidak mengubah keputusan hard gate. Mode medis tetap mengikuti kebutuhan klinis dan arahan dokter.
+Skor dukungan merupakan bobot produk 0–100 dan tidak mengubah keputusan hard gate. Pada mode medis, tier dengan skor di bawah 60 berlabel `Dukungan rendah` (ID `NETRAL` dipertahankan untuk kompatibilitas); status pilihan tetap `Biasa` jika seluruh syarat utama lolos. Ini berlaku untuk seluruh tanggal yang memenuhi kondisi tersebut, bukan hanya tanggal contoh.
 
 Tian Yi Gui Ren dihitung dari batang natal. Tian Yi Doctor (`天医`) aktif untuk skor medis hanya ketika spirit itu hadir dan jalur hari kuning.
 

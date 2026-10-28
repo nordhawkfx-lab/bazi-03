@@ -248,7 +248,9 @@ final class CalendarPresenter
                     $statusClass = 'ineligible';
                     $selectionStatus = 'bad';
                 } else {
-                    $statusLabel = 'Belum tersedia';
+                    $statusLabel = ($activityResult['gate_results']['S8'] ?? null) === 'UNKNOWN'
+                        && $activityResult['missing_fields'] === [] && $activityResult['invalid_fields'] === []
+                        ? 'Belum dinilai' : 'Belum tersedia';
                     $statusClass = 'unknown';
                     $selectionStatus = 'unknown';
                 }
@@ -259,7 +261,9 @@ final class CalendarPresenter
                     'SANGAT_BAIK', 'BAIK' => 'Bagus',
                     'NORMAL' => 'Biasa',
                     'BURUK' => 'Jelek',
-                    default => 'Belum tersedia',
+                    default => ($activityResult['gate_results']['S8'] ?? null) === 'UNKNOWN'
+                        && $activityResult['missing_fields'] === [] && $activityResult['invalid_fields'] === []
+                        ? 'Belum dinilai' : 'Belum tersedia',
                 };
                 $selectionStatus = match ($genStatus) {
                     'SANGAT_BAIK', 'BAIK' => 'good',

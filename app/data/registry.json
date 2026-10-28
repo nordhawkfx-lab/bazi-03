@@ -1,6 +1,6 @@
 {
   "schema_version": "0.5.0",
-  "registry_version": "v0.5-prod",
+  "registry_version": "v0.5.3-prod",
   "sections": [
     {
       "key": "beramal",
@@ -104,6 +104,56 @@
       "content_version": "1.0.0"
     },
     {
+      "key": "vedic_vastu_wc",
+      "title": "Remedy Vedic Astro Vastu untuk WC & Kamar Mandi",
+      "group": "vedic",
+      "order": 23,
+      "type": "content",
+      "file_locator": "vedic/vastu_wc.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "vedic_mars_cincin_perak",
+      "title": "Remedy Mars dengan Cincin Perak",
+      "group": "vedic",
+      "order": 24,
+      "type": "content",
+      "file_locator": "vedic/mars_cincin_perak.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "vedic_venus",
+      "title": "Remedy Venus",
+      "group": "vedic",
+      "order": 25,
+      "type": "content",
+      "file_locator": "vedic/venus.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "vedic_vastu_jual_rumah",
+      "title": "Teknik Vastu Jual Rumah",
+      "group": "vedic",
+      "order": 26,
+      "type": "content",
+      "file_locator": "vedic/vastu_jual_rumah.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "vedic_remedy_relokasi_luar_negeri",
+      "title": "Teknik Remedy Relokasi Luar Negeri",
+      "group": "vedic",
+      "order": 27,
+      "type": "content",
+      "file_locator": "vedic/remedy_relokasi_luar_negeri.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
       "key": "puasa_apit_weton",
       "title": "Tata Cara Puasa Apit Weton",
       "group": "jawa",
@@ -120,6 +170,16 @@
       "order": 41,
       "type": "content",
       "file_locator": "filosofi/cara_berdoa.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "saat_terbaik_berdoa",
+      "title": "Saat Terbaik untuk Berdoa",
+      "group": "filosofi",
+      "order": 42,
+      "type": "content",
+      "file_locator": "filosofi/saat_terbaik_berdoa.html",
       "active": true,
       "content_version": "1.0.0"
     }

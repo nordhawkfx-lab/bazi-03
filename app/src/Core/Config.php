@@ -109,6 +109,11 @@ final class Config
             if (!str_starts_with((string)$data['RESEND_WEBHOOK_SECRET'], 'whsec_')) {
                 throw new InvalidArgumentException('RESEND_WEBHOOK_SECRET production tidak valid.');
             }
+            if (preg_match('/(?:change[-_ ]?me|ganti|example[-_ ]?key)/i', (string)$data['RESEND_API_KEY']) === 1
+                || preg_match('/(?:change[-_ ]?me|ganti|example[-_ ]?secret)/i', (string)$data['RESEND_WEBHOOK_SECRET']) === 1
+            ) {
+                throw new InvalidArgumentException('Konfigurasi Resend production masih memakai placeholder.');
+            }
             if (!filter_var((string)$data['SENDER_EMAIL'], FILTER_VALIDATE_EMAIL)) {
                 throw new InvalidArgumentException('SENDER_EMAIL production tidak valid.');
             }

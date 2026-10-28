@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace Tests\Unit;
 
 use App\Core\FrozenClock;
+use App\Auth\OtpChallengeService;
 use App\Security\CsrfService;
 use App\Security\LoginThrottleService;
 use App\Security\SecretFlashService;
+use App\Storage\MemberRepository;
+use App\Storage\TransactionContext;
+use InvalidArgumentException;
 use RuntimeException;
 
 final class SecurityHardeningTest
@@ -28,6 +32,21 @@ final class SecurityHardeningTest
             throw new RuntimeException(($message !== '' ? $message . ': ' : '')
                 . 'Expected ' . var_export($expected, true) . ', got ' . var_export($actual, true));
         }
+    }
+
+    private function assertThrows(callable $callback, string $expectedClass): void
+    {
+        try {
+            $callback();
+        } catch (\Throwable $error) {
+            $this->assertTrue(
+                $error instanceof $expectedClass,
+                'Expected ' . $expectedClass . ', got ' . $error::class
+            );
+            return;
+        }
+
+        throw new RuntimeException('Expected exception ' . $expectedClass . ' was not thrown.');
     }
 
     public function setUp(): void
@@ -111,5 +130,35 @@ final class SecurityHardeningTest
         $this->assertEquals(0, $throttle->retryAfter('owner', '203.0.113.10'));
         $throttle->clear('owner', '203.0.113.10');
         $this->assertEquals(0, $throttle->retryAfter('owner', '203.0.113.10'));
+    }
+
+    public function testPrivateStorageRejectsTraversalAndUnsafeIdentifiers(): void
+    {
+        $staged = $this->tempStorage . DIRECTORY_SEPARATOR . 'transactions' . DIRECTORY_SEPARATOR . 'tx-test' . DIRECTORY_SEPARATOR . 'staged';
+        mkdir($staged, 0750, true);
+        $ctx = new TransactionContext($this->tempStorage, $staged, 'tx-test');
+
+        foreach (['../outside.json', 'security/../admins.json', '/absolute.json', 'C:\\escape.json'] as $path) {
+            $this->assertThrows(fn() => $ctx->readJson($path), InvalidArgumentException::class);
+            $this->assertThrows(fn() => $ctx->writeJson($path, ['unsafe' => true]), InvalidArgumentException::class);
+            $this->assertThrows(fn() => $ctx->deleteFile($path), InvalidArgumentException::class);
+        }
+
+        $adminDir = $this->tempStorage . DIRECTORY_SEPARATOR . 'subjects' . DIRECTORY_SEPARATOR . 'admins';
+        mkdir($adminDir, 0750, true);
+        file_put_contents($adminDir . DIRECTORY_SEPARATOR . 'admin-owner-001.json', '{"role":"owner"}');
+
+        $members = new MemberRepository($this->tempStorage, $this->clock);
+        $this->assertEquals(null, $members->findById('../admins/admin-owner-001'));
+        $this->assertThrows(
+            fn() => $members->getMemberPath('../admins/admin-owner-001'),
+            InvalidArgumentException::class
+        );
+
+        $otp = new OtpChallengeService($this->tempStorage, $this->clock, 'unit-test-master-secret-at-least-32-chars');
+        $this->assertThrows(
+            fn() => $otp->getChallengePath('../../subjects/admins/admin-owner-001'),
+            InvalidArgumentException::class
+        );
     }
 }

@@ -277,6 +277,12 @@ final class AdminControllerTest
         $respNew = $this->controller->handle('GET', '/admin/members/new', [], [], $cookies);
         $this->assertEquals(200, $respNew->getStatusCode());
         $this->assertTrue(str_contains($respNew->getBody(), 'Tambah Member Baru'));
+        $this->assertTrue(str_contains($respNew->getBody(), 'name="access_start_date"'));
+        $this->assertTrue(str_contains($respNew->getBody(), 'name="retention_months"'));
+        $this->assertTrue(str_contains($respNew->getBody(), 'value="arah_personal"'));
+        foreach (['Vedic', 'Esoteric', 'BaZi', 'General'] as $groupLabel) {
+            $this->assertTrue(str_contains($respNew->getBody(), '<legend>' . $groupLabel . '</legend>'));
+        }
 
         // 3. POST /actions/admin/members/create
         $respCreate = $this->controller->handle('POST', '/actions/admin/members/create', [], [
@@ -287,6 +293,8 @@ final class AdminControllerTest
             'yong_shen' => ['fire'],
             'ji_shen' => ['water'],
             'sections' => ['hari_bisnis'],
+            'access_start_date' => '2026-10-03',
+            'retention_months' => '12',
             'active' => '1',
             'csrf_token' => $csrf,
         ], $cookies);
@@ -302,6 +310,7 @@ final class AdminControllerTest
         $subject = $this->authIndex->findByUsername('bambang.pamungkas');
         $this->assertTrue($subject !== null);
         $memberId = $subject['subject_id'];
+        $this->assertEquals('2027-10-03', $this->memberRepo->findById($memberId)['access_period']['expires_on']);
 
         // 4. GET /admin/members/{id}/edit
         $respEdit = $this->controller->handle('GET', "/admin/members/{$memberId}/edit", [], [], $cookies);
@@ -350,7 +359,7 @@ final class AdminControllerTest
 
     public function testVedicRemediesCanBeEnabledAndRevokedIndependently(): void
     {
-        $keys = ['vedic_puasa', 'vedic_aromaterapi'];
+        $keys = ['vedic_puasa', 'vedic_aromaterapi', 'vedic_vastu_wc', 'vedic_mars_cincin_perak', 'vedic_venus'];
         $ownerToken = $this->txManager->transactional(fn(TransactionContext $ctx): string =>
             $this->sessionService->createAdminSession($ctx, 'admin-owner-001', 'owner', 1)
         );
@@ -382,7 +391,10 @@ final class AdminControllerTest
             new ContentService(dirname(__DIR__, 2) . '/app/data/registry.json', dirname(__DIR__, 2) . '/app/content'),
             $this->memberRepo,
             $this->sessionService,
-            $this->config
+            $this->config,
+            null,
+            null,
+            $this->clock
         );
 
         // Both on, one off, both off (no checkbox field), both on again.
@@ -423,7 +435,13 @@ final class AdminControllerTest
                     $detail = $content->handle('GET', $base . '/' . $key, [], [], $memberCookies);
                     $this->assertEquals($on ? 200 : 404, $detail->getStatusCode(), 'Direct URL follows permission');
                     if ($on) {
-                        $expectedFragment = $key === 'vedic_puasa' ? 'upavasa' : 'Padma Purana';
+                        $expectedFragment = match ($key) {
+                            'vedic_puasa' => 'upavasa',
+                            'vedic_aromaterapi' => 'Padma Purana',
+                            'vedic_vastu_wc' => 'black tourmaline',
+                            'vedic_mars_cincin_perak' => 'energi Mars-ku',
+                            'vedic_venus' => 'Marana Karaka Sthana',
+                        };
                         $this->assertTrue(str_contains($detail->getBody(), $expectedFragment), 'Article renders its content');
                     }
                 }

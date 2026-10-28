@@ -81,6 +81,40 @@ document.addEventListener('DOMContentLoaded', () => {
     URL.revokeObjectURL(url);
   });
 
+  const accessStartInput = document.querySelector('[data-access-start]');
+  const accessExpiryOutput = document.querySelector('[data-access-expiry]');
+  const accessRetentionInputs = document.querySelectorAll('[data-access-retention]');
+  if (accessStartInput && accessExpiryOutput && accessRetentionInputs.length) {
+    const formatIndonesianDate = (dateValue) => {
+      const [year, month, day] = dateValue.split('-').map(Number);
+      return new Intl.DateTimeFormat('id-ID', {
+        day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+      }).format(new Date(Date.UTC(year, month - 1, day)));
+    };
+    const calculateExpiry = (startValue, months) => {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(startValue || '');
+      if (!match || ![6, 12, 24].includes(months)) return '';
+      const year = Number(match[1]);
+      const month = Number(match[2]);
+      const day = Number(match[3]);
+      const monthIndex = year * 12 + month - 1 + months;
+      const targetYear = Math.floor(monthIndex / 12);
+      const targetMonth = monthIndex % 12;
+      const lastDay = new Date(Date.UTC(targetYear, targetMonth + 1, 0)).getUTCDate();
+      return `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}-${String(Math.min(day, lastDay)).padStart(2, '0')}`;
+    };
+    const updateAccessExpiry = () => {
+      const selectedRetention = document.querySelector('[data-access-retention]:checked');
+      const expiry = calculateExpiry(accessStartInput.value, Number(selectedRetention?.value || 0));
+      accessExpiryOutput.textContent = expiry
+        ? `Akses berakhir ${formatIndonesianDate(expiry)}. Mulai tanggal tersebut member tidak dapat login.`
+        : 'Lengkapi start date dan retention untuk melihat tanggal berakhir.';
+    };
+    accessStartInput.addEventListener('change', updateAccessExpiry);
+    accessRetentionInputs.forEach((input) => input.addEventListener('change', updateAccessExpiry));
+    updateAccessExpiry();
+  }
+
   const stemSelect = document.querySelector('#natal_heavenly_stem');
   const branchSelect = document.querySelector('#natal_earthly_branch');
   const pillarInput = document.querySelector('#natal_day_pillar');

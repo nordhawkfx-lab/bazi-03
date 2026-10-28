@@ -18,6 +18,10 @@ final class DayNormalizer
         $solarMonth = is_array($day['solar_month_pillar'] ?? null) ? $day['solar_month_pillar'] : [];
         $baziYear = is_array($day['bazi_year_pillar'] ?? null) ? $day['bazi_year_pillar'] : [];
         $tianYi = is_array($day['tian_yi_gui_ren'] ?? null) ? $day['tian_yi_gui_ren'] : [];
+        $yiFlags = is_array($day['yi_flags'] ?? null) ? $day['yi_flags'] : [];
+        $jiFlags = is_array($day['ji_flags'] ?? null) ? $day['ji_flags'] : [];
+        $yiAvoidOther = $yiFlags['avoid_other_activities'] ?? null;
+        $jiAvoidOther = $jiFlags['avoid_other_activities'] ?? null;
 
         $normalized = [
             'date' => $day['calendar_date'] ?? null,
@@ -42,6 +46,9 @@ final class DayNormalizer
             'bazi_year_branch' => $baziYear['branch']['hanzi'] ?? ($day['year_branches'][0] ?? null),
             'tian_yi_stems' => $this->stringList($tianYi['eligible_natal_day_stems'] ?? null),
             'forbid_all' => array_key_exists('forbid_all', $day) ? $day['forbid_all'] : null,
+            'restrict_to_yi' => is_bool($yiAvoidOther) && is_bool($jiAvoidOther)
+                ? ($yiAvoidOther || $jiAvoidOther)
+                : null,
         ];
 
         $invalid = array_map(static fn(string $field): string => 'source.' . $field, $day['_source_invalid_fields'] ?? []);
@@ -111,6 +118,9 @@ final class DayNormalizer
             $invalid[] = 'forbid_all';
             $normalized['forbid_all'] = null;
         }
+        foreach (['yi' => $yiAvoidOther, 'ji' => $jiAvoidOther] as $kind => $flag) {
+            if ($flag !== null && !is_bool($flag)) $invalid[] = $kind . '_avoid_other_activities';
+        }
         if ($normalized['sha_direction'] !== null && !in_array($normalized['sha_direction'], ['north', 'south', 'east', 'west'], true)) {
             $invalid[] = 'sha_direction';
             $normalized['sha_direction'] = null;
@@ -147,6 +157,7 @@ final class DayNormalizer
             'date', 'day_stem', 'day_branch', 'day_pillar', 'day_officer', 'day_path',
             'day_deity', 'yi_ids', 'ji_ids', 'auspicious_spirits', 'inauspicious_spirits',
             'solar_terms', 'solar_month_branch', 'bazi_year_branch', 'tian_yi_stems', 'forbid_all',
+            'restrict_to_yi',
             'pengzu_taboos', 'xun_kong_empty', 'mansion_luck',
         ];
         $missing = array_map(static fn(string $field): string => 'source.' . $field, $day['_source_missing_fields'] ?? []);

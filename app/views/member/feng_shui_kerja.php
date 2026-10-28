@@ -17,6 +17,14 @@ $yongShen = $dto['yong_shen'] ?? null;
 $jiShen = $dto['ji_shen'] ?? null;
 $guiRen = $dto['gui_ren'] ?? [];
 $generalPractices = $dto['general_practices'] ?? [];
+$profileName = trim((string)($currentMember['identity']['name'] ?? '')) ?: 'Klien';
+$birthDateRaw = $currentMember['birth_profile']['date'] ?? null;
+$birthDateLabel = 'Belum tercatat';
+if (is_string($birthDateRaw) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $birthDateRaw, $birthParts)
+    && checkdate((int)$birthParts[2], (int)$birthParts[3], (int)$birthParts[1])) {
+    $monthNames = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    $birthDateLabel = (int)$birthParts[3] . ' ' . $monthNames[(int)$birthParts[2]] . ' ' . $birthParts[1];
+}
 ?>
 
 <style>
@@ -159,12 +167,67 @@ $generalPractices = $dto['general_practices'] ?? [];
     margin: 0 0 16px 0;
   }
 
-  /* Matrix Grid */
-  .fs-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 14px;
+  /* Arah Ba Zhai disajikan sebagai daftar terstruktur, bukan kartu berulang. */
+  .fs-direction-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-strong, #c6cbc5);
   }
+  .fs-direction-row {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) minmax(104px, 145px);
+    column-gap: 16px;
+    align-items: start;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-strong, #c6cbc5);
+  }
+  .fs-direction-rank {
+    color: var(--muted, #596762);
+    font-family: var(--font-data, monospace);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .fs-direction-name {
+    margin: 0;
+    color: var(--text, #13211d);
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  .fs-direction-purpose {
+    margin: 3px 0 7px;
+    color: var(--muted, #596762);
+    font-size: 12px;
+  }
+  .fs-direction-description {
+    margin: 0;
+    color: var(--text, #13211d);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .fs-direction-bearing {
+    color: #265d50;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.3;
+    text-align: right;
+  }
+  .fs-direction-note {
+    grid-column: 2 / -1;
+    margin: 12px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-strong, #c6cbc5);
+    color: #805315;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .fs-direction-note strong {
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 700;
+  }
+  .fs-direction-note.is-primary { color: #265d50; }
   .fs-card {
     background: var(--surface, #fffefa);
     border: 1px solid var(--line-strong, rgba(255, 255, 255, 0.1));
@@ -175,54 +238,9 @@ $generalPractices = $dto['general_practices'] ?? [];
     gap: 8px;
     position: relative;
   }
-  .fs-card.fs-card-fav {
-    border-left: 4px solid var(--green, #3fb950);
-  }
-  .fs-card.fs-card-conflict {
-    border-left: 4px solid var(--gold-500, #c89b3c);
-    background: rgba(183, 140, 67, 0.08);
-  }
   .fs-card.fs-card-unfav {
     border-left: 4px solid var(--red, #f85149);
     opacity: 0.85;
-  }
-  .fs-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .fs-card-name {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text, #f0f6fc);
-  }
-  .fs-card-dir {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--gold-300, #d9bf86);
-  }
-  .fs-tag-conflict {
-    display: inline-block;
-    padding: 2px 7px;
-    font-size: 11px;
-    border-radius: 4px;
-    background: rgba(200, 155, 60, 0.15);
-    color: #e3b341;
-    border: 1px solid rgba(200, 155, 60, 0.4);
-    font-weight: 500;
-  }
-  .fs-card-body {
-    font-size: 13.5px;
-    color: var(--muted, #596762);
-    line-height: 1.5;
-    margin: 0;
-  }
-  .fs-card-note {
-    font-size: 12.5px;
-    color: #e3b341;
-    margin-top: 4px;
-    line-height: 1.4;
   }
 
   /* List group */
@@ -286,14 +304,11 @@ $generalPractices = $dto['general_practices'] ?? [];
   }
 
   @media (max-width: 480px) {
-    .fs-grid-2 {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    .fs-direction-row { grid-template-columns: 26px minmax(0, 1fr); column-gap: 10px; }
+    .fs-direction-bearing { grid-column: 2; margin-top: 8px; text-align: left; }
+    .fs-direction-note { grid-column: 2; }
     .fs-hero-card {
       padding: 20px;
-    }
-    .fs-card-head {
-      align-items: baseline;
     }
   }
 
@@ -395,8 +410,8 @@ $generalPractices = $dto['general_practices'] ?? [];
       line-height: 1.1;
     }
     .fs-hero-desc,
-    .fs-card-body,
-    .fs-card-note,
+    .fs-direction-description,
+    .fs-direction-note,
     .fs-section-subtitle,
     .fs-disclaimer {
       color: #35413d !important;
@@ -414,31 +429,34 @@ $generalPractices = $dto['general_practices'] ?? [];
     .fs-section-subtitle {
       margin-bottom: 3mm;
     }
-    .fs-grid-2,
     .fs-workspace-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       gap: 3mm !important;
       margin-bottom: 5mm !important;
     }
+    .fs-direction-list { margin-bottom: 5mm; border-top-color: #b9b4a6; }
+    .fs-direction-row {
+      grid-template-columns: 7mm minmax(0, 1fr) 26mm;
+      column-gap: 2mm;
+      padding: 2.5mm 0;
+      border-bottom-color: #b9b4a6;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .fs-direction-rank,
+    .fs-direction-purpose { color: #35413d !important; font-size: 7pt !important; }
+    .fs-direction-name,
+    .fs-direction-bearing { color: #13211d !important; font-size: 9pt !important; }
+    .fs-direction-bearing { grid-column: auto; text-align: right; }
+    .fs-direction-note { margin-top: 1.5mm; padding-top: 1.5mm; color: #5b3c11 !important; }
+    .fs-direction-note.is-primary { color: #265d50 !important; }
     .fs-card {
       gap: 1.5mm;
       padding: 7px 8px;
     }
-    .fs-card.fs-card-fav,
-    .fs-card.fs-card-conflict,
     .fs-card.fs-card-unfav {
       border-left-width: 3px;
     }
-    .fs-card-head {
-      gap: 2mm;
-    }
-    .fs-card-name,
-    .fs-card-dir {
-      color: #13211d !important;
-      font-size: 9pt;
-      line-height: 1.2;
-    }
-    .fs-card-head small,
     .fs-card p,
     .fs-card div,
     .fs-ji-panel p {
@@ -454,11 +472,6 @@ $generalPractices = $dto['general_practices'] ?? [];
     }
     .fs-list li {
       margin-bottom: 2mm;
-    }
-    .fs-tag-conflict {
-      border-radius: 0;
-      font-size: 6.8pt;
-      padding: 1px 4px;
     }
     .fs-ji-panel {
       padding: 8px 10px !important;
@@ -531,13 +544,13 @@ $generalPractices = $dto['general_practices'] ?? [];
       <button class="btn primary" type="button" data-print-page>Cetak / Simpan PDF</button>
     </div>
 
-    <section class="fs-print-page fs-print-personalization" aria-label="Personalisasi Feng Shui Kerja">
+    <section class="fs-print-page fs-print-personalization" aria-label="Analisis Feng Shui Kerja">
       <header class="fs-print-page-heading">
         <div>
-          <p class="fs-print-kicker">Halaman 1 / Personalisasi</p>
+          <p class="fs-print-kicker">Halaman 1</p>
           <h2><?= htmlspecialchars($section['title'] ?? 'Feng Shui Kerja & Lingkungan Fisik') ?></h2>
         </div>
-        <p>Profil: <?= htmlspecialchars($currentMember['identity']['name'] ?? 'Klien') ?><br>Fokus: arah hadap, elemen pendukung, dan sektor bantu.</p>
+        <p>Nama profil: <?= htmlspecialchars($profileName) ?><br>Tanggal lahir: <?= htmlspecialchars($birthDateLabel) ?></p>
       </header>
 
     <!-- 1. Identitas Singkat Ming Gua -->
@@ -581,32 +594,28 @@ $generalPractices = $dto['general_practices'] ?? [];
     </section>
 
     <!-- 3. Matriks Empat Arah Ba Zhai yang Mendukung -->
-    <section class="fs-section" aria-label="Matriks Empat Arah Ba Zhai">
-      <h2 class="fs-section-title">Matriks Empat Arah Ba Zhai yang Mendukung</h2>
-      <p class="fs-section-subtitle">Empat orientasi hadap yang selaras dengan Ming Gua <?= (int)($mingGua['number'] ?? 0) ?> (<?= htmlspecialchars($mingGua['trigram'] ?? '') ?>) berdasarkan ranking konteks kerja:</p>
+    <section class="fs-section" aria-labelledby="fs-favorable-title">
+      <h2 class="fs-section-title" id="fs-favorable-title">Empat Arah Ba Zhai yang Mendukung</h2>
+      <p class="fs-section-subtitle">Arah yang selaras dengan Ming Gua <?= (int)($mingGua['number'] ?? 0) ?> (<?= htmlspecialchars($mingGua['trigram'] ?? '') ?>), diurutkan untuk konteks kerja:</p>
 
-      <div class="fs-grid-2">
-        <?php foreach ($bazhai['favorable'] ?? [] as $fav): ?>
-          <div class="fs-card fs-card-fav <?= !empty($fav['conflicts_with_ji']) ? 'fs-card-conflict' : '' ?>">
-            <div class="fs-card-head">
-              <div>
-                <span class="fs-card-name"><?= htmlspecialchars($fav['star_name']) ?> (<?= htmlspecialchars($fav['star_hanzi']) ?>)</span>
-                <small style="display:block; color:var(--muted); font-size:12px;"><?= htmlspecialchars($fav['purpose']) ?></small>
-              </div>
-              <span class="fs-card-dir"><?= htmlspecialchars($fav['direction_label']) ?></span>
+      <ol class="fs-direction-list" role="list">
+        <?php foreach ($bazhai['favorable'] ?? [] as $index => $fav): ?>
+          <li class="fs-direction-row" role="listitem">
+            <span class="fs-direction-rank" aria-hidden="true"><?= sprintf('%02d', $index + 1) ?></span>
+            <div>
+              <h3 class="fs-direction-name"><?= htmlspecialchars($fav['star_name']) ?> (<?= htmlspecialchars($fav['star_hanzi']) ?>)</h3>
+              <p class="fs-direction-purpose"><?= htmlspecialchars($fav['purpose']) ?></p>
+              <p class="fs-direction-description"><?= htmlspecialchars($fav['description']) ?></p>
             </div>
-            <p class="fs-card-body"><?= htmlspecialchars($fav['description']) ?></p>
+            <strong class="fs-direction-bearing"><?= htmlspecialchars($fav['direction_label']) ?></strong>
             <?php if (!empty($fav['conflicts_with_ji'])): ?>
-              <div style="margin-top:4px;">
-                <span class="fs-tag-conflict">Konflik dengan Ji Shen</span>
-                <p class="fs-card-note"><?= htmlspecialchars($fav['conflict_note'] ?? '') ?></p>
-              </div>
+              <p class="fs-direction-note"><strong>Konflik dengan Ji Shen</strong><?= htmlspecialchars($fav['conflict_note'] ?? '') ?></p>
             <?php elseif (($fav['direction'] ?? '') === ($bazhai['primary_facing_direction'] ?? '')): ?>
-              <span style="font-size:11.5px; color:var(--green, #3fb950); font-weight:600; margin-top:2px;">&bull; Rekomendasi Hadap Utama Terpilih</span>
+              <p class="fs-direction-note is-primary"><strong>Rekomendasi hadap utama</strong></p>
             <?php endif; ?>
-          </div>
+          </li>
         <?php endforeach; ?>
-      </div>
+      </ol>
     </section>
 
     <!-- 4. Arah Elemen Yong Shen & Bintang Penolong Gui Ren -->

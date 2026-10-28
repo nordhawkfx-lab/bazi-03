@@ -80,9 +80,10 @@ $charityContextClass = match ($selectedDay['general_status'] ?? '') {
     default => 'status-context-normal',
 };
 $gateLabels = [
-    'S0' => 'Larangan aktivitas besar', 'S1' => 'Clash dengan cabang natal',
-    'S2' => 'Batang hari vs Ji Shen', 'S3' => 'Clash bulan / tahun',
+    'S0' => 'Tidak ada larangan aktivitas besar', 'S1' => 'Clash dengan cabang bumi pilar hari lahir',
+    'S2' => 'Elemen batang hari vs Ji Shen', 'S3' => 'Clash bulan / tahun',
     'S4' => 'Hari solar term', 'S5' => 'Dukungan Yong Shen', 'S6' => 'Tian Yi Gui Ren', 'S7' => 'Tian Yi Doctor',
+    'S8' => 'Pembatasan aktivitas Yi',
     'M1' => 'Pengaruh Officer',
     'G0A' => 'Yi/Ji pembukaan usaha', 'G0B' => 'Pengaruh Officer', 'G0C' => 'Jalur hari', 'G0D' => 'Spirit pendukung',
     'G1aA' => 'Yi/Ji pindah rumah', 'G1aC' => 'Pengaruh Officer', 'G1aD' => 'Jalur hari', 'G1aE' => 'Spirit pendukung',
@@ -100,8 +101,11 @@ $gateStatusLabels = [
   'FAIL' => 'Tidak lolos',
   'WARN' => 'Perhatikan',
   'UNKNOWN' => 'Belum dinilai',
-  'NOT_APPLICABLE' => 'Netral',
+  'NOT_APPLICABLE' => 'Tidak berpengaruh',
 ];
+$goodStar = static fn(array $day): string => ($day['selection_status'] ?? '') === 'good'
+    ? '<svg class="status-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 14.94 8.45 21.5 9.4 16.75 14.03 17.87 20.56 12 17.48 6.13 20.56 7.25 14.03 2.5 9.4 9.06 8.45Z"/></svg>'
+    : '';
 ?>
 
 <header class="page-header">
@@ -222,7 +226,7 @@ $gateStatusLabels = [
 <?php if ($activityCounts['unknown'] > 0): ?><p class="filter-note" role="status"><?= (int)$activityCounts['unknown'] ?> tanggal belum dapat dinilai dan tidak dimasukkan ke Hari pilihan.</p><?php endif; ?>
 
 <?php if ($isActivityMode): ?>
-  <p class="quality-guide"><strong>Arti label:</strong> Bagus = seluruh syarat utama lolos dan skor minimal 60 · Biasa = seluruh syarat utama lolos dengan skor di bawah 60 · Jelek = ada syarat utama yang gagal. Clash dan Ji Shen selalu menggugurkan. Officer memengaruhi skor.</p>
+  <p class="quality-guide"><strong>Arti label:</strong> Bagus = seluruh syarat utama lolos dan skor dukungan minimal 60 · Biasa = seluruh syarat utama lolos dengan skor dukungan di bawah 60 · Jelek = ada syarat utama yang gagal. Clash dan Ji Shen selalu menggugurkan. Officer memengaruhi skor dukungan.</p>
 <?php endif; ?>
 
 <div class="calendar-layout">
@@ -237,7 +241,7 @@ $gateStatusLabels = [
         <a class="filter-btn <?= $tampilan === 'hasil' ? 'active' : '' ?>" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=hasil<?= $contextSuffix ?>">Hari pilihan</a>
       </div>
     </header>
-    <?php if ($tampilan === 'hasil'): ?><p class="filter-note">Menampilkan tanggal Biasa dan Bagus. Tanggal Jelek disembunyikan.</p><?php endif; ?>
+    <?php if ($tampilan === 'hasil'): ?><p class="filter-note">Menampilkan tanggal Biasa dan Bagus. Tanggal Jelek dan yang belum dapat dinilai disembunyikan.</p><?php endif; ?>
 
     <?php if (empty($displayedDays)): ?>
       <div class="empty-state"><div><span class="empty-mark">00 / TANPA HASIL</span><h3>Belum ada tanggal yang sesuai.</h3><p class="muted">Lihat semua tanggal untuk memeriksa rinciannya.</p><a class="btn" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;view=<?= urlencode($viewMode) ?>&amp;tampilan=semua<?= $contextSuffix ?>">Lihat semua tanggal</a></div></div>
@@ -249,8 +253,8 @@ $gateStatusLabels = [
             <div class="date-badge-box"><div class="date-num"><?= htmlspecialchars($day['day_number']) ?></div><div class="date-month"><?= htmlspecialchars($day['month_short']) ?></div></div>
             <div class="date-info">
               <strong><?= htmlspecialchars($day['day_name_id']) ?> · <?= htmlspecialchars($day['day_pillar']) ?></strong>
-              <div style="margin-top:7px"><span class="badge <?= $badgeClass($day) ?>"><?= htmlspecialchars($day['status_label']) ?></span></div>
-              <?php if ($isActivityMode && !empty($day['activity_result']['score_applicable'])): ?><div class="date-score">Skor <?= (int)($day['activity_score'] ?? 0) ?><span aria-hidden="true">/100</span></div><?php endif; ?>
+              <div style="margin-top:7px"><span class="badge <?= $badgeClass($day) ?>"><?= $goodStar($day) ?><?= htmlspecialchars($day['status_label']) ?></span></div>
+              <?php if ($isActivityMode && !empty($day['activity_result']['score_applicable'])): ?><div class="date-score">Skor dukungan <?= (int)($day['activity_score'] ?? 0) ?><span aria-hidden="true">/100</span></div><?php endif; ?>
               <div class="date-meta"><?= htmlspecialchars($day['wib_interval_label']) ?></div>
             </div>
             <a class="btn compact" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;tanggal=<?= urlencode($day['calendar_date']) ?>&amp;view=list&amp;tampilan=<?= urlencode($tampilan) ?><?= $contextSuffix ?>#detail-date">Lihat rincian</a>
@@ -270,7 +274,7 @@ $gateStatusLabels = [
           <a class="grid-cell <?= $isSelected ? 'selected' : '' ?>" href="/kalender?mode=<?= urlencode($mode) ?>&amp;bulan=<?= urlencode($month) ?>&amp;tanggal=<?= urlencode($day['calendar_date']) ?>&amp;view=grid&amp;tampilan=<?= urlencode($tampilan) ?><?= $contextSuffix ?>#detail-date" aria-label="<?= htmlspecialchars($day['day_number'] . ' ' . $day['month_full'] . ': ' . $day['status_label']) ?>">
             <span class="grid-cell-num"><?= htmlspecialchars($day['day_number']) ?></span>
             <span class="grid-cell-pillar"><?= htmlspecialchars($day['day_pillar']) ?></span>
-            <span class="grid-cell-indicator <?= $indicatorClass($day) ?>"><?php if ($isActivityMode && !empty($day['activity_result']['score_applicable'])): ?><span class="grid-cell-score"><?= (int)($day['activity_score'] ?? 0) ?> · </span><?php endif; ?><span><?= htmlspecialchars($day['status_label']) ?></span></span>
+            <span class="grid-cell-indicator <?= $indicatorClass($day) ?>"><?= $goodStar($day) ?><?php if ($isActivityMode && !empty($day['activity_result']['score_applicable'])): ?><span class="grid-cell-score" title="Skor dukungan <?= (int)($day['activity_score'] ?? 0) ?> dari 100"><?= (int)($day['activity_score'] ?? 0) ?> · </span><?php endif; ?><span><?= htmlspecialchars($day['status_label']) ?></span></span>
           </a>
         <?php endforeach; ?>
       </div>
@@ -282,14 +286,14 @@ $gateStatusLabels = [
       <p class="page-kicker">Rincian tanggal</p>
       <h3 id="detail-title"><?= htmlspecialchars($selectedDay['day_number']) ?> <?= htmlspecialchars($selectedDay['month_full']) ?> <?= htmlspecialchars($selectedDay['year']) ?></h3>
       <p class="detail-meta"><?= htmlspecialchars($selectedDay['day_name_id']) ?> · Pilar hari <?= htmlspecialchars($selectedDay['day_pillar']) ?><br><?= htmlspecialchars($selectedDay['wib_interval_label']) ?></p>
-      <span class="badge <?= $badgeClass($selectedDay) ?>"><?= htmlspecialchars($selectedDay['status_label']) ?></span>
+      <span class="badge <?= $badgeClass($selectedDay) ?>"><?= $goodStar($selectedDay) ?><?= htmlspecialchars($selectedDay['status_label']) ?></span>
 
       <?php if (!empty($selectedDay['activity_result'])): ?>
         <?php $activityResult = $selectedDay['activity_result']; ?>
         <?php if (!empty($activityResult['score_applicable']) && $isActivityMode): ?>
-          <div class="score-card" aria-label="Skor <?= (int)$activityResult['score'] ?> dari 100">
+          <div class="score-card" aria-label="Skor dukungan <?= (int)$activityResult['score'] ?> dari 100">
             <div class="score-card-value"><strong><?= (int)$activityResult['score'] ?></strong><span>/ 100</span></div>
-            <div class="score-card-copy"><span>Skor kesesuaian</span><strong><?= htmlspecialchars($selectedDay['status_label']) ?></strong></div>
+            <div class="score-card-copy"><span>Skor dukungan</span><strong><?= $goodStar($selectedDay) ?><?= htmlspecialchars($selectedDay['status_label']) ?></strong></div>
             <div class="score-meter" aria-hidden="true"><span style="width:<?= (int)$activityResult['score'] ?>%"></span></div>
           </div>
         <?php elseif (($activityResult['eligibility'] ?? '') === 'INELIGIBLE'): ?>
@@ -312,7 +316,7 @@ $gateStatusLabels = [
           <summary>Lihat hasil seluruh kriteria</summary>
           <dl class="rule-grid">
             <?php foreach ($activityResult['gate_results'] as $gateCode => $gateStatus): ?>
-              <div><dt><?= htmlspecialchars($gateLabels[$gateCode] ?? $gateCode) ?></dt><dd class="gate-pill status-<?= strtolower((string)$gateStatus) ?>"><?= htmlspecialchars($gateStatusLabels[(string)$gateStatus] ?? 'Belum dinilai') ?></dd></div>
+              <div><dt><?= htmlspecialchars($gateLabels[$gateCode] ?? $gateCode) ?></dt><?php if ($gateCode !== 'S0' || $gateStatus !== 'PASS'): ?><dd class="gate-pill status-<?= strtolower((string)$gateStatus) ?>"><?= htmlspecialchars($gateStatusLabels[(string)$gateStatus] ?? 'Belum dinilai') ?></dd><?php endif; ?></div>
             <?php endforeach; ?>
           </dl>
         </details>
@@ -322,8 +326,8 @@ $gateStatusLabels = [
       <?php if ($selectedDay['data_available'] ?? true): ?>
       <div class="translation-stack" aria-label="Terjemahan istilah hari">
         <article><span>Nama hari BaZi</span><strong><?= htmlspecialchars($selectedDay['day_pillar_translation']['hanzi'] ?? '-') ?></strong><p><?= htmlspecialchars($selectedDay['day_pillar_translation']['reading'] ?? '-') ?> · <?= htmlspecialchars($selectedDay['day_pillar_translation']['stem_label'] ?? '-') ?> · <?= htmlspecialchars($selectedDay['day_pillar_translation']['branch_label'] ?? '-') ?></p></article>
-        <article><span>12 Day Officer</span><strong><?= htmlspecialchars(($selectedDay['officer']['hanzi'] ?? '-') . ' · ' . ($selectedDay['officer']['name'] ?? '-')) ?></strong><p><?= htmlspecialchars($selectedDay['officer']['meaning'] ?? '-') ?></p></article>
-        <article><span>Day Deity</span><strong><?= htmlspecialchars(($selectedDay['deity']['hanzi'] ?? '-') . ' · ' . ($selectedDay['deity']['name'] ?? '-')) ?></strong><p><?= htmlspecialchars(($selectedDay['deity']['path_label'] ?? '-') . ' · ' . ($selectedDay['deity']['luck_label'] ?? '-')) ?></p></article>
+        <article><span>12 Day Officer · sifat hari</span><strong><?= htmlspecialchars(($selectedDay['officer']['hanzi'] ?? '-') . ' · ' . ($selectedDay['officer']['name'] ?? '-')) ?></strong><p><?= htmlspecialchars($selectedDay['officer']['meaning'] ?? '-') ?></p></article>
+        <article><span>Day Deity · penanda hari</span><strong><?= htmlspecialchars(($selectedDay['deity']['hanzi'] ?? '-') . ' · ' . ($selectedDay['deity']['name'] ?? '-')) ?></strong><p><?= htmlspecialchars(($selectedDay['deity']['path_label'] ?? '-') . ' · ' . ($selectedDay['deity']['luck_label'] ?? '-')) ?></p></article>
       </div>
       <?php endif; ?>
 
@@ -396,7 +400,7 @@ $gateStatusLabels = [
       </article>
 
       <article class="dossier-block">
-        <p class="page-kicker">Spirits</p>
+        <p class="page-kicker">Spirits · tanda tradisional</p>
         <h3>Pendukung dan pengganggu</h3>
         <div class="spirit-group"><strong>Pendukung</strong><p><?= htmlspecialchars(implode(' · ', $selectedDay['auspicious_spirits']) ?: 'Tidak ada entri') ?></p></div>
         <div class="spirit-group"><strong>Perlu diwaspadai</strong><p><?= htmlspecialchars(implode(' · ', $selectedDay['inauspicious_spirits']) ?: 'Tidak ada entri') ?></p></div>

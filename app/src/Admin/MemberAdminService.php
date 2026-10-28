@@ -6,6 +6,7 @@ namespace App\Admin;
 
 use App\Audit\AuditLogger;
 use App\Auth\AccessPolicy;
+use App\Auth\MemberAccessPeriod;
 use App\Auth\OtpChallengeService;
 use App\Auth\SessionService;
 use App\Core\ClockInterface;
@@ -352,7 +353,7 @@ final class MemberAdminService
 
         $allowedKeys = [
             'name', 'username', 'email', 'natal_day_pillar', 'pilar_hari_natal', 'yong_shen', 'ji_shen',
-            'ming_gua', 'birth_profile', 'sections', 'active',
+            'ming_gua', 'birth_profile', 'sections', 'active', 'access_start_date', 'retention_months',
         ];
         $prepared = [];
         $usernames = [];
@@ -399,6 +400,12 @@ final class MemberAdminService
             }
             if (array_key_exists('active', $row) && !is_bool($row['active'])) {
                 throw new InvalidArgumentException("Baris {$rowNumber}: active harus bernilai true atau false.", 400);
+            }
+            if (array_key_exists('access_start_date', $row) && !is_string($row['access_start_date'])) {
+                throw new InvalidArgumentException("Baris {$rowNumber}: access_start_date harus berupa string YYYY-MM-DD.", 400);
+            }
+            if (array_key_exists('retention_months', $row) && !is_int($row['retention_months'])) {
+                throw new InvalidArgumentException("Baris {$rowNumber}: retention_months harus berupa angka 6, 12, atau 24.", 400);
             }
             if (array_key_exists('ming_gua', $row) && $row['ming_gua'] !== null && !is_int($row['ming_gua'])) {
                 throw new InvalidArgumentException("Baris {$rowNumber}: ming_gua harus berupa angka atau null.", 400);
@@ -566,6 +573,12 @@ final class MemberAdminService
             );
         }
 
+        $rawAccessPeriod = $payload['access_period'] ?? [
+            'starts_on' => $payload['access_start_date'] ?? $this->clock->localDate(),
+            'retention_months' => $payload['retention_months'] ?? 12,
+        ];
+        $accessPeriod = MemberAccessPeriod::normalize($rawAccessPeriod, $this->clock->localDate());
+
         return [
             'username' => $username,
             'name' => $name,
@@ -576,6 +589,7 @@ final class MemberAdminService
             'ming_gua' => $mingGua,
             'birth_profile' => $birthProfile,
             'sections' => array_values(array_unique($sections)),
+            'access_period' => $accessPeriod,
             'active' => array_key_exists('active', $payload) ? (bool)$payload['active'] : true,
             'verification' => $payload['verification'] ?? [
                 'status' => 'verified',
@@ -670,6 +684,13 @@ final class MemberAdminService
 
         if (array_key_exists('birth_profile', $updates)) {
             $updates['birth_profile'] = self::normalizeBirthProfile($updates['birth_profile']);
+        }
+
+        if (array_key_exists('access_period', $updates)) {
+            $updates['access_period'] = MemberAccessPeriod::normalize(
+                $updates['access_period'],
+                $this->clock->localDate()
+            );
         }
 
         // Validasi sections jika disediakan

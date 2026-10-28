@@ -22,11 +22,17 @@ final class MemberRepository
 
     public function getMemberPath(string $id): string
     {
+        $id = SafeStoragePath::identifier($id);
         return "subjects/members/{$id}.json";
     }
 
     public function findById(string $id): ?array
     {
+        try {
+            $id = SafeStoragePath::identifier($id);
+        } catch (InvalidArgumentException) {
+            return null;
+        }
         $fullPath = $this->storageRoot . DIRECTORY_SEPARATOR . 'subjects' . DIRECTORY_SEPARATOR . 'members' . DIRECTORY_SEPARATOR . "{$id}.json";
         if (!file_exists($fullPath)) {
             return null;
@@ -75,6 +81,9 @@ final class MemberRepository
                 'evidence_ref' => null,
             ],
             'sections' => array_values(array_unique($data['sections'] ?? [])),
+            'access_period' => isset($data['access_period']) && is_array($data['access_period'])
+                ? $data['access_period']
+                : null,
             'active' => (bool)($data['active'] ?? true),
             'deleted_at' => null,
             'purge_after' => null,
@@ -180,6 +189,14 @@ final class MemberRepository
                 $current['sections'] = $newSections;
                 $current['auth_version'] = ($current['auth_version'] ?? 1) + 1;
                 $current['entitlement_version'] = ($current['entitlement_version'] ?? 1) + 1;
+            }
+        }
+
+        if (array_key_exists('access_period', $updates)) {
+            $newAccessPeriod = $updates['access_period'];
+            if ($newAccessPeriod !== ($current['access_period'] ?? null)) {
+                $current['access_period'] = $newAccessPeriod;
+                $current['auth_version'] = ($current['auth_version'] ?? 1) + 1;
             }
         }
 

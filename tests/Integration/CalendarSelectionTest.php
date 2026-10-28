@@ -80,6 +80,25 @@ final class CalendarSelectionTest
         }
     }
 
+    public function testRestrictedYiDateIsNotShownAsProjectChoice(): void
+    {
+        $presenter = $this->presenter();
+        $dto = $presenter->buildCalendarDto($this->member(), 'project_baru', '2026-10', '2026-10-30', 'hasil');
+        $day = array_values(array_filter($dto['days'], static fn(array $entry): bool => $entry['calendar_date'] === '2026-10-30'))[0];
+        $this->same('UNKNOWN', $day['activity_result']['eligibility'], 'Project without Tongshu match is undecided');
+        $this->same('Belum dinilai', $day['status_label'], 'Customer label distinguishes method gap');
+        $this->same(null, $day['activity_score'], 'No customer score for restricted day');
+        $this->same(false, ($dto['selected_day']['calendar_date'] ?? null) === '2026-10-30', 'Restricted day is not selected');
+        foreach (['grid', 'list'] as $view) {
+            $html = $this->render($dto, $view);
+            $this->same(false, str_contains($html, 'tanggal=2026-10-30'), 'Restricted date hidden from ' . $view);
+        }
+        $all = $presenter->buildCalendarDto($this->member(), 'project_baru', '2026-10', '2026-10-30', 'semua');
+        $html = $this->render($all, 'list', 'semua');
+        $this->same(true, str_contains($html, 'Tongshu membatasi pilihan pada daftar Yi (anjuran)'), 'Restriction explained in detail');
+        $this->same(false, str_contains($html, 'class="score-card"'), 'No score card for restricted day');
+    }
+
     public function testInvalidProfileNeverRendersDiagnosticsOrPositiveDossier(): void
     {
         $member = $this->member();

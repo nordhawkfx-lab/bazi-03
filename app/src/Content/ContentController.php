@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Content;
 
+use App\Auth\MemberAccessPeriod;
 use App\Auth\SessionService;
+use App\Core\ClockInterface;
 use App\Core\Config;
+use App\Core\SystemClock;
 use App\FengShui\FengShuiWorkService;
 use App\Http\Response;
 use App\Security\CsrfService;
@@ -20,6 +23,7 @@ final class ContentController
     private Config $config;
     private FengShuiWorkService $fengShuiService;
     private CsrfService $csrf;
+    private ClockInterface $clock;
     /** @var array<string,string> */
     private array $requestCookies = [];
     private string $viewsDir;
@@ -34,7 +38,8 @@ final class ContentController
         SessionService $sessionService,
         Config $config,
         ?FengShuiWorkService $fengShuiService = null,
-        ?CsrfService $csrf = null
+        ?CsrfService $csrf = null,
+        ?ClockInterface $clock = null
     ) {
         $this->contentService = $contentService;
         $this->memberRepo = $memberRepo;
@@ -42,6 +47,7 @@ final class ContentController
         $this->config = $config;
         $this->fengShuiService = $fengShuiService ?? new FengShuiWorkService();
         $this->csrf = $csrf ?? new CsrfService((string)$config->get('OTP_HMAC_KEY'));
+        $this->clock = $clock ?? new SystemClock();
         $this->viewsDir = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . 'member';
     }
 
@@ -241,7 +247,17 @@ final class ContentController
             return null;
         }
 
-        return $this->sessionService->validateSession($rawToken, SessionService::PRINCIPAL_MEMBER);
+        $session = $this->sessionService->validateSession($rawToken, SessionService::PRINCIPAL_MEMBER);
+        if (!$session) {
+            return null;
+        }
+
+        $member = $this->memberRepo->findById((string)$session['subject_id']);
+        if (!$member || empty($member['active']) || !MemberAccessPeriod::canLogin($member, $this->clock->localDate())) {
+            return null;
+        }
+
+        return $session;
     }
 
     private function getCsrfToken(): string

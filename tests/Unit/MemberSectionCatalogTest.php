@@ -56,4 +56,45 @@ final class MemberSectionCatalogTest
             }
         }
     }
+
+    public function testOptionsAreSplitIntoFourFrontendGroupsWithoutDuplicates(): void
+    {
+        $groups = MemberSectionCatalog::groupedOptions();
+        if (array_keys($groups) !== ['vedic', 'esoteric', 'bazi', 'general']) {
+            throw new RuntimeException('Urutan grup entitlement harus Vedic, Esoteric, BaZi, General.');
+        }
+
+        $expectedGroups = [
+            'vedic_jupiter' => 'vedic',
+            'puasa_apit_weton' => 'esoteric',
+            'remedy_bisnis' => 'bazi',
+            'hari_bisnis' => 'bazi',
+            'beramal' => 'bazi',
+            'arah_personal' => 'bazi',
+            'cara_berdoa' => 'general',
+        ];
+        $seen = [];
+        foreach ($groups as $groupKey => $group) {
+            foreach ($group['options'] as $key => $_label) {
+                if (isset($seen[$key])) {
+                    throw new RuntimeException("Section {$key} muncul di lebih dari satu grup.");
+                }
+                $seen[$key] = $groupKey;
+            }
+        }
+
+        $catalogKeys = array_keys(MemberSectionCatalog::options());
+        $groupedKeys = array_keys($seen);
+        sort($catalogKeys);
+        sort($groupedKeys);
+        if ($catalogKeys !== $groupedKeys) {
+            throw new RuntimeException('Daftar section bergrup tidak sama dengan catalog entitlement.');
+        }
+        foreach ($expectedGroups as $key => $groupKey) {
+            if (($seen[$key] ?? null) !== $groupKey) {
+                throw new RuntimeException("Section {$key} seharusnya berada di grup {$groupKey}.");
+            }
+        }
+    }
+
 }

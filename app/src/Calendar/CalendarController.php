@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calendar;
 
+use App\Auth\MemberAccessPeriod;
 use App\Auth\SessionService;
 use App\Core\ClockInterface;
 use App\Core\Config;
@@ -83,7 +84,7 @@ final class CalendarController
         }
 
         return match (true) {
-            $path === '/' && $method === 'GET' => $this->handleLanding($cookies),
+            ($path === '/' || $path === '/portal') && $method === 'GET' => $this->handleLanding($cookies),
             $path === '/login' && $method === 'GET' => $this->showLogin($query, $cookies),
             $path === '/actions/member/login' && $method === 'POST' => $this->handleLogin($body, $cookies),
             $path === '/actions/logout' && $method === 'POST' => $this->handleLogout($body, $cookies),
@@ -119,6 +120,9 @@ final class CalendarController
         }
         if (in_array('hari_bisnis', $sections, true)) {
             return Response::redirect('/kalender?mode=bisnis', 303);
+        }
+        if (in_array('arah_personal', $sections, true)) {
+            return Response::redirect('/arah-personal', 303);
         }
 
         return Response::redirect('/bantuan', 303);
@@ -195,6 +199,25 @@ final class CalendarController
             return $this->showLogin(['username' => $username], $cookies, 'Akun Anda dinonaktifkan. Silakan hubungi admin.', 403);
         }
 
+        $accessState = MemberAccessPeriod::state($member, $this->clock->localDate());
+        if ($accessState === 'scheduled') {
+            return $this->showLogin(
+                ['username' => $username],
+                $cookies,
+                'Masa akses akun belum dimulai. Akun dapat digunakan mulai '
+                    . (string)($member['access_period']['starts_on'] ?? '') . '.',
+                403
+            );
+        }
+        if (!MemberAccessPeriod::canLogin($member, $this->clock->localDate())) {
+            return $this->showLogin(
+                ['username' => $username],
+                $cookies,
+                'Masa akses akun telah berakhir. Silakan hubungi admin.',
+                403
+            );
+        }
+
         $this->throttle->clear($throttleKey, $this->clientIp);
 
         // Buat sesi member baru dalam transaksi atomik (menjamin single-active-session)
@@ -205,7 +228,7 @@ final class CalendarController
         // 30 hari TTL
         $expires = time() + SessionService::MEMBER_SESSION_TTL;
 
-        return Response::redirect('/', 303)
+        return Response::redirect('/portal', 303)
             ->withCookie(self::COOKIE_MEMBER_SESSION, $rawToken, $expires)
             ->withCookie(self::COOKIE_CSRF_NAME, '', time() - 3600);
     }
@@ -343,6 +366,15 @@ final class CalendarController
             if (!$member || empty($member['active'])) {
                 return Response::redirect('/login', 303);
             }
+        }
+
+        if (!in_array('arah_personal', $member['sections'] ?? [], true)) {
+            $html = $this->renderView('error.php', [
+                'title' => 'Arah Personal Tidak Tersedia',
+                'heading' => '404 Halaman Tidak Ditemukan',
+                'message' => 'Arah Personal tidak tersedia untuk akun Anda.',
+            ]);
+            return Response::html($html, 404);
         }
 
         $html = $this->renderView('arah_personal.php', [
@@ -689,7 +721,17 @@ final class CalendarController
             return null;
         }
 
-        return $this->sessionService->validateSession($rawToken, SessionService::PRINCIPAL_MEMBER);
+        $session = $this->sessionService->validateSession($rawToken, SessionService::PRINCIPAL_MEMBER);
+        if (!$session) {
+            return null;
+        }
+
+        $member = $this->memberRepo->findById((string)$session['subject_id']);
+        if (!$member || empty($member['active']) || !MemberAccessPeriod::canLogin($member, $this->clock->localDate())) {
+            return null;
+        }
+
+        return $session;
     }
 
     /**

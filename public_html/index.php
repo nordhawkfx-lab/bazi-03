@@ -17,7 +17,32 @@ if (PHP_SAPI === 'cli-server') {
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 
-require_once dirname(__DIR__) . '/vendor/autoload.php';
+$rootCandidates = [];
+$configuredRoot = getenv('BAZI_PORTAL_ROOT');
+if (is_string($configuredRoot) && trim($configuredRoot) !== '') {
+    $rootCandidates[] = trim($configuredRoot);
+}
+$rootCandidates[] = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'bazi-portal';
+$rootCandidates[] = dirname(__DIR__);
+$applicationRoot = null;
+foreach ($rootCandidates as $candidate) {
+    $resolved = realpath($candidate);
+    if ($resolved !== false
+        && is_file($resolved . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php')
+        && is_dir($resolved . DIRECTORY_SEPARATOR . 'app')
+    ) {
+        $applicationRoot = $resolved;
+        break;
+    }
+}
+if ($applicationRoot === null) {
+    http_response_code(503);
+    error_log('[blp-bootstrap] Root aplikasi portal tidak ditemukan.');
+    echo 'Portal sedang tidak tersedia.';
+    exit;
+}
+
+require_once $applicationRoot . '/vendor/autoload.php';
 
 use App\Admin\AdminController;
 use App\Admin\MemberAdminService;
@@ -48,7 +73,7 @@ use App\Storage\FlockMutex;
 use App\Storage\MemberRepository;
 use App\Storage\TransactionManager;
 
-$config = Config::load(dirname(__DIR__) . '/app/config/app.php');
+$config = Config::load($applicationRoot . '/app/config/app.php');
 $isProduction = $config->isProduction();
 ini_set('display_errors', $isProduction ? '0' : '1');
 $storageRoot = (string)$config->get('PRIVATE_STORAGE_ROOT');
@@ -119,7 +144,7 @@ $adminController = new AdminController(
 );
 
 // Inisialisasi Controller Kalender
-$calendarSourceDir = dirname(__DIR__) . '/app/data/calendar';
+$calendarSourceDir = $applicationRoot . '/app/data/calendar';
 $calendarAdapter = new CalendarAdapter();
 $ruleEvaluator = new RuleEvaluator();
 $calendarPresenter = new CalendarPresenter(
@@ -142,8 +167,8 @@ $calendarController = new CalendarController(
 );
 
 // Inisialisasi Controller Panduan & Konten Eksklusif
-$registryPath = dirname(__DIR__) . '/app/data/registry.json';
-$contentRootDir = dirname(__DIR__) . '/app/content';
+$registryPath = $applicationRoot . '/app/data/registry.json';
+$contentRootDir = $applicationRoot . '/app/content';
 $htmlSanitizer = new HtmlSanitizer();
 $contentService = new ContentService($registryPath, $contentRootDir, $htmlSanitizer);
 $fengShuiService = new FengShuiWorkService();
@@ -154,7 +179,8 @@ $contentController = new ContentController(
     $sessionService,
     $config,
     $fengShuiService,
-    $csrfService
+    $csrfService,
+    $clock
 );
 
 // Routing dispatch

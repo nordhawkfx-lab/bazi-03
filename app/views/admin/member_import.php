@@ -20,6 +20,8 @@ $exampleJson = <<<'JSON'
         "place": "Jakarta",
         "jenis_kelamin": "laki-laki"
       },
+      "access_start_date": "2026-10-24",
+      "retention_months": 12,
       "sections": ["hari_bisnis", "feng_shui_kerja"],
       "active": true
     }
@@ -80,6 +82,7 @@ JSON;
     <p class="import-note"><strong>Wajib:</strong> name, username, email, pilar_hari_natal, yong_shen, ji_shen. Field lain opsional.</p>
     <p class="import-note"><strong>Pilar hari natal:</strong> tulis batang dan cabang dengan nama Indonesia seperti contoh. Yong Shen dan Ji Shen masing-masing satu elemen berbeda: kayu, api, tanah, logam, atau air.</p>
     <p class="import-note"><strong>Ming Gua/Kua:</strong> tidak perlu isi angka. Isi tanggal lahir dan jenis_kelamin (laki-laki/perempuan) agar dihitung otomatis. Untuk tanggal 3-5 Februari, jam lahir juga wajib karena batas tahun BaZi mengikuti Li Chun.</p>
+    <p class="import-note"><strong>Masa akses:</strong> access_start_date memakai format YYYY-MM-DD. retention_months hanya dapat diisi 6, 12, atau 24.</p>
     <p class="import-note">Kode section yang tersedia: <?= htmlspecialchars(implode(', ', array_keys(\App\Admin\MemberSectionCatalog::options()))) ?>.</p>
   </aside>
 </div>

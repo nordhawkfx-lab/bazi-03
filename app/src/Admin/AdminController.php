@@ -427,6 +427,7 @@ final class AdminController
             'activeNav' => 'members',
             'currentAdmin' => $adminSession,
             'member' => [],
+            'defaultAccessStart' => $this->clock->localDate(),
             'csrfToken' => $this->getCsrfToken(),
         ]);
         return Response::html($html);
@@ -465,6 +466,8 @@ final class AdminController
                     'place' => 'Jakarta',
                     'jenis_kelamin' => 'laki-laki',
                 ],
+                'access_start_date' => $this->clock->localDate(),
+                'retention_months' => 12,
                 'sections' => ['hari_bisnis', 'feng_shui_kerja'],
                 'active' => true,
             ]],
@@ -625,6 +628,12 @@ final class AdminController
                 'sections' => (array)($body['sections'] ?? []),
                 'active' => isset($body['active']),
             ];
+            if (array_key_exists('access_start_date', $body) || array_key_exists('retention_months', $body)) {
+                $payload['access_period'] = [
+                    'starts_on' => $body['access_start_date'] ?? '',
+                    'retention_months' => $body['retention_months'] ?? '',
+                ];
+            }
 
             $result = $this->adminService->createMember($adminSession, $payload);
             try {
@@ -667,6 +676,7 @@ final class AdminController
                 'activeNav' => 'members',
                 'currentAdmin' => $adminSession,
                 'member' => $body,
+                'defaultAccessStart' => $this->clock->localDate(),
                 'flashError' => $e->getMessage(),
                 'csrfToken' => $this->getCsrfToken(),
             ]);
@@ -689,6 +699,7 @@ final class AdminController
             'activeNav' => 'members',
             'currentAdmin' => $adminSession,
             'member' => $member,
+            'defaultAccessStart' => $this->clock->localDate(),
             'csrfToken' => $this->getCsrfToken(),
         ]);
         return Response::html($html);
@@ -713,6 +724,12 @@ final class AdminController
             'sections' => (array)($body['sections'] ?? []),
             'active' => isset($body['active']),
         ];
+        if (array_key_exists('access_start_date', $body) || array_key_exists('retention_months', $body)) {
+            $updates['access_period'] = [
+                'starts_on' => $body['access_start_date'] ?? '',
+                'retention_months' => $body['retention_months'] ?? '',
+            ];
+        }
         if (array_key_exists('username', $body)) {
             $updates['username'] = $body['username'];
         }
@@ -728,6 +745,7 @@ final class AdminController
                 'activeNav' => 'members',
                 'currentAdmin' => $adminSession,
                 'member' => $this->memberFormDraft($currentMember ?: [], $updates, $memberId),
+                'defaultAccessStart' => $this->clock->localDate(),
                 'conflict' => [
                     'expected_version' => $e->getExpectedVersion(),
                     'current_version' => $e->getCurrentVersion(),
@@ -742,6 +760,7 @@ final class AdminController
                 'activeNav' => 'members',
                 'currentAdmin' => $adminSession,
                 'member' => $this->memberFormDraft($currentMember ?: [], $updates, $memberId),
+                'defaultAccessStart' => $this->clock->localDate(),
                 'flashError' => $e->getMessage(),
                 'csrfToken' => $this->getCsrfToken(),
             ]);

@@ -31,6 +31,11 @@ $earthlyBranches = [
 $currentNatalDayPillar = $member['natal_day_pillar'] ?? '';
 $currentNatalStem = mb_substr($currentNatalDayPillar, 0, 1);
 $currentNatalBranch = mb_substr($currentNatalDayPillar, 1, 1);
+$accessPeriod = is_array($member['access_period'] ?? null) ? $member['access_period'] : [];
+$currentAccessStart = (string)($accessPeriod['starts_on'] ?? ($member['access_start_date'] ?? ($defaultAccessStart ?? '')));
+$currentRetention = (int)($accessPeriod['retention_months'] ?? ($member['retention_months'] ?? 12));
+$currentAccessExpiry = (string)($accessPeriod['expires_on'] ?? '');
+$isLegacyAccess = $isEdit && !isset($member['access_period']);
 ?>
 
 <div style="margin-bottom: 20px;">
@@ -229,24 +234,60 @@ $currentNatalBranch = mb_substr($currentNatalDayPillar, 1, 1);
     </div>
   </div>
 
-  <div class="card">
-    <h3>3. Hak Akses Section & Konten Panduan</h3>
-    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
-      Pilih modul yang dapat diakses oleh member ini pada portal:
-    </p>
+  <section class="card" aria-labelledby="access-period-title">
+    <h3 id="access-period-title">3. Masa Akses Akun</h3>
+    <p class="section-intro">Tentukan kapan akun mulai aktif dan berapa lama member dapat login.</p>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;">
+    <?php if ($isLegacyAccess): ?>
+      <div class="alert alert-warning">Akun lama ini belum memiliki batas waktu. Menyimpan formulir akan menerapkan periode yang dipilih di bawah.</div>
+    <?php endif; ?>
+
+    <div class="access-period-grid">
+      <div class="field">
+        <label for="access_start_date">Start date *</label>
+        <input type="date" id="access_start_date" name="access_start_date" required value="<?= htmlspecialchars($currentAccessStart) ?>" data-access-start>
+        <small>Tanggal pertama akun boleh digunakan.</small>
+      </div>
+
+      <fieldset class="retention-fieldset">
+        <legend>Retention *</legend>
+        <div class="retention-options">
+          <?php foreach ([6, 12, 24] as $months): ?>
+            <label class="retention-option">
+              <input type="radio" name="retention_months" value="<?= $months ?>" <?= $currentRetention === $months ? 'checked' : '' ?> required data-access-retention>
+              <span><strong><?= $months ?> bulan</strong><small><?= $months === 12 ? 'Standar' : ($months === 24 ? 'Jangka panjang' : 'Jangka pendek') ?></small></span>
+            </label>
+          <?php endforeach; ?>
+        </div>
+      </fieldset>
+    </div>
+
+    <p class="access-expiry-preview" data-access-expiry data-initial-expiry="<?= htmlspecialchars($currentAccessExpiry) ?>" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="entitlements-title">
+    <h3 id="entitlements-title">4. Hak Akses Section &amp; Konten Panduan</h3>
+    <p class="section-intro">Pilih modul yang dapat diakses oleh member ini pada portal.</p>
+
+    <div class="entitlement-groups">
       <?php
-      $memberSections = $member['sections'] ?? [];
-      $availableSections = \App\Admin\MemberSectionCatalog::options();
-      foreach ($availableSections as $secKey => $secTitle): ?>
-        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; background:#0d1117; padding:8px 12px; border-radius:6px; border:1px solid var(--border);">
-          <input type="checkbox" name="sections[]" value="<?= $secKey ?>" <?= in_array($secKey, $memberSections, true) ? 'checked' : '' ?>>
-          <span style="font-size:0.9rem;"><?= htmlspecialchars($secTitle) ?></span>
-        </label>
+      $memberSections = is_array($member['sections'] ?? null) ? $member['sections'] : [];
+      foreach (\App\Admin\MemberSectionCatalog::groupedOptions() as $groupKey => $group): ?>
+        <fieldset class="entitlement-group entitlement-group-<?= htmlspecialchars($groupKey) ?>">
+          <legend><?= htmlspecialchars($group['label']) ?></legend>
+          <p><?= htmlspecialchars($group['description']) ?></p>
+          <div class="entitlement-options">
+            <?php foreach ($group['options'] as $secKey => $secTitle): ?>
+              <label class="entitlement-option">
+                <input type="checkbox" name="sections[]" value="<?= htmlspecialchars($secKey) ?>" <?= in_array($secKey, $memberSections, true) ? 'checked' : '' ?>>
+                <span><?= htmlspecialchars($secTitle) ?></span>
+              </label>
+            <?php endforeach; ?>
+          </div>
+        </fieldset>
       <?php endforeach; ?>
     </div>
-  </div>
+  </section>
 
   <div style="display: flex; gap: 12px; align-items: center;">
     <button type="submit" class="btn btn-primary"><?= $isEdit ? 'Simpan Perubahan' : 'Buat Member Sekarang' ?></button>

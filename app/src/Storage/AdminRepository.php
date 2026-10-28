@@ -21,11 +21,17 @@ final class AdminRepository
 
     public function getAdminPath(string $id): string
     {
+        $id = SafeStoragePath::identifier($id);
         return "subjects/admins/{$id}.json";
     }
 
     public function findById(string $id): ?array
     {
+        try {
+            $id = SafeStoragePath::identifier($id);
+        } catch (InvalidArgumentException) {
+            return null;
+        }
         $fullPath = $this->storageRoot . DIRECTORY_SEPARATOR . 'subjects' . DIRECTORY_SEPARATOR . 'admins' . DIRECTORY_SEPARATOR . "{$id}.json";
         if (!file_exists($fullPath)) {
             return null;

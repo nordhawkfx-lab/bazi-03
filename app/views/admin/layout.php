@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title><?= htmlspecialchars($title ?? 'Admin Portal') ?> | Bazi Life Path</title>
   <meta name="robots" content="noindex, nofollow">
   <script src="/assets/admin-portal.js" defer></script>
@@ -23,13 +23,18 @@
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       background-color: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.5;
       font-size: 15px;
+      overflow-wrap: anywhere;
     }
+    button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; }
+    :focus-visible { outline: 3px solid rgba(88, 166, 255, .72); outline-offset: 3px; }
     a { color: var(--gold); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 20px; }
@@ -55,7 +60,7 @@
     .admin-public-brand { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--card-bg); }
     .print-branding, .print-site-footer { display: none; }
     nav.admin-nav { display: flex; gap: 16px; align-items: center; }
-    nav.admin-nav a { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
+    nav.admin-nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
     nav.admin-nav a.active, nav.admin-nav a:hover { color: var(--heading); }
     .badge {
       display: inline-block;
@@ -75,10 +80,14 @@
       border-radius: 8px;
       padding: 24px;
       margin-bottom: 24px;
+      min-width: 0;
     }
     h1, h2, h3 { color: var(--heading); margin-bottom: 16px; }
     .btn {
-      display: inline-block;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 8px 16px;
       border-radius: 6px;
       font-weight: 600;
@@ -138,7 +147,7 @@
     .alert-warning { background: rgba(212, 175, 55, 0.15); border: 1px solid var(--gold); color: var(--gold); }
     .field { margin-bottom: 18px; }
     .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
-    .field input[type="text"], .field input[type="password"], .field input[type="email"], .field select, .field textarea {
+    .field input[type="text"], .field input[type="password"], .field input[type="email"], .field input[type="date"], .field select, .field textarea {
       width: 100%;
       padding: 9px 12px;
       background: #0d1117;
@@ -148,7 +157,31 @@
       font-size: 0.95rem;
     }
     .field input:focus, .field select:focus { border-color: var(--gold); outline: none; }
+    .field small, .retention-option small { display: block; margin-top: 4px; color: var(--text-muted); font-size: .78rem; font-weight: 400; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .section-intro { margin: -4px 0 18px; color: var(--text-muted); font-size: .9rem; }
+    .access-period-grid { display: grid; grid-template-columns: minmax(220px, .65fr) minmax(0, 1.35fr); gap: 24px; align-items: start; }
+    .retention-fieldset, .entitlement-group { min-width: 0; border: 0; }
+    .retention-fieldset > legend { margin-bottom: 6px; color: var(--text-muted); font-size: .85rem; font-weight: 600; }
+    .retention-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .retention-option { position: relative; display: block; cursor: pointer; }
+    .retention-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .retention-option span { display: block; min-height: 65px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 7px; background: #0d1117; }
+    .retention-option strong { display: block; color: var(--heading); font-size: .9rem; }
+    .retention-option:hover span, .retention-option:focus-within span { border-color: var(--gold); }
+    .retention-option input:checked + span { border-color: var(--gold); background: rgba(212, 175, 55, .1); box-shadow: inset 0 0 0 1px var(--gold); }
+    .retention-option input:focus-visible + span, .entitlement-option:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .access-expiry-preview { margin-top: 4px; padding: 12px 14px; border-left: 3px solid var(--gold); border-radius: 4px; background: #0d1117; color: var(--text); font-size: .88rem; }
+    .entitlement-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .entitlement-group { padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: #0d1117; }
+    .entitlement-group > legend { padding: 0 7px; color: var(--heading); font-weight: 700; }
+    .entitlement-group > p { margin: -2px 0 12px; color: var(--text-muted); font-size: .8rem; }
+    .entitlement-options { display: grid; gap: 8px; }
+    .entitlement-option { display: flex; align-items: flex-start; gap: 9px; min-height: 42px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: #161b22; }
+    .entitlement-option:hover { border-color: var(--gold); }
+    .entitlement-option:has(input:checked) { border-color: rgba(212, 175, 55, .7); background: rgba(212, 175, 55, .08); }
+    .entitlement-option input { flex: 0 0 auto; margin-top: 3px; accent-color: var(--gold); }
+    .entitlement-option span { color: var(--text); font-size: .88rem; line-height: 1.35; }
     .page-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 20px; }
     .page-heading h1 { margin: 8px 0 4px; }
     .page-heading p, .import-guide p { color: var(--text-muted); }
@@ -170,7 +203,12 @@
     .bulk-credential-table .code-display { font-size: .82rem; }
     .bulk-result-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
     @media (max-width: 768px) {
+      .wrap { padding-right: max(14px, env(safe-area-inset-right)); padding-left: max(14px, env(safe-area-inset-left)); }
+      header.admin-bar, .admin-public-brand { padding-right: max(14px, env(safe-area-inset-right)); padding-left: max(14px, env(safe-area-inset-left)); }
+      .field input[type="text"], .field input[type="password"], .field input[type="email"], .field input[type="date"], .field select, .field textarea { min-height: 44px; font-size: 16px; }
       .two-col { grid-template-columns: 1fr; }
+      .access-period-grid, .entitlement-groups { grid-template-columns: 1fr; }
+      .retention-options { grid-template-columns: 1fr; }
       .form-action-bar { align-items: stretch; flex-direction: column; top: 8px; }
       .form-action-bar .actions, .form-action-bar .btn { width: 100%; }
       .admin-bar .admin-site-url { display: none; }
@@ -193,6 +231,10 @@
     }
     table.data-table {
       width: 100%;
+      max-width: 100%;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       border-collapse: collapse;
       margin-top: 16px;
       font-size: 0.9rem;
@@ -203,6 +245,9 @@
       border-bottom: 1px solid var(--border);
     }
     table.data-table th { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
     .preview-banner {
       background: #238636;
       color: #fff;
