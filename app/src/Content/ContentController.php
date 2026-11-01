@@ -80,6 +80,10 @@ final class ContentController
             return $this->showPanduanIndex($query, $cookies, '/insight');
         }
 
+        if (str_starts_with($path, '/insight-media/') && $method === 'GET') {
+            return $this->showPrivateIllustration($path, $cookies);
+        }
+
         // 3. Detail Artikel Panduan: GET /panduan/{section_key}
         if (str_starts_with($path, '/panduan/') && $method === 'GET') {
             $sectionKey = substr($path, strlen('/panduan/'));
@@ -92,6 +96,39 @@ final class ContentController
         }
 
         return Response::html("<h1>404 Halaman Tidak Ditemukan</h1><p>Halaman panduan yang Anda tuju tidak tersedia.</p><a href='/panduan'>Kembali ke Panduan</a>", 404);
+    }
+
+    /** Images live outside public_html and use the same login + section grant as their article. */
+    private function showPrivateIllustration(string $path, array $cookies): Response
+    {
+        $assets = [
+            '/insight-media/ruang_ibadah/hero' => ['ruang_ibadah', 'ruang-ibadah.png', 'image/png'],
+            '/insight-media/ruang_ibadah/denah' => ['ruang_ibadah', 'denah-ruang-ibadah.svg', 'image/svg+xml'],
+            '/insight-media/ruang_ibadah/altar' => ['ruang_ibadah', 'altar-tionghoa-denah-2d.svg', 'image/svg+xml'],
+            '/insight-media/ruang_ibadah/altar-isometrik' => ['ruang_ibadah', 'altar-tionghoa-isometrik.png', 'image/png'],
+            '/insight-media/ruang_ibadah/altar-arah' => ['ruang_ibadah', 'altar-tionghoa-isometrik-arah.svg', 'image/svg+xml'],
+            '/insight-media/waktu_terbaik_berdoa/hero' => ['waktu_terbaik_berdoa', 'waktu-berdoa.png', 'image/png'],
+        ];
+        if (!isset($assets[$path])) {
+            return Response::html('Tidak ditemukan.', 404);
+        }
+        $session = $this->resolveMemberSession($cookies);
+        if (!$session) {
+            return Response::redirect('/login', 303);
+        }
+        $member = $this->memberRepo->findById($session['subject_id']);
+        [$sectionKey, $fileName, $mimeType] = $assets[$path];
+        $section = $this->contentService->findSection($sectionKey);
+        if (!$member || empty($member['active']) || !$section || empty($section['active'])
+            || !in_array($sectionKey, $member['sections'] ?? [], true)) {
+            return Response::html('Tidak ditemukan.', 404);
+        }
+        $assetPath = dirname(__DIR__, 2) . '/content/filosofi/images/' . $fileName;
+        $bytes = @file_get_contents($assetPath);
+        if ($bytes === false) {
+            return Response::html('Tidak ditemukan.', 404);
+        }
+        return Response::html($bytes)->withHeader('Content-Type', $mimeType);
     }
 
     /**

@@ -133,6 +133,9 @@ final class AdminController
         }
 
         // Rute Literal Member didahulukan sebelum regex parameter
+        if ($method === 'GET' && $path === '/admin/hari-de') {
+            return $this->showDeRemedyCalendar($adminSession, $query);
+        }
         if ($method === 'GET' && $path === '/admin/members') {
             return $this->showMembersList($adminSession, $query, $cookies);
         }
@@ -872,6 +875,40 @@ final class AdminController
         } catch (AccessDeniedException $e) {
             return Response::html("<h1>403 Akses Ditolak</h1><p>Hanya Owner yang dapat mengakses daftar member terhapus.</p>", 403);
         }
+    }
+
+    private function showDeRemedyCalendar(array $adminSession, array $query): Response
+    {
+        $clientName = is_string($query['client_name'] ?? null) ? trim($query['client_name']) : '';
+        $branch = is_string($query['branch'] ?? null) ? $query['branch'] : '';
+        $startDate = is_string($query['start'] ?? null) ? $query['start'] : $this->clock->localDate();
+        $report = null;
+        $error = null;
+        if ($query !== []) {
+            try {
+                if ((isset($query['client_name']) && !is_string($query['client_name'])) || mb_strlen($clientName) > 120) {
+                    throw new \InvalidArgumentException('Nama klien maksimal 120 karakter.');
+                }
+                if ((isset($query['start']) && !is_string($query['start'])) || (isset($query['branch']) && !is_string($query['branch']))) {
+                    throw new \InvalidArgumentException('Pilih shio DE dan masukkan tanggal mulai yang valid.');
+                }
+                $report = (new DeRemedyCalendarService(dirname(__DIR__, 2) . '/data/calendar'))->search($branch, $startDate);
+            } catch (\InvalidArgumentException $e) {
+                $error = $e->getMessage();
+            }
+        }
+        return Response::html($this->renderView('de_remedy_calendar.php', [
+            'title' => 'Hari DE untuk Amal & Doa',
+            'activeNav' => 'hari-de',
+            'currentAdmin' => $adminSession,
+            'csrfToken' => $this->getCsrfToken(),
+            'branches' => array_map([\App\Calendar\TongshuTranslator::class, 'branch'], DeRemedyCalendarService::BRANCHES),
+            'selectedBranch' => $branch,
+            'clientName' => $clientName,
+            'startDate' => $startDate,
+            'report' => $report,
+            'error' => $error,
+        ]), $error === null ? 200 : 422)->withHeader('Cache-Control', 'private, no-store');
     }
 
     private function showEmailLog(array $adminSession): Response

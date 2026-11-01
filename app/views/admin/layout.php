@@ -59,7 +59,7 @@
     .admin-site-url { color: var(--text-muted); font-size: .72rem; white-space: nowrap; }
     .admin-public-brand { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--card-bg); }
     .print-branding, .print-site-footer { display: none; }
-    nav.admin-nav { display: flex; gap: 16px; align-items: center; }
+    nav.admin-nav { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
     nav.admin-nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
     nav.admin-nav a.active, nav.admin-nav a:hover { color: var(--heading); }
     .badge {
@@ -301,6 +301,7 @@
     </div>
     <nav class="admin-nav">
       <a href="/admin/members" <?= ($activeNav ?? '') === 'members' ? 'class="active"' : '' ?>>Member</a>
+      <a href="/admin/hari-de" <?= ($activeNav ?? '') === 'hari-de' ? 'class="active" aria-current="page"' : '' ?>>Hari DE</a>
       <?php if (($currentAdmin['role'] ?? '') === 'owner'): ?>
         <a href="/admin/members/deleted" <?= ($activeNav ?? '') === 'deleted' ? 'class="active"' : '' ?>>Member Terhapus</a>
         <a href="/admin/email" <?= ($activeNav ?? '') === 'email' ? 'class="active"' : '' ?>>Email</a>

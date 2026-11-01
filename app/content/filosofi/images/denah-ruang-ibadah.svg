@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" role="img" aria-labelledby="title desc">
+  <title id="title">Denah sektor ruang ibadah</title>
+  <desc id="desc">Timur Laut ditandai sebagai lokasi utama; Utara dan Timur sebagai alternatif. Selatan dan Barat Daya ditandai merah untuk menghindari penempatan altar tetap. Arah diukur dari pusat denah rumah.</desc>
+  <rect width="960" height="760" fill="#f7f3e9"/>
+  <path d="M0 95c250-55 410 25 960-35M0 690c310-45 605 28 960-15" fill="none" stroke="#e9dfce" stroke-width="3" opacity=".65"/>
+  <text x="68" y="66" fill="#32291f" font-family="Georgia,serif" font-size="36">Peta sektor rumah</text>
+  <text x="69" y="96" fill="#766c5e" font-family="Arial,sans-serif" font-size="16">Arah dibaca dari titik pusat denah</text>
+
+  <g transform="translate(68 145)">
+    <rect x="0" y="0" width="630" height="510" rx="18" fill="#fffdf8" stroke="#8b7660" stroke-width="5"/>
+    <rect x="13" y="13" width="604" height="484" rx="7" fill="#f5f0e7"/>
+    <rect x="13" y="13" width="201" height="161" fill="#ede6db"/>
+    <rect x="214" y="13" width="201" height="161" fill="#dfecdf"/>
+    <rect x="415" y="13" width="202" height="161" fill="#b9d6c3"/>
+    <rect x="13" y="174" width="201" height="161" fill="#ede6db"/>
+    <rect x="214" y="174" width="201" height="161" fill="#f4ede0"/>
+    <rect x="415" y="174" width="202" height="161" fill="#dfecdf"/>
+    <rect x="13" y="335" width="201" height="162" fill="#f3d8d2"/>
+    <rect x="214" y="335" width="201" height="162" fill="#f3d8d2"/>
+    <rect x="415" y="335" width="202" height="162" fill="#ede6db"/>
+    <g stroke="#bcb09f" stroke-width="2" stroke-dasharray="8 8" fill="none">
+      <path d="M214 13v484M415 13v484M13 174h604M13 335h604"/>
+    </g>
+    <g font-family="Arial,sans-serif" text-anchor="middle">
+      <text x="113" y="80" font-size="16" fill="#6b6055">BARAT LAUT</text>
+      <text x="314" y="76" font-size="17" fill="#355b48" font-weight="bold">UTARA</text>
+      <text x="314" y="109" font-size="15" fill="#466652">alternatif</text>
+      <text x="516" y="68" font-size="18" fill="#1c563b" font-weight="bold">TIMUR LAUT</text>
+      <text x="516" y="100" font-size="16" fill="#1c563b">lokasi utama</text>
+      <text x="516" y="136" font-size="30" fill="#a46e42">✦</text>
+      <text x="112" y="255" font-size="16" fill="#6b6055">BARAT</text>
+      <text x="315" y="242" font-size="16" fill="#6b6055">PUSAT</text>
+      <circle cx="315" cy="274" r="8" fill="#9f7a5c"/>
+      <text x="516" y="242" font-size="18" fill="#355b48" font-weight="bold">TIMUR</text>
+      <text x="516" y="275" font-size="15" fill="#466652">alternatif</text>
+      <text x="113" y="403" font-size="16" fill="#8d3e35" font-weight="bold">BARAT DAYA</text>
+      <text x="113" y="434" font-size="14" fill="#8d3e35">HINDARI ALTAR</text>
+      <text x="315" y="403" font-size="16" fill="#8d3e35" font-weight="bold">SELATAN</text>
+      <text x="315" y="434" font-size="14" fill="#8d3e35">HINDARI ALTAR</text>
+      <text x="516" y="420" font-size="16" fill="#6b6055">TENGGARA</text>
+    </g>
+  </g>
+
+  <g font-family="Arial,sans-serif" fill="#4a4037">
+    <text x="790" y="166" text-anchor="middle" font-size="40" font-family="Georgia,serif">U</text>
+    <path d="M790 184l-16 39h32z" fill="#8e5039"/>
+    <path d="M790 275l-16-39h32z" fill="#b9ac99"/>
+    <text x="790" y="305" text-anchor="middle" font-size="14">S</text>
+    <text x="729" y="240" text-anchor="middle" font-size="14">B</text>
+    <text x="850" y="240" text-anchor="middle" font-size="14">T</text>
+    <text x="736" y="388" font-size="16" font-weight="bold">LEGENDA</text>
+    <rect x="736" y="414" width="23" height="23" rx="4" fill="#b9d6c3"/>
+    <text x="770" y="432" font-size="15">Utama</text>
+    <rect x="736" y="452" width="23" height="23" rx="4" fill="#dfecdf"/>
+    <text x="770" y="470" font-size="15">Alternatif</text>
+    <rect x="736" y="490" width="23" height="23" rx="4" fill="#ede6db"/>
+    <text x="770" y="508" font-size="15">Sektor lain</text>
+    <rect x="736" y="528" width="23" height="23" rx="4" fill="#f3d8d2"/>
+    <text x="770" y="546" font-size="15">Hindari altar tetap</text>
+  </g>
+</svg>

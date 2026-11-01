@@ -12,8 +12,8 @@ $isEmpty = !empty($contentData['is_empty']);
 $emptyReason = $contentData['empty_reason'] ?? 'Konten sedang disiapkan.';
 $groupLabel = $contentData['group_label'] ?? 'Panduan';
 $routeBase = $routeBase ?? '/panduan';
-$isPrintablePrayerInsight = $routeBase === '/insight'
-    && in_array($sectionKey, ['saat_terbaik_berdoa', 'cara_berdoa'], true);
+$isPrintableInsight = $routeBase === '/insight'
+    && in_array($sectionKey, ['saat_terbaik_berdoa', 'cara_berdoa', 'vedic_vastu_wc', 'vedic_remedy_relokasi_luar_negeri', 'vedic_puasa', 'vedic_jupiter', 'vedic_mars_cincin_perak'], true);
 ?>
 
 <style>
@@ -73,6 +73,35 @@ $isPrintablePrayerInsight = $routeBase === '/insight'
   }
   .panduan-body p {
     margin-bottom: 18px;
+  }
+  .panduan-body .member-illustration img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+  .panduan-body .altar-isometric-figure {
+    margin: 24px 0 28px;
+  }
+  .panduan-body .altar-isometric-frame {
+    position: relative;
+  }
+  .panduan-body .altar-isometric-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+  .panduan-body .altar-isometric-frame img + img {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .panduan-body .altar-isometric-figure .altar-isometric-caption {
+    margin-top: 10px;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.5;
   }
   .panduan-body ul, .panduan-body ol {
     margin: 14px 0 20px 24px;
@@ -339,8 +368,8 @@ $isPrintablePrayerInsight = $routeBase === '/insight'
   }
 </style>
 
-<div class="panduan-container<?= $isPrintablePrayerInsight ? ' printable-insight' : '' ?>" data-panduan-section="<?= htmlspecialchars($sectionKey) ?>">
-  <div class="breadcrumb<?= $isPrintablePrayerInsight ? ' no-print' : '' ?>" aria-label="Breadcrumb">
+<div class="panduan-container<?= $isPrintableInsight ? ' printable-insight' : '' ?>" data-panduan-section="<?= htmlspecialchars($sectionKey) ?>">
+  <div class="breadcrumb<?= $isPrintableInsight ? ' no-print' : '' ?>" aria-label="Breadcrumb">
     <a href="<?= htmlspecialchars($routeBase) ?>">&larr; Kembali ke <?= $routeBase === '/insight' ? 'Insight' : 'Panduan Saya' ?></a>
     <span>&middot;</span>
     <span><?= htmlspecialchars($groupLabel) ?></span>
@@ -350,7 +379,7 @@ $isPrintablePrayerInsight = $routeBase === '/insight'
     <div class="kicker"><?= htmlspecialchars($groupLabel) ?></div>
     <div class="panduan-header-main">
       <h1><?= htmlspecialchars($title) ?></h1>
-      <?php if ($isPrintablePrayerInsight && !$isEmpty): ?>
+      <?php if ($isPrintableInsight && !$isEmpty): ?>
         <button class="btn primary panduan-print-button no-print" type="button" data-print-page aria-label="Cetak atau simpan artikel sebagai PDF">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
           <span>Cetak / Simpan PDF</span>

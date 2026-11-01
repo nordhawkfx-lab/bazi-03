@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 900" role="img" aria-labelledby="title desc">
+  <title id="title">Panduan isometrik penataan altar Tionghoa</title>
+  <desc id="desc">Altar berkaki empat dan satu arca berada di Timur Laut. Arca menghadap Barat dan praktisi duduk di sisi Barat altar menghadap Timur; Utara merupakan pilihan arah duduk lain. Lampu berada di Tenggara di atas alas tahan panas. Foto leluhur dipisahkan dari altar.</desc>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f4ead9"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#eee1c8"/><stop offset="1" stop-color="#e4cfad"/></linearGradient>
+    <linearGradient id="altar" x2="0" y2="1"><stop stop-color="#a9472f"/><stop offset="1" stop-color="#6f281f"/></linearGradient>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#e9d9be"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="papergrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="9" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer></filter>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1l10 5-10 5z" fill="#245c46"/></marker>
+    <marker id="arrowRed" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1l10 5-10 5z" fill="#a74736"/></marker>
+    <marker id="arrowOrange" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1l10 5-10 5z" fill="#bd7230"/></marker>
+  </defs>
+  <rect width="1300" height="900" fill="url(#paper)"/>
+  <rect width="1300" height="900" fill="#8a714f" filter="url(#papergrain)"/>
+  <path d="M0 112q240-38 490-4t810-25M0 828q330-44 720 4t580-15" fill="none" stroke="#e7d9c4" stroke-width="3"/>
+  <text x="64" y="65" fill="#382b23" font-family="Georgia,serif" font-size="37">Altar Tionghoa: arah dan posisi</text>
+  <text x="66" y="95" fill="#6c5a49" font-family="Arial,sans-serif" font-size="17">Contoh susunan yang konsisten dengan arah Vastu</text>
+
+  <!-- Isometric floor: north-west 400,225; north-east 850,450; south-east 620,700; south-west 170,475. -->
+  <path d="M400 225L850 450 620 700 170 475Z" fill="#806d53" opacity=".18" filter="url(#shadow)" transform="translate(0 18)"/>
+  <path d="M400 225L850 450 620 700 170 475Z" fill="url(#floor)" stroke="#a68767" stroke-width="4"/>
+  <path d="M400 225L850 450 850 350 400 125Z" fill="url(#wall)" stroke="#b29373" stroke-width="3"/>
+  <path d="M850 450L620 700 620 600 850 350Z" fill="#f4e6cd" stroke="#b29373" stroke-width="3"/>
+  <path d="M400 225L850 450M850 450L620 700" fill="none" stroke="#8b6d50" stroke-width="5"/>
+
+  <!-- North and east windows. -->
+  <path d="M495 198l125 62v-54l-125-62zM672 286l107 54v-52l-107-53z" fill="#d5e8dc" stroke="#9c836b" stroke-width="5"/>
+  <path d="M557 174v58M725 262v53" stroke="#9c836b" stroke-width="4"/>
+  <path d="M810 448l-70 77v-76l70-76z" fill="#d5e8dc" stroke="#9c836b" stroke-width="5"/>
+
+  <!-- Sector tints and compass corners. -->
+  <path d="M700 375L850 450 773 533 623 458Z" fill="#a7cdb6" opacity=".58" stroke="#67947a" stroke-width="2"/>
+  <path d="M547 542L697 617 620 700 470 625Z" fill="#ecc48e" opacity=".6" stroke="#bf884f" stroke-width="2"/>
+  <g fill="#6d5948" font-family="Arial,sans-serif" font-size="15" font-weight="bold">
+    <text x="387" y="244" text-anchor="end">BARAT LAUT</text>
+    <text x="624" y="725">TENGGARA</text>
+  </g>
+
+  <!-- A door in the south edge; its line is not aligned with the altar statue. -->
+  <path d="M333 557l63 31" stroke="#865b45" stroke-width="10" stroke-linecap="round"/>
+  <path d="M333 557l-21-53" stroke="#865b45" stroke-width="7" stroke-linecap="round"/>
+  <path d="M322 566q42-22 86 8" fill="none" stroke="#a98769" stroke-dasharray="6 6" stroke-width="2"/>
+  <text x="283" y="611" fill="#765c4c" font-family="Arial,sans-serif" font-size="15">pintu</text>
+
+  <!-- Four-legged red lacquer Chinese altar in the north-east sector. -->
+  <ellipse cx="742" cy="492" rx="108" ry="39" fill="#4a3526" opacity=".2" filter="url(#shadow)"/>
+  <path d="M681 433v64l18 8v-64M782 483v62l19 8v-62M741 412v64l17 8v-64M638 397v65l18 8v-65" fill="url(#altar)" stroke="#5c241b" stroke-width="3"/>
+  <path d="M638 397L742 449 801 486 697 434Z" fill="#782f25" stroke="#55221b" stroke-width="3"/>
+  <path d="M638 379L741 430 801 462 698 410Z" fill="url(#altar)" stroke="#57221b" stroke-width="4"/>
+  <path d="M638 379v18l103 52 60 37v-24l-103-52z" fill="#8c3428" stroke="#57221b" stroke-width="3"/>
+  <path d="M667 408l78 40m-61-30l-7 12m25-3l-7 12m25-3l-7 12" stroke="#dfae69" stroke-width="2" opacity=".8"/>
+  <!-- One intact symbolic figure, intentionally facing west. -->
+  <ellipse cx="732" cy="382" rx="20" ry="8" fill="#704b31" opacity=".27"/>
+  <path d="M722 324q-13 3-12 15v31q8 14 25 12l7-12-3-34q-4-13-17-12z" fill="#f1dbc1" stroke="#a98262" stroke-width="2"/>
+  <circle cx="720" cy="315" r="12" fill="#f1dbc1" stroke="#a98262" stroke-width="2"/>
+  <path d="M710 311q9-18 25-2" fill="none" stroke="#7b563e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M709 367q10 10 26 1" fill="none" stroke="#b79062" stroke-width="3"/>
+  <path d="M700 392l-20-10" stroke="#986b48" stroke-width="3"/>
+  <path d="M677 383q-14-3-18 9" fill="none" stroke="#986b48" stroke-width="3"/>
+  <circle cx="689" cy="403" r="7" fill="#deb565"/>
+
+  <!-- Person seated west of altar, facing east along the floor's east axis. -->
+  <ellipse cx="548" cy="414" rx="46" ry="19" fill="#8c7258" opacity=".23"/>
+  <path d="M509 392q28-22 58 7l-13 29q-26 8-48-16z" fill="#bdc5aa" stroke="#7f8b72" stroke-width="3"/>
+  <circle cx="529" cy="355" r="25" fill="#e8c19c" stroke="#a67b5f" stroke-width="2"/>
+  <path d="M507 350q-3-30 22-32 24-2 26 28-19-12-48 4z" fill="#46342c"/>
+  <path d="M539 368q12 5 16 19m-21-12q17 9 18 25" fill="none" stroke="#e8c19c" stroke-width="9" stroke-linecap="round"/>
+  <path d="M513 421q25 19 48 4" fill="none" stroke="#687c6b" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Actual isometric directions: east down-right, north up-right, west up-left. -->
+  <path d="M552 429l95 47" fill="none" stroke="#245c46" stroke-width="7" stroke-linecap="round" marker-end="url(#arrowGreen)"/>
+  <rect x="487" y="470" width="183" height="32" rx="12" fill="#fffaf0" stroke="#79a48b" stroke-width="2"/>
+  <text x="578" y="492" text-anchor="middle" fill="#245c46" font-family="Arial,sans-serif" font-weight="bold" font-size="15">PRAKTISI → TIMUR</text>
+  <path d="M497 381l60-64" fill="none" stroke="#417a64" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#arrowGreen)"/>
+  <rect x="442" y="268" width="177" height="32" rx="12" fill="#fffaf0" stroke="#79a48b" stroke-width="2"/>
+  <text x="531" y="290" text-anchor="middle" fill="#245c46" font-family="Arial,sans-serif" font-weight="bold" font-size="15">UTARA: PILIHAN</text>
+  <path d="M711 313l-67-34" fill="none" stroke="#a74736" stroke-width="6" stroke-linecap="round" marker-end="url(#arrowRed)"/>
+  <rect x="622" y="235" width="199" height="32" rx="12" fill="#fffaf0" stroke="#c48b7a" stroke-width="2"/>
+  <text x="722" y="257" text-anchor="middle" fill="#923c32" font-family="Arial,sans-serif" font-weight="bold" font-size="15">ARCA → BARAT</text>
+
+  <!-- South-east ritual lamp on a stone, away from the mat and curtain. -->
+  <path d="M548 589l54 26 43-40-51-25z" fill="#b2a38d" stroke="#877a68" stroke-width="3"/>
+  <path d="M548 589v18l54 26v-18M602 615v18l43-40v-18" fill="#9b8d77" stroke="#877a68" stroke-width="3"/>
+  <path d="M574 576q-7-11 1-21l7-9 9 10q7 10-1 20z" fill="#f6dc9c" stroke="#b5823b" stroke-width="3"/>
+  <path d="M576 578h14m-17 7h20" stroke="#9f752f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M639 617l55 28" fill="none" stroke="#bd7230" stroke-width="5" marker-end="url(#arrowOrange)"/>
+  <rect x="686" y="631" width="185" height="48" rx="13" fill="#fff8eb" stroke="#d3a66d" stroke-width="2"/>
+  <text x="779" y="650" text-anchor="middle" fill="#92561f" font-family="Arial,sans-serif" font-weight="bold" font-size="15">LAMPU • TENGGARA</text>
+  <text x="779" y="669" text-anchor="middle" fill="#92561f" font-family="Arial,sans-serif" font-size="13">alas tahan panas</text>
+
+  <!-- Traditional statue-to-wall gap and the separate ancestor zone. -->
+  <path d="M744 327l19-19" stroke="#9c6146" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="804" y="310" width="86" height="27" rx="10" fill="#fffaf0" stroke="#c8a589"/>
+  <text x="847" y="329" text-anchor="middle" fill="#7f4d35" font-family="Arial,sans-serif" font-size="14">± 2,5 cm</text>
+  <path d="M755 316l48 7" fill="none" stroke="#9c6146" stroke-width="2"/>
+  <rect x="57" y="516" width="237" height="68" rx="14" fill="#fffaf0" stroke="#c7a896" stroke-width="2"/>
+  <text x="176" y="538" text-anchor="middle" fill="#7b5141" font-family="Arial,sans-serif" font-weight="bold" font-size="14">FOTO LELUHUR</text>
+  <text x="176" y="557" text-anchor="middle" fill="#7b5141" font-family="Arial,sans-serif" font-size="13">pisahkan dari altar Pooja</text>
+  <text x="176" y="574" text-anchor="middle" fill="#7b5141" font-family="Arial,sans-serif" font-size="13">sektor Barat Daya rumah</text>
+
+  <!-- Reading key: reinforces what the picture can and cannot show at scale. -->
+  <rect x="936" y="132" width="300" height="661" rx="22" fill="#fffdf7" stroke="#d4c1a6" stroke-width="2"/>
+  <text x="963" y="176" fill="#382b23" font-family="Georgia,serif" font-size="27">Kunci arah</text>
+  <path d="M963 192h247" stroke="#e7d8c4" stroke-width="2"/>
+  <g font-family="Arial,sans-serif" fill="#483b31" font-size="16">
+    <text x="963" y="226">↗ Utara</text><text x="1082" y="226">↘ Timur</text>
+    <text x="963" y="252">↙ Selatan</text><text x="1082" y="252">↖ Barat</text>
+    <text x="963" y="307" font-weight="bold" fill="#245c46">01  Altar • Timur Laut</text>
+    <text x="963" y="332">Satu arca, dudukan empat kaki.</text>
+    <text x="963" y="380" font-weight="bold" fill="#923c32">02  Hadap berlawanan</text>
+    <text x="963" y="405">Arca → Barat.</text>
+    <text x="963" y="429">Praktisi → Timur.</text>
+    <text x="963" y="453">Utara juga pilihan praktisi.</text>
+    <text x="963" y="501" font-weight="bold" fill="#92561f">03  Lampu • Tenggara</text>
+    <text x="963" y="526">Alas tahan panas; jauh kain.</text>
+    <text x="963" y="550">Jangan ditinggal menyala.</text>
+    <text x="963" y="596" font-weight="bold" fill="#7b5141">04  Pisahkan leluhur</text>
+    <text x="963" y="621">Foto leluhur bukan di altar.</text>
+    <text x="963" y="666" font-weight="bold" fill="#765946">05  Hindari</text>
+    <text x="963" y="691">Arca segaris pintu, saling</text>
+    <text x="963" y="715">berhadapan, retak, terlalu</text>
+    <text x="963" y="739">berat, atau duplikat.</text>
+  </g>
+  <text x="70" y="831" fill="#5e4e3f" font-family="Arial,sans-serif" font-size="17">Orientasi pada gambar ini: arca menghadap Barat, praktisi menghadap Timur.</text>
+</svg>

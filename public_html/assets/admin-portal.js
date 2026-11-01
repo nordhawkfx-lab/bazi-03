@@ -1,4 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('[data-print-page]')?.addEventListener('click', () => window.print());
+  const deClientName = document.querySelector('[data-de-client-name]');
+  const deClientPrint = document.querySelector('[data-de-client-print]');
+  const deClientLine = document.querySelector('[data-de-client-line]');
+  if (deClientName && deClientPrint && deClientLine) {
+    const syncClientName = () => {
+      const name = deClientName.value.trim();
+      deClientPrint.textContent = name;
+      deClientLine.hidden = name === '';
+    };
+    deClientName.addEventListener('input', syncClientName);
+    window.addEventListener('beforeprint', syncClientName);
+    syncClientName();
+  }
   document.querySelectorAll('form[data-confirm]').forEach((form) => {
     form.addEventListener('submit', (event) => {
       const message = form.getAttribute('data-confirm') || 'Lanjutkan tindakan ini?';

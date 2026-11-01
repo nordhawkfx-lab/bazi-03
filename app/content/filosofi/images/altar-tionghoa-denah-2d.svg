@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" role="img" aria-labelledby="title desc" fill="#332d28">
+  <title id="title">Panduan penempatan altar Tionghoa</title>
+  <desc id="desc">Tiga bagian: sektor rumah, denah ruang doa, dan detail jarak arca. Timur Laut menjadi sektor utama ruang doa; Utara dan Timur alternatif. Dalam contoh, altar berada di Timur Laut ruang, arca menghadap Barat, praktisi duduk menghadap Timur, lampu berada di Tenggara, dan jarak arca ke dinding sekitar 2,5 sentimeter.</desc>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#f7f1e8"/></linearGradient>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#176b50"/></marker>
+    <marker id="arrowBrown" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#9d4939"/></marker>
+    <marker id="dimArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#7f4b36"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif}
+      .title{font-family:Georgia,serif;font-size:39px;font-weight:bold}
+      .card-title{font-family:Georgia,serif;font-size:26px;font-weight:bold}
+      .sub{font-size:17px;fill:#62594f}
+      .cell{font-size:17px;font-weight:bold;text-anchor:middle}
+      .cell-note{font-size:13px;text-anchor:middle}
+      .label{font-size:17px;font-weight:bold}
+      .small{font-size:15px}
+    </style>
+  </defs>
+  <rect width="1400" height="1000" fill="url(#paper)"/>
+  <text x="52" y="70" class="title">Panduan posisi altar Tionghoa</text>
+  <text x="53" y="102" class="sub">Baca arah dari pusat rumah, lalu tata altar di dalam ruang doa.</text>
+
+  <!-- 01: sektor rumah. Utara di atas dan Timur di kanan. -->
+  <rect x="48" y="138" width="500" height="790" rx="22" fill="#ffffff" stroke="#d8cabb" stroke-width="2"/>
+  <text x="78" y="188" class="card-title">01  Pilih sektor rumah</text>
+  <text x="78" y="216" class="sub">Titik tengah denah menjadi pusat arah.</text>
+  <text x="300" y="252" class="label" text-anchor="middle" fill="#176b50">↑ UTARA</text>
+  <text x="70" y="480" class="small" text-anchor="middle">B</text>
+  <text x="525" y="480" class="small" text-anchor="middle">T</text>
+  <text x="300" y="735" class="small" text-anchor="middle">SELATAN ↓</text>
+  <g stroke="#ffffff" stroke-width="4">
+    <rect x="84" y="273" width="144" height="144" rx="8" fill="#eee9e1"/>
+    <rect x="228" y="273" width="144" height="144" rx="8" fill="#e3f1e8"/>
+    <rect x="372" y="273" width="144" height="144" rx="8" fill="#a8d9bc"/>
+    <rect x="84" y="417" width="144" height="144" rx="8" fill="#eee9e1"/>
+    <rect x="228" y="417" width="144" height="144" rx="8" fill="#f5f1e9"/>
+    <rect x="372" y="417" width="144" height="144" rx="8" fill="#e3f1e8"/>
+    <rect x="84" y="561" width="144" height="144" rx="8" fill="#f2d9d2"/>
+    <rect x="228" y="561" width="144" height="144" rx="8" fill="#f2d9d2"/>
+    <rect x="372" y="561" width="144" height="144" rx="8" fill="#eee9e1"/>
+  </g>
+  <g>
+    <text x="156" y="339" class="cell">Barat Laut</text>
+    <text x="300" y="332" class="cell" fill="#176b50">Utara</text>
+    <text x="300" y="357" class="cell-note" fill="#176b50">alternatif</text>
+    <text x="444" y="325" class="cell" fill="#0d513b">Timur Laut</text>
+    <text x="444" y="351" class="cell-note" fill="#0d513b">RUANG DOA</text>
+    <text x="444" y="375" class="cell-note" fill="#0d513b">utama</text>
+    <text x="156" y="490" class="cell">Barat</text>
+    <text x="300" y="483" class="cell">Pusat</text>
+    <circle cx="300" cy="510" r="6" fill="#95765e"/>
+    <text x="444" y="477" class="cell" fill="#176b50">Timur</text>
+    <text x="444" y="502" class="cell-note" fill="#176b50">alternatif</text>
+    <text x="156" y="624" class="cell" fill="#913f35">Barat Daya</text>
+    <text x="156" y="651" class="cell-note" fill="#913f35">hindari altar tetap</text>
+    <text x="300" y="624" class="cell" fill="#913f35">Selatan</text>
+    <text x="300" y="651" class="cell-note" fill="#913f35">hindari altar tetap</text>
+    <text x="444" y="639" class="cell">Tenggara</text>
+  </g>
+  <path d="M79 771H516" stroke="#e6dbce" stroke-width="2"/>
+  <rect x="84" y="795" width="23" height="23" rx="5" fill="#a8d9bc"/><text x="119" y="813" class="small">utama</text>
+  <rect x="235" y="795" width="23" height="23" rx="5" fill="#e3f1e8"/><text x="270" y="813" class="small">alternatif</text>
+  <rect x="388" y="795" width="23" height="23" rx="5" fill="#f2d9d2"/><text x="423" y="813" class="small">hindari</text>
+
+  <!-- 02: plan of one room. The chosen configuration makes the practitioner face the altar. -->
+  <rect x="576" y="138" width="776" height="525" rx="22" fill="#ffffff" stroke="#d8cabb" stroke-width="2"/>
+  <text x="606" y="188" class="card-title">02  Tata altar di ruang doa</text>
+  <text x="606" y="216" class="sub">Contoh: arca menghadap Barat, praktisi menghadap Timur.</text>
+  <rect x="636" y="258" width="652" height="333" rx="9" fill="#f8f4e9" stroke="#6e6559" stroke-width="6"/>
+  <rect x="1072" y="261" width="213" height="109" fill="#e4f1e8"/>
+  <rect x="1072" y="479" width="213" height="109" fill="#faebd5"/>
+  <text x="962" y="248" class="label" text-anchor="middle" fill="#176b50">UTARA ↑</text>
+  <text x="1305" y="426" class="label" fill="#176b50">TIMUR →</text>
+  <text x="1153" y="280" class="small" fill="#176b50">TIMUR LAUT</text>
+  <!-- Four-leg Chinese altar shown from above. -->
+  <rect x="1165" y="302" width="91" height="97" rx="8" fill="#9e3e30" stroke="#682a24" stroke-width="4"/>
+  <rect x="1177" y="314" width="67" height="73" rx="4" fill="#b5573b" stroke="#d0a465" stroke-width="3"/>
+  <circle cx="1174" cy="311" r="6" fill="#6e2e25"/><circle cx="1247" cy="311" r="6" fill="#6e2e25"/>
+  <circle cx="1174" cy="390" r="6" fill="#6e2e25"/><circle cx="1247" cy="390" r="6" fill="#6e2e25"/>
+  <ellipse cx="1210" cy="347" rx="15" ry="19" fill="#e8c98f" stroke="#8c623f" stroke-width="3"/>
+  <circle cx="1210" cy="338" r="5" fill="#8c623f"/>
+  <text x="1209" y="426" class="label" text-anchor="middle" fill="#8c392d">ALTAR</text>
+  <text x="1209" y="448" class="small" text-anchor="middle">1 arca · 4 kaki</text>
+  <path d="M1160 324H1060" fill="none" stroke="#9d4939" stroke-width="5" marker-end="url(#arrowBrown)"/>
+  <text x="1047" y="309" class="small" text-anchor="end" fill="#913f35">arca hadap Barat</text>
+  <!-- Practitioner is west of the altar and faces east. -->
+  <ellipse cx="902" cy="357" rx="44" ry="31" fill="#d9d3c4" stroke="#8d8272" stroke-width="2"/>
+  <circle cx="902" cy="348" r="17" fill="#b98562"/>
+  <path d="M919 347l14 7-14 7" fill="#594033"/>
+  <path d="M947 373h175" fill="none" stroke="#176b50" stroke-width="7" marker-end="url(#arrowGreen)"/>
+  <text x="952" y="401" class="label" text-anchor="middle" fill="#176b50">praktisi</text>
+  <text x="1026" y="425" class="small" text-anchor="middle" fill="#176b50">menghadap Timur →</text>
+  <path d="M777 369V305" fill="none" stroke="#176b50" stroke-width="5" stroke-dasharray="9 6" marker-end="url(#arrowGreen)"/>
+  <text x="708" y="405" class="small" fill="#176b50">Opsi duduk:</text>
+  <text x="708" y="426" class="small" fill="#176b50">hadap Utara ↑</text>
+  <!-- Ritual lamp in the southeast; door is on the south wall, away from the statue's facing line. -->
+  <rect x="1167" y="504" width="82" height="50" rx="5" fill="#d4c5af" stroke="#8c7f6e" stroke-width="3"/>
+  <circle cx="1208" cy="529" r="15" fill="#c9893f" stroke="#805529" stroke-width="3"/>
+  <path d="M1208 514q-8 10 0 18 8-9 0-18" fill="#f6d786"/>
+  <text x="1154" y="574" class="small" fill="#935c23">Lampu • Tenggara</text>
+  <path d="M704 591h82" stroke="#f8f4e9" stroke-width="11"/>
+  <path d="M704 591v-73" stroke="#8d735d" stroke-width="5"/>
+  <path d="M704 518a73 73 0 0 1 73 73" fill="none" stroke="#bca891" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="798" y="572" class="small">pintu</text>
+  <text x="607" y="638" class="small" fill="#705948">Foto leluhur: simpan terpisah dari altar doa; area Barat Daya rumah.</text>
+
+  <!-- 03: side detail shows the only prescribed length. -->
+  <rect x="576" y="687" width="776" height="241" rx="22" fill="#ffffff" stroke="#d8cabb" stroke-width="2"/>
+  <text x="606" y="736" class="card-title">03  Detail ukuran</text>
+  <text x="608" y="762" class="sub">Jarak arca ke dinding: sekitar 2,5 cm.</text>
+  <rect x="636" y="799" width="20" height="107" fill="#d7c6b0"/>
+  <text x="646" y="791" class="small" text-anchor="middle">dinding</text>
+  <path d="M664 826h43" stroke="#7f4b36" stroke-width="2" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+  <text x="685" y="810" class="small" text-anchor="middle" fill="#7f4b36">2,5 cm</text>
+  <circle cx="735" cy="808" r="16" fill="#e8c98f" stroke="#8c623f" stroke-width="2"/>
+  <path d="M719 823q16 12 32 0v20h-32z" fill="#e8c98f" stroke="#8c623f" stroke-width="2"/>
+  <path d="M706 847h170v20H706z" fill="#9e3e30" stroke="#682a24" stroke-width="3"/>
+  <path d="M719 867v34h16v-34m127 0v34h-16v-34" fill="#9e3e30" stroke="#682a24" stroke-width="3"/>
+  <text x="918" y="807" class="label" fill="#8c392d">Dudukan empat kaki</text>
+  <text x="918" y="838" class="small">Arca utuh, tidak saling berhadapan.</text>
+  <text x="918" y="864" class="small">Jangan arahkan lurus ke pintu.</text>
+  <text x="918" y="890" class="small">Alas lampu tahan panas, jauh dari kain.</text>
+</svg>

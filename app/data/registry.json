@@ -182,6 +182,26 @@
       "file_locator": "filosofi/saat_terbaik_berdoa.html",
       "active": true,
       "content_version": "1.0.0"
+    },
+    {
+      "key": "ruang_ibadah",
+      "title": "Panduan Membuat Ruang Ibadah, Ruang Meditasi, atau Altar",
+      "group": "filosofi",
+      "order": 43,
+      "type": "content",
+      "file_locator": "filosofi/ruang_ibadah.html",
+      "active": true,
+      "content_version": "1.0.0"
+    },
+    {
+      "key": "waktu_terbaik_berdoa",
+      "title": "Waktu Terbaik untuk Berdoa",
+      "group": "filosofi",
+      "order": 44,
+      "type": "content",
+      "file_locator": "filosofi/waktu_terbaik_berdoa.html",
+      "active": true,
+      "content_version": "1.0.0"
     }
   ]
 }

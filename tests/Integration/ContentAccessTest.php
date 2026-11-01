@@ -359,7 +359,7 @@ HTML;
                 'natal_day_pillar' => '甲子',
                 'yong_shen' => ['metal'],
                 'ji_shen' => ['fire'],
-                'sections' => ['hari_bisnis', 'vedic_jupiter', 'cara_berdoa', 'saat_terbaik_berdoa', 'puasa_apit_weton'],
+                'sections' => ['hari_bisnis', 'vedic_jupiter', 'cara_berdoa', 'saat_terbaik_berdoa', 'ruang_ibadah', 'waktu_terbaik_berdoa', 'puasa_apit_weton'],
                 'active' => true,
             ]);
             $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
@@ -381,6 +381,8 @@ HTML;
         $body = $resp->getBody();
         $this->assertTrue(str_contains($body, 'Penyelarasan Guru (Jupiter)'), 'Must list Jupiter section');
         $this->assertTrue(str_contains($body, 'Cara Berdoa: Langit, Manusia, Bumi'), 'Must list prayer insight section');
+        $this->assertTrue(str_contains($body, 'Panduan Membuat Ruang Ibadah, Ruang Meditasi, atau Altar'), 'Must list member-only room article');
+        $this->assertTrue(str_contains($body, 'Waktu Terbaik untuk Berdoa'), 'Must list member-only prayer time article');
         $this->assertTrue(str_contains($body, 'Tata Cara Puasa Apit Weton'), 'Must list apit weton fasting insight section');
         // Tidak memuat section yang tidak berhak
         $this->assertTrue(!str_contains($body, 'Fangsheng: Melepas Burung'), 'Must not list Fangsheng since unentitled');
@@ -405,6 +407,37 @@ HTML;
         );
         $this->assertEquals(200, $bestPrayerTimeResp->getStatusCode());
         $this->assertTrue(str_contains($bestPrayerTimeResp->getBody(), 'data-print-page'), 'Best prayer time insight must offer print/PDF action');
+
+        foreach (['ruang_ibadah' => 'Timur Laut', 'waktu_terbaik_berdoa' => 'Brahma Muhurta'] as $key => $expectedText) {
+            $privateRoute = '/insight/' . $key;
+            $guestResponse = $this->contentController->handle('GET', $privateRoute);
+            $this->assertEquals(303, $guestResponse->getStatusCode(), 'Guest must be redirected from private article');
+            $this->assertEquals('/login', $guestResponse->getHeader('Location'));
+
+            $memberResponse = $this->contentController->handle(
+                'GET', $privateRoute, [], [], [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+            );
+            $this->assertEquals(200, $memberResponse->getStatusCode());
+            $this->assertTrue(str_contains($memberResponse->getBody(), $expectedText), 'Authorized member must see private article');
+        }
+
+        foreach ([
+            '/insight-media/ruang_ibadah/hero' => 'image/png',
+            '/insight-media/ruang_ibadah/denah' => 'image/svg+xml',
+            '/insight-media/ruang_ibadah/altar' => 'image/svg+xml',
+            '/insight-media/ruang_ibadah/altar-isometrik' => 'image/png',
+            '/insight-media/ruang_ibadah/altar-arah' => 'image/svg+xml',
+            '/insight-media/waktu_terbaik_berdoa/hero' => 'image/png',
+        ] as $mediaPath => $mime) {
+            $guestMedia = $this->contentController->handle('GET', $mediaPath);
+            $this->assertEquals(303, $guestMedia->getStatusCode(), 'Guest image access must redirect to login');
+            $memberMedia = $this->contentController->handle(
+                'GET', $mediaPath, [], [], [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+            );
+            $this->assertEquals(200, $memberMedia->getStatusCode(), 'Granted member must access article image');
+            $this->assertEquals($mime, $memberMedia->getHeader('Content-Type'));
+            $this->assertTrue(strlen($memberMedia->getBody()) > 100, 'Article image must contain data');
+        }
 
         $fastingResp = $this->contentController->handle(
             'GET',
@@ -449,5 +482,15 @@ HTML;
 
         $this->assertEquals(200, $emptyResp->getStatusCode());
         $this->assertTrue(str_contains($emptyResp->getBody(), 'Panduan untuk Akun Anda Belum Diaktifkan'), 'Must show SCR-08 empty state');
+        foreach (['ruang_ibadah', 'waktu_terbaik_berdoa'] as $key) {
+            $denied = $this->contentController->handle(
+                'GET', '/insight/' . $key, [], [], [ContentController::COOKIE_MEMBER_SESSION => $sessionToken2]
+            );
+            $this->assertEquals(404, $denied->getStatusCode(), 'Member without article entitlement must be denied');
+        }
+        $deniedImage = $this->contentController->handle(
+            'GET', '/insight-media/ruang_ibadah/denah', [], [], [ContentController::COOKIE_MEMBER_SESSION => $sessionToken2]
+        );
+        $this->assertEquals(404, $deniedImage->getStatusCode(), 'Member without article entitlement must not access image');
     }
 }

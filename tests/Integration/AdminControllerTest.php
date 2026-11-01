@@ -172,6 +172,44 @@ final class AdminControllerTest
         @rmdir($this->tempStorage);
     }
 
+    public function testDeRemedyCalendarRequiresAdminAndSupportsPrint(): void
+    {
+        $query = ['branch' => '亥', 'start' => '2026-11-01'];
+        $guest = $this->controller->handle('GET', '/admin/hari-de', $query);
+        $this->assertEquals(303, $guest->getStatusCode());
+        $this->assertEquals('/admin/login', $guest->getHeader('Location'));
+
+        $this->txManager->transactional(function (TransactionContext $ctx) {
+            $this->authIndex->registerSubject($ctx, 'de-member', 'member', 'de-member', 1, true);
+        });
+        $memberToken = $this->txManager->transactional(fn(TransactionContext $ctx): string => $this->sessionService->createMemberSession($ctx, 'de-member', 1));
+        foreach (['blp_member_sess', AdminController::COOKIE_SESSION_NAME] as $cookieName) {
+            $response = $this->controller->handle('GET', '/admin/hari-de', $query, [], [$cookieName => $memberToken]);
+            $this->assertEquals(303, $response->getStatusCode(), 'Member cannot access admin report even with renamed cookie');
+            $this->assertTrue(!str_contains($response->getBody(), 'data-print-page'));
+        }
+
+        foreach (['owner' => 'admin-owner-001', 'assistant' => 'admin-asst-001'] as $role => $id) {
+            $token = $this->txManager->transactional(fn(TransactionContext $ctx): string => $this->sessionService->createAdminSession($ctx, $id, $role, 1));
+            $cookies = [AdminController::COOKIE_SESSION_NAME => $token];
+            $initial = $this->controller->handle('GET', '/admin/hari-de', [], [], $cookies);
+            $this->assertEquals(200, $initial->getStatusCode());
+            $this->assertTrue(str_contains($initial->getBody(), 'value="2026-10-03"'), 'Start date follows injected local clock');
+            $this->assertTrue(!str_contains($initial->getBody(), 'data-print-page'));
+            $result = $this->controller->handle('GET', '/admin/hari-de', $query, [], $cookies);
+            $this->assertEquals(200, $result->getStatusCode());
+            $this->assertEquals('private, no-store', $result->getHeader('Cache-Control'));
+            foreach (['DE Babi', '30 Apr 2027', 'data-print-page', 'Day Officer', '祈福'] as $text) {
+                $this->assertTrue(str_contains($result->getBody(), $text), $text);
+            }
+            foreach ([['branch' => '<script>', 'start' => '2026-11-01'], ['branch' => ['亥']], ['branch' => '亥', 'start' => ['bad']]] as $invalidQuery) {
+                $invalid = $this->controller->handle('GET', '/admin/hari-de', $invalidQuery, [], $cookies);
+                $this->assertEquals(422, $invalid->getStatusCode());
+                $this->assertTrue(!str_contains($invalid->getBody(), 'data-print-page'));
+            }
+        }
+    }
+
     public function testAdminLoginAndOtpFlow(): void
     {
         // 1. GET /admin/login
