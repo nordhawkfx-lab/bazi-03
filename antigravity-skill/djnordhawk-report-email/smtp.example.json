@@ -1,8 +1,0 @@
-{
-  "host": "smtp.example.com",
-  "port": 465,
-  "username": "ISI_USERNAME_SMTP",
-  "password": "ISI_APP_PASSWORD_SMTP",
-  "sender_email": "pengirim@example.com",
-  "sender_name": "DJNordhawk"
-}
