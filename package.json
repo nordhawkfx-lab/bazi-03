@@ -3,6 +3,8 @@
     "playwright": "^1.63.0"
   },
   "scripts": {
+    "test:branch-relations": "node --test tests/Unit/BaziBranchRelationsTest.cjs",
+    "test:e2e:natal-chong": "node tests/e2e/natal-chong-markers.mjs",
     "test:e2e": "node tests/e2e/security-smoke.mjs"
   }
 }

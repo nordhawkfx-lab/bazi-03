@@ -420,17 +420,19 @@
 
     /* ── BAZI MASTER CHART TABLE (FIXED GEOMETRIC GRID) ── */
     .bazi-chart-wrapper {
+      width: 760px;
+      max-width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border-gold-subtle);
       border-radius: var(--radius-md);
       background: #121314;
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
-      margin-bottom: var(--sp-4);
+      margin: 0 auto var(--sp-4);
     }
     .bazi-master-table {
       width: 100%;
-      min-width: 760px;
+      min-width: 680px;
       border-collapse: separate;
       border-spacing: 0;
       table-layout: fixed;
@@ -439,7 +441,7 @@
     .bazi-master-table th,
     .bazi-master-table td {
       width: 25%;
-      padding: 0.85rem 0.6rem;
+      padding: 0.72rem 0.45rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       border-right: 1px solid rgba(255, 255, 255, 0.07);
       vertical-align: middle;
@@ -585,6 +587,38 @@
       color: #e05a47;
       font-weight: 600;
     }
+    .bazi-master-table td.col-chong-branch {
+      background: linear-gradient(180deg, rgba(224, 90, 71, 0.035), rgba(224, 90, 71, 0.1));
+      box-shadow: inset 0 -3px 0 rgba(224, 90, 71, 0.65);
+    }
+    .chart-chong-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.55rem;
+    }
+    .chart-chong-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      max-width: 100%;
+      padding: 0.2rem 0.45rem;
+      border: 1px solid rgba(224, 90, 71, 0.55);
+      border-radius: var(--radius-sm);
+      background: rgba(224, 90, 71, 0.13);
+      color: #ffab9f;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      white-space: normal;
+    }
+    .chart-chong-badge > span {
+      color: #ff7f6e;
+      font-size: 0.82rem;
+    }
 
     /* Row 8: 12 Life Stages */
     .chart-stage-text {
@@ -600,6 +634,22 @@
       gap: 0.35rem;
       align-items: center;
       justify-content: center;
+    }
+    .chart-stars-row td {
+      padding-block: 0.62rem;
+    }
+    .chart-stars-divider td {
+      width: auto;
+      height: 1px;
+      padding: 0;
+      border-right: 0;
+      border-bottom: 0;
+      background: rgba(224, 90, 71, 0.72);
+    }
+    .chart-star-empty {
+      min-height: 1em;
+      color: var(--text-dk-meta);
+      font-size: 0.72rem;
     }
     .chart-star-badge {
       display: inline-block;
@@ -1395,6 +1445,7 @@
 
 <div data-include="footer"></div>
 
+<script src="js/bazi-branch-relations.js"></script>
 <script src="js/bazi-calculator.js"></script>
 
 </body>

@@ -632,7 +632,11 @@
     renderDayMasterCard(data.day_master, data.professional);
 
     // 2. Four Pillars Master Chart (Tabular Layout Simetris)
-    renderFourPillarsTable(data.pillars || data.four_pillars, data.xun_kong, data.stars, data.interactions);
+    renderFourPillarsTable(
+      data.pillars || data.four_pillars,
+      data.xun_kong,
+      data.stars
+    );
 
     // 3. Five Elements Balance
     renderElementsBalance(data.elements);
@@ -684,25 +688,27 @@
   }
 
   // ── Card 2: Four Pillars Master Chart Table (Fixed Geometric Alignment) ──
-  function renderFourPillarsTable(rawPillars, xunKong, rawStars, rawInteractions) {
+  function renderFourPillarsTable(rawPillars, xunKong, rawStars) {
     const tableBody = document.getElementById('pillarsTableBody');
-    if (!tableBody || !rawPillars) return;
+    if (!tableBody || !rawPillars) return [];
 
     // Normalisasi pilar (bisa berupa array atau object)
     let pillars = {};
     if (Array.isArray(rawPillars)) {
       rawPillars.forEach(p => {
-        if (p.label) pillars[p.label] = p;
+        if (p && typeof p === 'object' && typeof p.label === 'string') {
+          pillars[p.label.toLowerCase()] = p;
+        }
       });
     } else if (typeof rawPillars === 'object') {
       pillars = rawPillars;
     }
 
     const order = [
-      { key: 'hour', label: 'Hour', sub: 'Pilar Jam (56+)' },
-      { key: 'day', label: 'Day', sub: 'Pilar Hari (Diri)' },
-      { key: 'month', label: 'Month', sub: 'Pilar Bulan (18–35)' },
-      { key: 'year', label: 'Year', sub: 'Pilar Tahun (0–17)' }
+      { key: 'hour', label: 'Hour', relationLabel: 'Jam', sub: 'Pilar Jam (56+)' },
+      { key: 'day', label: 'Day', relationLabel: 'Hari', sub: 'Pilar Hari (Diri)' },
+      { key: 'month', label: 'Month', relationLabel: 'Bulan', sub: 'Pilar Bulan (18–35)' },
+      { key: 'year', label: 'Year', relationLabel: 'Tahun', sub: 'Pilar Tahun (0–17)' }
     ];
 
     const TG_CODE_MAP = {
@@ -721,7 +727,19 @@
       'Self': 'DM'
     };
 
-    const starsList = Array.isArray(rawStars) ? rawStars : [];
+    const starsList = Array.isArray(rawStars)
+      ? rawStars.filter(star => star && typeof star === 'object')
+      : [];
+    const asText = (value, fallback = '') => typeof value === 'string' ? value : fallback;
+    const isLocalStar = star => {
+      const source = asText(
+        star.source || star.origin || star.calculation_source || star.source_type
+      ).toLowerCase();
+
+      return star.is_local === true
+        || star.local === true
+        || ['local', 'lokal', 'internal', 'derived'].some(token => source.includes(token));
+    };
 
     // Normalisasi Void Branches (Xun Kong / Kong Wang)
     let voidBranches = [];
@@ -735,32 +753,33 @@
 
     // Helper data extractor per column
     const colData = order.map(col => {
-      const p = pillars[col.key] || {};
+      const pillarCandidate = pillars[col.key];
+      const p = pillarCandidate && typeof pillarCandidate === 'object' ? pillarCandidate : {};
       const isDay = col.key === 'day';
 
-      const stemChar = p.gan || p.stem || '–';
-      const branchChar = p.zhi || p.branch || '–';
-      const stemPinyin = p.gan_pinyin || p.gan_info?.pinyin || p.stem_pinyin || '';
-      const branchPinyin = p.zhi_pinyin || p.zhi_info?.pinyin || p.branch_pinyin || '';
+      const stemChar = asText(p.gan || p.stem, '–');
+      const branchChar = asText(p.zhi || p.branch, '–');
+      const stemPinyin = asText(p.gan_pinyin || p.gan_info?.pinyin || p.stem_pinyin);
+      const branchPinyin = asText(p.zhi_pinyin || p.zhi_info?.pinyin || p.branch_pinyin);
       
-      const stemElemName = p.gan_info?.element || p.element_stem || p.stem_element || 'Metal';
-      const branchElemName = p.zhi_info?.element || p.element_branch || p.branch_element || 'Metal';
-      const stemPolarity = p.gan_info?.polarity || (isDay ? 'Yang' : '');
-      const branchPolarity = p.zhi_info?.polarity || '';
+      const stemElemName = asText(p.gan_info?.element || p.element_stem || p.stem_element, 'Metal');
+      const branchElemName = asText(p.zhi_info?.element || p.element_branch || p.branch_element, 'Metal');
+      const stemPolarity = asText(p.gan_info?.polarity, isDay ? 'Yang' : '');
+      const branchPolarity = asText(p.zhi_info?.polarity);
       
       const stemElem = ELEMENT_MAP[stemElemName] || { id: stemElemName, color: 'var(--text-dk-primary)' };
       const branchElem = ELEMENT_MAP[branchElemName] || { id: branchElemName, color: 'var(--text-dk-primary)' };
       
-      const rawTg = isDay ? 'Day Master' : (p.ten_gods?.stem || p.ten_god || p.ten_god_stem || '–');
+      const rawTg = isDay ? 'Day Master' : asText(p.ten_gods?.stem || p.ten_god || p.ten_god_stem, '–');
       const tgCode = isDay ? 'DM' : (TG_CODE_MAP[rawTg] || rawTg);
       
-      const rawZodiac = p.zhi_info?.zodiac || p.animal || p.zodiac || '';
+      const rawZodiac = asText(p.zhi_info?.zodiac || p.animal || p.zodiac);
       const zodiacName = ZODIAC_MAP[rawZodiac] ? `(${rawZodiac.toLowerCase()})` : (rawZodiac ? `(${rawZodiac.toLowerCase()})` : '');
 
       // Deteksi Kong Wang (Void Branch) pada pilar ini
       const bCharLower = branchChar.toLowerCase();
       const bPinyinLower = branchPinyin.toLowerCase();
-      const bNameLower = (p.zhi_info?.name || '').toLowerCase();
+      const bNameLower = asText(p.zhi_info?.name).toLowerCase();
       const bZodiacLower = rawZodiac.toLowerCase();
 
       const isKongWang = voidBranches.some(vb => {
@@ -778,12 +797,14 @@
       const hiddenList = [];
       if (Array.isArray(rawHidden)) {
         rawHidden.forEach(hs => {
-          const hsChar = hs.gan || hs.stem || '';
-          const hsElemName = hs.info?.element || hs.element || '';
-          const hsPolarity = hs.info?.polarity || '';
+          if (!hs || typeof hs !== 'object') return;
+
+          const hsChar = asText(hs.gan || hs.stem);
+          const hsElemName = asText(hs.info?.element || hs.element);
+          const hsPolarity = asText(hs.info?.polarity);
           const hsElem = ELEMENT_MAP[hsElemName] || { id: hsElemName, color: 'var(--taupe)' };
-          const hsPinyin = hs.pinyin || hs.info?.pinyin || '';
-          const hsTgRaw = hs.ten_god || hs.god || '';
+          const hsPinyin = asText(hs.pinyin || hs.info?.pinyin);
+          const hsTgRaw = asText(hs.ten_god || hs.god);
           const hsTgCode = TG_CODE_MAP[hsTgRaw] || hsTgRaw;
 
           hiddenList.push({
@@ -808,13 +829,15 @@
 
       // Stars for this pillar (filter out Void Branch / Kong Wang to avoid duplicate with header badge)
       const pillarStars = starsList.filter(s => {
-        if (!s.pillar || s.pillar.toLowerCase() !== col.key) return false;
-        const nameLower = (s.name || '').toLowerCase();
+        if (asText(s.pillar).toLowerCase() !== col.key) return false;
+        const nameLower = asText(s.name).toLowerCase();
         if (nameLower.includes('void') || nameLower.includes('kong wang') || nameLower.includes('xun kong') || nameLower.includes('emptiness')) {
           return false;
         }
         return true;
       });
+      const providerStars = pillarStars.filter(star => !isLocalStar(star));
+      const localStars = pillarStars.filter(isLocalStar);
 
       return {
         col,
@@ -836,9 +859,58 @@
         hiddenList,
         stageName,
         nayinText,
-        pillarStars
+        pillarStars,
+        providerStars,
+        localStars
       };
     });
+
+    const normalizedBranches = Object.fromEntries(
+      colData.map(c => [c.col.key, { branch: c.branchChar }])
+    );
+    const chongRelations = window.BaziBranchRelations?.findNatalChongRelations(normalizedBranches) || [];
+    const columnsByKey = Object.fromEntries(colData.map(c => [c.col.key, c]));
+
+    colData.forEach(c => {
+      c.chongPartners = [];
+    });
+
+    chongRelations.forEach(relation => {
+      const leftColumn = columnsByKey[relation.left];
+      const rightColumn = columnsByKey[relation.right];
+      if (!leftColumn || !rightColumn) return;
+
+      leftColumn.chongPartners.push(rightColumn);
+      rightColumn.chongPartners.push(leftColumn);
+    });
+
+    const hasProviderStars = colData.some(c => c.providerStars.length > 0);
+    const hasLocalStars = colData.some(c => c.localStars.length > 0);
+    const renderStarBadges = stars => stars.length > 0
+      ? stars.map(st => `
+          <span class="chart-star-badge" title="${escapeHtml(asText(st.desc))}">${escapeHtml(asText(st.name, 'Bintang Khusus'))}</span>
+        `).join('')
+      : '<span class="empty-meta chart-star-empty">–</span>';
+    const renderStarRow = (sourceKey, rowClass = '') => `
+      <tr class="chart-stars-row ${rowClass}">
+        ${colData.map(c => `
+          <td class="${c.isDay ? 'col-day' : ''} ${c.isKongWang ? 'col-kong-wang' : ''}">
+            <div class="chart-stars-list">
+              ${renderStarBadges(sourceKey ? c[sourceKey] : c.pillarStars)}
+            </div>
+          </td>
+        `).join('')}
+      </tr>
+    `;
+    const starsRowsHtml = hasProviderStars && hasLocalStars
+      ? `
+          ${renderStarRow('providerStars', 'chart-stars-provider')}
+          <tr class="chart-stars-divider" aria-hidden="true">
+            <td colspan="${colData.length}"></td>
+          </tr>
+          ${renderStarRow('localStars', 'chart-stars-local')}
+        `
+      : renderStarRow(null);
 
     // Generate Table HTML
     let tableHtml = `
@@ -881,12 +953,22 @@
             <!-- Row 3: Earthly Branches (Di Zhi) -->
             <tr>
               ${colData.map(c => `
-                <td class="${c.isDay ? 'col-day' : ''} ${c.isKongWang ? 'col-kong-wang' : ''}">
+                <td class="${c.isDay ? 'col-day' : ''} ${c.isKongWang ? 'col-kong-wang' : ''} ${c.chongPartners.length > 0 ? 'col-chong-branch' : ''}">
                   <div class="chart-char-box">
                     <div class="chart-hanzi" style="color:${c.branchElem.color}">${escapeHtml(c.branchChar)}</div>
                     <div class="chart-pinyin">${escapeHtml(c.branchPinyin)}</div>
                     ${c.zodiacName ? `<div class="chart-zodiac">${escapeHtml(c.zodiacName)}</div>` : ''}
                     <div class="chart-elem-text" style="color:${c.branchElem.color}">${escapeHtml(c.branchPolarity.toLowerCase())} ${escapeHtml(c.branchElemName.toLowerCase())}</div>
+                    ${c.chongPartners.length > 0 ? `
+                      <div class="chart-chong-list" aria-label="Relasi Chong Pilar ${escapeHtml(c.col.relationLabel)}">
+                        ${c.chongPartners.map(partner => `
+                          <span
+                            class="chart-chong-badge"
+                            title="Cabang ${escapeHtml(c.branchChar)} Chong dengan Cabang ${escapeHtml(partner.branchChar)} pada Pilar ${escapeHtml(partner.col.relationLabel)}"
+                          ><span aria-hidden="true">冲</span> Chong · ${escapeHtml(partner.col.relationLabel)} ${escapeHtml(partner.branchChar)}</span>
+                        `).join('')}
+                      </div>
+                    ` : ''}
                   </div>
                 </td>
               `).join('')}
@@ -929,18 +1011,8 @@
               `).join('')}
             </tr>
 
-            <!-- Row 7: Shen Sha Symbolic Stars -->
-            <tr>
-              ${colData.map(c => `
-                <td class="${c.isDay ? 'col-day' : ''} ${c.isKongWang ? 'col-kong-wang' : ''}">
-                  <div class="chart-stars-list">
-                    ${c.pillarStars.length > 0 ? c.pillarStars.map(st => `
-                      <span class="chart-star-badge" title="${escapeHtml(st.desc || '')}">${escapeHtml(st.name)}</span>
-                    `).join('') : '<span class="empty-meta" style="font-size:0.75rem; color:var(--text-dk-meta);">–</span>'}
-                  </div>
-                </td>
-              `).join('')}
-            </tr>
+            <!-- Row 7: Shen Sha Symbolic Stars — Provider above, Local below -->
+            ${starsRowsHtml}
           </tbody>
         </table>
       </div>
