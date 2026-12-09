@@ -318,7 +318,7 @@ final class AdminControllerTest
         $this->assertTrue(str_contains($respNew->getBody(), 'name="access_start_date"'));
         $this->assertTrue(str_contains($respNew->getBody(), 'name="retention_months"'));
         $this->assertTrue(str_contains($respNew->getBody(), 'value="arah_personal"'));
-        foreach (['Vedic', 'Esoteric', 'BaZi', 'General'] as $groupLabel) {
+        foreach (['Vedic', 'Remedy Aroma Therapy', 'Remedy Sade Sathi', 'Esoteric', 'BaZi', 'General'] as $groupLabel) {
             $this->assertTrue(str_contains($respNew->getBody(), '<legend>' . $groupLabel . '</legend>'));
         }
 
@@ -397,7 +397,20 @@ final class AdminControllerTest
 
     public function testVedicRemediesCanBeEnabledAndRevokedIndependently(): void
     {
-        $keys = ['vedic_puasa', 'vedic_aromaterapi', 'vedic_vastu_wc', 'vedic_mars_cincin_perak', 'vedic_venus'];
+        $keys = [
+            'vedic_puasa',
+            'vedic_aromaterapi',
+            'vedic_vastu_wc',
+            'vedic_mars_cincin_perak',
+            'vedic_venus',
+            'vedic_remedy_aromaterapi_moon_rahu',
+            'vedic_remedy_aromaterapi_moon_ketu',
+            'vedic_remedy_aromaterapi_moon_saturn',
+            'vedic_sade_sathi_pengenalan',
+            'vedic_sade_sathi_remedy',
+            'vedic_sade_sathi_vastu',
+            'vedic_sade_sathi_aromaterapi',
+        ];
         $ownerToken = $this->txManager->transactional(fn(TransactionContext $ctx): string =>
             $this->sessionService->createAdminSession($ctx, 'admin-owner-001', 'owner', 1)
         );
@@ -419,7 +432,7 @@ final class AdminControllerTest
             'csrf_token' => $this->sessionCsrf($ownerToken),
         ];
         $created = $this->controller->handle('POST', '/actions/admin/members/create', [], $payload, $adminCookies);
-        $this->assertEquals(303, $created->getStatusCode(), 'Admin can grant both remedies');
+        $this->assertEquals(303, $created->getStatusCode(), 'Admin can grant all remedies');
         $memberId = $this->authIndex->findByUsername('vedic.member')['subject_id'];
         $memberToken = $this->txManager->transactional(fn(TransactionContext $ctx): string =>
             $this->sessionService->createMemberSession($ctx, $memberId, 1)
@@ -479,6 +492,13 @@ final class AdminControllerTest
                             'vedic_vastu_wc' => 'black tourmaline',
                             'vedic_mars_cincin_perak' => 'energi Mars-ku',
                             'vedic_venus' => 'Marana Karaka Sthana',
+                            'vedic_remedy_aromaterapi_moon_rahu' => 'Moon–Rahu sering dikaitkan',
+                            'vedic_remedy_aromaterapi_moon_ketu' => 'Moon–Ketu sering dikaitkan',
+                            'vedic_remedy_aromaterapi_moon_saturn' => 'Konfigurasi Moon–Saturn',
+                            'vedic_sade_sathi_pengenalan' => 'Tiga fase Sade Sathi',
+                            'vedic_sade_sathi_remedy' => 'Remedy keuangan',
+                            'vedic_sade_sathi_vastu' => 'Singkirkan benda yang menghambat',
+                            'vedic_sade_sathi_aromaterapi' => 'Minyak esensial untuk Saturnus',
                         };
                         $this->assertTrue(str_contains($detail->getBody(), $expectedFragment), 'Article renders its content');
                     }

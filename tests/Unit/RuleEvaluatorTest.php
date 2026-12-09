@@ -27,12 +27,13 @@ final class RuleEvaluatorTest
 
     public function testSyntheticFixturesFullAgreement(): void
     {
-        $fixturePath = dirname(__DIR__) . '/Fixtures/synthetic-v0_5.json';
-        $this->assertTrue(file_exists($fixturePath), "Fixture berkas synthetic-v0_5.json harus ada: {$fixturePath}");
+        $fixturePath = dirname(__DIR__) . '/Fixtures/synthetic-v0_6.json';
+        $this->assertTrue(file_exists($fixturePath), "Fixture berkas synthetic-v0_6.json harus ada: {$fixturePath}");
 
         $content = file_get_contents($fixturePath);
         $pack = json_decode($content ?: '', true);
         $this->assertTrue(is_array($pack), 'Fixture JSON harus valid array');
+        $this->assertEquals('0.6', $pack['fixture_pack_version'] ?? null, 'Versi fixture harus eksplisit');
 
         $evaluator = new RuleEvaluator();
         $casesEvaluated = 0;
@@ -71,5 +72,23 @@ final class RuleEvaluatorTest
         }
 
         $this->assertEquals(42, $casesEvaluated, 'Tepat 42 kasus uji sintetis harus lolos');
+    }
+
+    public function testPersonalClashUsesStemAndIgnoresBranch(): void
+    {
+        $fixturePath = dirname(__DIR__) . '/Fixtures/synthetic-v0_6.json';
+        $pack = json_decode((string)file_get_contents($fixturePath), true);
+        $input = $pack['cases'][0]['input'];
+        $evaluator = new RuleEvaluator();
+
+        $input['day']['day_pillar'] = '庚辰';
+        $stemClash = $evaluator->evaluate($input);
+        $this->assertEquals('FAIL', $stemClash['gate_results']['G1']);
+        $this->assertTrue(in_array('CLASH_NATAL_DAY_STEM', $stemClash['reason_codes'], true));
+
+        $input['day']['day_pillar'] = '丙午';
+        $branchClashOnly = $evaluator->evaluate($input);
+        $this->assertEquals('PASS', $branchClashOnly['gate_results']['G1']);
+        $this->assertTrue(!in_array('CLASH_NATAL_DAY_STEM', $branchClashOnly['reason_codes'], true));
     }
 }

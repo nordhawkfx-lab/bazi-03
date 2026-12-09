@@ -510,7 +510,7 @@ final class ActivityEvaluator
     private function sharedReason(string $gate): string
     {
         return match ($gate) {
-            'S1' => 'DAY_BRANCH_CLASH_WITH_OWNER_NATAL_DAY_BRANCH',
+            'S1' => 'DAY_STEM_CLASH_WITH_OWNER_NATAL_DAY_STEM',
             'S2' => 'DAY_STEM_MATCHES_JI_SHEN',
             'S3' => 'MONTH_OR_YEAR_CLASH',
             'S4' => 'SOLAR_TERM_DAY',
@@ -521,7 +521,7 @@ final class ActivityEvaluator
     private function sharedFailureText(string $gate): string
     {
         return match ($gate) {
-            'S1' => 'Clash antara cabang bumi hari ini dan cabang bumi pilar hari lahir Anda. Tanggal ini dikeluarkan.',
+            'S1' => 'Clash antara batang langit hari ini dan batang langit pilar hari lahir Anda. Tanggal ini dikeluarkan.',
             'S2' => 'Batang hari membawa elemen Ji Shen. Tanggal ini dikeluarkan.',
             'S3' => 'Tanggal clash dengan cabang bulan atau tahun. Tanggal ini dikeluarkan.',
             default => 'Syarat utama tanggal ini tidak terpenuhi.',

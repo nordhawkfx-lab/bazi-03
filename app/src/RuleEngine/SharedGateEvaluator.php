@@ -20,9 +20,9 @@ final class SharedGateEvaluator
         $ji = $this->firstElement($profile['ji_shen'] ?? $profile['ji_element'] ?? null);
         $yong = $this->firstElement($profile['yong_shen'] ?? $profile['yong_element'] ?? null);
 
-        $s1 = (!$dayBranch || !$natalBranch || !isset(RuleEvaluator::CLASH[$dayBranch]))
+        $s1 = (!$dayStem || !$natalStem || !in_array($dayStem, RuleEvaluator::STEMS, true))
             ? 'UNKNOWN'
-            : (RuleEvaluator::CLASH[$dayBranch] === $natalBranch ? 'FAIL' : 'PASS');
+            : ((RuleEvaluator::STEM_CLASH[$dayStem] ?? null) === $natalStem ? 'FAIL' : 'PASS');
 
         $dayStemElement = $dayStem ? (RuleEvaluator::STEM_ELEMENTS[$dayStem] ?? null) : null;
         $dayBranchElement = $dayBranch ? (RuleEvaluator::BRANCH_ELEMENTS[$dayBranch] ?? null) : null;

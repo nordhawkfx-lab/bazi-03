@@ -1,5 +1,5 @@
 {
-  "fixture_pack_version": "0.5",
+  "fixture_pack_version": "0.6",
   "synthetic": true,
   "note": "Hand-declared domain vectors and expected normative states. No asserted relationship between vectors and astronomical date. Method approvals true only synthetic test conditions. NOT production override.",
   "cases": [
@@ -378,7 +378,7 @@
           "yong_element": "fire"
         },
         "day": {
-          "day_pillar": "甲午",
+          "day_pillar": "庚午",
           "deity_name": "青龙",
           "path": "yellow",
           "yi_ids": [
@@ -420,7 +420,7 @@
           "yong_element": "fire"
         },
         "day": {
-          "day_pillar": "甲午",
+          "day_pillar": "庚午",
           "deity_name": "青龙",
           "path": "yellow",
           "yi_ids": [
@@ -462,7 +462,7 @@
           "yong_element": "fire"
         },
         "day": {
-          "day_pillar": "甲午",
+          "day_pillar": "庚午",
           "deity_name": "青龙",
           "path": "yellow",
           "yi_ids": [],
@@ -502,7 +502,7 @@
           "yong_element": "fire"
         },
         "day": {
-          "day_pillar": "甲午",
+          "day_pillar": "庚午",
           "deity_name": "青龙",
           "path": "yellow",
           "yi_ids": [],
@@ -538,11 +538,11 @@
         "profile": {
           "verified": true,
           "natal_day_pillar": "甲子",
-          "ji_element": "earth",
+          "ji_element": "metal",
           "yong_element": "fire"
         },
         "day": {
-          "day_pillar": "戊午",
+          "day_pillar": "庚午",
           "deity_name": "青龙",
           "path": "yellow",
           "yi_ids": [
@@ -580,11 +580,11 @@
         "profile": {
           "verified": true,
           "natal_day_pillar": "甲子",
-          "ji_element": "earth",
+          "ji_element": "metal",
           "yong_element": "fire"
         },
         "day": {
-          "day_pillar": "戊午",
+          "day_pillar": "庚午",
           "deity_name": "青龙",
           "path": "yellow",
           "yi_ids": [
@@ -622,11 +622,11 @@
         "profile": {
           "verified": true,
           "natal_day_pillar": "甲子",
-          "ji_element": "earth",
+          "ji_element": "metal",
           "yong_element": "fire"
         },
         "day": {
-          "day_pillar": "戊午",
+          "day_pillar": "庚午",
           "deity_name": "青龙",
           "path": "yellow",
           "yi_ids": [],
@@ -662,11 +662,11 @@
         "profile": {
           "verified": true,
           "natal_day_pillar": "甲子",
-          "ji_element": "earth",
+          "ji_element": "metal",
           "yong_element": "fire"
         },
         "day": {
-          "day_pillar": "戊午",
+          "day_pillar": "庚午",
           "deity_name": "青龙",
           "path": "yellow",
           "yi_ids": [],
@@ -850,7 +850,7 @@
           "yong_element": "fire"
         },
         "day": {
-          "day_pillar": "甲午",
+          "day_pillar": "庚午",
           "deity_name": "青龙",
           "path": "yellow",
           "yi_ids": [

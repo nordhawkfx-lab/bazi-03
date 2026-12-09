@@ -1,6 +1,6 @@
-# Hari Baik — implementasi v2.2.1
+# Hari Baik — implementasi v2.3.0
 
-Keputusan owner 22 Oktober 2026: hari pilihan minimal netral bagi profil. Clash atau Ji Shen menggugurkan tanggal, termasuk Operasi dan Diagnosa. Officer hanya menambah, mengurangi, atau tidak mengubah skor. Dukungan personal merupakan bonus.
+Keputusan owner 15 November 2026: hari pilihan minimal netral bagi profil. Stem clash atau Ji Shen menggugurkan tanggal, termasuk Operasi dan Diagnosa. Officer hanya menambah, mengurangi, atau tidak mengubah skor. Dukungan personal merupakan bonus.
 
 Dokumen ini mencatat perilaku implementasi aktif. Formula v2.1 dalam dokumen rancangan lama merupakan referensi historis ketika bertentangan dengan keputusan tersebut.
 
@@ -11,13 +11,13 @@ Semua 13 mode melewati pemeriksaan yang sama:
 | Pemeriksaan | Hari dikeluarkan ketika |
 |---|---|
 | S0 | Flag larangan semua aktivitas penting aktif pada Yi atau Ji |
-| S1 | Cabang hari berpasangan clash dengan cabang pilar hari natal member |
+| S1 | Batang Langit hari berpasangan clash dengan Batang Langit pilar hari natal member |
 | S2 | Elemen batang hari sama dengan Ji Shen pertama pada profil |
 | S3 | Cabang hari clash dengan cabang bulan solar atau tahun BaZi pada tengah hari di data sumber |
 
 S3 membandingkan cabang secara langsung. Nama Officer `破` tidak menjadi hard gate tersendiri. Pada data sebenarnya, Officer dan clash bulan dapat berkaitan; yang menggugurkan tetap fakta clash-nya.
 
-S1 belum mencakup empat pilar natal. S2 memeriksa elemen batang hari, sesuai definisi metode yang sudah tersedia. Tidak ada klaim pemeriksaan cabang tersembunyi atau keseluruhan chart.
+S1 hanya memeriksa empat pasangan dua arah: `甲↔庚` (Jia↔Geng), `乙↔辛` (Yi↔Xin), `丙↔壬` (Bing↔Ren), dan `丁↔癸` (Ding↔Gui). Arah pengendaliannya adalah Logam mengendalikan Kayu untuk Jia↔Geng dan Yi↔Xin, serta Air mengendalikan Api untuk Bing↔Ren dan Ding↔Gui. S1 tidak memeriksa Cabang Bumi, shio, zodiac, cabang tersembunyi, atau empat pilar natal lainnya. S2 memeriksa elemen batang hari, sesuai definisi metode yang sudah tersedia.
 
 ## Yi/Ji aktivitas
 

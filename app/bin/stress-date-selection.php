@@ -15,6 +15,7 @@ set_error_handler(static function (int $severity, string $message, string $file,
 });
 $started = microtime(true);
 $opposites = ['子' => '午', '丑' => '未', '寅' => '申', '卯' => '酉', '辰' => '戌', '巳' => '亥', '午' => '子', '未' => '丑', '申' => '寅', '酉' => '卯', '戌' => '辰', '亥' => '巳'];
+$stemClashes = ['甲' => '庚', '庚' => '甲', '乙' => '辛', '辛' => '乙', '丙' => '壬', '壬' => '丙', '丁' => '癸', '癸' => '丁'];
 $stemElements = ['甲' => 'wood', '乙' => 'wood', '丙' => 'fire', '丁' => 'fire', '戊' => 'earth', '己' => 'earth', '庚' => 'metal', '辛' => 'metal', '壬' => 'water', '癸' => 'water'];
 $activities = ['bisnis' => 'activity_042', 'pindah_rumah' => 'activity_077', 'masuk_rumah' => 'activity_013', 'kontrak' => 'activity_079', 'perjalanan' => 'activity_017', 'renovasi_mulai' => 'activity_099', 'renovasi_struktur' => 'activity_081'];
 $modes = ['beramal', ...array_keys(ActivityGatePolicy::registry())];
@@ -33,7 +34,7 @@ foreach (glob(dirname(__DIR__) . '/data/calendar/tongshu-*.json') as $file) {
         $dayBranch = mb_substr($rawDay['pillars']['day']['ganzhi'], 1, 1);
         foreach (array_keys(RuleEvaluator::getPillars()) as $index => $pillar) {
             $profile = ['verified' => true, 'natal_day_pillar' => $pillar, 'yong_shen' => [$elements[$index % 5]], 'ji_shen' => [$elements[($index + 2) % 5]]];
-            $natalClash = $opposites[$dayBranch] === mb_substr($pillar, 1, 1);
+            $natalClash = ($stemClashes[$dayStem] ?? null) === mb_substr($pillar, 0, 1);
             $jiMatch = $stemElements[$dayStem] === $profile['ji_shen'][0];
             $periodClash = $opposites[$dayBranch] === $rawDay['pillars']['solar_month_at_noon']['branch']['hanzi']
                 || $opposites[$dayBranch] === $rawDay['pillars']['bazi_year_at_noon']['branch']['hanzi'];

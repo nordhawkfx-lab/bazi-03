@@ -393,9 +393,8 @@ final class CalendarRouteTest
             if ($mode === 'renovasi_mulai') $this->assertEquals(['door_direction' => 'north', 'renovation_area' => 'northeast'], $data['activity_context']);
             foreach ($data['recommended_days'] as $day) {
                 $this->assertTrue(in_array($day['status'], ['Biasa', 'Bagus'], true));
-                $branch = mb_substr($day['day_pillar'], 1, 1);
                 $stem = mb_substr($day['day_pillar'], 0, 1);
-                $this->assertTrue($branch !== '午', 'Natal 子 must never receive a 午 recommendation');
+                $this->assertTrue($stem !== '庚', 'Natal 甲 must never receive a 庚 stem clash recommendation');
                 $this->assertTrue(!in_array($stem, ['壬', '癸'], true), 'Ji water stem must never be exported');
                 $this->assertTrue(is_int($day['score']) && $day['score'] >= 0 && $day['score'] <= 100);
             }

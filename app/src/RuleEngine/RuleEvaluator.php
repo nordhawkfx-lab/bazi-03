@@ -8,9 +8,9 @@ use DateTimeImmutable;
 use DateTimeZone;
 
 /**
- * RuleEvaluator - Mesin keputusan BaZi murni deterministik v0.5.
+ * RuleEvaluator - evaluator legacy deterministik dengan kontrak fixture v0.6.
  * Mengimplementasikan 4 Gate Bisnis, General Status (Beramal), Tier Sekunder (Nullable),
- * dan horizon akses 3 bulan persis sesuai orakel referensi domain.
+ * dan horizon akses 3 bulan. Evaluator aktivitas aktif memakai rule engine v2.3.0.
  */
 final class RuleEvaluator
 {
@@ -34,6 +34,13 @@ final class RuleEvaluator
     public const CLASH = [
         '子' => '午', '丑' => '未', '寅' => '申', '卯' => '酉', '辰' => '戌', '巳' => '亥',
         '午' => '子', '未' => '丑', '申' => '寅', '酉' => '卯', '戌' => '辰', '亥' => '巳',
+    ];
+
+    public const STEM_CLASH = [
+        '甲' => '庚', '庚' => '甲',
+        '乙' => '辛', '辛' => '乙',
+        '丙' => '壬', '壬' => '丙',
+        '丁' => '癸', '癸' => '丁',
     ];
 
     public const NOBLES = [
@@ -251,9 +258,8 @@ final class RuleEvaluator
             $stem = mb_substr($dayPillar, 0, 1);
             $branch = mb_substr($dayPillar, 1, 1);
             $ns = mb_substr($natalDayPillar, 0, 1);
-            $nb = mb_substr($natalDayPillar, 1, 1);
 
-            $clash = (self::CLASH[$branch] ?? null) === $nb;
+            $clash = (self::STEM_CLASH[$stem] ?? null) === $ns;
             $isJi = (self::STEM_ELEMENTS[$stem] ?? null) === $p['ji_element'];
             $yong = in_array($p['yong_element'], [self::STEM_ELEMENTS[$stem] ?? '', self::BRANCH_ELEMENTS[$branch] ?? ''], true);
             $noble = in_array($branch, self::NOBLES[$ns] ?? [], true);
@@ -262,7 +268,7 @@ final class RuleEvaluator
             $gates['G2'] = $isJi ? 'FAIL' : 'PASS';
 
             if ($clash) {
-                $reasons[] = 'CLASH_NATAL_DAY_BRANCH';
+                $reasons[] = 'CLASH_NATAL_DAY_STEM';
             }
             if ($isJi) {
                 $reasons[] = 'JI_DAY_STEM';

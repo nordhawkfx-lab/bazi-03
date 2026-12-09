@@ -21,6 +21,14 @@ final class MemberSectionCatalog
             'label' => 'Vedic',
             'description' => 'Jyotish, Vastu, dan remedy planet.',
         ],
+        'remedy_aromatherapy' => [
+            'label' => 'Remedy Aroma Therapy',
+            'description' => 'Panduan remedy berbasis aroma.',
+        ],
+        'remedy_sade_sathi' => [
+            'label' => 'Remedy Sade Sathi',
+            'description' => 'Pemahaman dan praktik remedy selama periode Sade Sathi.',
+        ],
         'esoteric' => [
             'label' => 'Esoteric',
             'description' => 'Praktik esoteris dan tradisi lokal.',
@@ -43,6 +51,8 @@ final class MemberSectionCatalog
 
     private const REGISTRY_GROUP_MAP = [
         'vedic' => 'vedic',
+        'remedy_aromatherapy' => 'remedy_aromatherapy',
+        'remedy_sade_sathi' => 'remedy_sade_sathi',
         'jawa' => 'esoteric',
         'cina' => 'bazi',
         'calendar' => 'general',

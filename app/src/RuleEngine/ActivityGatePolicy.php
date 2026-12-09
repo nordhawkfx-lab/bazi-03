@@ -6,7 +6,7 @@ namespace App\RuleEngine;
 
 final class ActivityGatePolicy
 {
-    public const RULE_ENGINE_VERSION = '2.2.1';
+    public const RULE_ENGINE_VERSION = '2.3.0';
 
     private const TONGSHU_ACTIVITY_IDS = [
         'bisnis' => 'activity_042',

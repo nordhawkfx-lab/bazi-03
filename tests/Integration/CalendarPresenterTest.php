@@ -74,7 +74,7 @@ final class CalendarPresenterTest
     {
         $member = [
             'identity' => ['name' => 'Budi Santoso'],
-            'natal_day_pillar' => '甲子',
+            'natal_day_pillar' => '丙寅',
             'yong_shen' => ['fire'],
             'ji_shen' => ['water'],
             'sections' => ['hari_bisnis', 'beramal'],
@@ -90,21 +90,22 @@ final class CalendarPresenterTest
         $this->assertEquals(31, $dto['summary']['eligible'] + $dto['summary']['ineligible']);
         $this->assertEquals(0, $dto['summary']['unknown']);
 
-        // Verifikasi rincian tanggal eligible (2026-10-13)
+        // 2026-10-13 adalah 庚申. Natal 丙寅 membuktikan clash cabang lama 寅↔申 tidak memicu S1.
         $eligibleDay = null;
         $ineligibleDay = null;
         foreach ($dto['days'] as $day) {
             if ($day['calendar_date'] === '2026-10-13') {
                 $eligibleDay = $day;
-            } elseif ($day['calendar_date'] === '2026-10-01') {
+            }
+            if ($ineligibleDay === null && $day['business_eligibility'] === 'INELIGIBLE') {
                 $ineligibleDay = $day;
             }
         }
 
         $this->assertTrue($eligibleDay !== null, 'Tanggal 2026-10-13 harus ada');
-        $this->assertEquals('Bagus', $eligibleDay['status_label']);
-        $this->assertEquals('BAGUS', $eligibleDay['business_quality_tier']);
-        $this->assertEquals('Bagus', $eligibleDay['tier_label']);
+        $this->assertEquals('ELIGIBLE', $eligibleDay['business_eligibility']);
+        $this->assertTrue(is_int($eligibleDay['activity_score']), 'Tanggal eligible harus memiliki skor');
+        $this->assertTrue($eligibleDay['business_quality_tier'] !== null, 'Tanggal eligible harus memiliki tier');
 
         // Yong Shen membantu skor setelah seluruh hard gate lolos.
         $memberMetal = array_merge($member, ['yong_shen' => ['metal'], 'ji_shen' => ['earth']]);
@@ -117,15 +118,15 @@ final class CalendarPresenterTest
             }
         }
         $this->assertTrue($dayMetal !== null);
+        $this->assertEquals('ELIGIBLE', $dayMetal['business_eligibility']);
         $this->assertTrue($dayMetal['activity_score'] > $eligibleDay['activity_score']);
-        $this->assertEquals('Bagus', $dayMetal['status_label']);
 
         foreach (['S0', 'S1', 'S2', 'S3'] as $gate) {
             $this->assertEquals('PASS', $eligibleDay['gate_results'][$gate]);
         }
 
         // Verifikasi tanggal ineligible membawa gate FAIL dan checklist penjelasan
-        $this->assertTrue($ineligibleDay !== null, 'Tanggal 2026-10-01 harus ada');
+        $this->assertTrue($ineligibleDay !== null, 'Harus ada tanggal ineligible untuk memeriksa alasan penolakan');
         $this->assertEquals('Jelek', $ineligibleDay['status_label']);
         $this->assertEquals(null, $ineligibleDay['business_quality_tier'], 'Tier wajib null jika ineligible');
         $this->assertEquals(null, $ineligibleDay['activity_score']);

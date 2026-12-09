@@ -192,6 +192,144 @@ HTML;
         $this->assertTrue(str_contains($resp->getBody(), '404 Panduan Tidak Ditemukan'), 'Must return generic 404');
     }
 
+    public function testMoonAromaRemediesRequireIndependentEntitlements(): void
+    {
+        $scenarios = [
+            [
+                'member_id' => 'member-aroma-rahu',
+                'username' => 'aroma.rahu',
+                'granted_key' => 'vedic_remedy_aromaterapi_moon_rahu',
+                'granted_title' => 'Remedy Aromaterapi untuk Moon–Rahu',
+                'denied' => [
+                    ['key' => 'vedic_remedy_aromaterapi_moon_ketu', 'title' => 'Remedy Aromatherapy Moon–Ketu'],
+                    ['key' => 'vedic_remedy_aromaterapi_moon_saturn', 'title' => 'Remedy Aromatherapy Moon–Saturn'],
+                ],
+            ],
+            [
+                'member_id' => 'member-aroma-ketu',
+                'username' => 'aroma.ketu',
+                'granted_key' => 'vedic_remedy_aromaterapi_moon_ketu',
+                'granted_title' => 'Remedy Aromatherapy Moon–Ketu',
+                'denied' => [
+                    ['key' => 'vedic_remedy_aromaterapi_moon_rahu', 'title' => 'Remedy Aromaterapi untuk Moon–Rahu'],
+                    ['key' => 'vedic_remedy_aromaterapi_moon_saturn', 'title' => 'Remedy Aromatherapy Moon–Saturn'],
+                ],
+            ],
+            [
+                'member_id' => 'member-aroma-saturn',
+                'username' => 'aroma.saturn',
+                'granted_key' => 'vedic_remedy_aromaterapi_moon_saturn',
+                'granted_title' => 'Remedy Aromatherapy Moon–Saturn',
+                'denied' => [
+                    ['key' => 'vedic_remedy_aromaterapi_moon_rahu', 'title' => 'Remedy Aromaterapi untuk Moon–Rahu'],
+                    ['key' => 'vedic_remedy_aromaterapi_moon_ketu', 'title' => 'Remedy Aromatherapy Moon–Ketu'],
+                ],
+            ],
+        ];
+
+        foreach ($scenarios as $scenario) {
+            $this->txManager->transactional(function (TransactionContext $ctx) use ($scenario) {
+                $this->memberRepo->create($ctx, [
+                    'id' => $scenario['member_id'],
+                    'username' => $scenario['username'],
+                    'name' => 'Member Aroma',
+                    'password_hash' => 'hash',
+                    'natal_day_pillar' => '甲子',
+                    'yong_shen' => ['metal'],
+                    'ji_shen' => ['fire'],
+                    'sections' => [$scenario['granted_key']],
+                    'active' => true,
+                ]);
+                $this->authIndex->registerSubject(
+                    $ctx,
+                    $scenario['member_id'],
+                    'member',
+                    $scenario['username'],
+                    1,
+                    true
+                );
+            });
+
+            $sessionToken = $this->txManager->transactional(
+                fn(TransactionContext $ctx): string => $this->sessionService->createMemberSession(
+                    $ctx,
+                    $scenario['member_id'],
+                    1
+                )
+            );
+            $cookies = [ContentController::COOKIE_MEMBER_SESSION => $sessionToken];
+
+            $index = $this->contentController->handle('GET', '/insight', [], [], $cookies);
+            $this->assertEquals(200, $index->getStatusCode());
+            $this->assertTrue(str_contains($index->getBody(), '<h2>Remedy Aroma Therapy</h2>'));
+            $this->assertTrue(str_contains($index->getBody(), $scenario['granted_title']));
+            foreach ($scenario['denied'] as $deniedSection) {
+                $this->assertTrue(!str_contains($index->getBody(), $deniedSection['title']));
+            }
+
+            $allowed = $this->contentController->handle('GET', '/insight/' . $scenario['granted_key'], [], [], $cookies);
+            $this->assertEquals(200, $allowed->getStatusCode());
+
+            foreach ($scenario['denied'] as $deniedSection) {
+                $denied = $this->contentController->handle('GET', '/insight/' . $deniedSection['key'], [], [], $cookies);
+                $this->assertEquals(404, $denied->getStatusCode());
+            }
+        }
+    }
+
+    public function testSadeSathiArticlesRequireIndependentEntitlements(): void
+    {
+        $articles = [
+            'vedic_sade_sathi_pengenalan' => 'Mengenal Sade Sathi',
+            'vedic_sade_sathi_remedy' => 'Remedy Sade Sathi',
+            'vedic_sade_sathi_vastu' => 'Vastu Decluttering untuk Sade Sathi',
+            'vedic_sade_sathi_aromaterapi' => 'Aromaterapi untuk Sade Sathi',
+        ];
+
+        foreach ($articles as $grantedKey => $grantedTitle) {
+            $memberId = 'member-sade-' . str_replace('vedic_sade_sathi_', '', $grantedKey);
+            $username = str_replace('_', '.', $memberId);
+            $this->txManager->transactional(function (TransactionContext $ctx) use ($memberId, $username, $grantedKey) {
+                $this->memberRepo->create($ctx, [
+                    'id' => $memberId,
+                    'username' => $username,
+                    'name' => 'Member Sade Sathi',
+                    'password_hash' => 'hash',
+                    'natal_day_pillar' => '甲子',
+                    'yong_shen' => ['metal'],
+                    'ji_shen' => ['fire'],
+                    'sections' => [$grantedKey],
+                    'active' => true,
+                ]);
+                $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
+            });
+
+            $sessionToken = $this->txManager->transactional(
+                fn(TransactionContext $ctx): string => $this->sessionService->createMemberSession($ctx, $memberId, 1)
+            );
+            $cookies = [ContentController::COOKIE_MEMBER_SESSION => $sessionToken];
+
+            $index = $this->contentController->handle('GET', '/insight', [], [], $cookies);
+            $this->assertEquals(200, $index->getStatusCode());
+            $this->assertTrue(str_contains($index->getBody(), '<h2>Remedy Sade Sathi</h2>'));
+            $this->assertTrue(str_contains($index->getBody(), '<h3>' . $grantedTitle . '</h3>'));
+
+            foreach ($articles as $key => $title) {
+                if ($key !== $grantedKey) {
+                    $this->assertTrue(!str_contains($index->getBody(), '<h3>' . $title . '</h3>'));
+                }
+                $detail = $this->contentController->handle('GET', '/insight/' . $key, [], [], $cookies);
+                $this->assertEquals($key === $grantedKey ? 200 : 404, $detail->getStatusCode());
+                if ($key === $grantedKey) {
+                    $this->assertTrue(str_contains($detail->getBody(), 'data-print-page'), $key . ' insight must offer print/PDF action');
+                    $panduan = $this->contentController->handle('GET', '/panduan/' . $key, [], [], $cookies);
+                    $this->assertEquals(200, $panduan->getStatusCode());
+                    $this->assertTrue(!str_contains($panduan->getBody(), 'data-print-page'), $key . ' guide must not expose the insight print action');
+                }
+            }
+        }
+    }
+
     public function testMemberWithSectionCanAccessContent(): void
     {
         // Member memiliki hak 'remedy_bisnis'
@@ -206,7 +344,7 @@ HTML;
                 'natal_day_pillar' => '甲子',
                 'yong_shen' => ['metal'],
                 'ji_shen' => ['fire'],
-                'sections' => ['hari_bisnis', 'remedy_bisnis'],
+                'sections' => ['hari_bisnis', 'remedy_bisnis', 'fangsheng'],
                 'active' => true,
             ]);
             $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
@@ -229,6 +367,26 @@ HTML;
         $this->assertTrue(str_contains($body, 'Remedy &amp; Penyelarasan Buka Bisnis') || str_contains($body, 'Remedy & Penyelarasan Buka Bisnis'), 'Must render remedy title');
         $this->assertTrue(str_contains($body, 'Penataan Arah dan Aliran Qi'), 'Must render article content');
         $this->assertTrue(str_contains($body, 'click-to-load-video'), 'Must contain click-to-load video wrapper');
+
+        $fangshengInsight = $this->contentController->handle(
+            'GET',
+            '/insight/fangsheng',
+            [],
+            [],
+            [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+        $this->assertEquals(200, $fangshengInsight->getStatusCode());
+        $this->assertTrue(str_contains($fangshengInsight->getBody(), 'data-print-page'), 'Fangsheng insight must offer print/PDF action');
+
+        $fangshengPanduan = $this->contentController->handle(
+            'GET',
+            '/panduan/fangsheng',
+            [],
+            [],
+            [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+        );
+        $this->assertEquals(200, $fangshengPanduan->getStatusCode());
+        $this->assertTrue(!str_contains($fangshengPanduan->getBody(), 'data-print-page'), 'Fangsheng guide must not expose the insight print action');
     }
 
     public function testPathTraversalAttemptBlocked(): void
@@ -359,7 +517,7 @@ HTML;
                 'natal_day_pillar' => '甲子',
                 'yong_shen' => ['metal'],
                 'ji_shen' => ['fire'],
-                'sections' => ['hari_bisnis', 'vedic_jupiter', 'cara_berdoa', 'saat_terbaik_berdoa', 'ruang_ibadah', 'waktu_terbaik_berdoa', 'puasa_apit_weton'],
+                'sections' => ['hari_bisnis', 'vedic_jupiter', 'vedic_aromaterapi', 'vedic_remedy_aromaterapi_moon_rahu', 'vedic_remedy_aromaterapi_moon_ketu', 'vedic_remedy_aromaterapi_moon_saturn', 'cara_berdoa', 'saat_terbaik_berdoa', 'ruang_ibadah', 'waktu_terbaik_berdoa', 'puasa_apit_weton'],
                 'active' => true,
             ]);
             $this->authIndex->registerSubject($ctx, $memberId, 'member', $username, 1, true);
@@ -380,12 +538,30 @@ HTML;
         $this->assertEquals(200, $resp->getStatusCode());
         $body = $resp->getBody();
         $this->assertTrue(str_contains($body, 'Penyelarasan Guru (Jupiter)'), 'Must list Jupiter section');
+        $this->assertTrue(str_contains($body, '<h2>Remedy Aroma Therapy</h2>'), 'Must render a dedicated aroma remedy group');
+        $this->assertTrue(str_contains($body, 'Remedy Aromaterapi untuk Moon–Rahu'), 'Must list Moon–Rahu in the aroma remedy group');
+        $this->assertTrue(str_contains($body, 'Remedy Aromatherapy Moon–Ketu'), 'Must list Moon–Ketu in the aroma remedy group');
+        $this->assertTrue(str_contains($body, 'Remedy Aromatherapy Moon–Saturn'), 'Must list Moon–Saturn in the aroma remedy group');
         $this->assertTrue(str_contains($body, 'Cara Berdoa: Langit, Manusia, Bumi'), 'Must list prayer insight section');
         $this->assertTrue(str_contains($body, 'Panduan Membuat Ruang Ibadah, Ruang Meditasi, atau Altar'), 'Must list member-only room article');
         $this->assertTrue(str_contains($body, 'Waktu Terbaik untuk Berdoa'), 'Must list member-only prayer time article');
         $this->assertTrue(str_contains($body, 'Tata Cara Puasa Apit Weton'), 'Must list apit weton fasting insight section');
         // Tidak memuat section yang tidak berhak
         $this->assertTrue(!str_contains($body, 'Fangsheng: Melepas Burung'), 'Must not list Fangsheng since unentitled');
+
+        foreach (['vedic_aromaterapi', 'vedic_remedy_aromaterapi_moon_rahu', 'vedic_remedy_aromaterapi_moon_ketu', 'vedic_remedy_aromaterapi_moon_saturn'] as $aromatherapyKey) {
+            $insight = $this->contentController->handle(
+                'GET', '/insight/' . $aromatherapyKey, [], [], [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+            );
+            $this->assertEquals(200, $insight->getStatusCode());
+            $this->assertTrue(str_contains($insight->getBody(), 'data-print-page'), $aromatherapyKey . ' insight must offer print/PDF action');
+
+            $panduan = $this->contentController->handle(
+                'GET', '/panduan/' . $aromatherapyKey, [], [], [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+            );
+            $this->assertEquals(200, $panduan->getStatusCode());
+            $this->assertTrue(!str_contains($panduan->getBody(), 'data-print-page'), $aromatherapyKey . ' guide must not expose the insight print action');
+        }
 
         $detailResp = $this->contentController->handle(
             'GET',
@@ -419,6 +595,14 @@ HTML;
             );
             $this->assertEquals(200, $memberResponse->getStatusCode());
             $this->assertTrue(str_contains($memberResponse->getBody(), $expectedText), 'Authorized member must see private article');
+            if ($key === 'ruang_ibadah') {
+                $this->assertTrue(str_contains($memberResponse->getBody(), 'data-print-page'), 'ruang_ibadah insight must offer print/PDF action');
+                $guideResponse = $this->contentController->handle(
+                    'GET', '/panduan/ruang_ibadah', [], [], [ContentController::COOKIE_MEMBER_SESSION => $sessionToken]
+                );
+                $this->assertEquals(200, $guideResponse->getStatusCode());
+                $this->assertTrue(!str_contains($guideResponse->getBody(), 'data-print-page'), 'ruang_ibadah guide must not expose the insight print action');
+            }
         }
 
         foreach ([

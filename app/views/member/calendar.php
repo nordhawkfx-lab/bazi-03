@@ -80,7 +80,7 @@ $charityContextClass = match ($selectedDay['general_status'] ?? '') {
     default => 'status-context-normal',
 };
 $gateLabels = [
-    'S0' => 'Tidak ada larangan aktivitas besar', 'S1' => 'Clash dengan cabang bumi pilar hari lahir',
+    'S0' => 'Tidak ada larangan aktivitas besar', 'S1' => 'Tidak clash dengan batang langit pilar hari lahir',
     'S2' => 'Elemen batang hari vs Ji Shen', 'S3' => 'Clash bulan / tahun',
     'S4' => 'Hari solar term', 'S5' => 'Dukungan Yong Shen', 'S6' => 'Tian Yi Gui Ren', 'S7' => 'Tian Yi Doctor',
     'S8' => 'Pembatasan aktivitas Yi',

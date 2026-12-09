@@ -18,6 +18,8 @@ final class ContentService
         'calendar' => 'Kalender',
         'cina' => 'Tradisi Cina & BaZi',
         'vedic' => 'Astrologi Weda (Jyotish)',
+        'remedy_aromatherapy' => 'Remedy Aroma Therapy',
+        'remedy_sade_sathi' => 'Remedy Sade Sathi',
         'jawa' => 'Kearifan Esoteris Jawa',
         'filosofi' => 'Filosofi & Konsep Dasar',
     ];

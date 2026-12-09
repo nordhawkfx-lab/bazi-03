@@ -477,9 +477,8 @@ final class CalendarPresenter
         $dayPillar = $rawDay['day_pillar'] ?? '';
         $natalPillar = $member['natal_day_pillar'] ?? '';
 
-        $dayBranch = mb_strlen($dayPillar) >= 2 ? mb_substr($dayPillar, 1, 1) : '';
         $dayStem = mb_strlen($dayPillar) >= 1 ? mb_substr($dayPillar, 0, 1) : '';
-        $natalBranch = mb_strlen($natalPillar) >= 2 ? mb_substr($natalPillar, 1, 1) : '';
+        $natalStem = mb_strlen($natalPillar) >= 1 ? mb_substr($natalPillar, 0, 1) : '';
 
         $stemElement = RuleEvaluator::STEM_ELEMENTS[$dayStem] ?? 'unknown';
         $stemElementId = self::ELEMENT_NAMES_ID[$stemElement] ?? $stemElement;
@@ -495,11 +494,11 @@ final class CalendarPresenter
         return [
             1 => [
                 'gate' => 1,
-                'title' => 'Tidak clash dengan cabang hari lahir',
+                'title' => 'Tidak clash dengan batang hari lahir',
                 'pass' => $g1Pass,
                 'detail' => $g1Pass
-                    ? "Natal {$natalBranch}; tanggal {$dayBranch} aman dari pasangan clash."
-                    : "Cabang hari tanggal ({$dayBranch}) clash dengan cabang hari lahir ({$natalBranch}).",
+                    ? "Batang natal {$natalStem}; batang tanggal {$dayStem} aman dari pasangan clash."
+                    : "Batang hari tanggal ({$dayStem}) clash dengan batang hari lahir ({$natalStem}).",
             ],
             2 => [
                 'gate' => 2,

@@ -12,8 +12,11 @@ $isEmpty = !empty($contentData['is_empty']);
 $emptyReason = $contentData['empty_reason'] ?? 'Konten sedang disiapkan.';
 $groupLabel = $contentData['group_label'] ?? 'Panduan';
 $routeBase = $routeBase ?? '/panduan';
+$isPrintableByGroup = in_array($section['group'] ?? '', ['remedy_aromatherapy', 'remedy_sade_sathi'], true)
+    || $sectionKey === 'vedic_aromaterapi';
 $isPrintableInsight = $routeBase === '/insight'
-    && in_array($sectionKey, ['saat_terbaik_berdoa', 'cara_berdoa', 'vedic_vastu_wc', 'vedic_remedy_relokasi_luar_negeri', 'vedic_puasa', 'vedic_jupiter', 'vedic_mars_cincin_perak'], true);
+    && ($isPrintableByGroup
+        || in_array($sectionKey, ['fangsheng', 'ruang_ibadah', 'saat_terbaik_berdoa', 'cara_berdoa', 'vedic_vastu_wc', 'vedic_remedy_relokasi_luar_negeri', 'vedic_puasa', 'vedic_jupiter', 'vedic_mars_cincin_perak'], true));
 ?>
 
 <style>

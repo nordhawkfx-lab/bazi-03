@@ -6,4 +6,4 @@
 
 ## Terminologi rule hari baik
 
-- Clash personal membandingkan cabang bumi (Earthly Branch / shio) dari pilar hari tanggal dengan cabang bumi pilar hari natal member melalui pasangan clash shio. "Bumi" adalah nama bagian pilar, bukan elemen tanah (`earth`). Jangan menentukan clash dengan membandingkan elemen cabang.
+- Clash personal membandingkan hanya Batang Langit (Heavenly Stem) pilar hari tanggal dengan Batang Langit pilar hari natal member. Pasangan clash dua arah: `甲↔庚` (Jia↔Geng), `乙↔辛` (Yi↔Xin), `丙↔壬` (Bing↔Ren), dan `丁↔癸` (Ding↔Gui). Cabang Bumi, shio, dan zodiac tidak memengaruhi clash personal.

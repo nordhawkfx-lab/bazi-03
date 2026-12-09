@@ -32,7 +32,7 @@ final class CalendarActualAuditTest
         $allFiles = glob($sourceDir . '/tongshu-*.json') ?: [];
         $this->assertEquals(37, count($allFiles), 'Inventaris kalender portal harus berisi 37 bulan');
 
-        // Enam bulan ini adalah subset audit historis dengan expected result yang sudah dikunci.
+        // Enam bulan ini adalah subset audit historis untuk parity terhadap oracle independen.
         $auditMonths = ['2026-10', '2026-11', '2026-12', '2027-03', '2027-06', '2027-10'];
         $files = array_map(
             static fn(string $month): string => $sourceDir . '/tongshu-' . $month . '.json',
@@ -60,8 +60,16 @@ final class CalendarActualAuditTest
         ];
 
         $totalDays = 0;
-        $waterEligibleDates = [];
-        $earthEligibleDates = [];
+        $stemClashes = [
+            '甲' => '庚', '庚' => '甲',
+            '乙' => '辛', '辛' => '乙',
+            '丙' => '壬', '壬' => '丙',
+            '丁' => '癸', '癸' => '丁',
+        ];
+        $branchClashes = RuleEvaluator::CLASH;
+        $stemElements = RuleEvaluator::STEM_ELEMENTS;
+        $sawStemClash = false;
+        $sawBranchOnlyClash = false;
 
         foreach ($files as $file) {
             $monthData = $adapter->loadMonthFile($file);
@@ -75,43 +83,63 @@ final class CalendarActualAuditTest
                     'profile' => $profileWater,
                     'day' => $day,
                 ]);
-                if ($resWater['business_eligibility'] === 'ELIGIBLE') {
-                    $waterEligibleDates[] = $date;
-                }
 
                 // Evaluasi untuk Profile Earth
                 $resEarth = $evaluator->evaluate([
                     'profile' => $profileEarth,
                     'day' => $day,
                 ]);
-                if ($resEarth['business_eligibility'] === 'ELIGIBLE') {
-                    $earthEligibleDates[] = $date;
+
+                $dayStem = mb_substr($day['day_pillar'], 0, 1);
+                $dayBranch = mb_substr($day['day_pillar'], 1, 1);
+                $personalStemClash = ($stemClashes[$dayStem] ?? null) === '甲';
+                $periodOpposite = $branchClashes[$dayBranch] ?? null;
+                $periodClash = $periodOpposite === $day['month_branch']
+                    || in_array($periodOpposite, $day['year_branches'], true);
+                $tongshuPass = in_array('042', $day['yi_ids'], true)
+                    && !in_array('042', $day['ji_ids'], true)
+                    && $day['path'] === 'yellow';
+                $structuralPass = $day['officer_code'] !== '破' && !$periodClash;
+
+                foreach ([
+                    'water' => [$profileWater, $resWater],
+                    'earth' => [$profileEarth, $resEarth],
+                ] as $label => [$profile, $result]) {
+                    $jiMatch = ($stemElements[$dayStem] ?? null) === $profile['ji_element'];
+                    $openingConflict = $day['forbid_all'] === true && in_array('042', $day['yi_ids'], true);
+                    $expectedEligibility = $openingConflict
+                        ? 'UNKNOWN'
+                        : ((!$personalStemClash && !$jiMatch && $tongshuPass && $structuralPass)
+                            ? 'ELIGIBLE'
+                            : 'INELIGIBLE');
+                    $this->assertEquals(
+                        $expectedEligibility,
+                        $result['business_eligibility'],
+                        "Eligibility {$label} {$date} harus cocok dengan oracle stem-clash v2.3.0"
+                    );
+                    $this->assertEquals(
+                        $personalStemClash ? 'FAIL' : 'PASS',
+                        $result['gate_results']['G1'],
+                        "G1 {$label} {$date} harus hanya mengikuti batang"
+                    );
+                }
+
+                if (in_array($date, ['2026-10-13', '2027-06-10', '2027-10-08'], true)) {
+                    $this->assertEquals('庚', $dayStem, "Tanggal kontrol {$date} harus tetap berbatang 庚");
+                    $this->assertEquals('FAIL', $resWater['gate_results']['G1']);
+                    $sawStemClash = true;
+                }
+
+                if ($date === '2026-11-16') {
+                    $this->assertEquals('甲午', $day['day_pillar'], 'Kontrol branch-only harus tetap 甲午');
+                    $this->assertEquals('PASS', $resWater['gate_results']['G1']);
+                    $sawBranchOnlyClash = true;
                 }
             }
         }
 
         $this->assertEquals(184, $totalDays, 'Total tanggal dari subset 6 bulan audit harus 184 hari');
-
-        // Hasil audit aktual terbukti:
-        $expectedWater = [
-            '2026-10-13',
-            '2026-12-29',
-            '2027-03-13',
-            '2027-03-29',
-            '2027-06-10',
-            '2027-10-08',
-        ];
-        $expectedEarth = [
-            '2026-10-13',
-            '2026-12-29',
-            '2027-03-13',
-            '2027-03-29',
-            '2027-06-10',
-            '2027-06-22',
-            '2027-10-08',
-        ];
-
-        $this->assertEquals($expectedWater, $waterEligibleDates, 'Tanggal eligible profil water harus 100% cocok dengan audit');
-        $this->assertEquals($expectedEarth, $earthEligibleDates, 'Tanggal eligible profil earth harus 100% cocok dengan audit');
+        $this->assertTrue($sawStemClash, 'Audit harus mencakup tanggal dengan stem clash 甲↔庚');
+        $this->assertTrue($sawBranchOnlyClash, 'Audit harus mencakup kontrol clash cabang lama 子↔午');
     }
 }
